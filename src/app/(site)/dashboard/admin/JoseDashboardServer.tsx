@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth/require-admin.server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import JoseDashboard from './JoseDashboard'
+import AdminBookCatalog from './AdminBookCatalog'
 import type { StudentProgressRow, StudentRow } from './StudentList'
 import type { StudentPlan } from '@/lib/actions/assignPlan'
 import type { StudentSubject } from '@/lib/actions/studentSubjects'
@@ -496,5 +497,5 @@ export default async function JoseDashboardServer() {
     ? { email: admin.email, displayName: 'Zhanna', initials: 'ZD' }
     : { email: admin.email, displayName: 'José David', initials: 'JD' }
 
-  return <JoseDashboard data={dashboardData} viewer={viewer} />
+  return <JoseDashboard data={dashboardData} viewer={viewer} booksContent={<AdminBookCatalog />} />
 }

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "aleman-a1",
+    "title": "WeLearn Alemán A1",
+    "language": "Alemán",
+    "level": "A1 · MCER",
+    "version": "Versión 1.1 · Aula",
+    "byline": "José David Duarte Silva y Zhanna Korzh · Idiomas WeLearn",
+    "description": "Veinticuatro capítulos con gramática, lectura, escucha y producción. La edición docente incluye soluciones razonadas, guiones y notas de seguimiento.",
+    "cover": "/images/books/welearn-aleman-a1-v1-1.png",
+    "resources": [
+      {
+        "key": "alumno",
+        "title": "Libro del estudiante",
+        "detail": "PDF · 304 páginas",
+        "kind": "student",
+        "driveId": "1FfRTodiakFcH9Fzv0o9D_xlChHqnf5Sr"
+      },
+      {
+        "key": "profesor",
+        "title": "Edición del profesor",
+        "detail": "PDF · 434 páginas",
+        "kind": "teacher",
+        "driveId": "1OU-DHLqhWYQykN8qhYl1Z9wFUyelkNqm"
+      },
+      {
+        "key": "autoestudio",
+        "title": "Edición de autoestudio",
+        "detail": "PDF · 434 páginas",
+        "kind": "student",
+        "driveId": "1ykezMB8SfW2KSYCK27aVrVjo033fimqX"
+      },
+      {
+        "key": "editable-1",
+        "title": "Fuente editable · parte 1 de 2",
+        "detail": "ZIP dividido · primera parte",
+        "kind": "source",
+        "driveId": "1ef27buaZrrUET2zU1ShvPy7PtKB1QjA5"
+      },
+      {
+        "key": "editable-2",
+        "title": "Fuente editable · parte 2 de 2",
+        "detail": "ZIP dividido · segunda parte",
+        "kind": "source",
+        "driveId": "1Q6J73XFXZTXShL_65Ax2SQ1aNSgauIGb"
+      },
+      {
+        "key": "editable-instrucciones",
+        "title": "Reconstrucción de la fuente editable",
+        "detail": "ZIP · instrucciones y manifiesto de las dos partes",
+        "kind": "source",
+        "driveId": "1QSw5ScgNey2rrzVyllJTX2h524vGeio1"
+      }
+    ]
+  },
+  {
+    "id": "ruso-a1",
+    "title": "Русский язык A1",
+    "language": "Ruso",
+    "level": "A1 · MCER",
+    "version": "Edición de aula · Ciclo 35",
+    "byline": "José David Duarte Silva y Zhanna Korzh · Idiomas WeLearn",
+    "description": "Material de clase para hispanohablantes con 24 unidades, seis talleres y 316 tareas. Incluye explicaciones, práctica y claves para el profesor.",
+    "cover": "/images/books/welearn-ruso-a1-ciclo-35.png",
+    "resources": [
+      {
+        "key": "alumno",
+        "title": "Libro del estudiante",
+        "detail": "PDF · 316 páginas",
+        "kind": "student",
+        "driveId": "1KDhImhLk2OV1iZxnFmYkiOvnLXjFP8jL"
+      },
+      {
+        "key": "soluciones",
+        "title": "Soluciones",
+        "detail": "PDF · 108 páginas",
+        "kind": "teacher",
+        "driveId": "17BapxtndXOM4eii45cBbyKDp61hkoeC4"
+      },
+      {
+        "key": "integrado",
+        "title": "Edición integrada",
+        "detail": "PDF · 424 páginas",
+        "kind": "teacher",
+        "driveId": "1hBW0wb9bGczSMw8q2R7GozFsSei2eQxt"
+      },
+      {
+        "key": "guia",
+        "title": "Guía docente",
+        "detail": "PDF · 40 páginas",
+        "kind": "teacher",
+        "driveId": "1EaPzXeFNg6M6adXhsOnjvawMUkr5Vr9B"
+      },
+      {
+        "key": "contraportada",
+        "title": "Contraportada",
+        "detail": "PDF · 1 página",
+        "kind": "student",
+        "driveId": "1hf3bw1UEnO9CoIPIkimJUjx10sOeYFF2"
+      },
+      {
+        "key": "editable",
+        "title": "Fuente editable",
+        "detail": "ZIP · archivos de trabajo",
+        "kind": "source",
+        "driveId": "1A_KLvlsi7m-RXs5iVruMGBNd6dG4-1eA"
+      }
+    ]
+  },
+  {
+    "id": "goethe-a1",
+    "title": "Alemán A1 · Preparación para Start Deutsch 1",
+    "language": "Alemán",
+    "level": "Goethe-Zertifikat A1",
+    "version": "Edición interna · 0.1.0",
+    "byline": "José David Duarte Silva y Zhanna Korzh · Idiomas WeLearn",
+    "description": "Cuaderno de preparación con claves comentadas, guía docente y guiones de audio para trabajar las tareas en clase.",
+    "cover": "/images/books/welearn-goethe-a1-revision.png",
+    "resources": [
+      {
+        "key": "alumno",
+        "title": "Cuaderno del alumno",
+        "detail": "PDF · 37 páginas",
+        "kind": "student",
+        "driveId": "1wX34zI9IhiHJGi4BC-hJMnPnx6AbzsjJ"
+      },
+      {
+        "key": "claves",
+        "title": "Claves y retroalimentación",
+        "detail": "PDF · 10 páginas",
+        "kind": "teacher",
+        "driveId": "1qGtvu3hTcpve75Ik7wx1IFpOh-vWcNKi"
+      },
+      {
+        "key": "guia",
+        "title": "Guía docente",
+        "detail": "PDF · 3 páginas",
+        "kind": "teacher",
+        "driveId": "1-JPZCAEi5RC_EYF3E6SCGJHOF_ZisSaq"
+      },
+      {
+        "key": "guiones",
+        "title": "Guiones de audio",
+        "detail": "PDF · 5 páginas",
+        "kind": "teacher",
+        "driveId": "12OvtQHhhYTYXJqy9LbH8SvFpqT-fZinG"
+      },
+      {
+        "key": "paquete",
+        "title": "Paquete interno",
+        "detail": "ZIP · materiales de revisión",
+        "kind": "source",
+        "driveId": "1JwNIq0Q_JqkFyoy_FyayqVfyyHJA7I51"
+      }
+    ]
+  },
+  {
+    "id": "toefl-cuatro-destrezas",
+    "title": "Serie TOEFL iBT 2026",
+    "language": "Inglés",
+    "level": "TOEFL iBT",
+    "version": "Versión 2026.12.04-v1",
+    "byline": "Idiomas WeLearn",
+    "description": "Dos volúmenes de preparación independiente para las cuatro destrezas, con práctica fija cronometrada y corrección razonada. La práctica no reproduce un simulacro adaptativo completo ni emite puntuación ETS.",
+    "cover": "/images/books/welearn-toefl-ibt-2026-serie.png",
+    "resources": [
+      {
+        "key": "vol1",
+        "title": "Volumen I · Writing y Speaking",
+        "detail": "Material de Writing y Speaking",
+        "kind": "student",
+        "driveId": "1fdN0mJFzGP6bKP-EqBMpo7sKMlkyTIhy"
+      },
+      {
+        "key": "vol2",
+        "title": "Volumen II · Reading y Listening",
+        "detail": "Material de Reading y Listening",
+        "kind": "student",
+        "driveId": "1qbZjopMp2z69M--O9WHQAfIc6wrC-S55"
+      },
+      {
+        "key": "paquete",
+        "title": "Paquete de la serie",
+        "detail": "ZIP · ambos volúmenes y recursos",
+        "kind": "source",
+        "driveId": "1qpZ_i0xzvj8jtQuRJH6tziMhnWrU--PE"
+      }
+    ]
+  },
+  {
+    "id": "celpe-bras",
+    "title": "Da fonte à resposta",
+    "language": "Portugués brasileño",
+    "level": "Celpe-Bras",
+    "version": "Versión DFR-CB-2026-1.0",
+    "byline": "Idiomas WeLearn",
+    "description": "Cuaderno de preparación independiente con seis módulos, dos talleres, simulados, práctica oral y medios para trabajar la comprensión integrada.",
+    "cover": "/images/books/welearn-celpe-bras-v1.png",
+    "resources": [
+      {
+        "key": "alumno",
+        "title": "Caderno do estudante",
+        "detail": "PDF · 108 páginas",
+        "kind": "student",
+        "driveId": "1FtkQG6MlnH-nqUui8V1qtrUs0MPFt9Ey"
+      },
+      {
+        "key": "guia",
+        "title": "Guia docente",
+        "detail": "PDF · 5 páginas",
+        "kind": "teacher",
+        "driveId": "18qxeQVMxge8SlcqNM3IRjLpOItZ9JKXi"
+      },
+      {
+        "key": "fichas",
+        "title": "Fichas de revisão",
+        "detail": "PDF · 6 páginas",
+        "kind": "student",
+        "driveId": "1TmpQc9udt7SV3cVtnP6dnqbcBAqcShNp"
+      },
+      {
+        "key": "paquete",
+        "title": "Pacote digital",
+        "detail": "ZIP · libro, guía y medios",
+        "kind": "source",
+        "driveId": "1LMetKVn_XwcpW2YRmI9knmh6Fu7WQuuj"
+      },
+      {
+        "key": "editable",
+        "title": "Fuente editable",
+        "detail": "ZIP · archivos de trabajo",
+        "kind": "source",
+        "driveId": "17m1xFzPGVVfuItMOIMYi9ZvXoLhsYFih"
+      }
+    ]
+  }
+]
