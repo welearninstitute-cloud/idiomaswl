@@ -293,6 +293,8 @@ export async function generateExamWorksheetPdf(mock: MockExam, scope: WorksheetS
     ? `${mock.title} · ${scope.label}`
     : mock.title;
   const api = await createBrandedDoc({
+    language: exam === 'goethe' ? 'aleman' : 'ingles',
+    letterhead: 'horizontal',
     levelLabel: name,
     skillLabel: scope.label ?? 'Student worksheet',
     title: worksheetTitle,

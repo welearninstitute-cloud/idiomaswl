@@ -16,22 +16,24 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.utils import ImageReader
 from pathlib import Path
 from typing import Optional
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 PAGE_SIZE = A4
-MARGIN_LEFT = 18 * mm
-MARGIN_RIGHT = 18 * mm
-MARGIN_TOP = 31 * mm
-MARGIN_BOTTOM = 21 * mm
+MARGIN_LEFT = SIDE
+MARGIN_RIGHT = SIDE
+MARGIN_TOP = TOP + 3 * mm
+MARGIN_BOTTOM = BOTTOM
 
-NAVY = colors.HexColor('#10266b')
-BLUE = colors.HexColor('#0f3d8c')
-RED = colors.HexColor('#e53935')
-INK = colors.HexColor('#182653')
-MUTED = colors.HexColor('#64708f')
-LINE = colors.HexColor('#d9deeb')
-PALE_BLUE = colors.HexColor('#f1f5ff')
-PALE_RED = colors.HexColor('#fff3f3')
-PALE_GREEN = colors.HexColor('#effaf5')
+HORIZONTAL = horizontal_palette('ingles', letterhead='horizontal')
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+BLUE = colors.HexColor(HORIZONTAL['top'][1])
+RED = colors.HexColor(HORIZONTAL['bottom'][0])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
+PALE_BLUE = colors.HexColor(HORIZONTAL['band'])
+PALE_RED = colors.HexColor('#f8e9ed')
+PALE_GREEN = colors.HexColor(HORIZONTAL['band'])
 
 BRAND_NAME = 'Idiomas WeLearn'
 BRAND_OWNER = 'Material original propiedad de Idiomas WeLearn.'
@@ -106,38 +108,7 @@ def draw_brand_corner_pattern(canvas):
 
 
 def draw_brand_page(canvas, doc, logo_path: Optional[str] = None):
-    width, height = PAGE_SIZE
-    canvas.saveState()
-    # Paint the page explicitly so PDF viewers never treat an empty page area as transparent.
-    canvas.setFillColorRGB(1, 1, 1)
-    if hasattr(canvas, 'setFillAlpha'):
-        canvas.setFillAlpha(1)
-    canvas.rect(0, 0, width, height, fill=1, stroke=0)
-    draw_brand_corner_pattern(canvas)
-
-    if logo_path and Path(logo_path).exists():
-        try:
-            canvas.drawImage(ImageReader(logo_path), MARGIN_LEFT, height - 25 * mm, width=17 * mm, height=17 * mm, preserveAspectRatio=True, mask='auto')
-            canvas.setFillColor(NAVY)
-            canvas.setFont('Helvetica-Bold', 9.5)
-            canvas.drawString(MARGIN_LEFT + 20 * mm, height - 20 * mm, BRAND_NAME)
-        except Exception:
-            canvas.setFillColor(NAVY)
-            canvas.setFont('Helvetica-Bold', 10)
-            canvas.drawString(MARGIN_LEFT, height - 20 * mm, BRAND_NAME)
-    else:
-        canvas.setFillColor(NAVY)
-        canvas.setFont('Helvetica-Bold', 10)
-        canvas.drawString(MARGIN_LEFT, height - 20 * mm, BRAND_NAME)
-
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.6)
-    canvas.line(MARGIN_LEFT, height - 27 * mm, width - MARGIN_RIGHT, height - 27 * mm)
-    canvas.setFillColor(MUTED)
-    canvas.setFont('Helvetica', 7.5)
-    canvas.drawString(MARGIN_LEFT, 11 * mm, f'{BRAND_OWNER}  |  {VERSION}')
-    canvas.drawRightString(width - MARGIN_RIGHT, 11 * mm, f'{BRAND_URL}  |  Page {doc.page}')
-    canvas.restoreState()
+    draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice='IELTS Writing Task 1 · Material original')
 
 
 class WeLearnDocTemplate(BaseDocTemplate):

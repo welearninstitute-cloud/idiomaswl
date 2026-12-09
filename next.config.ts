@@ -170,7 +170,13 @@ const nextConfig: NextConfig = {
     '/dashboard/admin/clase-claude/material-instructor': [
       'src/content/clase-claude/Paquete_Completo_Instructor_Casos_Claude.zip',
     ],
-    '/api/site-materials/**': ['public/images/welearn-pdf-mark.png'],
+    '/api/site-materials/**': [
+      'public/images/welearn-pdf-mark.png',
+      // The authenticated catch-all reads these paths at runtime. Trace them
+      // explicitly so standalone/Vercel functions can serve the private files.
+      'private/site-materials/**/*.pdf',
+      'private/site-materials/**/*.zip',
+    ],
     '/api/exam-materials/**': [
       'private/exam-materials/**/*.pdf',
     ],

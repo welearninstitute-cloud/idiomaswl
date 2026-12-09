@@ -19,21 +19,22 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tmp/pdfs/exam-answer-keys/source-data.json").resolve()
 OUT = (Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "output/pdf/exam-answer-keys").resolve()
-WORDMARK = ROOT / "public/images/welearn-wordmark-transparent-v2.png"
-
-NAVY = colors.HexColor("#102B72")
-ROYAL = colors.HexColor("#0B3F9D")
-RED = colors.HexColor("#EF2929")
-INK = colors.HexColor("#15254F")
-MUTED = colors.HexColor("#5D6E91")
-PALE_BLUE = colors.HexColor("#F1F5FC")
-SOFT_BLUE = colors.HexColor("#F7F9FD")
-LINE = colors.HexColor("#CAD5EA")
-GREEN = colors.HexColor("#17764B")
+ENGLISH_PALETTE = horizontal_palette('ingles', letterhead='horizontal')
+GERMAN_PALETTE = horizontal_palette('aleman', letterhead='horizontal')
+NAVY = colors.HexColor(ENGLISH_PALETTE['top'][0])
+ROYAL = colors.HexColor(ENGLISH_PALETTE['top'][1])
+RED = colors.HexColor(ENGLISH_PALETTE['bottom'][0])
+INK = colors.HexColor(ENGLISH_PALETTE['ink'])
+MUTED = colors.HexColor(ENGLISH_PALETTE['muted'])
+PALE_BLUE = colors.HexColor(ENGLISH_PALETTE['band'])
+SOFT_BLUE = colors.HexColor(ENGLISH_PALETTE['band'])
+LINE = colors.HexColor(ENGLISH_PALETTE['rule'])
+GREEN = colors.HexColor(ENGLISH_PALETTE['top'][1])
 WHITE = colors.white
 
 SERIES = {
@@ -78,6 +79,27 @@ styles.add(ParagraphStyle("WLMeta", fontName="WL-Regular", fontSize=8.1, leading
 styles.add(ParagraphStyle("WLNumber", fontName="WL-Bold", fontSize=8.8, leading=12, textColor=RED, alignment=TA_RIGHT))
 styles.add(ParagraphStyle("WLAnswer", fontName="WL-Bold", fontSize=9.4, leading=13.5, textColor=NAVY))
 styles.add(ParagraphStyle("WLMode", fontName="WL-Regular", fontSize=7.4, leading=9.5, textColor=MUTED))
+
+
+def apply_palette(palette: dict) -> None:
+    global NAVY, ROYAL, RED, INK, MUTED, PALE_BLUE, SOFT_BLUE, LINE, GREEN
+    NAVY = colors.HexColor(palette['top'][0])
+    ROYAL = colors.HexColor(palette['top'][1])
+    RED = colors.HexColor(palette['bottom'][0])
+    INK = colors.HexColor(palette['ink'])
+    MUTED = colors.HexColor(palette['muted'])
+    PALE_BLUE = colors.HexColor(palette['band'])
+    SOFT_BLUE = colors.HexColor(palette['band'])
+    LINE = colors.HexColor(palette['rule'])
+    GREEN = colors.HexColor(palette['top'][1])
+    for name in ('WLHero', 'WLSection', 'WLAnswer'):
+        styles[name].textColor = NAVY
+    for name in ('WLKicker', 'WLNumber'):
+        styles[name].textColor = RED
+    for name in ('WLHeroExam', 'WLMeta', 'WLMode'):
+        styles[name].textColor = MUTED
+    for name in ('WLBody', 'WLBodyBold'):
+        styles[name].textColor = INK
 styles.add(ParagraphStyle("WLTableHead", fontName="WL-Bold", fontSize=7.4, leading=9.5, textColor=WHITE))
 styles.add(ParagraphStyle("WLStatNumber", fontName="WL-Bold", fontSize=15.5, leading=17, textColor=NAVY, alignment=TA_CENTER))
 styles.add(ParagraphStyle("WLStatLabel", fontName="WL-Bold", fontSize=6.3, leading=7.5, textColor=MUTED, alignment=TA_CENTER))
@@ -145,32 +167,9 @@ def localized_answer(row: dict, is_german: bool) -> str:
 
 
 def page_branding(canvas, doc, label: str, is_german: bool) -> None:
-    canvas.saveState()
-    width, height = A4
-    if WORDMARK.exists():
-        canvas.drawImage(str(WORDMARK), 25 * mm, height - 21.5 * mm, width=27 * mm, height=10.9 * mm,
-                         preserveAspectRatio=True, anchor="c", mask="auto")
-    canvas.setFont("WL-Regular", 7.1)
-    canvas.setFillColor(MUTED)
-    canvas.drawRightString(width - 25 * mm, height - 16.2 * mm, label)
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.55)
-    canvas.line(25 * mm, height - 27.5 * mm, width - 25 * mm, height - 27.5 * mm)
-    canvas.setStrokeColor(RED)
-    canvas.setLineWidth(1.2)
-    canvas.line(25 * mm, height - 27.5 * mm, 43 * mm, height - 27.5 * mm)
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.55)
-    canvas.line(25 * mm, 15.5 * mm, width - 25 * mm, 15.5 * mm)
-    canvas.setFont("WL-Regular", 7.1)
-    canvas.setFillColor(MUTED)
-    footer = "Originalmaterial von Idiomas WeLearn" if is_german else "Material original propiedad de Idiomas WeLearn"
-    canvas.drawString(25 * mm, 10.2 * mm, footer)
-    canvas.drawCentredString(width / 2, 10.2 * mm, "www.idiomaswl.com")
-    canvas.setFont("WL-Bold", 7.1)
-    canvas.setFillColor(RED)
-    canvas.drawRightString(width - 25 * mm, 10.2 * mm, str(doc.page))
-    canvas.restoreState()
+    palette = GERMAN_PALETTE if is_german else ENGLISH_PALETTE
+    notice = f"{label} · Clave y criterios · Privado"
+    draw_horizontal_page(canvas, doc.page, palette, notice=notice)
 
 
 def compact_header(story: list, exam_label: str, set_label: str, is_german: bool) -> None:
@@ -267,6 +266,7 @@ def section_block(section: dict, index: int, exam_slug: str, skill_index: int, i
 def build_pdf(data: dict) -> tuple[Path, int, int]:
     exam_label, slug, interface_language = SERIES[data["examSlug"]]
     is_german = interface_language == "Deutsch"
+    apply_palette(GERMAN_PALETTE if is_german else ENGLISH_PALETTE)
     set_label = f"Testsatz {data['setNumber']}" if is_german else f"Set {data['setNumber']}"
     folder = OUT / slug
     folder.mkdir(parents=True, exist_ok=True)
@@ -274,8 +274,8 @@ def build_pdf(data: dict) -> tuple[Path, int, int]:
     page_label = f"{exam_label} - {set_label}"
     title = f"{exam_label} {set_label} - {'Lösungen und Bewertungshinweise' if is_german else 'Claves y criterios'}"
     subject = "Lösungen für die Prüfungsvorbereitung" if is_german else "Claves para práctica de examen"
-    doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=25 * mm, leftMargin=25 * mm,
-                            topMargin=36 * mm, bottomMargin=23 * mm, title=title,
+    doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=SIDE, leftMargin=SIDE,
+                            topMargin=TOP + 3 * mm, bottomMargin=BOTTOM, title=title,
                             author="Idiomas WeLearn", subject=subject)
     story = []
     compact_header(story, exam_label, set_label, is_german)

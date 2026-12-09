@@ -5,6 +5,55 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Unificación transversal de PDF WeLearn — 7 de diciembre de 2026
+
+- Trabajo `codex/pdf-format-unification-20261207`, responsable Codex. Estado
+  `EN_VALIDACION`; base privada `0812b29d1`. Falta publicar la rama aprobada
+  en `main` de `welearninstitute-cloud/idiomaswl` y verificar `www.idiomaswl.com`.
+- Alcance medido desde Git: 3.940 PDF anteriores, todos regenerados o
+  recompuestos; 3.941 PDF finales con la hoja de ejercicios portuguesa nueva.
+  Los detalles por familia, idioma, origen, bytes y URLs están en
+  [`pdf-descargables-estado.md`](pdf-descargables-estado.md).
+- La lectura directa del logo en `/api/site-materials` ahora usa una ruta fija:
+  el build local confirmó que ya no duplica los 3,48 GiB de `public/` dentro de
+  esa función. El rastro de `/api/site-materials` pesa 587,36 MiB y el de
+  `/api/exam-materials` 38,22 MiB. La primera excede el límite normal de
+  250 MB y requiere Large Functions de Vercel (beta, hasta 5 GB). Antes de
+  publicar hay que habilitar `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` para producción.
+- Validación local: catálogo, 50/50 PDF de phrasal verbs, contratos de hojas
+  de examen, claves, ocho idiomas de relojes, alfabetos, controles de dictado,
+  TypeScript y `npm run build` pasaron. El build generó 6.455 rutas estáticas.
+- Los accesos y URLs existentes se conservaron. El reglamento y la constancia
+  firmada permanecen en la excepción contractual del estándar 2.0.
+- Después de comprobar producción y el acceso privado, retirar los despliegues
+  viejos del proyecto Vercel `Idiomaswl/idiomaswl`; mantener el deployment
+  activo de `main` y el respaldo Git `archive/pdf-format-unification-20261207`.
+
+## Primer lote de fichas WeLearn — 3 de diciembre de 2026
+
+- Trabajo `codex/welearn-pdf-lote-1`, responsable Codex. Estado
+  `DESPLEGADO`. Base privada `517ebf458`, integrada hasta `131ba381e`.
+  Los [PR #2](https://github.com/welearninstitute-cloud/idiomaswl/pull/2)
+  y [PR #3](https://github.com/welearninstitute-cloud/idiomaswl/pull/3)
+  llevaron el lote y sus accesos a `main@19bf96615` de la copia pública.
+  Sin migraciones, variables ni dependencias nuevas.
+- Alcance. IELTS Writing Task 1 y cuadernillo del set 21, TOEFL 1,
+  Celpe-Bras 2, la historia *The Grandfather's Ledger*, gramática
+  japonesa A1, habla francesa A1, escritura italiana B2 y dictado
+  portugués A1. Los cambios compartidos tocan el membrete, el generador
+  de hojas de examen y la ruta de materiales protegidos.
+  [Estado de los descargables](pdf-descargables-estado.md).
+- Validación. Pasaron el catálogo, los contratos de los exámenes y el
+  dictado, TypeScript, la compilación completa y la generación de las
+  ocho fichas A4. Se verificaron localmente las respuestas de acceso y
+  la generación del PDF de números para una sesión autorizada de prueba.
+- Producción. El [despliegue de Vercel](https://vercel.com/idiomaswl/idiomaswl/BbCat1MQi4jKDZNsrpcEt6CSQcHH)
+  sirve `www.idiomaswl.com`. Se verificaron las ocho rutas, los controles
+  de descarga, los dos audios de la historia, el cuadernillo IELTS en su
+  URL original y el bloqueo de descargas protegidas sin sesión.
+  La rama `archive/pre-welearn-pdf-lote-1-20261203` conserva las bases
+  anteriores en los dos repositorios.
+
 ## Matecraft: respuesta visual y variedad de mates — 1 de diciembre de 2026
 
 - Trabajo `matecraft-feedback-mates-20261201`, responsable Codex. Estado

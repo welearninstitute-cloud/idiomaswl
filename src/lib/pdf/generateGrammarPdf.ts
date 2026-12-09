@@ -46,7 +46,7 @@ export async function generateGrammarPdf(topic: GrammarTopic, idioma: string, ni
   const url = `${WELEARN_PDF_BASE_URL}/practica/${idioma}/${nivel}/gramatica/${topic.slug}`
   const api = await createBrandedDoc({
     language: idioma,
-    letterhead: idioma === 'japones' && topic.slug === 'particula-wa-ga' ? 'horizontal' : undefined,
+    letterhead: 'horizontal',
     levelLabel: levelLabel(idioma, nivel),
     skillLabel: 'Gramática',
     title: topic.title,
@@ -107,7 +107,8 @@ export async function generateGrammarPdf(topic: GrammarTopic, idioma: string, ni
   }
 
   if (topic.guide.table?.length > 1) {
-    if (idioma === 'japones' && topic.slug === 'particula-wa-ga') ensure(58)
+    // En estas fichas, deja espacio para el título y el inicio de la tabla.
+    if (idioma === 'japones' && ['particula-wa-ga', 'hiragana-basico'].includes(topic.slug)) ensure(58)
     heading('Tabla de referencia')
     const [head, ...rows] = topic.guide.table
     table(head, rows)

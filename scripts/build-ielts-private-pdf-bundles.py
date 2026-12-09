@@ -548,96 +548,31 @@ def render_pdf(
         Paragraph, Spacer, Table, TableStyle, HRFlowable,
     )
     from xml.sax.saxutils import escape
+    from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    navy = colors.HexColor("#14215c")
-    red = colors.HexColor("#c8202e")
-    ink = colors.HexColor("#22283c")
-    gray = colors.HexColor("#6e768c")
-    soft = colors.HexColor("#e8ecf4")
-    paper = colors.HexColor("#fbfcff")
-    pale_blue = colors.HexColor("#eef3fb")
-    pale_red = colors.HexColor("#fff1f2")
-    logo_path = Path(__file__).resolve().parents[1] / "public/images/welearn-pdf-mark.png"
+    horizontal = horizontal_palette('ingles', letterhead='horizontal')
+    navy = colors.HexColor(horizontal['top'][0])
+    red = colors.HexColor(horizontal['bottom'][0])
+    ink = colors.HexColor(horizontal['ink'])
+    gray = colors.HexColor(horizontal['muted'])
+    soft = colors.HexColor(horizontal['rule'])
+    paper = colors.HexColor(horizontal['band'])
+    pale_blue = colors.HexColor(horizontal['band'])
+    pale_red = colors.HexColor('#f8e9ed')
 
     class WeLearnDoc(BaseDocTemplate):
         def __init__(self, filename: str):
-            super().__init__(filename, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-                             topMargin=40 * mm, bottomMargin=22 * mm, title=title,
+            super().__init__(filename, pagesize=A4, leftMargin=SIDE, rightMargin=SIDE,
+                             topMargin=TOP + 3 * mm, bottomMargin=BOTTOM, title=title,
                              author="Idiomas WeLearn", subject=subtitle)
             frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id="body")
             self.addPageTemplates(PageTemplate(id="main", frames=[frame], onPage=self._page))
 
         def _page(self, canvas: Any, doc: Any) -> None:
-            canvas.saveState()
-            canvas.setFillColor(colors.white)
-            canvas.rect(0, A4[1] - 36 * mm, A4[0], 36 * mm, fill=1, stroke=0)
-
-            def triangle(points: list[tuple[float, float]], color: Any) -> None:
-                path = canvas.beginPath()
-                path.moveTo(*points[0])
-                for point in points[1:]:
-                    path.lineTo(*point)
-                path.close()
-                canvas.setFillColor(color)
-                canvas.drawPath(path, fill=1, stroke=0)
-
-            def pill(x1: float, y1: float, x2: float, y2: float, width: float, color: Any) -> None:
-                canvas.setStrokeColor(color)
-                canvas.setLineWidth(width)
-                canvas.setLineCap(1)
-                canvas.line(x1, y1, x2, y2)
-                canvas.setLineCap(0)
-
-            blue_logo = colors.HexColor("#0835a4")
-            red_logo = colors.HexColor("#e3070c")
-            # Same measured corner motif used by src/lib/pdf/brandedDoc.ts for
-            # the downloadable PDFs in Sets 1-20.
-            triangle([(0, A4[1]), (18.9 * mm, A4[1]), (0, A4[1] - 32.4 * mm)], blue_logo)
-            pill(2.6 * mm, A4[1] - 11.6 * mm, 7.8 * mm, A4[1] - 6.4 * mm, 2.5 * mm, colors.white)
-            pill(14.4 * mm, A4[1] - 12.7 * mm, 18.8 * mm, A4[1] - 8.3 * mm, 2.6 * mm, blue_logo)
-            pill(21.5 * mm, A4[1] - 17.0 * mm, 24.5 * mm, A4[1] - 14.0 * mm, 2.2 * mm, blue_logo)
-
-            triangle([(A4[0], 0), (A4[0] - 32.4 * mm, 0), (A4[0], 18.9 * mm)], red_logo)
-            pill(A4[0] - 7.8 * mm, 6.4 * mm, A4[0] - 2.6 * mm, 11.6 * mm, 2.5 * mm, colors.white)
-            pill(A4[0] - 18.8 * mm, 8.3 * mm, A4[0] - 14.4 * mm, 12.7 * mm, 2.6 * mm, red_logo)
-            pill(A4[0] - 24.5 * mm, 14.0 * mm, A4[0] - 21.5 * mm, 17.0 * mm, 2.2 * mm, red_logo)
-
-            logo_w = 38 * mm
-            logo_h = logo_w / (760 / 251)
-            if logo_path.is_file():
-                canvas.drawImage(
-                    str(logo_path), A4[0] - 18 * mm - logo_w, A4[1] - 12 * mm - logo_h,
-                    width=logo_w, height=logo_h, preserveAspectRatio=True, mask="auto",
-                )
-            else:
-                canvas.setFillColor(navy)
-                canvas.setFont("Helvetica-Bold", 14)
-                canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 20 * mm, "Idiomas WeLearn")
-            canvas.setFont("Helvetica-Bold", 7.5)
-            canvas.setFillColor(red)
-            canvas.drawRightString(
-                A4[0] - 18 * mm,
-                A4[1] - (12 * mm + logo_h + 4.5 * mm),
-                f"IELTS ACADEMIC · {'STAFF MATERIAL' if private else 'STUDENT WORKSHEET'}",
-            )
-            canvas.setStrokeColor(navy)
-            canvas.setLineWidth(0.5)
-            canvas.line(18 * mm, A4[1] - 34 * mm, A4[0] - 18 * mm, A4[1] - 34 * mm)
-            canvas.setStrokeColor(red)
-            canvas.line(18 * mm, A4[1] - 34 * mm, 48 * mm, A4[1] - 34 * mm)
-
-            canvas.setStrokeColor(soft)
-            canvas.setLineWidth(0.35)
-            canvas.line(18 * mm, 16 * mm, A4[0] - 18 * mm, 16 * mm)
-            canvas.setFont("Helvetica-Bold", 7.5)
-            canvas.setFillColor(navy)
-            canvas.drawString(18 * mm, 11 * mm, "© 2026 Idiomas WeLearn. Todos los derechos reservados. · idiomaswl.com")
-            canvas.setFont("Helvetica", 6.4)
-            canvas.setFillColor(gray)
-            canvas.drawString(18 * mm, 7 * mm, "Uso personal y educativo. Prohibida su reproducción, venta o distribución sin autorización escrita.")
-            canvas.drawRightString(A4[0] - 18 * mm, 11 * mm, f"Página {doc.page}")
-            canvas.restoreState()
+            classification = 'PAQUETE PRIVADO PARA EQUIPO · NO DISTRIBUIR' if private else 'FICHA DE ESTUDIANTE · SIN CLAVE NI TRANSCRIPCIÓN'
+            notice = f'IELTS Academic Set {set_number} · {classification}'
+            draw_horizontal_page(canvas, doc.page, horizontal, notice=notice)
 
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(name="LegacyTitle", parent=styles["Title"], fontName="Helvetica-Bold",

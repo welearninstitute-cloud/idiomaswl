@@ -1,38 +1,36 @@
-# Estandar transversal de PDFs WeLearn
+# Estándar transversal de PDF WeLearn
 
-Version 1.0 - 2026-07-14
+Versión 2.0 · 2026-12-07
 
-Este contrato se aplica a toda guia descargable de Idiomas WeLearn. Cada nuevo PDF debe reutilizar la plantilla `scripts/pdf_templates/welearn_branded.py` y su pagina HTML de recurso.
+Este estándar se aplica a todo material educativo original de WeLearn que se componga como PDF, sea descargable desde el navegador o esté guardado para una descarga protegida. La plantilla visual y sus paletas viven en `src/data/pdf/horizontal-letterhead.json`; las usan `src/lib/pdf/brandedDoc.ts` y `scripts/pdf_templates/horizontal_letterhead.py`.
 
-## Identidad visual fija
+## Identidad visual
 
-- Formato A4 vertical.
-- Margenes: 18 mm laterales, 31 mm superior y 21 mm inferior.
-- Logo oficial de Idiomas WeLearn en el encabezado.
-- Pastilla roja en la esquina superior izquierda y pastilla azul en la esquina inferior derecha.
-- Paleta fija: navy `#10266b`, blue `#0f3d8c`, red `#e53935`, ink `#182653`.
-- Encabezado con linea separadora y pie con marca de propiedad, version, fecha, URL y numero de pagina.
+- A4 vertical, con 17,2 mm laterales, 40 mm arriba y 28 mm abajo para el contenido.
+- Motivo de cápsulas horizontales aprobado, con el sello WeLearn arriba a la derecha.
+- Línea, marca de propiedad, página, aviso de uso y URL en el pie de cada página.
+- Paleta según el idioma: `ingles`, `aleman`, `frances`, `italiano`, `portugues`, `coreano`, `japones` o `ruso`.
+- Portugués brasileño y preparación propia de CELPE-Bras usan siempre la paleta verde y amarilla.
+- El material de examen debe identificarse como preparación original de WeLearn, sin insinuar que sea oficial.
 
-## Contenido minimo
+Los generadores JS validan el idioma y exigen explícitamente el membrete horizontal. Los generadores Python deben escoger la misma paleta con `horizontal_palette()` y usar `draw_horizontal_page()` en todas las páginas.
 
-- Titulo descriptivo del recurso y examen.
-- Explicaciones pedagogicas originales.
-- Ejemplos o modelos resueltos.
-- Ejercicios y respuestas explicadas.
-- Aviso: `Material original propiedad de Idiomas WeLearn.`
-- Aviso de independencia: no presentar el recurso como material oficial de IELTS, TOEFL u otra entidad examinadora.
-- URL canonica de la pagina HTML del recurso y fecha de version.
+## Contenido y privacidad
 
-## SEO y EAO
+- Mantener las respuestas, transcripciones y paquetes del equipo en sus rutas privadas actuales.
+- Mantener los controles de `/api/site-materials` y `/api/exam-materials`, las URLs y los nombres de archivo existentes.
+- No cambiar el contenido ni el diseño de documentos oficiales externos, materiales protegidos de terceros, contratos, comprobantes firmados o documentos sin permiso de modificación.
+- Mantener fuentes con cobertura para japonés, coreano y ruso. `npm run check:pdf-fonts` es el control para los PDF creados en navegador.
 
-Cada PDF debe tener una pagina HTML indexable en `/recursos/...` con:
+## Entrega e indexación
 
-- `title`, description, Open Graph y canonical propios.
-- H1 que responda a la intencion de busqueda, por ejemplo `IELTS Writing Task 1 Introduccion PDF`.
-- Contenido SSR que explique que incluye el PDF antes del enlace de descarga.
-- Enlace descriptivo al PDF, sin depender de JavaScript ni de un blob generado en el navegador.
-- `LearningResource`, `BreadcrumbList` y FAQ solo cuando el contenido visible los respalde.
-- Inclusion de la pagina HTML en el sitemap. El PDF debe ser accesible publicamente desde una URL estable.
-- No crear varias URLs para el mismo PDF sin una razon editorial; mantener una sola URL canonica.
+Cada material debe continuar saliendo desde el acceso que ya tiene:
 
-La indexacion y el posicionamiento dependen del rastreo y de Google; estas reglas crean señales tecnicas y editoriales fuertes, pero no garantizan una posicion concreta.
+- Los materiales guardados en `private/site-materials` conservan el inicio de sesión y la suscripción que exige `/api/site-materials`.
+- Las claves, transcripciones y paquetes de revisión conservan el acceso de examen o de administrador que exige `/api/exam-materials`.
+- Los PDF públicos conservan sus rutas de `/public`.
+- Las fichas creadas al descargar conservan el nombre de archivo y el enlace a la práctica de origen.
+
+Un recurso público descargable debe enlazarse desde una página HTML canónica que explique qué incluye. Usar datos estructurados solo cuando describan el contenido visible. No inventar una página SEO para una respuesta privada ni hacer indexable una clave.
+
+La actualización visual no autoriza cambios a contenido de exámenes, claves, audios, marcas de terceros o relaciones de acceso. La regeneración debe partir de la fuente estructurada; cuando esa fuente no exista, documentar la recomposición y comparar el texto y la paginación antes de reemplazar el PDF.

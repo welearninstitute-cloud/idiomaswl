@@ -14,6 +14,8 @@ export async function generateIeltsListeningWorksheetPdf(practice: IeltsListenin
   const setLabel = practice.sourceMockId.replace('set-', 'Set ');
   const sourceUrl = `${WELEARN_PDF_BASE_URL}/practica/ielts/listening/simulacros/practica/${practice.sourceMockId}`;
   const api = await createBrandedDoc({
+    language: 'ingles',
+    letterhead: 'horizontal',
     levelLabel: 'IELTS Academic',
     skillLabel: 'Listening',
     title: `${practice.title} — Student worksheet`,

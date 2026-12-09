@@ -21,6 +21,7 @@ from reportlab.platypus import (
     BaseDocTemplate, Frame, KeepTogether, PageBreak, PageTemplate,
     Paragraph, Spacer, Table, TableStyle,
 )
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 DATA = ROOT / 'tmp' / 'japanese-grammar-a1' / 'topics.json'
 OUT = ROOT / 'private' / 'site-materials' / 'japanese-a1' / 'grammar'
@@ -28,15 +29,16 @@ FONT_REGULAR = ROOT / 'public' / 'fonts' / 'welearn-ja-400.ttf'
 FONT_BOLD = ROOT / 'public' / 'fonts' / 'welearn-ja-700.ttf'
 LOGO = ROOT / 'public' / 'images' / 'welearn-logo.png'
 
-NAVY = colors.HexColor('#10266b')
-BLUE = colors.HexColor('#0f3d8c')
-RED = colors.HexColor('#e53935')
-INK = colors.HexColor('#182653')
-MUTED = colors.HexColor('#64708f')
-LINE = colors.HexColor('#d9deeb')
-CREAM = colors.HexColor('#f7f4ec')
-PALE_BLUE = colors.HexColor('#f1f5ff')
-PALE_RED = colors.HexColor('#fff3f3')
+HORIZONTAL = horizontal_palette('japones', letterhead='horizontal')
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+BLUE = colors.HexColor(HORIZONTAL['top'][1])
+RED = colors.HexColor(HORIZONTAL['bottom'][0])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
+CREAM = colors.HexColor(HORIZONTAL['band'])
+PALE_BLUE = colors.HexColor(HORIZONTAL['band'])
+PALE_RED = colors.HexColor('#f8e8ed')
 PAGE_W, PAGE_H = A4
 
 pdfmetrics.registerFont(TTFont('WeLearnJP', str(FONT_REGULAR)))
@@ -64,43 +66,14 @@ STYLES = {
 
 
 def draw_page(canvas, doc):
-    canvas.saveState()
-    canvas.setFillColor(colors.white)
-    canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
-    canvas.setFillColor(NAVY)
-    path = canvas.beginPath()
-    path.moveTo(0, PAGE_H)
-    path.lineTo(42 * mm, PAGE_H)
-    path.lineTo(0, PAGE_H - 42 * mm)
-    path.close()
-    canvas.drawPath(path, fill=1, stroke=0)
-    canvas.setFillColor(RED)
-    path = canvas.beginPath()
-    path.moveTo(PAGE_W, 0)
-    path.lineTo(PAGE_W, 43 * mm)
-    path.lineTo(PAGE_W - 43 * mm, 0)
-    path.close()
-    canvas.drawPath(path, fill=1, stroke=0)
-    try:
-        canvas.drawImage(str(LOGO), 19 * mm, PAGE_H - 23 * mm, width=38 * mm, height=10 * mm, preserveAspectRatio=True, mask='auto')
-    except Exception:
-        canvas.setFillColor(NAVY)
-        canvas.setFont('WeLearnJP-Bold', 10)
-        canvas.drawString(19 * mm, PAGE_H - 18 * mm, 'Idiomas WeLearn')
-    canvas.setStrokeColor(LINE)
-    canvas.line(18 * mm, PAGE_H - 28 * mm, PAGE_W - 18 * mm, PAGE_H - 28 * mm)
-    canvas.setFillColor(MUTED)
-    canvas.setFont('WeLearnJP', 6.7)
-    canvas.drawString(18 * mm, 10 * mm, 'Material original · Japonés A1 · idiomaswl.com')
-    canvas.drawRightString(PAGE_W - 18 * mm, 10 * mm, f'Página {doc.page}')
-    canvas.restoreState()
+    draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice='Japonés A1 · Gramática')
 
 
 class Workbook(BaseDocTemplate):
     def __init__(self, filename):
         super().__init__(
-            filename, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-            topMargin=32 * mm, bottomMargin=20 * mm,
+            filename, pagesize=A4, leftMargin=SIDE, rightMargin=SIDE,
+            topMargin=TOP + 3 * mm, bottomMargin=BOTTOM,
             title='Idiomas WeLearn · Gramática japonesa A1',
             author='Idiomas WeLearn', subject='Cuaderno de gramática japonesa A1',
         )

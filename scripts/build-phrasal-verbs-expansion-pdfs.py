@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 from xml.sax.saxutils import escape as xml_escape
 
 from reportlab.lib import colors
@@ -13,13 +14,13 @@ from reportlab.lib.units import mm
 from reportlab.platypus import (
     HRFlowable,
     KeepTogether,
-    PageBreak,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
     Table,
     TableStyle,
 )
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,21 +29,14 @@ DATA = json.loads((PUBLIC_ROOT / "data/ecosystem.json").read_text(encoding="utf-
 OUTPUT = PUBLIC_ROOT / "pdfs"
 BASE_URL = "https://www.idiomaswl.com/herramientas/vocabulario/ingles/phrasal-verbs"
 
-TOPIC_SLUGS = {
-    "comunicacion-redes-sociales",
-    "transporte-conduccion",
-    "familia-crianza",
-    "vivienda-arriendo",
-}
-FAMILY_SLUGS = {"turn", "come", "bring", "give"}
-
-NAVY = colors.HexColor("#16235F")
-RED = colors.HexColor("#D3282F")
-INK = colors.HexColor("#182033")
-MUTED = colors.HexColor("#667085")
-PALE = colors.HexColor("#F3F4F8")
-LINE = colors.HexColor("#D9DEEA")
-CREAM = colors.HexColor("#F7F3EA")
+HORIZONTAL = horizontal_palette('ingles', letterhead='horizontal')
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+RED = colors.HexColor(HORIZONTAL['bottom'][0])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+PALE = colors.HexColor(HORIZONTAL['band'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
+CREAM = colors.HexColor(HORIZONTAL['band'])
 
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="Brand", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=11, textColor=RED, spaceAfter=5, tracking=0.8))
@@ -59,16 +53,7 @@ styles.add(ParagraphStyle(name="Small", parent=styles["Normal"], fontName="Helve
 
 
 def page_footer(canvas, document):
-    canvas.saveState()
-    width, _ = A4
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.5)
-    canvas.line(16 * mm, 13 * mm, width - 16 * mm, 13 * mm)
-    canvas.setFont("Helvetica", 7)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(16 * mm, 8.5 * mm, "Idiomas WeLearn · Phrasal verbs en contexto")
-    canvas.drawRightString(width - 16 * mm, 8.5 * mm, str(document.page))
-    canvas.restoreState()
+    draw_horizontal_page(canvas, document.page, HORIZONTAL, notice='Phrasal verbs en contexto · Inglés')
 
 
 def grouped(items):
@@ -166,7 +151,6 @@ def practice_page(items, title, url):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
     ]))
     return [
-        PageBreak(),
         Paragraph("REPASO · PRODUCCIÓN ACTIVA", styles["Brand"]),
         Paragraph(f"Practica: {xml_escape(title)}", styles["TitleWL"]),
         Paragraph(f"Completa las {target} consignas sin mirar las fichas. La selección recorre todos los grupos para evitar un quiz corto o sesgado.", styles["Deck"]),
@@ -187,18 +171,18 @@ def practice_page(items, title, url):
     ]
 
 
-def build_pdf(entry, items, kind):
-    filename = f"{entry['path']}.pdf"
+def build_pdf(entry, items, kind, *, output_filename=None, route_path=None):
+    filename = f"{output_filename or entry['path']}.pdf"
     destination = OUTPUT / filename
-    url = f"{BASE_URL}/{entry['path']}"
+    url = f"{BASE_URL}/{route_path or entry['path']}"
     description = entry.get("note") or entry.get("description")
     document = SimpleDocTemplate(
         str(destination),
         pagesize=A4,
-        rightMargin=16 * mm,
-        leftMargin=16 * mm,
-        topMargin=14 * mm,
-        bottomMargin=18 * mm,
+        rightMargin=SIDE,
+        leftMargin=SIDE,
+        topMargin=TOP + 3 * mm,
+        bottomMargin=BOTTOM,
         title=entry["title"],
         author="Idiomas WeLearn",
         subject=entry.get("description", "Phrasal verbs en contexto"),
@@ -247,27 +231,84 @@ def build_pdf(entry, items, kind):
         Paragraph("Repaso por grupos", styles["SectionWL"]),
         recap,
         Spacer(1, 3 * mm),
-        Paragraph("Método sugerido", styles["SectionWL"]),
-        Paragraph("Lee los dos ejemplos en voz alta; tapa el phrasal verb y recupéralo; crea una frase propia; marca para repaso las expresiones que comparten forma pero cambian de significado.", styles["Small"]),
+        KeepTogether([
+            Paragraph("Método sugerido", styles["SectionWL"]),
+            Paragraph("Lee los dos ejemplos en voz alta; tapa el phrasal verb y recupéralo; crea una frase propia; marca para repaso las expresiones que comparten forma pero cambian de significado.", styles["Small"]),
+        ]),
     ])
-    story.extend(practice_page(items, entry["title"], url))
+    story.append(KeepTogether(practice_page(items, entry["title"], url)))
     document.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
     return destination
+
+
+def legacy_page_data():
+    exporter = ROOT / "scripts/export-phrasal-pdf-legacy-data.mjs"
+    raw = subprocess.check_output(["node", str(exporter)], cwd=ROOT, text=True)
+    return json.loads(raw)
+
+
+def build_legacy_pages():
+    data = legacy_page_data()
+    airport_items = [
+        {
+            "subtopic": row[0], "term": row[1], "meaning_es": row[2],
+            "grammar": row[3], "examples_en": [row[4], row[6]],
+            "level": "A2–B1",
+        }
+        for row in data["airportRows"]
+    ]
+    airport = {
+        "path": "aeropuerto", "title": "Phrasal verbs para el aeropuerto y los vuelos",
+        "description": "18 expresiones organizadas en cuatro etapas del viaje, con dos ejemplos por uso.",
+        "note": "Desde que sales de casa hasta que recuperas tu equipaje.",
+    }
+    airport_pdf = build_pdf(airport, airport_items, "topic",
+                            output_filename="phrasal-verbs-aeropuerto",
+                            route_path="aeropuerto")
+
+    grouped_terms = {
+        term: group_title
+        for group_title, terms in data["upClusters"]
+        for term, _meaning in terms
+    }
+    up_items = [
+        {
+            "subtopic": grouped_terms[row[0]], "term": row[0],
+            "meaning_es": next(meaning for _title, terms in data["upClusters"]
+                                for term, meaning in terms if term == row[0]),
+            "grammar": "unidad léxica", "examples_en": [row[1], row[3]],
+            "level": "A2–B2",
+        }
+        for row in data["upRows"]
+    ]
+    if len(airport_items) != 18 or len(up_items) != 22:
+        raise RuntimeError("Los datos fuente de las fichas especiales cambiaron de forma inesperada.")
+    up = {
+        "path": "up", "title": "Phrasal verbs con UP",
+        "description": "22 expresiones en cinco familias semánticas, con dos ejemplos por uso.",
+        "note": "UP no significa siempre arriba: aquí se organiza por las ideas que suele aportar.",
+    }
+    up_pdf = build_pdf(up, up_items, "topic",
+                       output_filename="mapa-semantico-up", route_path="up")
+    return [airport_pdf, up_pdf]
 
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     produced = []
-    topics = {entry["slug"]: entry for entry in DATA["topics"]}
-    families = {entry["slug"]: entry for entry in DATA["families"]}
-    for slug in sorted(TOPIC_SLUGS):
-        entry = topics[slug]
-        items = [item for item in DATA["occurrences"] if item["topic"] == slug]
+    for entry in sorted(DATA["topics"], key=lambda item: item["slug"]):
+        items = [item for item in DATA["occurrences"] if item["topic"] == entry["slug"]]
         produced.append(build_pdf(entry, items, "topic"))
-    for slug in sorted(FAMILY_SLUGS):
-        entry = families[slug]
-        items = [item for item in DATA["family_occurrences"] if item["family"] == slug]
+    for entry in sorted(DATA["families"], key=lambda item: item["slug"]):
+        items = [item for item in DATA["family_occurrences"] if item["family"] == entry["slug"]]
         produced.append(build_pdf(entry, items, "family"))
+    for entry in sorted(DATA["particles"], key=lambda item: item["slug"]):
+        items = [item for item in DATA["particle_occurrences"] if item["particle"] == entry["slug"]]
+        produced.append(build_pdf(entry, items, "particle"))
+    produced.extend(build_legacy_pages())
+    expected = len(DATA["topics"]) + len(DATA["families"]) + len(DATA["particles"]) + 2
+    if len(produced) != expected:
+        raise RuntimeError("No se generaron todos los PDF del ecosistema de phrasal verbs.")
     for file in produced:
         print(file.relative_to(ROOT))
 

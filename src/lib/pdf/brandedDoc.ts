@@ -136,9 +136,9 @@ async function loadFontBase64(script: ScriptFont, peso: number): Promise<string 
 // ---- Metadatos del documento ------------------------------------------------
 export interface BrandedDocMeta {
   /** Slug del idioma de la práctica, p. ej. "portugues". */
-  language?: string
-  /** Membrete de cápsulas horizontales. Requiere un idioma de WeLearn. */
-  letterhead?: 'horizontal'
+  language: string
+  /** Todos los materiales educativos de WeLearn usan el membrete aprobado. */
+  letterhead: 'horizontal'
   /** Identificador de la preparación, p. ej. "celpe-bras". */
   exam?: string
   /** Etiqueta izquierda del membrete: "Inglés A2", "Recurso". */
@@ -172,6 +172,7 @@ function horizontalPalette({ language, letterhead, exam }: BrandedDocMeta): Hori
     }
     return horizontal.palettes[language as HorizontalLanguage]
   }
+  throw new Error('Todo PDF educativo de WeLearn debe usar el membrete horizontal aprobado.')
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

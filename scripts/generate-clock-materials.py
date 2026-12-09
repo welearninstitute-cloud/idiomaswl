@@ -16,6 +16,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 # The German guide and the web use the same exact angles for both hands.
@@ -25,7 +26,7 @@ NAVY = colors.HexColor('#16315a')
 GRAY = colors.HexColor('#425266')
 LINE = colors.HexColor('#ced8df')
 PAPER = colors.HexColor('#f6f4ee')
-WIDTH = 171*mm
+WIDTH = A4[0] - 2 * SIDE
 BASE = ROOT / 'tmp/pdfs/clock-lessons'
 LOGO = ImageReader(str(ROOT / 'public/images/welearn-wordmark-transparent-v2.png'))
 
@@ -48,9 +49,19 @@ def photo(name):
 
 class Book:
     def __init__(self, language, course):
+        global NAVY, GRAY, LINE, PAPER
+        self.palette = horizontal_palette(language, letterhead='horizontal')
+        NAVY = colors.HexColor(self.palette['top'][0])
+        GRAY = colors.HexColor(self.palette['muted'])
+        LINE = colors.HexColor(self.palette['rule'])
+        PAPER = colors.HexColor(self.palette['band'])
+        clock_diagram.__globals__.update({
+            'NAVY': NAVY, 'BLUE': colors.HexColor(self.palette['top'][1]),
+            'RED': colors.HexColor(self.palette['bottom'][0]), 'INK': colors.HexColor(self.palette['ink']),
+            'MUTED': GRAY, 'LINE': LINE, 'CREAM': PAPER, 'PALE_BLUE': PAPER,
+        })
         self.topic = course['topic']
         self.name = course['name']
-        self.reference = course['reference']
         self.directory = ROOT / f'private/site-materials/{language}-a1/grammar/relojes'
         self.directory.mkdir(parents=True, exist_ok=True)
         base = {'coreano':'noto-sans-kr','japones':'welearn-ja','ruso':'welearn-ru'}.get(language, 'welearn-ko')
@@ -94,18 +105,12 @@ class Book:
         return [self.p(title,'title'),self.p(subtitle),Spacer(1,3*mm)]
 
     def render(self, file, label, story):
-        doc = SimpleDocTemplate(str(self.directory/f'{file}.pdf'), pagesize=A4, leftMargin=18*mm,
-            rightMargin=18*mm, topMargin=28*mm, bottomMargin=18*mm, invariant=1,
+        doc = SimpleDocTemplate(str(self.directory/f'{file}.pdf'), pagesize=A4, leftMargin=SIDE,
+            rightMargin=SIDE, topMargin=TOP + 3*mm, bottomMargin=BOTTOM, invariant=1,
             title=f'{label} · La hora en {self.name.lower()} A1', author='Idiomas WeLearn')
         def frame(canvas, document):
-            canvas.drawImage(LOGO, 17*mm, 276*mm, 38*mm, 14*mm, preserveAspectRatio=True, mask='auto')
-            canvas.setFont('Helvetica',9)
-            canvas.setFillColor(NAVY)
-            canvas.drawRightString(192*mm,282*mm,f'{self.name} A1  /  {label}')
-            canvas.setStrokeColor(LINE)
-            canvas.line(18*mm,274*mm,192*mm,274*mm)
-            canvas.drawString(18*mm,10*mm,'Idiomas WeLearn')
-            canvas.drawRightString(192*mm,10*mm,str(document.page))
+            draw_horizontal_page(canvas, document.page, self.palette,
+                                 notice=f'{self.name} A1 · {label}')
         doc.build(story,onFirstPage=frame,onLaterPages=frame)
 
     def guide(self):
@@ -182,6 +187,8 @@ class Book:
 
 
 if __name__ == '__main__':
+    # German time material is generated with its general grammar workbook.
+    # These seven companion sets correspond to /practica/la-hora downloads.
     for language in ['ingles','frances','italiano','portugues','coreano','japones','ruso']:
         course = json.loads((BASE/f'{language}.json').read_text())
         book = Book(language,course)
