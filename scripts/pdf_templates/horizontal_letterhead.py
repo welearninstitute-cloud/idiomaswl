@@ -37,7 +37,8 @@ def draw_portuguese_page(canvas, page, palette=PORTUGUESE, *, notice=None, sourc
     draw_horizontal_page(canvas, page, palette, notice=notice, source_url=source_url, logo_path=logo_path)
 
 
-def draw_horizontal_page(canvas, page, palette, *, notice=None, source_url='https://www.idiomaswl.com', logo_path=WORDMARK):
+def draw_horizontal_page(canvas, page, palette, *, notice=None, notice_font='Helvetica',
+                         source_url='https://www.idiomaswl.com', logo_path=WORDMARK):
     canvas.saveState()
     corner_x, corner_y = (DESIGN['corner'][axis] * UNIT for axis in ('x', 'y'))
     for x, y, w, h, tone in DESIGN['capsules']:
@@ -69,7 +70,9 @@ def draw_horizontal_page(canvas, page, palette, *, notice=None, source_url='http
     canvas.setFont('Helvetica', 6.4)
     canvas.drawString(SIDE, 15.6 * mm, 'Uso personal y educativo. Prohibida su reproducción total o parcial, su venta o su distribución sin autorización escrita.')
     if notice:
+        canvas.setFont(notice_font, 6.4)
         canvas.drawString(SIDE, 12.4 * mm, notice)
+        canvas.setFont('Helvetica', 6.4)
     if source_url:
         canvas.drawString(SIDE, 9.2 * mm, source_url.replace('https://www.', '').replace('https://', ''))
     canvas.restoreState()

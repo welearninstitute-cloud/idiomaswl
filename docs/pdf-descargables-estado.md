@@ -163,15 +163,15 @@ de números conservan sus documentos existentes.
 medida: `0812b29d177fb4b7f7c08d49fc0af0055c0dcf0e`. El inventario Git contenía
 3.940 PDF (438.052.107 bytes); los 3.940 originales se regeneraron o
 recompusieron y se añadió el PDF de ejercicios portugués que ya enlazaba la
-página. Estado: 3.941 PDF y 673.123.843 bytes. La URL, el nombre de archivo y
+página. Estado: 3.941 PDF y 658.572.727 bytes. La URL, el nombre de archivo y
 el límite de acceso se mantuvieron en cada material existente.
 
 | Entrega | Antes | Ahora | Diferencia |
 |---|---:|---:|---:|
-| PDF públicos estáticos | 70 · 8.483.989 B | 70 · 22.593.579 B | +14.109.590 B |
-| `private/site-materials` | 3.736 · 410.879.284 B | 3.737 · 612.433.044 B | +201.553.760 B |
-| `private/exam-materials` | 134 · 18.688.834 B | 134 · 38.097.220 B | +19.408.386 B |
-| Total de PDF en Git | 3.940 · 438.052.107 B | 3.941 · 673.123.843 B | +235.071.736 B |
+| PDF públicos estáticos | 70 · 8.483.989 B | 70 · 23.129.334 B | +14.645.345 B |
+| `private/site-materials` | 3.736 · 410.879.284 B | 3.737 · 596.578.884 B | +185.699.600 B |
+| `private/exam-materials` | 134 · 18.688.834 B | 134 · 38.864.509 B | +20.175.675 B |
+| Total de PDF en Git | 3.940 · 438.052.107 B | 3.941 · 658.572.727 B | +220.520.620 B |
 
 - **Regenerados desde datos estructurados:** 3.736 descargables privados del
   sitio; 57 claves de examen; los 50 PDF de phrasal verbs; gramática de los
@@ -203,6 +203,10 @@ el límite de acceso se mantuvieron en cada material existente.
   en la misma página.
 - El inventario no mide los PDF editoriales de Drive enlazados desde
   Administración, que requieren acceso individual.
+
+### Ajustes de legibilidad de la edición de diciembre
+
+Se corrigieron los pies de 1.465 PDF en 16.662 páginas. La numeración visible y los avisos de edición en japonés, coreano y ruso se verificaron conservando el contenido, las páginas, los enlaces y el tamaño A4.
 
 ### Tamaño medido en la compilación de la rama recuperada
 

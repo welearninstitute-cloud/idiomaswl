@@ -137,10 +137,11 @@ def stage_pdf(source: Path, destination: Path, palette: dict, cover_top_mm: floa
         page.insert_text((side, height - 19.2 * mm),
                          f'© {datetime.now().year} Idiomas WeLearn. Todos los derechos reservados. · idiomaswl.com',
                          fontname='helv', fontsize=7.5, color=muted, overlay=True)
-        page.insert_textbox(fitz.Rect(footer_right - 60, height - 21 * mm,
-                                      footer_right, height - 18 * mm),
-                            f'Página {number}', fontname='helv', fontsize=7.5,
-                            color=muted, align=2, overlay=True)
+        page_label = f'Página {number}'
+        page_label_width = fitz.get_text_length(page_label, fontname='helv', fontsize=7.5)
+        page.insert_text((footer_right - page_label_width, height - 19.2 * mm),
+                         page_label, fontname='helv', fontsize=7.5,
+                         color=muted, overlay=True)
         for offset, text in (
             (15.6, 'Uso personal y educativo. Prohibida su reproducción total o parcial, su venta o su distribución sin autorización escrita.'),
             (12.4, notice),
