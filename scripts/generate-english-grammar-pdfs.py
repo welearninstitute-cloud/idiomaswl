@@ -550,7 +550,8 @@ class Workbook(BaseDocTemplate):
     def draw_page(self, canvas, doc):
         edition_footer = {'complete': l('Complete guide', 'Cours complet'), 'exercises': l('Exercise workbook', "Cahier d'exercices"), 'answer-key': l('Answer key', 'Corrigé')}[self.edition]
         notice = f"{lower_language_es()} {self.topic['level']} · {edition_footer}"
-        draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice=notice)
+        notice_font = 'WeLearnEN' if IS_KOREAN or IS_JAPANESE or IS_RUSSIAN else 'Helvetica'
+        draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice=notice, notice_font=notice_font)
 
 
 def info_box(label, text, background=PALE_BLUE, style='body'):
