@@ -11,6 +11,8 @@ import { WELEARN_PDF_BASE_URL } from '@/lib/welearn-pdf-standards'
 
 export async function generateVerbsResourcePdf() {
   const api = await createBrandedDoc({
+    language: 'ingles',
+    letterhead: 'horizontal',
     levelLabel: 'Inglés',
     skillLabel: 'Referencia',
     title: `Los ${TOTAL_VERBS} verbos irregulares más comunes del inglés`,

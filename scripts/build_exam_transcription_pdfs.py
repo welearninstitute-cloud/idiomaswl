@@ -20,21 +20,21 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import CondPageBreak, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tmp/pdfs/exam-transcriptions/source-data.json").resolve()
 OUT = (Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "output/pdf/exam-transcriptions").resolve()
-WORDMARK = ROOT / "public/images/welearn-wordmark-transparent-v2.png"
-
-# WeLearn identity sampled from the approved printable guide.
-NAVY = colors.HexColor("#102B72")
-ROYAL = colors.HexColor("#0B3F9D")
-RED = colors.HexColor("#EF2929")
-INK = colors.HexColor("#15254F")
-MUTED = colors.HexColor("#5D6E91")
-PALE_BLUE = colors.HexColor("#F1F5FC")
-SOFT_BLUE = colors.HexColor("#F7F9FD")
-LINE = colors.HexColor("#CAD5EA")
+ENGLISH_PALETTE = horizontal_palette('ingles', letterhead='horizontal')
+GERMAN_PALETTE = horizontal_palette('aleman', letterhead='horizontal')
+NAVY = colors.HexColor(ENGLISH_PALETTE['top'][0])
+ROYAL = colors.HexColor(ENGLISH_PALETTE['top'][1])
+RED = colors.HexColor(ENGLISH_PALETTE['bottom'][0])
+INK = colors.HexColor(ENGLISH_PALETTE['ink'])
+MUTED = colors.HexColor(ENGLISH_PALETTE['muted'])
+PALE_BLUE = colors.HexColor(ENGLISH_PALETTE['band'])
+SOFT_BLUE = colors.HexColor(ENGLISH_PALETTE['band'])
+LINE = colors.HexColor(ENGLISH_PALETTE['rule'])
 WHITE = colors.white
 
 
@@ -315,6 +315,30 @@ styles.add(ParagraphStyle("WLStatLabel", fontName="WL-Bold", fontSize=6.3, leadi
 styles.add(ParagraphStyle("WLBadge", fontName="WL-Bold", fontSize=6.7, leading=8, textColor=ROYAL, alignment=TA_RIGHT))
 
 
+def apply_palette(palette: dict) -> None:
+    global NAVY, ROYAL, RED, INK, MUTED, PALE_BLUE, SOFT_BLUE, LINE
+    NAVY = colors.HexColor(palette['top'][0])
+    ROYAL = colors.HexColor(palette['top'][1])
+    RED = colors.HexColor(palette['bottom'][0])
+    INK = colors.HexColor(palette['ink'])
+    MUTED = colors.HexColor(palette['muted'])
+    PALE_BLUE = colors.HexColor(palette['band'])
+    SOFT_BLUE = colors.HexColor(palette['band'])
+    LINE = colors.HexColor(palette['rule'])
+    for name in ('WLHero', 'WLSection', 'WLSubhead', 'WLStatNumber'):
+        styles[name].textColor = NAVY
+    for name in ('WLKicker', 'WLEntryNumber', 'WLSmallNumber'):
+        styles[name].textColor = RED
+    for name in ('WLHeroExam', 'WLMeta', 'WLSmall', 'WLStatLabel'):
+        styles[name].textColor = MUTED
+    for name in ('WLAudio', 'WLBody', 'WLSpeaker'):
+        styles[name].textColor = INK
+    styles['WLNote'].textColor = INK
+    styles['WLNote'].borderColor = LINE
+    styles['WLNote'].backColor = SOFT_BLUE
+    styles['WLBadge'].textColor = ROYAL
+
+
 def para(text: object, style: str = "WLBody") -> Paragraph:
     return Paragraph(escape(clean(text)).replace("\n", "<br/>"), styles[style])
 
@@ -386,33 +410,9 @@ def draw_capsule(canvas, x1: float, y1: float, x2: float, y2: float, width: floa
 
 
 def page_branding(canvas, doc, label: str, exam_key: str) -> None:
-    canvas.saveState()
-    width, height = A4
-
-    if WORDMARK.exists():
-        canvas.drawImage(
-            str(WORDMARK), 25 * mm, height - 21.5 * mm,
-            width=27 * mm, height=10.9 * mm, preserveAspectRatio=True, anchor="c", mask="auto",
-        )
-    canvas.setFont("WL-Regular", 7.1)
-    canvas.setFillColor(MUTED)
-    canvas.drawRightString(width - 25 * mm, height - 16.2 * mm, label)
-
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.55)
-    canvas.line(25 * mm, height - 27.5 * mm, width - 25 * mm, height - 27.5 * mm)
-    canvas.setStrokeColor(RED)
-    canvas.setLineWidth(1.2)
-    canvas.line(25 * mm, height - 27.5 * mm, 43 * mm, height - 27.5 * mm)
-
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.55)
-    canvas.line(25 * mm, 15.5 * mm, width - 25 * mm, 15.5 * mm)
-    canvas.setFont("WL-Regular", 7.1)
-    canvas.setFillColor(MUTED)
-    footer = "Originalmaterial von Idiomas WeLearn" if exam_key == "goethe" else "Material original propiedad de Idiomas WeLearn"
-    canvas.drawString(25 * mm, 10.2 * mm, footer)
-    canvas.drawCentredString(width / 2, 10.2 * mm, "www.idiomaswl.com")
+    palette = GERMAN_PALETTE if exam_key == 'goethe' else ENGLISH_PALETTE
+    notice = f"{label} · Transcripción privada"
+    draw_horizontal_page(canvas, doc.page, palette, notice=notice)
     canvas.setFont("WL-Bold", 7.1)
     canvas.setFillColor(RED)
     canvas.drawRightString(width - 25 * mm, 10.2 * mm, f"{doc.page}")
@@ -533,7 +533,9 @@ def build_pdf(exam_key: str, data: dict) -> tuple[Path, int, int]:
     page_label = f"{exam_label} - {set_label}"
     document_title = f"{exam_label} {set_label} - {'Audio-Transkription' if exam_key == 'goethe' else 'Transcripciones de audio'}"
     document_subject = "Audio-Transkriptionen für die Prüfungsvorbereitung" if exam_key == "goethe" else "Transcripciones de audio para práctica de examen"
-    doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=25 * mm, leftMargin=25 * mm, topMargin=36 * mm, bottomMargin=23 * mm, title=document_title, author="Idiomas WeLearn", subject=document_subject)
+    palette = GERMAN_PALETTE if exam_key == 'goethe' else ENGLISH_PALETTE
+    apply_palette(palette)
+    doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=SIDE, leftMargin=SIDE, topMargin=TOP + 3 * mm, bottomMargin=BOTTOM, title=document_title, author="Idiomas WeLearn", subject=document_subject)
     story = []
     transcript_units = data.get("transcriptUnits") or (
         sum(len(entry.get("items", [])) for entry in data.get("entries", []))

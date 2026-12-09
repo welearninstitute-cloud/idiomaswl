@@ -24,6 +24,7 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "tmp/english-reference-resources/data.json"
@@ -38,14 +39,15 @@ BACKGROUND_TARGET = IMAGE_DIR / "welearn-reference-background.png"
 LOGO_PATH = ROOT / "public/images/welearn-wordmark-transparent-v2.png"
 FONT_REGULAR = ROOT / "public/fonts/welearn-ko-400.ttf"
 FONT_BOLD = ROOT / "public/fonts/welearn-ko-700.ttf"
+HORIZONTAL = horizontal_palette('ingles', letterhead='horizontal')
 
-NAVY = colors.HexColor("#102A43")
-INK = colors.HexColor("#193549")
-CORAL = colors.HexColor("#E75D4F")
-GOLD = colors.HexColor("#F2B544")
-IVORY = colors.HexColor("#FFF9ED")
-PALE_BLUE = colors.HexColor("#EAF3F7")
-MUTED = colors.HexColor("#587083")
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+INK = colors.HexColor(HORIZONTAL['ink'])
+CORAL = colors.HexColor(HORIZONTAL['bottom'][0])
+GOLD = colors.HexColor(HORIZONTAL['bottom'][1])
+IVORY = colors.HexColor(HORIZONTAL['band'])
+PALE_BLUE = colors.HexColor(HORIZONTAL['band'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
 WHITE = colors.white
 
 SLUG_TO_PDF = {
@@ -75,24 +77,7 @@ def resource_by_slug(data: dict, slug: str) -> dict:
 
 
 def page_decor(canvas, doc, short_title: str):
-    width, height = A4
-    canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, height - 18 * mm, width, 18 * mm, stroke=0, fill=1)
-    canvas.setFillColor(CORAL)
-    canvas.rect(0, height - 20 * mm, width, 2 * mm, stroke=0, fill=1)
-    canvas.setFont("WeLearnBold", 9)
-    canvas.setFillColor(WHITE)
-    canvas.drawString(16 * mm, height - 11.5 * mm, "WELEARN · INGLÉS A1-B1")
-    canvas.setFont("WeLearn", 7.5)
-    canvas.drawRightString(width - 16 * mm, height - 11.5 * mm, short_title)
-    canvas.setStrokeColor(colors.HexColor("#D9E4E8"))
-    canvas.line(16 * mm, 14 * mm, width - 16 * mm, 14 * mm)
-    canvas.setFont("WeLearn", 7.5)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(16 * mm, 8.5 * mm, "idiomaswl.com/practica/ingles/recursos")
-    canvas.drawRightString(width - 16 * mm, 8.5 * mm, f"Página {doc.page}")
-    canvas.restoreState()
+    draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice=short_title)
 
 
 def pdf_styles():
@@ -220,8 +205,8 @@ def section_title(title: str, note: str, styles: dict):
 
 def build_pdf(path: Path, resource: dict, story: list, short_title: str):
     doc = SimpleDocTemplate(
-        str(path), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=27 * mm, bottomMargin=20 * mm,
+        str(path), pagesize=A4, leftMargin=SIDE, rightMargin=SIDE,
+        topMargin=TOP + 3 * mm, bottomMargin=BOTTOM,
         title=resource["title"], author="WeLearn Idiomas",
         subject=resource["description"],
     )

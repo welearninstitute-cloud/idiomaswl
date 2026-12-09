@@ -22,7 +22,7 @@ export async function generateCelpeTaskPdf(section: MockSection, mockId: string)
     throw new Error('Tarefa 3 indisponível para impressão.')
   }
   const api = await createBrandedDoc({
-    language: 'portugues', exam: 'celpe-bras', levelLabel: 'Celpe-Bras',
+    language: 'portugues', letterhead: 'horizontal', exam: 'celpe-bras', levelLabel: 'Celpe-Bras',
     skillLabel: 'Produção escrita', title: 'Tarefa 3 · Produção escrita',
     sourceUrl: `${WELEARN_PDF_BASE_URL}/examenes/celpe-bras/practica/${mockId}`,
   })

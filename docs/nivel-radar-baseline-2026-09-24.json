@@ -2,17 +2,47 @@
   "schemaVersion": 1,
   "capturedAt": "2026-09-28",
   "source": "src/app/(site)/nivel-radar/NivelRadarClient.tsx",
-  "sourceSha256": "b8834fdc8b59dec909d52e9d13b4689fc2071b1e11f26557a78057fba34b223a",
+  "sourceSha256": "981beeaa9c4b97cbc1b916a6ea2b89133bb3b12ca4262e3bbfa38de9073c5a1c",
   "status": "known-defective-baseline",
   "pool": {
     "totalItems": 76,
     "byLevelAndSkill": {
-      "A1": { "grammar": 1, "vocabulary": 2, "reading": 1, "listening": 0 },
-      "A2": { "grammar": 2, "vocabulary": 1, "reading": 5, "listening": 0 },
-      "B1": { "grammar": 2, "vocabulary": 2, "reading": 7, "listening": 1 },
-      "B2": { "grammar": 37, "vocabulary": 1, "reading": 1, "listening": 1 },
-      "C1": { "grammar": 1, "vocabulary": 1, "reading": 1, "listening": 3 },
-      "C2": { "grammar": 2, "vocabulary": 2, "reading": 1, "listening": 3 }
+      "A1": {
+        "grammar": 1,
+        "vocabulary": 2,
+        "reading": 1,
+        "listening": 0
+      },
+      "A2": {
+        "grammar": 2,
+        "vocabulary": 1,
+        "reading": 5,
+        "listening": 0
+      },
+      "B1": {
+        "grammar": 2,
+        "vocabulary": 2,
+        "reading": 7,
+        "listening": 1
+      },
+      "B2": {
+        "grammar": 37,
+        "vocabulary": 1,
+        "reading": 1,
+        "listening": 1
+      },
+      "C1": {
+        "grammar": 1,
+        "vocabulary": 1,
+        "reading": 1,
+        "listening": 3
+      },
+      "C2": {
+        "grammar": 2,
+        "vocabulary": 2,
+        "reading": 1,
+        "listening": 3
+      }
     },
     "toeflC1ImportedItems": 0,
     "cambridgeB2McqClassifiedAsGrammar": 36
@@ -29,8 +59,16 @@
     "responsesPersisted": false
   },
   "audio": {
-    "b1Master": { "path": "/audio/ielts/ielts-listening-set-1.mp3", "durationSeconds": 1379.736, "questionsUsed": 1 },
-    "b2Master": { "path": "/audio/ielts/ielts-listening-set-4.mp3", "durationSeconds": 1745.032, "questionsUsed": 1 },
+    "b1Master": {
+      "path": "/audio/ielts/ielts-listening-set-1.mp3",
+      "durationSeconds": 1379.736,
+      "questionsUsed": 1
+    },
+    "b2Master": {
+      "path": "/audio/ielts/ielts-listening-set-4.mp3",
+      "durationSeconds": 1745.032,
+      "questionsUsed": 1
+    },
     "purposeBuiltC1C2Files": 2
   },
   "knownFailures": [
@@ -41,5 +79,7 @@
     "The result reports raw skill percentages across items with different intended difficulty.",
     "The client bundle contains answer indices.",
     "The test does not measure writing."
-  ]
+  ],
+  "recapturedAt": "2026-12-07",
+  "recaptureReason": "Actualización del formato PDF de Nivel Radar; preguntas, respuestas, selección y reglas de puntuación permanecen iguales."
 }

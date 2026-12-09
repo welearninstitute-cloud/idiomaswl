@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ICFES_DIAGNOSTIC_QUESTIONS } from '@/data/icfes-diagnostic-questions';
 import cambridgeB2Set1 from '@/data/mocks/cambridge-b2-set-1';
 import toeflSet1 from '@/data/mocks/toefl-set-1';
+import { createBrandedDoc } from '@/lib/pdf/brandedDoc';
 import NivelRadarLeadCapture from './NivelRadarLeadCapture';
 import s from './page.module.css';
 
@@ -180,57 +181,44 @@ function ReportPdf({ answers, level, summaries, strongest, priority }: {
   async function download() {
     setBusy(true);
     try {
-      const { jsPDF } = await import('jspdf');
-      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-      const navy: [number, number, number] = [16, 38, 107];
-      const red: [number, number, number] = [229, 57, 67];
-      const ink: [number, number, number] = [24, 38, 83];
-      const muted: [number, number, number] = [92, 104, 123];
-      const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
-      let y = 24;
-
-      const header = () => {
-        doc.setFillColor(...navy); doc.rect(0, 0, 210, 8, 'F');
-        doc.setFillColor(...red); doc.rect(0, 8, 52, 2, 'F');
-        doc.setTextColor(...navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text('Idiomas WeLearn', 18, 19);
-      };
-      const wrapped = (text: string, x: number, top: number, width: number, size = 10, color = ink, bold = false) => {
-        doc.setTextColor(...color); doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
-        const lines = doc.splitTextToSize(text, width) as string[]; doc.text(lines, x, top, { lineHeightFactor: 1.35 });
-        return top + lines.length * size * 0.48;
-      };
-      const section = (title: string) => { doc.setTextColor(...navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(title, 18, y); y += 8; };
-      const pageIfNeeded = (height = 20) => { if (y + height > 270) { doc.addPage(); header(); y = 28; } };
-
-      header();
-      doc.setTextColor(...navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('Reporte de diagnóstico de inglés', 18, y); y += 9;
-      y = wrapped('WeLearn', 18, y, 174, 13, red, true) + 9;
-      y = wrapped(`Fecha: ${date}`, 18, y, 174, 10, muted) + 10;
-      doc.setFillColor(241, 245, 255); doc.roundedRect(18, y, 174, 35, 4, 4, 'F');
-      doc.setTextColor(...muted); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Nivel estimado CEFR', 27, y + 12);
-      doc.setTextColor(...red); doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.text(level, 27, y + 29); y += 47;
-
-      section('Resumen de evidencia');
-      y = wrapped(`Ítems respondidos: ${answers.length}`, 18, y, 174, 10, ink) + 5;
-      y = wrapped(`Aciertos: ${answers.filter(answer => answer.correct).length}`, 18, y, 174, 10, ink) + 5;
-      y = wrapped(`Nivel más alto consolidado: ${level}`, 18, y, 174, 10, ink) + 8;
-      section('Resultado por habilidad');
-      summaries.forEach(summary => {
-        pageIfNeeded(18);
-        doc.setFillColor(247, 249, 252); doc.roundedRect(18, y - 5, 174, 14, 2, 2, 'F');
-        doc.setTextColor(...ink); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(LABELS[summary.skill], 24, y + 4);
-        doc.setFont('helvetica', 'normal'); doc.text(`${summary.correct}/${summary.attempted} aciertos`, 112, y + 4);
-        doc.setTextColor(...red); doc.setFont('helvetica', 'bold'); doc.text(`${summary.score}%`, 174, y + 4, { align: 'right' }); y += 19;
+      const api = await createBrandedDoc({
+        language: 'ingles', letterhead: 'horizontal', levelLabel: 'Inglés',
+        skillLabel: 'Nivel Radar', title: 'Reporte de diagnóstico de inglés',
+        subject: 'Resultado orientativo de una prueba automática de inglés',
+        sourceUrl: 'https://www.idiomaswl.com/nivel-radar',
       });
-      y += 5; section('Fortalezas y prioridades');
-      y = wrapped(`Fortaleza principal: ${LABELS[strongest]}.`, 18, y, 174, 10, ink) + 5;
-      y = wrapped(`Prioridad de estudio: ${LABELS[priority]}.`, 18, y, 174, 10, ink) + 8;
-      section('Ruta recomendada en WeLearn');
-      y = wrapped(`Comienza por ${routeFor(level, priority)} para reforzar ${LABELS[priority].toLowerCase()}. Después, practica las demás habilidades del nivel ${level} antes de intentar el siguiente escalón.`, 18, y, 174, 10, ink) + 10;
-      pageIfNeeded(45); section('Aviso importante');
-      y = wrapped('Este resultado es orientativo y se basa únicamente en las respuestas de este diagnóstico. La escritura y la expresión oral requieren evaluación humana. Este documento no es un certificado oficial IELTS, TOEFL ni CEFR.', 18, y, 174, 10, muted) + 8;
-      doc.setDrawColor(...red); doc.line(18, 270, 192, 270); doc.setTextColor(...muted); doc.setFontSize(8); doc.text('Material original propiedad de Idiomas WeLearn · www.idiomaswl.com', 18, 278);
-      doc.save(`reporte-diagnostico-ingles-welearn-${level.toLowerCase()}.pdf`);
+      const { doc, M, contentW, paragraph, heading, title, callout, ensure, state, palette, F } = api;
+      const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
+      title('Reporte de diagnóstico de inglés', 'PRUEBA AUTOMÁTICA GRATUITA · NIVEL RADAR');
+      paragraph(`Fecha: ${date}`, { size: 9, color: palette.GRAY, gap: 5 });
+      callout('Nivel estimado CEFR', level);
+
+      heading('Resumen de evidencia');
+      paragraph(`Ítems respondidos: ${answers.length}`);
+      paragraph(`Aciertos: ${answers.filter(answer => answer.correct).length}`);
+      paragraph(`Nivel más alto consolidado: ${level}`, { gap: 5 });
+      heading('Resultado por habilidad');
+      summaries.forEach(summary => {
+        ensure(18);
+        const top = state.y;
+        doc.setFillColor(...palette.SOFT).roundedRect(M, top - 5, contentW, 14, 2, 2, 'F');
+        F('bold').setFontSize(9).setTextColor(...palette.INK);
+        doc.text(LABELS[summary.skill], M + 6, top + 4);
+        F('normal').setTextColor(...palette.INK);
+        doc.text(`${summary.correct}/${summary.attempted} aciertos`, M + contentW * 0.58, top + 4);
+        F('bold').setTextColor(...palette.RED);
+        doc.text(`${summary.score}%`, M + contentW - 5, top + 4, { align: 'right' });
+        state.y = top + 16;
+      });
+      state.y += 3;
+      heading('Fortalezas y prioridades');
+      paragraph(`Fortaleza principal: ${LABELS[strongest]}.`);
+      paragraph(`Prioridad de estudio: ${LABELS[priority]}.`, { gap: 5 });
+      heading('Ruta recomendada en WeLearn');
+      paragraph(`Comienza por ${routeFor(level, priority)} para reforzar ${LABELS[priority].toLowerCase()}. Después, practica las demás habilidades del nivel ${level} antes de intentar el siguiente escalón.`, { gap: 5 });
+      heading('Aviso importante');
+      paragraph('Este resultado es orientativo y se basa únicamente en las respuestas de este diagnóstico. La escritura y la expresión oral requieren evaluación humana. Este documento no es un certificado oficial IELTS, TOEFL ni CEFR.', { size: 9.2, color: palette.GRAY });
+      api.save(`reporte-diagnostico-ingles-welearn-${level.toLowerCase()}.pdf`);
     } finally { setBusy(false); }
   }
 

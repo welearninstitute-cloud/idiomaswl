@@ -21,6 +21,8 @@ export async function generateWritingPdf(ex: IntegratedWritingExercise) {
   }
 
   const api = await createBrandedDoc({
+    language: idioma,
+    letterhead: 'horizontal',
     levelLabel: levelLabel(idioma, ex.level),
     skillLabel: 'Escritura',
     title: ex.title,

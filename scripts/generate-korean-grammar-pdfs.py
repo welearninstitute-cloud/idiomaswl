@@ -25,6 +25,7 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'tmp' / 'pdfs' / 'korean-grammar' / 'topics.json'
@@ -34,14 +35,15 @@ FONT_REGULAR = ROOT / 'public' / 'fonts' / 'welearn-ko-400.ttf'
 FONT_BOLD = ROOT / 'public' / 'fonts' / 'welearn-ko-700.ttf'
 LOGO = ROOT / 'public' / 'images' / 'welearn-logo.png'
 
-NAVY = colors.HexColor('#003478')
-BLUE = colors.HexColor('#0F4C81')
-RED = colors.HexColor('#C60C30')
-INK = colors.HexColor('#172033')
-MUTED = colors.HexColor('#667085')
-LINE = colors.HexColor('#D8DEE9')
-CREAM = colors.HexColor('#F8F3E9')
-PALE_BLUE = colors.HexColor('#EEF5FF')
+HORIZONTAL = horizontal_palette('coreano', letterhead='horizontal')
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+BLUE = colors.HexColor(HORIZONTAL['top'][1])
+RED = colors.HexColor(HORIZONTAL['bottom'][0])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
+CREAM = colors.HexColor(HORIZONTAL['band'])
+PALE_BLUE = colors.HexColor(HORIZONTAL['band'])
 PALE_RED = colors.HexColor('#FFF1F3')
 WHITE = colors.white
 PAGE_W, PAGE_H = A4
@@ -80,10 +82,10 @@ class Workbook(BaseDocTemplate):
         super().__init__(
             filename,
             pagesize=A4,
-            leftMargin=18 * mm,
-            rightMargin=18 * mm,
-            topMargin=31 * mm,
-            bottomMargin=20 * mm,
+            leftMargin=SIDE,
+            rightMargin=SIDE,
+            topMargin=TOP + 3 * mm,
+            bottomMargin=BOTTOM,
             title=f"Idiomas WeLearn - {topic['title']}",
             author='Idiomas WeLearn',
             subject=f"Cuaderno de gramática coreana {topic['level']}",
@@ -92,22 +94,7 @@ class Workbook(BaseDocTemplate):
         self.addPageTemplates([PageTemplate(id='welearn', frames=[frame], onPage=self.draw_page)])
 
     def draw_page(self, canvas, doc):
-        canvas.saveState()
-        canvas.setFillColor(WHITE)
-        canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
-        canvas.setFillColor(NAVY)
-        canvas.rect(0, PAGE_H - 9 * mm, PAGE_W, 9 * mm, fill=1, stroke=0)
-        canvas.setFillColor(RED)
-        canvas.rect(PAGE_W - 48 * mm, PAGE_H - 9 * mm, 48 * mm, 9 * mm, fill=1, stroke=0)
-        if LOGO.is_file():
-            canvas.drawImage(str(LOGO), 18 * mm, PAGE_H - 23 * mm, width=38 * mm, height=10 * mm, preserveAspectRatio=True, mask='auto')
-        canvas.setStrokeColor(LINE)
-        canvas.line(18 * mm, PAGE_H - 28 * mm, PAGE_W - 18 * mm, PAGE_H - 28 * mm)
-        canvas.setFillColor(MUTED)
-        canvas.setFont('WeLearnKO', 6.7)
-        canvas.drawString(18 * mm, 10 * mm, f"Material original - Coreano {self.topic['level']} - idiomaswl.com")
-        canvas.drawRightString(PAGE_W - 18 * mm, 10 * mm, f'Página {doc.page}')
-        canvas.restoreState()
+        draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice=f"Coreano {self.topic['level']} · Material de estudio")
 
 
 def info_box(label, text, background=PALE_BLUE, style='body'):

@@ -17,6 +17,7 @@ import {
   diagnosticProfileWarningLabel,
   diagnosticSkillStatusLabel,
 } from '@/lib/diagnostic/result-language';
+import { createBrandedDoc } from '@/lib/pdf/brandedDoc';
 import s from './page.module.css';
 import NivelRadarLeadCapture from './NivelRadarLeadCapture';
 
@@ -541,19 +542,17 @@ function IntegratedReportPdf({ globalLevel, globalRange, skills, recommendations
   async function download() {
     setCreating(true);
     try {
-      const { jsPDF } = await import('jspdf');
-      const doc = new jsPDF();
-      let y = 18;
-      const line = (text: string, size = 10) => {
-        doc.setFontSize(size);
-        const rows = doc.splitTextToSize(text, 174) as string[];
-        doc.text(rows, 18, y);
-        y += rows.length * (size * 0.45) + 4;
-      };
-      line('Nivel Radar WeLearn — perfil objetivo integral', 17);
-      line(`Nivel global: ${globalLevel ?? 'no estimado'}${globalRange.length === 2 ? ` · rango plausible ${globalRange[0]}–${globalRange[1]}` : ''}`, 12);
-      if (validUntil) line(`Vigente como orientación hasta ${validUntil.toLocaleDateString('es-CO')}.`);
-      line('Habilidades', 13);
+      const api = await createBrandedDoc({
+        language: 'ingles', letterhead: 'horizontal', levelLabel: 'Inglés',
+        skillLabel: 'Diagnóstico adaptativo', title: 'Perfil objetivo integral de Nivel Radar',
+        subject: 'Perfil orientativo de habilidades de inglés',
+        sourceUrl: 'https://www.idiomaswl.com/nivel-radar',
+      });
+      const { paragraph, heading, title, callout, palette, save } = api;
+      title('Perfil objetivo integral', 'NIVEL RADAR · DIAGNÓSTICO ADAPTATIVO');
+      callout('Nivel global', `${globalLevel ?? 'no estimado'}${globalRange.length === 2 ? ` · rango plausible ${globalRange[0]}–${globalRange[1]}` : ''}`);
+      if (validUntil) paragraph(`Vigente como orientación hasta ${validUntil.toLocaleDateString('es-CO')}.`, { size: 9, color: palette.GRAY });
+      heading('Habilidades');
       for (const skill of skills) {
         const name = String(skill.skill ?? 'skill');
         const range = Array.isArray(skill.plausibleRange) ? skill.plausibleRange.map(String) : [];
@@ -563,18 +562,19 @@ function IntegratedReportPdf({ globalLevel, globalRange, skills, recommendations
         const confidence = diagnosticConfidenceLabel(skill.confidence);
         const status = diagnosticSkillStatusLabel(skill.status);
         const languageUseIntegration = diagnosticLanguageUseIntegrationLabel(skill.languageUseIntegration);
-        line(`${SKILL_LABELS[name] ?? name}: ${String(skill.estimatedLevel ?? 'no estimado')}${range.length === 2 ? ` (${range[0]}–${range[1]})` : ''} · ${status} · ${confidence}${exclusionReasons.length ? ` · ${exclusionReasons.join(' · ')}` : ''}${languageUseIntegration ? ` · ${languageUseIntegration}` : ''}`);
+        paragraph(`${SKILL_LABELS[name] ?? name}: ${String(skill.estimatedLevel ?? 'no estimado')}${range.length === 2 ? ` (${range[0]}–${range[1]})` : ''} · ${status} · ${confidence}${exclusionReasons.length ? ` · ${exclusionReasons.join(' · ')}` : ''}${languageUseIntegration ? ` · ${languageUseIntegration}` : ''}`, { size: 9.2 });
       }
       if (recommendations.length) {
-        line('Prioridades y próximos pasos', 13);
+        heading('Prioridades y próximos pasos');
         for (const recommendation of recommendations.slice(0, 3)) {
-          line(`${String(recommendation.priority ?? '—')}. ${SKILL_LABELS[String(recommendation.skill ?? '')] ?? String(recommendation.skill ?? '')}: ${String(recommendation.currentLevel ?? '—')} → ${String(recommendation.targetLevel ?? '—')}. ${String(recommendation.reason ?? '')}`);
+          paragraph(`${String(recommendation.priority ?? '—')}. ${SKILL_LABELS[String(recommendation.skill ?? '')] ?? String(recommendation.skill ?? '')}: ${String(recommendation.currentLevel ?? '—')} → ${String(recommendation.targetLevel ?? '—')}. ${String(recommendation.reason ?? '')}`, { size: 9.2 });
         }
       }
-      if (warnings.length) line(`Advertencias: ${warnings.join(' · ')}`);
-      line('La confianza técnica expresa precisión de estimación; no es porcentaje de dominio ni probabilidad de acierto del nivel.', 9);
-      line('Resultado provisional hasta completar calibración con muestra real. Discurso escrito usa tareas cerradas y no acredita producción libre. No es una certificación oficial.', 9);
-      doc.save('nivel-radar-welearn.pdf');
+      if (warnings.length) callout('Advertencias', warnings.join(' · '));
+      heading('Cómo interpretar el resultado');
+      paragraph('La confianza técnica expresa precisión de estimación; no es porcentaje de dominio ni probabilidad de acierto del nivel.', { size: 9.2, color: palette.GRAY });
+      paragraph('Resultado provisional hasta completar calibración con muestra real. Discurso escrito usa tareas cerradas y no acredita producción libre. No es una certificación oficial.', { size: 9.2, color: palette.GRAY });
+      save('nivel-radar-welearn.pdf');
     } finally {
       setCreating(false);
     }

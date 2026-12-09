@@ -25,6 +25,7 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tmp" / "portuguese-number-dictation" / "resources.json"
@@ -34,13 +35,14 @@ LOGO = ROOT / "public" / "images" / "welearn-wordmark-transparent-v2.png"
 FONT_REGULAR = ROOT / "public" / "fonts" / "welearn-ko-400.ttf"
 FONT_BOLD = ROOT / "public" / "fonts" / "welearn-ko-700.ttf"
 
-GREEN = colors.HexColor("#126B3A")
-DARK = colors.HexColor("#103E2A")
-GOLD = colors.HexColor("#E4AA00")
-PALE = colors.HexColor("#F4F8EE")
-INK = colors.HexColor("#173F2E")
-MUTED = colors.HexColor("#60766B")
-LINE = colors.HexColor("#D8E5DC")
+HORIZONTAL = horizontal_palette('portugues', letterhead='horizontal')
+GREEN = colors.HexColor(HORIZONTAL['top'][1])
+DARK = colors.HexColor(HORIZONTAL['top'][0])
+GOLD = colors.HexColor(HORIZONTAL['bottom'][1])
+PALE = colors.HexColor(HORIZONTAL['band'])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
 WHITE = colors.white
 FAMILY = ["#167448", "#2457A7", "#B57D00", "#B84632", "#7651A8", "#087F8C", "#B33A53", "#297B68", "#3F58A8", "#C05B16"]
 
@@ -66,22 +68,11 @@ def rich(text, style=BODY):
 
 
 def page(canvas, doc):
-    canvas.saveState()
-    canvas.setFillColor(GREEN)
-    canvas.rect(0, A4[1] - 9 * mm, A4[0], 9 * mm, fill=1, stroke=0)
-    if LOGO.exists():
-        canvas.drawImage(str(LOGO), 15 * mm, A4[1] - 7.2 * mm, width=35 * mm, height=5 * mm, preserveAspectRatio=True, mask="auto")
-    canvas.setStrokeColor(LINE)
-    canvas.line(15 * mm, 12 * mm, A4[0] - 15 * mm, 12 * mm)
-    canvas.setFont("WeLearn", 7)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(15 * mm, 7.2 * mm, "Idiomas WeLearn · Português A1 · Material original")
-    canvas.drawRightString(A4[0] - 15 * mm, 7.2 * mm, f"Página {doc.page}")
-    canvas.restoreState()
+    draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice='Português brasileiro · A1 · Números')
 
 
 def document(path):
-    doc = BaseDocTemplate(str(path), pagesize=A4, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=16 * mm, bottomMargin=18 * mm, title="Números em português · WeLearn")
+    doc = BaseDocTemplate(str(path), pagesize=A4, rightMargin=SIDE, leftMargin=SIDE, topMargin=TOP + 3 * mm, bottomMargin=BOTTOM, title="Números em português · WeLearn")
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="content")
     doc.addPageTemplates(PageTemplate(id="welearn", frames=[frame], onPage=page))
     return doc

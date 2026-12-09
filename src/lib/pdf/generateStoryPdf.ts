@@ -18,7 +18,7 @@ export async function generateStoryPdf(historia: Historia) {
 
   const api = await createBrandedDoc({
     language: idioma,
-    letterhead: grandfather ? 'horizontal' : undefined,
+    letterhead: 'horizontal',
     levelLabel: `${idiomaLabel(idioma)} ${historia.level}`,
     skillLabel: 'Historias',
     title: historia.title,

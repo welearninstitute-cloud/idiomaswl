@@ -6,7 +6,7 @@ export const PORTUGUESE_NUMBERS_WORKSHEET = 'portugues-a1/grammar/idiomaswl-nume
 
 export async function portugueseNumbersWorksheet(markData: string) {
   const api = await createBrandedDoc({
-    language: 'portugues', title: 'Ditado de números', levelLabel: 'Português brasileiro · A1',
+    language: 'portugues', letterhead: 'horizontal', title: 'Ditado de números', levelLabel: 'Português brasileiro · A1',
     skillLabel: 'Ditado', sourceUrl: `${WELEARN_PDF_BASE_URL}/practica/portugues/a1/gramatica/numeros-ditado`,
   }, { markData })
   const { doc, state, M, contentW, F, palette } = api

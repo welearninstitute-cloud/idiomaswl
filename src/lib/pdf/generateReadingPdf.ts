@@ -35,6 +35,8 @@ export async function generateReadingPdf(exercise: ReadingExercise, locale: Tuto
   const nivel = exercise.level.cefr.toLowerCase()
   const titulo = t(exercise.content.title, locale)
   const api = await createBrandedDoc({
+    language: idioma,
+    letterhead: 'horizontal',
     levelLabel: `${idiomaLabel(idioma)} ${exercise.level.cefr}`,
     skillLabel: 'Lectura',
     title: titulo,

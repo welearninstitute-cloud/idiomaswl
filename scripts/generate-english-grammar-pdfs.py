@@ -21,6 +21,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.graphics.shapes import Circle, Drawing, Line, String
 from reportlab.platypus import BaseDocTemplate, Frame, Image, KeepTogether, NotAtTopPageBreak as PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle
+from pdf_templates.horizontal_letterhead import BOTTOM, SIDE, TOP, draw_horizontal_page, horizontal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF_LANGUAGE = os.environ.get('GRAMMAR_PDF_LANGUAGE', 'english').lower()
@@ -31,6 +32,8 @@ IS_PORTUGUESE = PDF_LANGUAGE == 'portuguese'
 IS_KOREAN = PDF_LANGUAGE == 'korean'
 IS_JAPANESE = PDF_LANGUAGE == 'japanese'
 IS_RUSSIAN = PDF_LANGUAGE == 'russian'
+LANGUAGE_SLUG = {'english': 'ingles', 'french': 'frances', 'german': 'aleman', 'italian': 'italiano', 'portuguese': 'portugues', 'korean': 'coreano', 'japanese': 'japones', 'russian': 'ruso'}.get(PDF_LANGUAGE, 'ingles')
+HORIZONTAL = horizontal_palette(LANGUAGE_SLUG, letterhead='horizontal')
 DATA = Path(os.environ.get('GRAMMAR_PDF_DATA', ROOT / 'tmp' / 'english-grammar' / 'topics.json'))
 OUTPUT = Path(os.environ.get('GRAMMAR_PDF_OUTPUT', os.environ.get('ENGLISH_GRAMMAR_PDF_OUTPUT', ROOT / 'output' / 'pdf' / f'{PDF_LANGUAGE}-grammar')))
 if not OUTPUT.is_absolute():
@@ -41,14 +44,14 @@ FONT_REGULAR = ROOT / 'public' / 'fonts' / ('noto-sans-kr-400.ttf' if IS_KOREAN 
 FONT_BOLD = ROOT / 'public' / 'fonts' / ('noto-sans-kr-700.ttf' if IS_KOREAN else 'welearn-ja-700.ttf' if IS_JAPANESE else 'welearn-ru-700.ttf' if IS_RUSSIAN else 'welearn-ko-700.ttf')
 LOGO = ROOT / 'public' / 'images' / 'welearn-wordmark-transparent-v2.png'
 
-NAVY = colors.HexColor('#24458F' if IS_RUSSIAN else '#202A44' if IS_JAPANESE else '#153C79' if IS_KOREAN else '#126B3A' if IS_PORTUGUESE else '#012169')
-RED = colors.HexColor('#D92F45' if IS_RUSSIAN else '#BC002D' if IS_JAPANESE else '#D6293E' if IS_KOREAN else '#C99C00' if IS_PORTUGUESE else '#C8102E')
-BLUE = colors.HexColor('#3C648F' if IS_RUSSIAN else '#3B4768' if IS_JAPANESE else '#315A9A' if IS_KOREAN else '#197347' if IS_PORTUGUESE else '#244C9A')
-INK = colors.HexColor('#172033')
-MUTED = colors.HexColor('#667085')
-LINE = colors.HexColor('#D8DEE9')
-CREAM = colors.HexColor('#F8F3E9')
-PALE_BLUE = colors.HexColor('#EEF3FF')
+NAVY = colors.HexColor(HORIZONTAL['top'][0])
+RED = colors.HexColor(HORIZONTAL['top'][0])
+BLUE = colors.HexColor(HORIZONTAL['top'][1])
+INK = colors.HexColor(HORIZONTAL['ink'])
+MUTED = colors.HexColor(HORIZONTAL['muted'])
+LINE = colors.HexColor(HORIZONTAL['rule'])
+CREAM = colors.HexColor(HORIZONTAL['band'])
+PALE_BLUE = colors.HexColor(HORIZONTAL['band'])
 PALE_RED = colors.HexColor('#FFF0F2')
 PALE_GOLD = colors.HexColor('#FFF7DF')
 PALE_GREEN = colors.HexColor('#EEF9F4')
@@ -540,44 +543,14 @@ class Workbook(BaseDocTemplate):
         advanced = topic['level'].lower() in ('b2', 'c1', 'c2')
         edition_label = {'complete': l('complete guide', 'cours complet'), 'exercises': l('exercise workbook', "cahier d'exercices"), 'answer-key': l('answer key', 'corrigé')}[edition]
         subject = f"{l('English grammar', 'Grammaire française')} {edition_label} {topic['level']}" if advanced else f"{lower_subject_es()} {topic['level']}"
-        super().__init__(filename, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=31 * mm, bottomMargin=20 * mm, title=f"Idiomas WeLearn - {topic['title']} - {edition_label}", author='Idiomas WeLearn', subject=subject)
+        super().__init__(filename, pagesize=A4, leftMargin=SIDE, rightMargin=SIDE, topMargin=TOP + 3 * mm, bottomMargin=BOTTOM, title=f"Idiomas WeLearn - {topic['title']} - {edition_label}", author='Idiomas WeLearn', subject=subject)
         frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id='body')
         self.addPageTemplates([PageTemplate(id='welearn', frames=[frame], onPage=self.draw_page)])
 
     def draw_page(self, canvas, doc):
-        canvas.saveState()
-        canvas.setFillColor(WHITE)
-        canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
-        advanced = self.topic['level'].lower() in ('b2', 'c1', 'c2')
-        if advanced and doc.page == 1:
-            canvas.setFillColor(SOFT_BG)
-            canvas.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
-            canvas.setFillColor(RED)
-            canvas.circle(PAGE_W + 13 * mm, PAGE_H - 8 * mm, 48 * mm, fill=1, stroke=0)
-            canvas.setFillColor(colors.HexColor('#E9EDF8'))
-            canvas.circle(-10 * mm, 47 * mm, 33 * mm, fill=1, stroke=0)
-        elif advanced:
-            canvas.setFillColor(SOFT_BG)
-            canvas.rect(0, PAGE_H - 29 * mm, PAGE_W, 29 * mm, fill=1, stroke=0)
-            canvas.setFillColor(RED)
-            canvas.circle(PAGE_W - 18 * mm, PAGE_H - 14 * mm, 5 * mm, fill=1, stroke=0)
-        else:
-            canvas.setFillColor(NAVY)
-            canvas.rect(0, PAGE_H - 9 * mm, PAGE_W, 9 * mm, fill=1, stroke=0)
-            canvas.setFillColor(RED)
-            canvas.rect(PAGE_W - 48 * mm, PAGE_H - 9 * mm, 48 * mm, 9 * mm, fill=1, stroke=0)
-        if LOGO.is_file():
-            canvas.drawImage(str(LOGO), 18 * mm, PAGE_H - 23 * mm, width=38 * mm, height=10 * mm, preserveAspectRatio=True, mask='auto')
-        canvas.setStrokeColor(LINE)
-        canvas.line(18 * mm, PAGE_H - 28 * mm, PAGE_W - 18 * mm, PAGE_H - 28 * mm)
-        canvas.setFillColor(MUTED)
-        canvas.setFont('WeLearnEN', 6.7)
         edition_footer = {'complete': l('Complete guide', 'Cours complet'), 'exercises': l('Exercise workbook', "Cahier d'exercices"), 'answer-key': l('Answer key', 'Corrigé')}[self.edition]
-        footer = f"{l('Original material · English', 'Ressource originale · Français')} {self.topic['level']} · {edition_footer} · idiomaswl.com" if advanced or IS_ITALIAN or IS_PORTUGUESE or IS_GERMAN or IS_KOREAN or IS_JAPANESE or IS_RUSSIAN else f"Material original · {lower_language_es()} {self.topic['level']} · idiomaswl.com"
-        page_label = l('Page', 'Page') if advanced or IS_ITALIAN or IS_PORTUGUESE or IS_GERMAN or IS_KOREAN or IS_JAPANESE or IS_RUSSIAN else 'Página'
-        canvas.drawString(18 * mm, 10 * mm, footer)
-        canvas.drawRightString(PAGE_W - 18 * mm, 10 * mm, f'{page_label} {doc.page}')
-        canvas.restoreState()
+        notice = f"{lower_language_es()} {self.topic['level']} · {edition_footer}"
+        draw_horizontal_page(canvas, doc.page, HORIZONTAL, notice=notice)
 
 
 def info_box(label, text, background=PALE_BLUE, style='body'):

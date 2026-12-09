@@ -3,7 +3,7 @@
 // como las páginas web que ofrecen la descarga, para que el aviso de propiedad
 // diga exactamente lo mismo en los dos sitios.
 
-export const WELEARN_PDF_STANDARD_VERSION = '1.0'
+export const WELEARN_PDF_STANDARD_VERSION = '2.0'
 export const WELEARN_PDF_OWNER = 'Material original propiedad de Idiomas WeLearn.'
 export const WELEARN_PDF_NOTICE = 'Este material es propiedad de Idiomas WeLearn. No es un documento oficial del examen.'
 export const WELEARN_PDF_BASE_URL = 'https://www.idiomaswl.com'

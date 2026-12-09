@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hasMaterialDownloadAccess } from '@/lib/xpress-commerce/access.server';
 import { xpressUser } from '@/lib/xpress-commerce/payments.server';
-import { WELEARN_PDF_MARK } from '@/lib/welearn-pdf-standards';
 import { PORTUGUESE_NUMBERS_WORKSHEET } from '@/lib/pdf/portugueseNumbersWorksheet';
 
 export const runtime = 'nodejs';
@@ -84,7 +83,11 @@ export async function GET(
     let file: Uint8Array;
     if (materialSegments.join('/') === PORTUGUESE_NUMBERS_WORKSHEET) {
       const { portugueseNumbersWorksheet } = await import('@/lib/pdf/portugueseNumbersWorksheet');
-      const mark = await readFile(path.join(process.cwd(), 'public', WELEARN_PDF_MARK.src));
+      // Keep this path literal so Next's file tracer includes just the logo.
+      // The PDF mark descriptor is also used in the browser, but tracing its
+      // variable `src` here pulled the entire multi-gigabyte `public/` tree into
+      // this private route's function bundle.
+      const mark = await readFile(path.join(process.cwd(), 'public', 'images', 'welearn-pdf-mark.png'));
       file = new Uint8Array(await portugueseNumbersWorksheet(`data:image/png;base64,${mark.toString('base64')}`));
     } else {
       file = await readFile(absolutePath);

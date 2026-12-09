@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const client = await readFile(new URL('../src/app/(site)/nivel-radar/AdaptiveNivelRadarClient.tsx', import.meta.url), 'utf8');
+const legacyClient = await readFile(new URL('../src/app/(site)/nivel-radar/NivelRadarClient.tsx', import.meta.url), 'utf8');
 const page = await readFile(new URL('../src/app/(site)/nivel-radar/page.tsx', import.meta.url), 'utf8');
 
 test('adaptive runner uses only server-issued stages and never bundles answer keys', () => {
@@ -28,8 +29,12 @@ test('runner supports resume, private audio, discourse ordering and uncertainty-
   assert.match(client, /writeObjectiveDraft/);
   assert.match(client, /written-discourse/);
   assert.match(client, /recommendations/);
-  assert.match(client, /import\('jspdf'\)/);
+  assert.match(client, /createBrandedDoc/);
+  assert.match(client, /letterhead: 'horizontal'/);
   assert.match(client, /nivel-radar-welearn\.pdf/);
+  assert.match(legacyClient, /createBrandedDoc/);
+  assert.match(legacyClient, /letterhead: 'horizontal'/);
+  assert.match(legacyClient, /reporte-diagnostico-ingles-welearn/);
 });
 
 test('audio readiness uses a real non-scored sample and explicit listener confirmation', () => {

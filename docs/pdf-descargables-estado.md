@@ -42,7 +42,8 @@ First/FCE (10) y TOEFL (20) ofrecen además dos PDF editoriales por set: la
 transcripción del audio y las claves con criterios para tareas abiertas. Son 57
 pares descargables resueltos desde un registro común, sin enlaces manuales por
 página. Las claves se generan desde el mismo catálogo que usa la corrección de
-la plataforma y se sirven desde `public/downloads/exam-answer-keys/`.
+la plataforma. Las claves y transcripciones se entregan por
+`/api/exam-materials` con los permisos de descarga de cada examen.
 
 IELTS 21–40 añade 20 cuadernillos públicos de candidato y 20 paquetes privados
 de revisión que reúnen clave y transcripción. Los cuadernillos se sirven desde
@@ -133,7 +134,7 @@ python3 scripts/generate-clock-materials.py
 - La lección `japones/b1/you-ni-naru-b1` compara con el coreano y ese ejemplo no
   se imprime. Se arregla escribiendo el coreano transcrito en letras latinas.
 
-## Primer lote del membrete horizontal
+## Primer lote del membrete horizontal — histórico, 3 de diciembre de 2026
 
 Los PDF nuevos de portugués y la ficha de Celpe-Bras usan el perfil verde y amarillo.
 El perfil del primer lote se activa en el Writing Task 1 del IELTS 21, el Read in
@@ -155,3 +156,78 @@ este lote. El cuaderno de dictado portugués conserva la URL autenticada,
 usa las seis rondas de la lección y se genera sin guardar otro binario.
 Las fichas llevan un vínculo a la práctica. El curso completo y el gabarito
 de números conservan sus documentos existentes.
+
+## Unificación transversal del formato 2.0 — 7 de diciembre de 2026
+
+**Estado: validado localmente; pendiente publicar en `main` público.** Base
+medida: `0812b29d177fb4b7f7c08d49fc0af0055c0dcf0e`. El inventario Git contenía
+3.940 PDF (438.052.107 bytes); los 3.940 originales se regeneraron o
+recompusieron y se añadió el PDF de ejercicios portugués que ya enlazaba la
+página. Estado: 3.941 PDF y 673.123.843 bytes. La URL, el nombre de archivo y
+el límite de acceso se mantuvieron en cada material existente.
+
+| Entrega | Antes | Ahora | Diferencia |
+|---|---:|---:|---:|
+| PDF públicos estáticos | 70 · 8.483.989 B | 70 · 22.593.579 B | +14.109.590 B |
+| `private/site-materials` | 3.736 · 410.879.284 B | 3.737 · 612.433.044 B | +201.553.760 B |
+| `private/exam-materials` | 134 · 18.688.834 B | 134 · 38.097.220 B | +19.408.386 B |
+| Total de PDF en Git | 3.940 · 438.052.107 B | 3.941 · 673.123.843 B | +235.071.736 B |
+
+- **Regenerados desde datos estructurados:** 3.736 descargables privados del
+  sitio; 57 claves de examen; los 50 PDF de phrasal verbs; gramática de los
+  ocho idiomas; fichas de números y horas; materiales de referencia y de
+  examen. Se añadió `idiomaswl-numeros-ditado-a1-exercicios.pdf` en la ruta
+  privada que ya esperaba la ficha portuguesa.
+- **Recompuestos conservando su contenido:** 100 PDF sin fuente de composición
+  local: 20 cuadernillos públicos IELTS, 20 paquetes privados de equipo, 3
+  guías japonesas de escritura y 57 transcripciones. PyMuPDF confirmó A4,
+  número de páginas, texto y enlaces; se revisaron visualmente páginas
+  representativas. Conservan rutas y controles de acceso.
+- **Generados en navegador:** gramática, lectura, vocabulario, historias,
+  escritura, habla, prácticas de examen, dictado y ambos informes de Nivel
+  Radar usan `createBrandedDoc` con la paleta horizontal. Las fuentes incrustadas
+  de japonés, coreano y ruso pasaron la verificación de cobertura.
+- **Sin impresión HTML separada:** no se encontró un flujo `window.print()`
+  que genere otro PDF. El reglamento de curso y la constancia firmada siguen
+  siendo la excepción contractual ya establecida en el estándar 2.0.
+- El primer intento de reencuadre con `pypdf` no preservó el cuerpo de algunos
+  IELTS y se descartó antes de sustituir los originales. El reencuadre final
+  usa dibujo directo con PyMuPDF y pasó la comprobación de texto por página.
+
+### Validación para la integración en la rama de publicación
+
+- Se reordenó el repaso de 29 guías de phrasal verbs para retirar páginas casi
+  vacías sin cambiar el texto, los enlaces ni el tamaño A4. Las otras 21 guías
+  conservan la versión validada.
+- La ficha de hiragana mantiene el título y el inicio de su tabla
+  en la misma página.
+- El inventario no mide los PDF editoriales de Drive enlazados desde
+  Administración, que requieren acceso individual.
+
+### Tamaño medido en la compilación de la rama recuperada
+
+Los PDF públicos son solo 21,66 MiB; todo `public/` ocupa 3.739.910.141 bytes
+(3,48 GiB), principalmente audios, imágenes y otros recursos que ya existían.
+El build Next.js 16.4.5 produjo 6.455 rutas estáticas; los HTML/RSC compilados
+ocupan 2.755.230.985 bytes y `.next/static` 18.202.855 bytes. Los rastros de
+función de la compilación contienen:
+
+- `/api/site-materials`: 615.888.445 bytes (587,36 MiB), incluidos 3.737 PDF
+  y 4 ZIP privados. Se fijó la ruta del logo para no duplicar dentro de la
+  función los 3,48 GiB públicos.
+- `/api/exam-materials`: 40.074.986 bytes (38,22 MiB), incluidos los 134 PDF
+  privados de claves, transcripciones y paquetes del equipo.
+
+La suma de esos componentes medidos es 7.169.307.412 bytes (6,68 GiB), antes
+del resto del runtime y metadatos de la plataforma; el tamaño empaquetado de
+Vercel puede variar. La función de materiales del sitio supera el límite
+normal de 250 MB: necesita Large Functions (beta, hasta 5 GB) habilitado para
+el proyecto. La función de examen queda bajo el límite normal. Vercel Hobby
+retiene hasta 10 GB de despliegues, así que se eliminarán despliegues antiguos
+solo después de comprobar el nuevo de producción.
+
+Validaciones locales superadas: guardián de catálogo (486 temas), 50 rutas y
+50 PDF de phrasal verbs, 70 juegos de examen, 185 sets de claves, relojes en
+8 idiomas, fuentes, TypeScript, salvaguardas completas de `prebuild` y build
+de producción local. Aún falta publicar desde `main` público y probar allí
+las descargas públicas y privadas.

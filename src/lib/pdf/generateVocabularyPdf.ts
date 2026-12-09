@@ -41,6 +41,8 @@ export async function generateVocabularyPdf(level: VocabLevel) {
 
   const total = level.bloques.reduce((n, b) => n + b.entradas.length, 0)
   const api = await createBrandedDoc({
+    language: idioma,
+    letterhead: 'horizontal',
     levelLabel: `${idiomaLabel(idioma)} ${level.nivel.toUpperCase()}`,
     skillLabel: 'Vocabulario',
     title: `Vocabulario de ${idiomaLabel(idioma)} ${level.nivel.toUpperCase()}`,
