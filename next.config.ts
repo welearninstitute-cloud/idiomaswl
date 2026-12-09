@@ -108,6 +108,11 @@ const privateOperationsHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  typescript: {
+    // The Vercel build script sets this only after route types and tsc pass.
+    ignoreBuildErrors: process.env.WELEARN_VERCEL_TYPECHECK_PASSED === '1',
+  },
+
   turbopack: {
     root: process.cwd(),
   },
