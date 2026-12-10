@@ -33,7 +33,7 @@ const COPY = {
     goRead: 'Ya estoy listo para leer', goCheck: 'Comprobar lo que entendí', goProduce: 'Ahora escribo yo', goResult: 'Ver mi resultado',
     nextReading: 'Siguiente lectura',
     before: 'Antes de leer', mission: 'Tu misión', vocabulary: 'Vocabulario clave',
-    read: 'Lee a tu ritmo', markRead: 'Marcar como leído', readDone: 'Texto leído', listen: 'Escuchar la lectura', pausePlayback: 'Pausar',
+    read: 'Lee a tu ritmo', continuation: 'Sigue leyendo', markRead: 'Marcar como leído', readDone: 'Texto leído', listen: 'Escuchar la lectura', pausePlayback: 'Pausar',
     check: 'Comprueba lo que entendiste', question: 'Pregunta', evidence: 'Evidencia', strategy: 'Estrategia', preparingQuestions: 'Preparando una versión distinta de las preguntas…',
     orderHelp: 'Usa los botones para cambiar el orden y luego comprueba tu respuesta.', submitOrder: 'Comprobar orden',
     use: 'Usa el idioma', unscored: 'Esta producción no cambia tu puntaje ni se envía a analítica.',
@@ -53,7 +53,7 @@ const COPY = {
     goRead: "I'm ready to read", goCheck: 'Check what I understood', goProduce: 'Now I write', goResult: 'See my result',
     nextReading: 'Next reading',
     before: 'Before you read', mission: 'Your mission', vocabulary: 'Key vocabulary',
-    read: 'Read at your pace', markRead: 'Mark as read', readDone: 'Text read', listen: 'Listen to the reading', pausePlayback: 'Pause',
+    read: 'Read at your pace', continuation: 'Read a little more', markRead: 'Mark as read', readDone: 'Text read', listen: 'Listen to the reading', pausePlayback: 'Pause',
     check: 'Check what you understood', question: 'Question', evidence: 'Evidence', strategy: 'Strategy', preparingQuestions: 'Preparing a fresh question order…',
     orderHelp: 'Use the buttons to change the order, then check your answer.', submitOrder: 'Check order',
     use: 'Use the language', unscored: 'This response does not affect your score and is not sent to analytics.',
@@ -227,7 +227,15 @@ const READING_LANG_SLUG: Record<string, string> = {
   ru: 'ruso', ja: 'japones', ko: 'coreano', pt: 'portugues',
 }
 
-export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pilotLinks = [] }: { exercise: ReadingExercise; locale: TutorLocale; siblings?: ReadingExercise[]; pilotLinks?: ReadingPilotLink[] }) {
+export function ReadingLesson({
+  exercise, locale: routeLocale, siblings = [], pilotLinks = [], continuation,
+}: {
+  exercise: ReadingExercise
+  locale: TutorLocale
+  siblings?: ReadingExercise[]
+  pilotLinks?: ReadingPilotLink[]
+  continuation?: string
+}) {
   const advanced = exercise.schemaVersion === '1.2.0'
   const locale = advanced ? 'en' : routeLocale
   const copy = COPY[locale]
@@ -403,7 +411,7 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
               label={copy.download}
               generate={async () => {
                 const { generateReadingPdf } = await import('@/lib/pdf/generateReadingPdf')
-                await generateReadingPdf(exercise, locale)
+                await generateReadingPdf(exercise, locale, continuation)
               }}
             />
             <span>{copy.downloadDescription}</span>
@@ -473,6 +481,14 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
               {audioPlaying ? <Pause size={17} /> : <Volume2 size={17} />} {audioPlaying ? copy.pausePlayback : copy.listen}
             </button>
           </>
+        )}
+        {continuation && (
+          <section className={styles.readingExtension} aria-labelledby="reading-extension">
+            <h3 id="reading-extension">{copy.continuation}</h3>
+            <div className={`${styles.readingText} ${exercise.language === 'ko' ? styles.hangulText : ''}`} lang={exercise.variant}>
+              {continuation.split(/\n\s*\n/u).map((block) => <p className={styles.readingParagraph} key={block}>{block}</p>)}
+            </div>
+          </section>
         )}
         <button type="button" className={readComplete ? styles.completedButton : styles.secondaryButton} onClick={() => { setReadComplete(true); trackEvent('reading_text_marked_read') }}>
           <CheckCircle2 size={17} /> {readComplete ? copy.readDone : copy.markRead}

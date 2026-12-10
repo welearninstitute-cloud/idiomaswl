@@ -4,6 +4,7 @@ import { ReadingHub } from './ReadingHub'
 import { ReadingLesson } from './ReadingLesson'
 import type { ReadingPilotLink } from './ReadingPilotDirectory'
 import { ReadingStructuredData } from './ReadingStructuredData'
+import { getReadingExtension } from '@/data/reading/worksheet-extensions'
 import { availableExercises, findReadingExercise, findReadingHubExercises } from '@/lib/reading/catalog'
 import {
   LANGUAGE_NAMES,
@@ -110,12 +111,12 @@ export function ExercisePage({ exercise, locale }: { exercise: ReadingExercise; 
   const siblings = findReadingHubExercises(locale, exercise.language, exercise.level.cefr)
   const advanced = ['B2', 'C1', 'C2'].includes(exercise.level.cefr)
   const pilotLinks = advanced ? readingPilotLinks() : []
+  const continuation = exercise.status === 'published' ? getReadingExtension(exercise.language, exercise.id) : undefined
   return (
     <section className="wl-section">
       <div className={`wrap ${styles.readingRoot}`}>
         <ReadingStructuredData exercise={exercise} locale={locale} />
-        <ReadingLesson exercise={exercise} locale={locale} siblings={siblings} pilotLinks={pilotLinks}
-          />
+        <ReadingLesson exercise={exercise} locale={locale} siblings={siblings} pilotLinks={pilotLinks} continuation={continuation} />
       </div>
     </section>
   )

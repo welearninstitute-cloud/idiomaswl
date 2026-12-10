@@ -15,29 +15,58 @@ const inferenceInstructions: Record<CefrLevel, string> = {
   C2: 'Justify your inference with two details and address another plausible interpretation.',
 }
 
-function questionLayout(api: BrandedDoc, question: WorksheetQuestion, number: number) {
+type ParagraphSpacing = { size: number; lh: number; gap: number; indent?: number; style?: 'bold' }
+type QuestionSpacing = { prompt: ParagraphSpacing; option: ParagraphSpacing; gap: number }
+
+const roomyQuestions: QuestionSpacing = {
+  prompt: { size: 12, lh: 6.1, gap: 3, style: 'bold' },
+  option: { size: 11.5, lh: 5.7, gap: 1.7, indent: 6 },
+  gap: 7,
+}
+
+const compactQuestions: QuestionSpacing = {
+  prompt: { size: 11, lh: 5.4, gap: 2, style: 'bold' },
+  option: { size: 10.5, lh: 5, gap: 1.1, indent: 6 },
+  gap: 4,
+}
+
+function paragraphHeight(api: BrandedDoc, text: string, spacing: ParagraphSpacing) {
   const { doc, F, S, contentW } = api
-  const countLines = (text: string, fontSize: number, indent = 0) => {
-    F(fontSize === 11 ? 'bold' : 'normal').setFontSize(fontSize)
-    return doc.splitTextToSize(S(text), contentW - indent).length
-  }
+  F(spacing.style ?? 'normal').setFontSize(spacing.size)
+  const lines = doc.splitTextToSize(S(text), contentW - (spacing.indent ?? 0)) as string[]
+  return lines.length * spacing.lh + spacing.gap
+}
+
+function questionLayout(api: BrandedDoc, question: WorksheetQuestion, number: number, spacing: QuestionSpacing) {
   const prompt = `${number}. ${question.prompt}`
   const options = question.options.map((option, index) => `${String.fromCharCode(65 + index)}. ${option}`)
-  const promptHeight = countLines(prompt, 11) * 5.4 + 2
-  const optionsHeight = options.reduce((height, option) => height + countLines(option, 10, 6) * 4.8 + 1.1, 0)
-  return { prompt, options, height: promptHeight + optionsHeight }
+  const promptHeight = paragraphHeight(api, prompt, spacing.prompt)
+  const optionsHeight = options.reduce((height, option) => height + paragraphHeight(api, option, spacing.option), 0)
+  return { prompt, options, spacing, height: promptHeight + optionsHeight + spacing.gap }
 }
 
-function printQuestion(api: BrandedDoc, layout: ReturnType<typeof questionLayout>) {
-  const { ensure, paragraph } = api
-  ensure(layout.height)
-  paragraph(layout.prompt, { size: 11, style: 'bold', lh: 5.4, gap: 2 })
-  layout.options.forEach((option) => paragraph(option, { size: 10, indent: 6, lh: 4.8, gap: 1.1 }))
-  api.y += 4
+function printQuestion(api: BrandedDoc, { prompt, options, spacing, height }: ReturnType<typeof questionLayout>) {
+  api.ensure(height)
+  api.paragraph(prompt, spacing.prompt)
+  options.forEach((option) => api.paragraph(option, spacing.option))
+  api.y += spacing.gap
 }
 
-export async function generateReadingPdf(exercise: ReadingExercise, locale: TutorLocale = 'es') {
-  const [choiceOne, choiceTwo, inference] = await getReadingWorksheetQuestions(exercise)
+function printWritingLines(api: BrandedDoc, maxLines: number, lineSpacing: number) {
+  const { contentW, doc, M, pageH, palette, tableMargin } = api
+  const room = pageH - tableMargin.bottom - api.y - 3
+  const lineCount = Math.min(maxLines, Math.floor(room / lineSpacing))
+  const rule = palette.GRAY.map((channel) => Math.round(255 * 0.64 + channel * 0.36))
+  doc.setDrawColor(...rule).setLineWidth(0.24)
+  for (let line = 1; line <= lineCount; line++) {
+    const y = api.y + line * lineSpacing
+    doc.line(M, y, M + contentW, y)
+  }
+  api.y += Math.max(0, lineCount) * lineSpacing
+}
+
+export async function generateReadingPdf(exercise: ReadingExercise, locale: TutorLocale = 'es', continuation?: string) {
+  const questions = await getReadingWorksheetQuestions(exercise)
   const { language, level, slug } = exercise
   const idioma = languageSlug('es', language)
   const readingTitle = exercise.content.title[locale] ?? exercise.content.title.en ?? exercise.content.title.es ?? slug
@@ -51,39 +80,69 @@ export async function generateReadingPdf(exercise: ReadingExercise, locale: Tuto
     subject: 'Reading passage and English comprehension questions',
     sourceUrl: `${WELEARN_PDF_BASE_URL}${readingExercisePath(locale, language, level.cefr, slug)}`,
   })
-  const { addPage, doc, ensure, heading, M, palette, paragraph, title } = api
+  const { addPage, ensure, heading, palette, paragraph, title } = api
+  const pageBottom = api.pageH - api.tableMargin.bottom
 
   title(readingTitle, `Reading passage · ${levelLabel}`)
   paragraph('Name: ______________________________    Date: ________________', {
     size: 9.5, color: palette.GRAY, gap: 6,
   })
 
-  for (const block of exercise.content.targetText.trim().split(/\n\s*\n/u)) {
-    if (block.trim()) paragraph(block.trim(), { size: 11, lh: 5.4, gap: 3.5 })
+  const toBlocks = (text: string) => text.split(/\n\s*\n/u).map((block) => block.trim()).filter(Boolean)
+  const mainBlocks = toBlocks(exercise.content.targetText)
+  const continuationBlocks = continuation ? toBlocks(continuation) : []
+  const largeText = { size: 13, lh: 7.1, gap: 4.8 }
+  const standardText = { size: 11, lh: 5.4, gap: 3.5 }
+  const continuationHeadingHeight = continuationBlocks.length ? 15 : 0
+  const largerPassageHeight = [...mainBlocks, ...continuationBlocks].reduce(
+    (height, block) => height + paragraphHeight(api, block, largeText), continuationHeadingHeight,
+  )
+  const passageSpacing = largerPassageHeight <= pageBottom - api.y - 4 ? largeText : standardText
+  for (const block of mainBlocks) paragraph(block, passageSpacing)
+  if (continuationBlocks.length) {
+    ensure(continuationHeadingHeight + passageSpacing.lh * 2)
+    heading('Read a little more', { size: 13, gapTop: 6 })
+    for (const block of continuationBlocks) paragraph(block, passageSpacing)
+  }
+  // Add enough room to take notes without pushing the questions onto another sheet.
+  if (api.doc.getNumberOfPages() === 1 && pageBottom - api.y >= 84) {
+    heading('Reading notes', { size: 14, gapTop: 13 })
+    paragraph('Write one detail to remember and any new words.', { size: 10.5, color: palette.GRAY, lh: 5.5, gap: 7 })
+    printWritingLines(api, 8, 11)
   }
 
   // A short passage can be printed double-sided with its worksheet on the back.
   // Longer passages keep their natural flow and start the questions on a new page.
   addPage()
   heading('Reading comprehension', { size: 18, gapTop: 1 })
-  paragraph(readingTitle, { size: 10, color: palette.GRAY, gap: 6 })
+  paragraph(readingTitle, { size: 10.5, color: palette.GRAY, gap: 8 })
 
-  heading('Multiple choice')
-  paragraph('Choose one answer for each question.', { size: 9.5, color: palette.GRAY, gap: 3 })
-  printQuestion(api, questionLayout(api, choiceOne, 1))
-  printQuestion(api, questionLayout(api, choiceTwo, 2))
+  heading('Multiple choice', { size: 14 })
+  const choiceInstruction = continuationBlocks.length
+    ? 'Choose one answer for each question. Use the main passage.'
+    : 'Choose one answer for each question.'
+  paragraph(choiceInstruction, { size: 10.5, color: palette.GRAY, lh: 5.5, gap: 4 })
 
-  const inferenceLayout = questionLayout(api, inference, 3)
-  const lineCount = level.cefr === 'A0' || level.cefr === 'A1' ? 2 : 3
-  ensure(inferenceLayout.height + 34 + lineCount * 7)
-  heading('Inference')
-  printQuestion(api, inferenceLayout)
-  paragraph(inferenceInstructions[level.cefr], { size: 9.5, color: palette.GRAY })
-  for (let line = 0; line < lineCount; line++) {
-    ensure(7)
-    doc.setDrawColor(...palette.SOFT).setLineWidth(0.35).line(M, api.y + 2, M + api.contentW, api.y + 2)
-    api.y += 7
-  }
+  const inferenceInstruction = inferenceInstructions[level.cefr]
+  const instructionStyle = { size: 10.5, lh: 5.5, gap: 4 }
+  const instructionHeight = paragraphHeight(api, inferenceInstruction, instructionStyle)
+  const inferenceHeadingHeight = 15 // The heading has a 5 mm top gap and an 8.6 mm baseline advance.
+  const writingLineSpacing = 10
+  const roomy = questions.map((question, index) => questionLayout(api, question, index + 1, roomyQuestions))
+  const totalHeight = roomy.reduce((height, question) => height + question.height, 0) + inferenceHeadingHeight + instructionHeight
+  const layouts = totalHeight + 4 * writingLineSpacing + 3 <= pageBottom - api.y
+    ? roomy
+    : questions.map((question, index) => questionLayout(api, question, index + 1, compactQuestions))
+
+  const [first, second, inference] = layouts
+  printQuestion(api, first)
+  printQuestion(api, second)
+  ensure(inference.height + inferenceHeadingHeight + instructionHeight + 2 * writingLineSpacing + 3)
+  heading('Inference', { size: 14, gapTop: 5 })
+  printQuestion(api, inference)
+  paragraph(inferenceInstruction, { ...instructionStyle, color: palette.GRAY })
+  const maxInferenceLines = level.cefr === 'A0' || level.cefr === 'A1' ? 5 : 6
+  printWritingLines(api, maxInferenceLines, writingLineSpacing)
 
   api.save(pdfFilename(idioma, level.cefr, 'lectura', slug))
 }

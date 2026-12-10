@@ -87,9 +87,10 @@ export function caracteresDe(cfg) {
   const archivos = cfg.dirs.flatMap((d) => walk(join(ROOT, d)))
   const lecturas = walk(join(ROOT, 'src/data/reading/exercises')).filter((f) => f.includes('/' + cfg.lectura))
   const escuchas = walk(join(ROOT, 'src/data/practica/series')).filter((f) => basename(f).startsWith(cfg.escucha))
+  const continuaciones = walk(join(ROOT, 'src/data/reading/worksheet-extensions')).filter((f) => basename(f) === cfg.codigo + '.json')
   const ui = listeningUi(cfg.codigo)
   const set = new Set([BASE, ui.episode, ...Object.values(ui.pdf)].flatMap((text) => [...sanitize(text, cfg.codigo)]))
-  for (const f of [...archivos, ...lecturas, ...escuchas]) {
+  for (const f of [...archivos, ...lecturas, ...escuchas, ...continuaciones]) {
     for (const ch of sanitize(readFileSync(f, 'utf8'), cfg.codigo)) {
       const c = ch.codePointAt(0)
       if (c >= 0x20 && c !== 0x7f) set.add(ch)
