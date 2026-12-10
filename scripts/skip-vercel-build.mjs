@@ -1,5 +1,3 @@
-import { spawnSync } from 'node:child_process';
-
 const operationalFiles = new Set([
   'AGENTS.md',
   'CLAUDE.md',
@@ -7,65 +5,62 @@ const operationalFiles = new Set([
   'scripts/skip-vercel-build.mjs',
 ]);
 
-const repository = 'https://github.com/welearninstitute-cloud/idiomaswl.git';
-const gitOptions = {
-  encoding: 'utf8',
-  env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1' },
-};
+const shaPattern = /^[a-f0-9]{40}$/;
+const changedFileLimit = 300;
+const repository = 'https://api.github.com/repos/welearninstitute-cloud/idiomaswl';
 
-function ensurePreviousCommit(previousSha) {
-  const lookup = spawnSync('git', ['cat-file', '--batch-check=%(objecttype)'], {
-    ...gitOptions,
-    input: `${previousSha}\n`,
-  });
-  const objectType = lookup.stdout?.trim();
-  if (lookup.status === 0 && objectType === 'commit') return true;
-
-  if (lookup.status !== 0 || objectType !== `${previousSha} missing`) {
-    console.log('Building because Git could not inspect the previous deployment commit.');
-    return false;
+function isOperationalChange(file) {
+  if (!operationalFiles.has(file?.filename)) return false;
+  if (file.status === 'renamed' || file.status === 'copied') {
+    return operationalFiles.has(file.previous_filename);
   }
-
-  const fetch = spawnSync('git', [
-    'fetch', '--depth=1', '--filter=blob:none', '--no-tags',
-    '--no-recurse-submodules', '--no-write-fetch-head', repository, previousSha,
-  ], { ...gitOptions, timeout: 20000, stdio: 'ignore' });
-  if (fetch.status !== 0) {
-    console.log('Building because the previous deployment commit could not be fetched.');
-    return false;
-  }
-
-  console.log('Fetched the previous deployment commit metadata for comparison.');
-  return true;
+  return ['added', 'removed', 'modified', 'changed'].includes(file.status)
+    && file.previous_filename === undefined;
 }
 
-function shouldSkipBuild() {
-  // This is the last successful deployment for this project and branch.
-  const previousSha = process.env.VERCEL_GIT_PREVIOUS_SHA ?? '';
-  if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(previousSha)) {
-    console.log('Building because there is no previous successful deployment SHA.');
+async function shouldSkipBuild() {
+  const previousSha = process.env.VERCEL_GIT_PREVIOUS_SHA?.toLowerCase() ?? '';
+  const candidateSha = process.env.VERCEL_GIT_COMMIT_SHA?.toLowerCase() ?? '';
+  if (!shaPattern.test(previousSha) || !shaPattern.test(candidateSha) || previousSha === candidateSha) {
+    console.log('Building because there are no distinct, verified commit IDs to compare.');
     return false;
   }
 
-  if (!ensurePreviousCommit(previousSha)) return false;
-
-  const diff = spawnSync('git', [
-    'diff', '--name-only', '--no-renames', '--no-ext-diff',
-    '--ignore-submodules=none', '-z', `${previousSha}^{commit}`, 'HEAD', '--',
-  ], gitOptions);
-
-  if (diff.status !== 0 || diff.error) {
-    console.log('Building because Git could not compare with the previous deployment.');
+  const comparisonUrl = `${repository}/compare/${previousSha}...${candidateSha}?page=1&per_page=1`;
+  let comparison;
+  try {
+    const response = await fetch(comparisonUrl, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'idiomaswl-vercel-build-filter' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+      console.log(`Building because GitHub Compare returned HTTP ${response.status}.`);
+      return false;
+    }
+    comparison = await response.json();
+  } catch {
+    console.log('Building because GitHub Compare could not be read.');
     return false;
   }
 
-  const changedFiles = diff.stdout.split('\0').filter(Boolean);
-  const operationsOnly = changedFiles.length > 0 && changedFiles.every((file) => operationalFiles.has(file));
+  const files = comparison?.files;
+  // GitHub compares against the merge base and limits the first page to 300 changed files.
+  // Only proceed when the deployed commit is that base and the complete file list is available.
+  if (comparison?.status !== 'ahead' || comparison.behind_by !== 0
+    || comparison.base_commit?.sha !== previousSha || comparison.merge_base_commit?.sha !== previousSha
+    || !Array.isArray(files) || files.length === 0 || files.length >= changedFileLimit) {
+    console.log('Building because GitHub could not confirm a complete comparison from the deployed commit.');
+    return false;
+  }
+
+  const operationsOnly = files.every(isOperationalChange);
+  const range = `${previousSha.slice(0, 8)}...${candidateSha.slice(0, 8)}`;
   console.log(operationsOnly
-    ? 'Skipping the build because only operational files changed.'
-    : 'Building because the changes are not limited to operational files.');
+    ? `Skipping the build because only operational files changed (${range}).`
+    : `Building because the changes are not limited to operational files (${range}).`);
   return operationsOnly;
 }
 
 // Vercel proceeds with the build on exit 1 and skips it on exit 0.
-process.exitCode = shouldSkipBuild() ? 0 : 1;
+process.exitCode = (await shouldSkipBuild()) ? 0 : 1;
