@@ -84,6 +84,13 @@ múltiple y uno de inferencia, en inglés. Los niveles iniciales piden una pista
 textual y los avanzados piden justificar la inferencia con evidencia. La ficha
 no imprime las respuestas.
 
+Las 80 lecturas A1 incluyen una continuación en el idioma de estudio. Se
+muestra al final del pasaje en la web y antes de las preguntas en el PDF.
+El audio y las preguntas siguen vinculados al pasaje principal. El formato
+mide el texto disponible y deja espacio para anotaciones cuando cabe en la
+misma página. Estas continuaciones viven en
+`src/data/reading/worksheet-extensions/` y se comprueban con el catálogo.
+
 Los datos de `src/data/reading/worksheet-questions-en/` conservan los ID y la
 secuencia de opciones de las preguntas originales para que se puedan cotejar.
 La traducción se preparó localmente y se revisó contra los textos. Al cambiar o

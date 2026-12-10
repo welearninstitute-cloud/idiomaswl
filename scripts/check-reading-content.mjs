@@ -44,21 +44,21 @@ const hasWorksheetChoice = (question) => question.options?.length > 1 &&
   question.options.some((option) => option.id === question.answer)
 const hasWorksheetSequence = (question) => question.type === 'ordering' && question.options?.length > 1 &&
   Array.isArray(question.answer) && question.answer.length === question.options.length
-const isUsableEnglish = (text) => typeof text === 'string' && text.trim() && !/�|⁇|▁|<unk>/iu.test(text)
+const isUsableText = (text) => typeof text === 'string' && text.trim() && !/�|⁇|▁|<unk>/iu.test(text)
 
 for (const { file, exercise } of published) {
   let valid
   if (exercise.language === 'en') {
     const choiceCount = exercise.questions.filter((question) => question.skill !== 'inference' && hasWorksheetChoice(question)).length
     valid = (choiceCount >= 2 || (choiceCount === 1 && exercise.questions.some(hasWorksheetSequence)))
-      && (exercise.questions.some((question) => question.skill === 'inference') || isUsableEnglish(WORKSHEET_INFERENCE_EN[exercise.id]))
+      && (exercise.questions.some((question) => question.skill === 'inference') || isUsableText(WORKSHEET_INFERENCE_EN[exercise.id]))
   } else {
     const rows = worksheetCatalogs.get(exercise.language)[exercise.id]
     valid = rows?.length === 3 && rows.every(({ id, prompt, options }, index) => {
       const source = exercise.questions.find((question) => question.id === id)
       return source?.skill === ['global', 'detail', 'inference'][index] && hasWorksheetChoice(source)
-        && isUsableEnglish(prompt) && options.length === source.options.length
-        && options.every(isUsableEnglish)
+        && isUsableText(prompt) && options.length === source.options.length
+        && options.every(isUsableText)
         && new Set(options.map((option) => option.toLowerCase().replace(/[^a-z0-9]+/g, ''))).size === options.length
     })
   }
@@ -68,6 +68,31 @@ for (const { file, exercise } of published) {
   }
 }
 console.log(`· Descarga de lectura: ${published.length} fichas publicadas comprobadas.`)
+
+const beginnerByLanguage = new Map()
+for (const { exercise } of published) {
+  if (exercise.level.cefr !== 'A1') continue
+  if (!beginnerByLanguage.has(exercise.language)) beginnerByLanguage.set(exercise.language, [])
+  beginnerByLanguage.get(exercise.language).push(exercise)
+}
+for (const [language, beginnerExercises] of beginnerByLanguage) {
+  const file = path.join(root, 'src/data/reading/worksheet-extensions', language + '.json')
+  const continuations = JSON.parse(await readFile(file, 'utf8'))
+  const expectedIds = new Set(beginnerExercises.map((exercise) => exercise.id))
+  const extraIds = Object.keys(continuations).filter((id) => !expectedIds.has(id))
+  if (extraIds.length) {
+    failed = true
+    console.error(`✗ ${language} A1: continuaciones sin lectura publicada: ${extraIds.join(', ')}`)
+  }
+  for (const exercise of beginnerExercises) {
+    const value = continuations[exercise.id]
+    if (!isUsableText(value) || [...value.trim()].length < 75 || exercise.content.targetText.includes(value.trim())) {
+      failed = true
+      console.error(`✗ ${exercise.id}: falta una continuación original del pasaje A1.`)
+    }
+  }
+}
+console.log(`· Continuaciones A1: ${[...beginnerByLanguage.values()].reduce((count, group) => count + group.length, 0)} lecturas comprobadas.`)
 
 // B2–C2 conserva las fichas existentes mientras se amplía el catálogo. La cantidad
 // exigida para lanzamiento se comprueba por separado con check:reading-advanced-scale.
