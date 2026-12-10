@@ -5,6 +5,18 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Lectura y escucha imprimibles — 10 de diciembre de 2026
+
+- Trabajo `codex/practica-lectura-escucha-unificadas-20261210` sobre `e1e350e`.
+  La lectura comparte una presentación en ocho idiomas y seis niveles. Sus
+  720 fichas publicadas imprimen el pasaje original seguido de preguntas en
+  inglés. Los 480 episodios de escucha ofrecen preguntas y transcripción por
+  separado. [Estado de los PDF](pdf-descargables-estado.md)
+- El navegador usa la plantilla y el acceso existentes. No se añaden funciones,
+  archivos PDF de respaldo, proveedores de traducción en producción ni
+  variables de Vercel. Los casos de accesibilidad y el despliegue se registran
+  en el PR de integración.
+
 ## Unificación transversal de PDF WeLearn — 7 de diciembre de 2026
 
 - Trabajo `codex/pdf-format-unification-20261207`, responsable Codex. Estado

@@ -1,0 +1,74 @@
+.catalogToggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .shell:global(.listen-shell) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .catalog:global(.listen-catalog) {
+    position: static;
+    display: block;
+    max-height: none;
+    padding: 0.5rem;
+  }
+
+  .catalogToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.35rem;
+    border: 0;
+    border-radius: var(--wlp-r);
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .catalogToggle:focus-visible {
+    outline: 2px solid var(--listen-accent);
+    outline-offset: 2px;
+  }
+
+  .catalogToggle span {
+    display: grid;
+    min-width: 0;
+    gap: 0.15rem;
+  }
+
+  .catalogToggle small {
+    color: var(--listen-accent);
+    font: 700 0.7rem var(--mono);
+  }
+
+  .catalogToggle strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  .catalogToggle svg {
+    flex: none;
+  }
+
+  .catalogToggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .catalogClosed {
+    display: none;
+  }
+
+  .catalogOpen {
+    max-height: 42vh;
+    margin-top: 0.5rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}

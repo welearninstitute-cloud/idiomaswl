@@ -1,0 +1,2612 @@
+{
+  "ko-a1-beoseu-siganpyo": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text explain?",
+      "options": [
+        "Why sometimes choose a bus much earlier",
+        "You want to buy a new bus line.",
+        "How to get from your home to the market"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does the bus take to get to school?",
+      "options": [
+        "20 minutes",
+        "30 minutes",
+        "15 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t you get the bus at 6:50?",
+      "options": [
+        "Because it implies to get up much before it is necessary.",
+        "This bus costs more money.",
+        "At that time the bus is full."
+      ]
+    }
+  ],
+  "ko-a1-doseogwan-goyangi": [
+    {
+      "id": "q-1",
+      "prompt": "What happens in the library?",
+      "options": [
+        "The cat takes the best seat and nobody moves it.",
+        "A librarian takes the cat out of the room.",
+        "The narrator takes the cat home."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which floor does the cat come to every day?",
+      "options": [
+        "The third floor.",
+        "The first floor.",
+        "The second floor."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the narrator sit somewhere else?",
+      "options": [
+        "After the cat looks at the narrator, the narrator leaves it alone.",
+        "The library has a rule against touching animals.",
+        "The narrator likes the other seat better."
+      ]
+    }
+  ],
+  "ko-a1-hago-sipeun-il": [
+    {
+      "id": "q-1",
+      "prompt": "Why do you write this letter?",
+      "options": [
+        "To apply to study in that institution and explain why",
+        "Offering yourself as a Spanish teacher",
+        "To claim a response that you have not received"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much do you study Korean every day?",
+      "options": [
+        "2 hours",
+        "1 hour",
+        "3 hours"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you write the letter in Korean even though it’s hard for you?",
+      "options": [
+        "He wants to do it by himself and not by someone else.",
+        "Because the institution requires that it be written in Korean",
+        "You can’t pay for a translation."
+      ]
+    }
+  ],
+  "ko-a1-halmeoni-achim": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text portray in addition to a routine?",
+      "options": [
+        "A custom shared between grandmother and grandson that both accept",
+        "A daily discussion about food",
+        "The grandmother is older and needs help."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When does the grandmother wake up to the grandmother?",
+      "options": [
+        "at 7",
+        "at 6",
+        "at eight"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why keep your grandson eating kimchi if he doesn’t like it?",
+      "options": [
+        "It is part of the game between the two.",
+        "He is hungry in school.",
+        "I fear that my grandmother is angry."
+      ]
+    }
+  ],
+  "ko-a1-ireumi-du-gae": [
+    {
+      "id": "q-1",
+      "prompt": "What does the child defend in this text?",
+      "options": [
+        "The two names are equally authentic.",
+        "He prefers to call him only by his Korean name.",
+        "The name changes in the documents."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What name do you use in school?",
+      "options": [
+        "by Daniel",
+        "by Jiho",
+        "The two at the same time"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "The text ends with but I am not a document. what does it mean with that?",
+      "options": [
+        "That he is more than what is in a form.",
+        "He has lost his documents.",
+        "Your documents are wrong."
+      ]
+    }
+  ],
+  "ko-a1-jilmuni-manheun-ai": [
+    {
+      "id": "q-1",
+      "prompt": "What changes in the girl throughout the text?",
+      "options": [
+        "Learn that adults may also not know, and it seems good to you.",
+        "Stop asking questions completely.",
+        "He is angry with his uncle for not answering him."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How old is Seoyeon?",
+      "options": [
+        "5",
+        "100",
+        "3"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the uncle like the new way of asking the girl?",
+      "options": [
+        "Because it leaves him out of saying he doesn’t know it.",
+        "Questions are short and faster.",
+        "Now I ask many less times."
+      ]
+    }
+  ],
+  "ko-a1-jinan-jumal": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text defend?",
+      "options": [
+        "That an empty weekend can be exactly what you need",
+        "Let the narrator regret having lost the weekend",
+        "He was sick and couldn’t get out."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what hour did you get up on Saturday?",
+      "options": [
+        "at 11",
+        "at nine",
+        "at noon"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the mother laugh and say it’s done well?",
+      "options": [
+        "It seems good for him to have rested.",
+        "Because she laughs that her son is dirty.",
+        "It is not believed that he did nothing."
+      ]
+    }
+  ],
+  "ko-a1-keopireul-an-masyeoyo": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find out about himself?",
+      "options": [
+        "That what you like of coffee break is not coffee, but the mouse with people.",
+        "He started drinking coffee by pressure.",
+        "You prefer to stay alone at your table."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time does the office take the third coffee of the day?",
+      "options": [
+        "at 3 pm",
+        "to the two",
+        "Only in the morning"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What is the “rare” that happens according to the narrator?",
+      "options": [
+        "They keep inviting him to the coffee even though they know he doesn’t drink.",
+        "Forced to drink coffee at meetings.",
+        "They have stopped inviting you to the break."
+      ]
+    }
+  ],
+  "ko-a1-sijang-eseo": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text reveal at the end?",
+      "options": [
+        "What you like the market is something you don’t buy.",
+        "They spend too much money every Saturday.",
+        "They go quickly and can’t stop."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many rice cakes do you buy?",
+      "options": [
+        "6",
+        "3",
+        "10"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the fisherman give them more fish?",
+      "options": [
+        "Because the mother is a regular client and they know each other.",
+        "The fish is no longer fresh.",
+        "There is an offer that day."
+      ]
+    }
+  ],
+  "ko-a1-uri-dongne-e-eopneun-geot": [
+    {
+      "id": "q-1",
+      "prompt": "What is the idea of the neighborhood?",
+      "options": [
+        "There are a lot of things that are missing, but what has compensation.",
+        "That the narrator wants to move to a better neighborhood",
+        "The neighborhood is growing very quickly."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What of these things are there in the neighborhood?",
+      "options": [
+        "A Park",
+        "A Metro Station",
+        "A large hospital"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the grandmother say that a good breadhouse doesn’t need peanut butter?",
+      "options": [
+        "Because if the bread is good, people come without the need for ads.",
+        "Because books are too expensive.",
+        "Because the law does not allow to put writers in that neighborhood"
+      ]
+    }
+  ],
+  "ko-a2-cheoeum-insa": [
+    {
+      "id": "q-1",
+      "prompt": "What does the scene say?",
+      "options": [
+        "A treatment error at a first visit, and how grandmother disable it",
+        "The family rejects the boyfriend for his Korean",
+        "The gift he gave was not the right one."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where was the father?",
+      "options": [
+        "in the main room",
+        "in the salon",
+        "Out of home"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the narrator have a red face?",
+      "options": [
+        "Because he realized he had to have used the honorary",
+        "Because the food was very spicy.",
+        "There was a lot of heat in the room."
+      ]
+    }
+  ],
+  "ko-a2-geseuteuhauseu-gyuchik": [
+    {
+      "id": "q-1",
+      "prompt": "What distinguishes this regulation?",
+      "options": [
+        "That every rule comes with its reason, and ends with a request that is not the rule.",
+        "That is a very strict regulation with fines.",
+        "It does not explain any of the rules."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long can the kitchen be used?",
+      "options": [
+        "Up to the two of the morning.",
+        "Up to the eleven of the night",
+        "until midnight"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why ask you to notify immediately if the key is lost?",
+      "options": [
+        "Because late warning worsenes the problem, not because they are going to get angry.",
+        "You have to pay a fine on the same day.",
+        "There is only one copy of each key."
+      ]
+    }
+  ],
+  "ko-a2-gireul-ireobeorimyeon": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text offer?",
+      "options": [
+        "Three practical advice and the reason of each",
+        "The story of a time the author was lost.",
+        "Instructions to read a map of the metro"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you recommend asking instead of the address?",
+      "options": [
+        "The name of the metro station",
+        "The name of the street",
+        "The name of the neighborhood"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the text say sorry?",
+      "options": [
+        "Because accompanying someone lost is normal there and does not create a debt",
+        "It can be dangerous to follow an unknown.",
+        "You don’t need to apologize for talking Korean."
+      ]
+    }
+  ],
+  "ko-a2-isa-jeonhwa-hu": [
+    {
+      "id": "q-1",
+      "prompt": "What is the balance of shift?",
+      "options": [
+        "What compensation, even if you have lost things you miss",
+        "That was a mistake and wants to return to his old home.",
+        "The new house is the same as the previous."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did it take to get to school?",
+      "options": [
+        "1 hour and 10 minutes",
+        "20 minutes",
+        "40 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why not cook in the new house?",
+      "options": [
+        "The kitchen is too narrow.",
+        "Because there is no time",
+        "He has ceased to like cooking."
+      ]
+    }
+  ],
+  "ko-a2-jal-anhaneun-kape": [
+    {
+      "id": "q-1",
+      "prompt": "What is the narrative conclusion?",
+      "options": [
+        "Being kind and knowing someone is not the same thing.",
+        "The man is maleducated and the place must be avoided.",
+        "Coffee is good because it is expensive."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the man do in the second visit?",
+      "options": [
+        "He prepared the same coffee the day before without asking.",
+        "He greeted her for the first time.",
+        "He gave him the letter to choose."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does the narrator understand in the third visit?",
+      "options": [
+        "Remember what every customer drinks.",
+        "He is alone and has no time to talk.",
+        "He does not speak Korean well."
+      ]
+    }
+  ],
+  "ko-a2-jega-han-silsu": [
+    {
+      "id": "q-1",
+      "prompt": "What is the lesson of the story?",
+      "options": [
+        "Let the mistake be forgiven, but hid it not.",
+        "That a mistake costs the job.",
+        "You need to check each mail twice."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the boss do when he called the customer?",
+      "options": [
+        "He said the error was of the company, without giving the name of the narrator.",
+        "He explained who made the mistake.",
+        "He denied that there was a mistake."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you say that was the hardest thing?",
+      "options": [
+        "Confessing it costs more than correcting the mistake.",
+        "Because he had to speak in a language that did not dominate.",
+        "It took 30 minutes to realize."
+      ]
+    }
+  ],
+  "ko-a2-jongi-chaegman-ilgeoyo": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main reason the author gives?",
+      "options": [
+        "That on paper the hand tells you how much it remains, and on screen not.",
+        "The screen is tired of the sight.",
+        "Electronic books are more expensive"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many books do you have in your physical box?",
+      "options": [
+        "Two hundred",
+        "Some four hundred",
+        "Thirty and four"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you see the old highlights only on paper?",
+      "options": [
+        "Because when they open the book they appear alone, without looking for them.",
+        "But on paper they are more beautiful.",
+        "The electronic reader deleted them."
+      ]
+    }
+  ],
+  "ko-a2-sumureul-baeugo-itsseoyo": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find out?",
+      "options": [
+        "He is learning something else in addition to swimming.",
+        "It’s too late to learn to swim.",
+        "He will leave the classes next month."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does it take to learn?",
+      "options": [
+        "5 months",
+        "7 months",
+        "Twenty-five weeks"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does it say that not being able to think inside the water is also good?",
+      "options": [
+        "Every day in the work is thought",
+        "Thinking as long as nothing is dangerous",
+        "This improves the technology faster."
+      ]
+    }
+  ],
+  "ko-a2-uisaga-han-mal": [
+    {
+      "id": "q-1",
+      "prompt": "What does the anecdote say?",
+      "options": [
+        "That the solution to your insomnia were two habits, not a medicine.",
+        "The doctor mistaken in the diagnosis.",
+        "Coffee was the only cause of your insomnia."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does the doctor allow you to drink coffee?",
+      "options": [
+        "Until the two of the afternoon",
+        "until noon",
+        "It is completely banned from coffee."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he go home disappointed?",
+      "options": [
+        "Because I was hoping to get out with a medicine and only two advice was taken.",
+        "The consultation seemed too expensive.",
+        "Because he had to wait a long time."
+      ]
+    }
+  ],
+  "ko-a2-yeohaeng-gyehoek": [
+    {
+      "id": "q-1",
+      "prompt": "How is the discussion resolved?",
+      "options": [
+        "They go out in two groups at different hours and see themselves in the temple.",
+        "Everyone accepts to get out at 6 a.m.",
+        "They decided to postpone the trip to another weekend."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time are you in the Temple of Bulguksa?",
+      "options": [
+        "At the Twelve",
+        "at 10",
+        "at eight"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you know that I’m going to go at 8?",
+      "options": [
+        "300 photos seem too much to accompany you.",
+        "You have to work on Saturday morning.",
+        "There is no train earlier."
+      ]
+    }
+  ],
+  "ko-b1-abeoji-wa-cheonjangyi-mun": [
+    {
+      "id": "q-1",
+      "prompt": "What changes in the way the narrator helps her father?",
+      "options": [
+        "She starts helping him with tasks instead of stopping him.",
+        "She tells him he can never climb a ladder again.",
+        "She decides that he should live alone again."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does the father take to fix the small door in the ceiling?",
+      "options": [
+        "Thirty minutes.",
+        "Ten minutes.",
+        "Two hours."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the narrator mention that her father ate two bowls of rice that evening?",
+      "options": [
+        "It suggests the work and the day did him good.",
+        "He was hungry because he had worked too hard.",
+        "His doctor had asked him to eat more."
+      ]
+    }
+  ],
+  "ko-b1-ani-rago-malhaneun-yeonseup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the trial?",
+      "options": [
+        "That negating does not require a good reason, but practice.",
+        "There is always a strong reason to deny.",
+        "The best thing to do is to change work."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many phrases did the companion use to deny?",
+      "options": [
+        "3",
+        "8",
+        "6"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you improve your rating by accepting less work?",
+      "options": [
+        "With fewer tasks he could do them better.",
+        "His boss personally thanked him.",
+        "He started working more hours."
+      ]
+    }
+  ],
+  "ko-b1-bam-geunmu": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator correct about his work?",
+      "options": [
+        "That the hard thing is not the dream, but losing moments of your daughter.",
+        "Sleep is the hardest thing of all.",
+        "The night is better paid."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time is your turn over?",
+      "options": [
+        "at six in the morning",
+        "at 8 a.m.",
+        "at 2 pm"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why have you not yet submitted the turn change request?",
+      "options": [
+        "It’s hard to give up that hour of silence.",
+        "The day is paid less.",
+        "The deadline will open the next year."
+      ]
+    }
+  ],
+  "ko-b1-doraon-jeolmeuni-deul": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the report?",
+      "options": [
+        "They were those who created their own work, not those who sought one.",
+        "Economic aid is what decides who remains.",
+        "The youngest are left and the oldest are left."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many of the nine still live there?",
+      "options": [
+        "11",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why will the countryside give help when opening a business and not when moving?",
+      "options": [
+        "To attract who creates his own work, who is who remains",
+        "To spend less public money",
+        "To check what the aid is spent on."
+      ]
+    }
+  ],
+  "ko-b1-gateun-noraeui-du-beonjeon": [
+    {
+      "id": "q-1",
+      "prompt": "What does the criticism support?",
+      "options": [
+        "That in some songs the defect is part of the content, and deleting it empty it.",
+        "Old recordings are always better.",
+        "The new singer can’t sing."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long lasted each recording?",
+      "options": [
+        "One day old and four months new.",
+        "Four months and two",
+        "10 days old and 1 month new."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the late breathing of the old version work?",
+      "options": [
+        "Because the hurry that causes coincides with what the letter says.",
+        "It shows the vocal technique of the singer.",
+        "For the seventh-year-olds were waiting for it."
+      ]
+    }
+  ],
+  "ko-b1-gyedani-yeoseot-gae": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator discover on the journey?",
+      "options": [
+        "Let your memory enlarge things, and that doesn’t take value from your memory.",
+        "Someone repaired the house while he was out.",
+        "The house has been sold and can no longer enter."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many stairs does the house actually have?",
+      "options": [
+        "6",
+        "12",
+        "2"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you dismiss the idea that someone would change the stairs?",
+      "options": [
+        "Because changing concrete would require reforming the whole house, and nothing has changed.",
+        "The neighbors told him that no one touched the house.",
+        "There are old photos that show you."
+      ]
+    }
+  ],
+  "ko-b1-ije-hangugeoro-malhagiro-haesseoyo": [
+    {
+      "id": "q-1",
+      "prompt": "What did the mother learn from this plan?",
+      "options": [
+        "It is important that the child speaks, even if he is wrong.",
+        "The penalties work well with the kids.",
+        "It is impossible to keep the Korean out of Korea."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which rule did they eliminate?",
+      "options": [
+        "Five hundred pesos for speech",
+        "Speaking Korean on Sunday",
+        "Mother's help in translation"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the child cry on Sunday?",
+      "options": [
+        "Because he had something important to say and the rule prevented him from saying it.",
+        "I was tired of learning Korean.",
+        "He had spent all his money on fines."
+      ]
+    }
+  ],
+  "ko-b1-jeokhiji-anheun-gyuchik": [
+    {
+      "id": "q-1",
+      "prompt": "What does the column defend?",
+      "options": [
+        "That writing certain tacit rules removes their strength.",
+        "All the rules of a company should be written.",
+        "The hierarchy of charges must be eliminated."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many tacit rules came out when ordering the answers?",
+      "options": [
+        "6",
+        "More than a hundred",
+        "A hundred twenty"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why was the third rule a problem when writing it?",
+      "options": [
+        "Because when they wrote it, people began to think about it, and it ceased to be natural.",
+        "Because it was not true.",
+        "Because the boss didn't like to see it in writing."
+      ]
+    }
+  ],
+  "ko-b1-sijangi-namge-doen-iyu": [
+    {
+      "id": "q-1",
+      "prompt": "What is the reporting thesis?",
+      "options": [
+        "That the market saved itself by creating new customers, not protesting",
+        "That the market was saved because the municipality was left without money",
+        "That a heritage law prevented the collapse"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the condition of the cooking classes?",
+      "options": [
+        "Buying ingredients on the market",
+        "Pay a Monthly Registration",
+        "having more than thirty years"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the report quote the council in addition to the official version?",
+      "options": [
+        "The reason for this was really budgetary.",
+        "The problem was the budget.",
+        "To blame the councillor of the decision"
+      ]
+    }
+  ],
+  "ko-b1-tongyeoksa-ui-hanabeon": [
+    {
+      "id": "q-1",
+      "prompt": "What does the profile do?",
+      "options": [
+        "Once the interpreter put the care of a person ahead of the norm",
+        "Techniques for translating hard medical vocabulary",
+        "How he became an interpreter and how much he earned."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the hardest thing in the job?",
+      "options": [
+        "The speed, because people change ideas while they speak",
+        "The technical vocabulary",
+        "The irregular hours"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you see the patient alone?",
+      "options": [
+        "So that he could speak without his husband in front of him.",
+        "To explain the slowest diagnosis",
+        "The consultation was extending too much."
+      ]
+    }
+  ],
+  "ko-b2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the story mainly about?",
+      "options": [
+        "A dispute over restoring an old place name and how it is resolved",
+        "A closure caused by a failure to attract tourists",
+        "The development of digital mapping technology"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the shopkeepers mainly oppose the name change?",
+      "options": [
+        "The town festival did not have enough funding.",
+        "They worried that visitors would get confused.",
+        "The zelkova tree was at risk of being cut down."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can we infer that Seo-jin did to resolve the dispute?",
+      "options": [
+        "Pushed ahead without considering the shopkeepers' financial losses",
+        "Quieted opponents by manipulating the vote",
+        "Arranged to display both names and coordinate with digital map companies"
+      ]
+    }
+  ],
+  "ko-b2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main focus of the passage?",
+      "options": [
+        "The efficiency of the booking system and its exclusion of vulnerable patients",
+        "Better access for all patients as smartphones become more common",
+        "Lower healthcare costs through full digitization"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly caused Kim to nearly miss the appointment?",
+      "options": [
+        "The clinic was closed that day.",
+        "Kim missed the text message, so the appointment was cancelled.",
+        "Kim could not pay for the appointment."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did nurse Park still feel uneasy after Kim was seen?",
+      "options": [
+        "The doctor severely criticized Park's decision.",
+        "Kim could not get a prescription because of the cost.",
+        "Park realized that the technology was leaving some patients behind."
+      ]
+    }
+  ],
+  "ko-b2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "The value and practical limits of a shared repair workshop",
+        "Manufacturers' deliberate refusal to repair products",
+        "Proposals for comprehensive government support"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do visitors face long waits for repairs?",
+      "options": [
+        "They do not know how to repair things.",
+        "There are too few volunteers with specialist skills.",
+        "The local government provides no administrative support."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Min-su explain the manufacturers' design choices?",
+      "options": [
+        "They aim to make products last as long as possible.",
+        "They aim to reduce repair costs substantially.",
+        "They encourage consumers to buy replacements."
+      ]
+    }
+  ],
+  "ko-b2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main point of the passage?",
+      "options": [
+        "Free evening admission drew more museum visitors, but poor public transport links limited its success.",
+        "Low visitor turnout forced the museum to shorten its evening opening hours.",
+        "Visitor numbers more than doubled as workers and students began to attend."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When did the last city bus leave?",
+      "options": [
+        "9:00 p.m.",
+        "8:30 p.m.",
+        "9:30 p.m."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why were the city and the bus company reluctant to act?",
+      "options": [
+        "Far fewer visitors than expected attended in the evening.",
+        "The museum was already running its own shuttle bus.",
+        "They passed responsibility back and forth, citing budget limits and financial viability."
+      ]
+    }
+  ],
+  "ko-b2-mulgeon-doseogwan": [
+    {
+      "id": "q-1",
+      "prompt": "What does the passage treat as the most important measure of success?",
+      "options": [
+        "Whether a wide range of residents can keep using the service",
+        "Whether all the books are removed",
+        "Whether sewing machines are inexpensive"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the team want more pickup points?",
+      "options": [
+        "To sell heavy items",
+        "To help residents in outlying neighborhoods",
+        "To replace the volunteers"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does six months of funding suggest?",
+      "options": [
+        "The library is certain to close.",
+        "Borrowing will be free for only six months.",
+        "Long-term funding is uncertain."
+      ]
+    }
+  ],
+  "ko-b2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main issue in the passage?",
+      "options": [
+        "A conflict between owners and tenants",
+        "The process of applying for a government subsidy",
+        "A plan to raise maintenance fees"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do the owners generally support installing solar panels?",
+      "options": [
+        "The government will cover the entire cost.",
+        "They expect property prices and long-term asset values to rise.",
+        "The tenants will pay the full installation cost."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why are the tenants mainly reluctant to support the installation?",
+      "options": [
+        "The shared electricity bill will actually go up.",
+        "The panels will spoil the building's appearance.",
+        "They are unlikely to recover their investment when they move out."
+      ]
+    }
+  ],
+  "ko-b2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main focus of the passage?",
+      "options": [
+        "How a community tackles seed returns during a drought",
+        "The history and operation of a library for local seeds",
+        "How farmers grow new crops to manage drought"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Yeong-hui propose about returning the seeds?",
+      "options": [
+        "Vary how much borrowers return so the library can keep operating next year.",
+        "Exempt all farmers equally from returning a small amount.",
+        "Cancel every loan agreement for the season."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the villagers' solution suggest about their community?",
+      "options": [
+        "They put economic efficiency first and carefully calculate the library's losses.",
+        "They rely on outside experts to settle every dispute through legal means.",
+        "They value solidarity and trust more than strict enforcement of the rules."
+      ]
+    }
+  ],
+  "ko-b2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is this email mainly about?",
+      "options": [
+        "The design team's difficulties managing equipment under shared seating and its request for a solution",
+        "How every department is removing assigned seats to give staff more autonomy",
+        "A company order ending flexible working and requiring all staff to work on-site to cut costs"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly caused yesterday afternoon's incident?",
+      "options": [
+        "Staff argued over seats after assigned seating ended.",
+        "Someone moved expensive precision equipment without permission and damaged it.",
+        "Old computer equipment overheated and caught fire."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the sender view the company's broader goal?",
+      "options": [
+        "The sender rejects the policy outright.",
+        "The sender accepts the policy without conditions.",
+        "The sender understands the goal but believes the policy needs adjustments."
+      ]
+    }
+  ],
+  "ko-b2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main argument about Gaon Market's new date labels?",
+      "options": [
+        "Despite the environmental aim, consumers feel more worried about food safety and bear more responsibility.",
+        "Removing expiry dates eliminated food waste and won every customer's approval.",
+        "The company's unilateral change caused consumers no confusion."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Gaon Market put in its stores to ease shoppers' concerns?",
+      "options": [
+        "Free tasting vouchers and discount coupons",
+        "Leaflets on food storage and how to tell if food has spoiled",
+        "A direct telephone number for consulting a nutritionist"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Kim Min-jeong worry about food that is past its date?",
+      "options": [
+        "The price of every product at the market suddenly went up.",
+        "The government forced stores to return to the old labeling system.",
+        "She fears that relying on smell or color alone could lead to food poisoning."
+      ]
+    }
+  ],
+  "ko-b2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "A small town's decision to replace a bus service and the resulting divide between generations",
+        "How a mobile app transformed rural deliveries",
+        "The unintended effects of raising every fare to cover transit losses"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly led the city to cancel the last late-night bus?",
+      "options": [
+        "A drivers' strike after wage negotiations broke down",
+        "The evening service averaged just three passengers.",
+        "A national order requiring bus routes to merge"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why can we infer that Min-su welcomed the new Nuri Call service?",
+      "options": [
+        "It costs much less than the old buses and comes with an extra government subsidy.",
+        "A call-center worker can send a vehicle immediately without a smartphone.",
+        "Min-su can travel after work without being tied to a fixed timetable."
+      ]
+    }
+  ],
+  "ko-b2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the story mainly about?",
+      "options": [
+        "A dispute over early-morning opening and the compromise it leads to",
+        "The complete withdrawal of support for night-shift workers",
+        "A librarians' strike over working conditions"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Ji-yeong think about opening early?",
+      "options": [
+        "More staff should be hired immediately.",
+        "The library should stop opening early if few people use it.",
+        "The library should open even earlier."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did visitors mainly come to the library early in the morning?",
+      "options": [
+        "To rest after finishing a shift",
+        "To borrow newly released books before others could",
+        "To study somewhere quiet"
+      ]
+    }
+  ],
+  "ko-b2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What main problem did the Haetbit Theatre Company face?",
+      "options": [
+        "It struggled to pay for rehearsal space for a new production.",
+        "It was closing because its audience had shrunk.",
+        "Its principal actors had all walked out."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the young artists propose?",
+      "options": [
+        "Double the number of weekend shows.",
+        "Put on late-night readings.",
+        "Seek sponsorship from outside companies."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why can we infer that director Kang Min-jun initially hesitated?",
+      "options": [
+        "The young artists wanted to split the proceeds.",
+        "Outside critics were putting him under pressure.",
+        "He worried the work would not meet his artistic standards."
+      ]
+    }
+  ],
+  "ko-b2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article mainly about?",
+      "options": [
+        "Calls for a crosswalk outside Neulpureun Clinic and disagreements during the trial",
+        "Financial losses from new traffic lights and what local businesses plan to do about them",
+        "A lawsuit by residents over a road redesign imposed by the local government"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What problem arose during the morning rush hour in the trial?",
+      "options": [
+        "More people crossed the road illegally.",
+        "Traffic congestion got worse.",
+        "Local shops' sales fell sharply."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did drivers mainly oppose installing the crosswalk?",
+      "options": [
+        "It would leave too little parking for patients.",
+        "The lighting would make it hard to see at night.",
+        "They feared heavier rush-hour traffic and delays to deliveries."
+      ]
+    }
+  ],
+  "ko-b2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the email mainly about?",
+      "options": [
+        "Changes to address problems caused by flexible arrival times",
+        "New transport support for students with long journeys to school",
+        "An announcement that all students must arrive at exactly the same time"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened when some students arrived late?",
+      "options": [
+        "There was too little time for after-school activities.",
+        "First-period classes for all students were disrupted.",
+        "School bus routes became confused."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the school want to schedule after a fixed time in the morning?",
+      "options": [
+        "After-school childcare sessions",
+        "Teachers' grade-level meetings and planning time",
+        "Core lessons that all students attend together"
+      ]
+    }
+  ],
+  "ko-b2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "The results of restricting traffic and the challenges that remain",
+        "An analysis focused on shopkeepers' financial losses",
+        "Ways to solve the noise problem"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What change did café owner Ji-yeong report during the trial?",
+      "options": [
+        "Delivery delays disrupted her business.",
+        "She made more sales as more customers came in.",
+        "She closed her outdoor seating because of the noise."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the noise readings differ from what residents felt they were hearing?",
+      "options": [
+        "The authorities' measuring equipment broke down.",
+        "The sound of car engines never completely disappeared.",
+        "People talking in crowds and music outdoors got louder."
+      ]
+    }
+  ],
+  "ko-b2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "What the reusable cup scheme has achieved and what disputes remain",
+        "The benefits of the deposit and the difficulties tourists experience",
+        "Low return rates among weekend tourists and the merchants' response"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Compared with weekday users, what is the main problem for weekend tourists?",
+      "options": [
+        "They are refused a refund.",
+        "They have to make a return trip to drop off the cups.",
+        "There are not enough plastic cups."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does visitor Min-su feel about the deposit scheme?",
+      "options": [
+        "Min-su strongly supports its goals and takes an active part.",
+        "Min-su is satisfied that giving up the deposit helped the environment.",
+        "Min-su feels the scheme imposes an extra inconvenience on a busy schedule."
+      ]
+    }
+  ],
+  "ko-b2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article mainly about?",
+      "options": [
+        "How printed copies can supplement a digital map",
+        "The growing use of smartphones",
+        "Why a policy introduced by the Ministry of the Interior and Safety failed"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific problem did Cheongsan-ri residents have with the digital map?",
+      "options": [
+        "Local officials removed the app without consulting them.",
+        "Older phones had low-resolution screens and loaded the map slowly.",
+        "Young residents actively refused to use smartphones."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What attitude toward the digital map can we infer among younger residents?",
+      "options": [
+        "They complained that mobile data cost too much.",
+        "They gave up using it because they could not see it well.",
+        "They liked being able to avoid dangerous areas quickly."
+      ]
+    }
+  ],
+  "ko-b2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main event described in the article?",
+      "options": [
+        "A dispute over running a school garden and the compromise that follows",
+        "How the problem of tending the garden during school holidays was solved",
+        "How students improved their school lunch menu"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did parents mainly oppose making students come to school in shifts during the holiday?",
+      "options": [
+        "The students had little experience growing food.",
+        "It interfered with their time off and raised safety concerns.",
+        "Holiday homework was already placing a heavy burden on them."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What best describes the principal's compromise?",
+      "options": [
+        "It makes participation compulsory and gives students no choice.",
+        "It passes all responsibility for maintaining the garden to parents.",
+        "It reduces the burden on parents and students while encouraging them to take part."
+      ]
+    }
+  ],
+  "ko-b2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "The introduction of smart water meters has led to new conflicts.",
+        "Smart devices have improved every kind of housing.",
+        "Tenants' indifference is the main cause of water waste."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific event sparked Kim Min-su's dispute with the landlord?",
+      "options": [
+        "A notice of a rent increase",
+        "A warning about a leak in the basement pipes",
+        "A notice of an overdue water bill"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer call the smart water meter a catalyst?",
+      "options": [
+        "It dramatically reduces water use.",
+        "It completely repaired relations between landlords and tenants.",
+        "It exposed problems that were already present in the housing."
+      ]
+    }
+  ],
+  "ko-b2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main event in the passage?",
+      "options": [
+        "As an oral account is about to be made public, the speaker asks for changes and the researcher works out a compromise.",
+        "The library discards all its oral histories because its building is deteriorating.",
+        "New witnesses are sought to uncover the history of a labor union."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Kang Jin-woo want to revise in the transcript himself?",
+      "options": [
+        "Why he joined the dockworkers' union when he was young and how he felt at the time",
+        "The exact date of a strike in the mid-1970s and a colleague's full name",
+        "When and where an audio file kept in the library basement was made"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why was Min-jun initially troubled by Jin-woo's request to make changes?",
+      "options": [
+        "He did not trust older people's memories and wanted to shut down the archive project.",
+        "The red pen Jin-woo brought did not meet official document rules.",
+        "Later edits might distort the historical record and go against the principle of keeping the original."
+      ]
+    }
+  ],
+  "ko-c1-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The conflict between official records and collective memory",
+        "The economic value of place names",
+        "The superiority of official place names"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Director Park do at the village hall?",
+      "options": [
+        "Renamed the village",
+        "Planned an exhibition",
+        "Made a new map"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do some villagers insist on keeping the name Baeksa-dong?",
+      "options": [
+        "To preserve a historical tradition",
+        "To oppose Director Park",
+        "To support local tourism"
+      ]
+    }
+  ],
+  "ko-c1-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the passage?",
+      "options": [
+        "The feeling of exclusion an efficient system can create",
+        "The benefits of introducing a digital queue",
+        "Workplace problems at reception and how to solve them"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Kim not sit in a chair outside the examination room?",
+      "options": [
+        "Kim did not want to wait for the appointment.",
+        "Kim felt as if the system was making them disappear.",
+        "Kim wanted to watch the rain outside."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author mean by the paradox of the digital waiting room?",
+      "options": [
+        "Machines are more accurate than people.",
+        "Greater efficiency means less income for the hospital.",
+        "Shorter waits can leave patients more anxious."
+      ]
+    }
+  ],
+  "ko-c1-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "A contradiction in how a community event is run",
+        "The importance of passing on repair skills",
+        "The benefits of having residents take part in repairs"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly caused Kim to leave the event?",
+      "options": [
+        "Residents refused to cooperate.",
+        "The organizers pressured Kim to do repairs.",
+        "Technical constraints made it hard to find spare parts."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the writer mean by genuine renewal?",
+      "options": [
+        "Getting more residents to take part in technical work",
+        "Relying more heavily on unpaid work from specialists",
+        "Recognizing the value of the objects and of the labor that repairs them"
+      ]
+    }
+  ],
+  "ko-c1-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The limits of access to the museum",
+        "The effects of free admission",
+        "Improvements in the efficiency of exhibition management"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What problem does the museum's education program have?",
+      "options": [
+        "It costs too much to attend.",
+        "People can only register on weekdays.",
+        "It cannot be booked in advance."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer criticize the museum's policies?",
+      "options": [
+        "The exhibitions lack substance and adequate explanations.",
+        "Parking is limited and public transport is inconvenient.",
+        "The policies overlook people facing social barriers."
+      ]
+    }
+  ],
+  "ko-c1-jido-yeop-du-seolmyeong": [
+    {
+      "id": "q-1",
+      "prompt": "What tension drives the passage?",
+      "options": [
+        "The tension between precise information about an object and its historical context",
+        "The relationship between the price of copies and admission fees",
+        "The relative ages of the map and the building"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the museum promise to make public?",
+      "options": [
+        "A list of visitors",
+        "Its acquisition records",
+        "A new map of shipping routes"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is it difficult to verify people's names?",
+      "options": [
+        "The map does not show a year.",
+        "Visitors object to the verification.",
+        "The records identify people only by number."
+      ]
+    }
+  ],
+  "ko-c1-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main subject of this exchange of letters?",
+      "options": [
+        "A dispute about how the decision was made",
+        "A debate over whether installing solar panels makes sense",
+        "Administrative cooperation on a subsidy application"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did building manager Park rush to sign a preliminary agreement?",
+      "options": [
+        "The contractor was pressing for a decision.",
+        "The government subsidy deadline was approaching.",
+        "Residents were demanding immediate action."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What position does residents' representative Kim take in the end?",
+      "options": [
+        "Kim is determined to restart the project immediately.",
+        "Kim proposes talks to work out a compromise.",
+        "Kim warns that the building manager will be held legally responsible."
+      ]
+    }
+  ],
+  "ko-c1-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict in the passage?",
+      "options": [
+        "Different ideas about what it means to preserve the seeds",
+        "A dispute over how to value a local crop economically",
+        "A rivalry between two families for control of the village seed library"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the Choi family claim was its main contribution to preserving the seeds?",
+      "options": [
+        "Storing seeds through years of poor harvests",
+        "Distributing the seeds around the village so people would keep growing them",
+        "Establishing a seed library so there would be a place to preserve them"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the villagers stay silent at the meeting?",
+      "options": [
+        "Both families were too influential to risk offending.",
+        "The villagers knew nothing about where the seeds came from.",
+        "They found it hard to decide which family's claim was more convincing."
+      ]
+    }
+  ],
+  "ko-c1-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main subject of the email?",
+      "options": [
+        "Changes in where people work and who pays the costs",
+        "Plans to expand the office",
+        "A directive to return to the office after remote work ends"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What will happen to individual assigned desks?",
+      "options": [
+        "Some will remain.",
+        "All will be removed.",
+        "The arrangement will be expanded."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the company's likely motive for introducing the policy?",
+      "options": [
+        "To make staff as satisfied with their work as possible",
+        "To establish a strategic partnership with a coworking provider",
+        "To save on rent and shift some costs to employees"
+      ]
+    }
+  ],
+  "ko-c1-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "How the wording of food labels influences consumers' decisions",
+        "The introduction of a new system of food waste labels to protect the environment",
+        "What companies can and cannot do to keep food fresh"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What unintended effect of the second label did Kim Min-jun observe?",
+      "options": [
+        "An increase in food waste",
+        "A decline in repeat visits from customers",
+        "A rise in product prices"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do shoppers tend to avoid products with the second label?",
+      "options": [
+        "The label's language is too hard to understand.",
+        "They are not interested in environmental issues.",
+        "They do not want to feel morally pressured when they eat."
+      ]
+    }
+  ],
+  "ko-c1-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The gap between reported statistics and people's ability to travel",
+        "The transport authority's success in redesigning efficient routes",
+        "The expansion of public transport infrastructure in rural areas"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the transport authority use as evidence that redesigning the routes had worked?",
+      "options": [
+        "The results of a survey of residents",
+        "A smaller share of empty seats",
+        "A sharp fall in operating costs"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did residents have to work out their own ways to travel?",
+      "options": [
+        "Bus fares were too high.",
+        "The routes had become too complicated.",
+        "The buses repeatedly failed to arrive."
+      ]
+    }
+  ],
+  "ko-c1-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "What really matters in the way a library serves its users",
+        "Why libraries need to open at night",
+        "How to secure funding for more efficient administration"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where did the funding for longer opening hours come from?",
+      "options": [
+        "A grant for independent study in the evenings",
+        "The budget for programs serving vulnerable users",
+        "The budget for buying books"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did the librarian feel when watching Seo-jun?",
+      "options": [
+        "Pleased that staying open at night was working",
+        "Disappointed by the student's rudeness",
+        "Distressed by the limits of the system"
+      ]
+    }
+  ],
+  "ko-c1-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The limits of using figures to judge artistic work",
+        "The importance of ticket sales",
+        "How community theatre groups can secure funding"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the foundation reject the workshop report?",
+      "options": [
+        "There was not enough funding.",
+        "The outcomes could not be measured.",
+        "The report did not contain enough detail."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Which description best captures director Park's situation?",
+      "options": [
+        "Park is in a serious dispute with the workshop participants.",
+        "Park has successfully established a commercial show.",
+        "Park is torn between artistic values and the need for funding."
+      ]
+    }
+  ],
+  "ko-c1-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central argument of the passage?",
+      "options": [
+        "Official reports can disclose facts selectively, and this creates problems.",
+        "Smart crosswalks are technically superior and deserve to be promoted.",
+        "Resident involvement is essential when drawing up traffic policies."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What important policy change did the report leave out?",
+      "options": [
+        "A pedestrian-only signal was installed.",
+        "The speed limit was lowered.",
+        "All the road signs were replaced."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the committee deliberately exclude the change in the speed limit?",
+      "options": [
+        "To avoid confusing residents",
+        "Because it did not have enough data to analyze the change",
+        "To justify the money spent on the new infrastructure"
+      ]
+    }
+  ],
+  "ko-c1-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "A conflict between educational principles and the realities of running a school",
+        "A successful introduction of a flexible timetable",
+        "Suggestions for improving teachers' working conditions"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific complaint from arts and physical education teachers does department head Park Su-jin mention?",
+      "options": [
+        "Frequent lateness disrupts their classes.",
+        "They face delays finding space and setting up equipment.",
+        "Projects fail because too few students take part."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does teacher Kim Min-jun mean by ‘growing pains’?",
+      "options": [
+        "Clear evidence that the timetable should be abandoned",
+        "An excuse for expecting teachers to make sacrifices",
+        "A stage the school must go through before it can improve"
+      ]
+    }
+  ],
+  "ko-c1-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict in the passage?",
+      "options": [
+        "The difference between the measured numbers and what residents actually experience",
+        "A shortage in the management office's budget",
+        "Selfish attitudes among residents"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific problem does Park Yeong-hui point out?",
+      "options": [
+        "Someone manipulated the sensor data.",
+        "Trucks are using a detour.",
+        "Not enough streetlights have been installed."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the management office so focused on the figures?",
+      "options": [
+        "To collect residents' views",
+        "To achieve its environmental improvement goals",
+        "To document measurable results"
+      ]
+    }
+  ],
+  "ko-c1-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The resources an environmental policy uses behind the scenes",
+        "The risks of using disposable cups",
+        "How to evaluate the performance of café manager Kim Min-jun"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific change took place in the café kitchen after the policy was introduced?",
+      "options": [
+        "Trucks stopped delivering disposable cups.",
+        "Water use and wastewater increased sharply.",
+        "Employees began using their own cups less often."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer criticize Kim Min-jun's report?",
+      "options": [
+        "The report uses the wrong format.",
+        "Employees were forced to take part.",
+        "The report ignores environmental costs that are harder to see."
+      ]
+    }
+  ],
+  "ko-c1-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "Social conflict and the limits of government decisions when data are interpreted differently",
+        "Advances in flood prevention technology",
+        "A detailed analysis of how land subsidence affects a coastal village"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the district office refuse funding for additional flood defenses?",
+      "options": [
+        "It did not have enough money.",
+        "It trusted the first map.",
+        "It found an error in the second map."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What practical difficulties do residents face?",
+      "options": [
+        "Errors on a map are breaking up their village community.",
+        "Land subsidence is causing their homes to collapse.",
+        "They have trouble getting insurance and exercising their property rights."
+      ]
+    }
+  ],
+  "ko-c1-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "Inequality built into a community project",
+        "The educational value of a school garden",
+        "Why parental involvement matters"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Park mainly feel uneasy about the school garden project?",
+      "options": [
+        "Looking after the garden was too hard.",
+        "The schedule did not fit a household with two working adults.",
+        "Donating a planter was too expensive."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Park smile bitterly on seeing the sign at the garden entrance?",
+      "options": [
+        "The flowers in the garden had wilted.",
+        "The school had sent an overly long message.",
+        "The wording of the sign did not match what was actually happening."
+      ]
+    }
+  ],
+  "ko-c1-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "What incomplete statistics conceal and the conflicts that follow",
+        "Technical ways to save water",
+        "Legal issues in calculating apartment maintenance fees"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Park Yeong-su call for individual water meters?",
+      "options": [
+        "To prevent the building management office from embezzling money",
+        "Excessive use by some households was driving up the shared charges.",
+        "To follow the city authorities' recommendations"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did manager Kim Min-cheol cite the official report?",
+      "options": [
+        "To praise residents for saving water",
+        "To address leaks in the water supply",
+        "To justify his opposition to installing individual meters"
+      ]
+    }
+  ],
+  "ko-c1-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main conflict in the passage?",
+      "options": [
+        "How to preserve an oral record",
+        "Budget problems at the oral history archive",
+        "A personal dispute between the researcher and the storyteller"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Min-jun mainly insist on correcting the grammar?",
+      "options": [
+        "It reflects his own preferences.",
+        "He wants to prevent people from misreading the historical record.",
+        "He wants to protect the speaker's reputation."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Seo-yun mean by ‘real history’?",
+      "options": [
+        "A collection of polished information",
+        "A record edited to meet standard-language rules",
+        "Fragments of feeling that carry something of the speaker's life"
+      ]
+    }
+  ],
+  "ko-c2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The politics of memory in place names",
+        "Efficient techniques for making maps",
+        "The economic benefits of reorganizing districts"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific task is Han-su carrying out in the studio?",
+      "options": [
+        "Promoting the village's old hill as a tourist destination",
+        "Putting the names of the new administrative districts on the map",
+        "Surveying the terrain with satellite navigation equipment"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Han-su call his work ‘building a tomb for memory’?",
+      "options": [
+        "It has completely changed the village's geographical position.",
+        "It uses a map to commemorate villagers who died.",
+        "It erases older place names from the official record."
+      ]
+    }
+  ],
+  "ko-c2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "What waiting means when the person waiting disappears from view",
+        "Inefficiency in the hospital system",
+        "Conflict between patients and medical staff"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Kim encounter at the reception desk?",
+      "options": [
+        "Friendly guidance",
+        "Systematic indifference",
+        "An explicit refusal"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is suggested by the ink blurring on the paper with Kim's name?",
+      "options": [
+        "Kim's physical aging",
+        "An error in Kim's medical records",
+        "The fading of Kim's sense of existence"
+      ]
+    }
+  ],
+  "ko-c2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The unequal labor hidden behind claims of self-reliance",
+        "The importance of technical repair skills",
+        "Ways to improve the organization of a workshop"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Lee Su-hyeon do during the workshop?",
+      "options": [
+        "Demonstrated how to repair a radio",
+        "Tidied and cleaned the tools and workspace",
+        "Drew up the plan for running the event"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer criticize Park Jin-woo's actions?",
+      "options": [
+        "Park lacks repair skills.",
+        "Park charges too much to attend.",
+        "Park exploits someone else's labor."
+      ]
+    }
+  ],
+  "ko-c2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The limits of a free admission policy",
+        "A shortage of money to run the museum",
+        "Director Elina's management philosophy"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What practical obstacle for working-class visitors does Marcus point out?",
+      "options": [
+        "The exhibitions are difficult to understand.",
+        "The time and cost of travel are significant.",
+        "The museum's opening hours are restrictive."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Marcus visit the exhibition ‘Silent Conversation’?",
+      "options": [
+        "To debate the issue with Elina",
+        "To document the successes of free admission",
+        "To see how the policy worked in practice"
+      ]
+    }
+  ],
+  "ko-c2-deo-gongjeonghan-daegi": [
+    {
+      "id": "q-1",
+      "prompt": "What question does the final sentence reopen?",
+      "options": [
+        "Does greater speed mean greater fairness for everyone?",
+        "Is there any housing left?",
+        "How much does a public terminal cost?"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who could quickly correct an error in an application?",
+      "options": [
+        "Members of the independent committee",
+        "People with a reliable internet connection",
+        "People using public terminals"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the limitation of the appeals period?",
+      "options": [
+        "It prevents every attempt to tailor an answer.",
+        "It restores every lost position automatically.",
+        "An applicant must first realize they have lost their place."
+      ]
+    }
+  ],
+  "ko-c2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict in the passage?",
+      "options": [
+        "Owners and tenants have conflicting interests.",
+        "The cost of the solar installation has risen excessively.",
+        "The legality of the residents' voting procedure is disputed."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specifically concerns the tenants about the solar installation?",
+      "options": [
+        "A drop in the panels' efficiency",
+        "The possibility of higher rents",
+        "Damage to the building's appearance"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer ultimately propose postponing the vote?",
+      "options": [
+        "To reconsider the contract with the installer",
+        "To hear from more owners and increase voter participation",
+        "To protect mutual trust and find common ground"
+      ]
+    }
+  ],
+  "ko-c2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The clash between institutional preservation and oral tradition",
+        "Technical methods for preserving seeds",
+        "Financial support for setting up an archive"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did researcher Park require before the village's seeds could be listed in the archive?",
+      "options": [
+        "A collective declaration signed by the villagers",
+        "Strict records of the seeds' lineage and proof of ownership",
+        "An analysis of the seeds' flavor and nutritional content"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the villagers refuse to donate the seeds to the archive?",
+      "options": [
+        "The archive offered too little compensation.",
+        "They would have to compete with other villages.",
+        "They feared a living tradition would be frozen as a museum specimen."
+      ]
+    }
+  ],
+  "ko-c2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the email?",
+      "options": [
+        "How choosing a workspace relates to taking responsibility",
+        "Resolving a conflict between companies in the building",
+        "Announcing higher charges for using the facilities"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What solution did manager Park Seo-yeon propose?",
+      "options": [
+        "Reducing the fee for using shared desks",
+        "A fixed contract for a private office",
+        "Providing additional space without charge"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the operator use the phrase ‘disorderly occupation’?",
+      "options": [
+        "To justify waiving workspace fees",
+        "To stop the companies from socializing",
+        "To warn about the confusion that unrestricted choice can create"
+      ]
+    }
+  ],
+  "ko-c2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What does the passage mainly criticize?",
+      "options": [
+        "Misleading wording on food labels",
+        "Food expiry dates",
+        "Corporate marketing strategies in general"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What problem in the policy does Dr. Park Su-jin identify?",
+      "options": [
+        "Prices are set too high.",
+        "There is no safety standard.",
+        "The storage instructions are incorrect."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do companies really use the word ‘recommended’?",
+      "options": [
+        "To give consumers more choice",
+        "To explain more clearly how fresh the product is",
+        "To avoid legal responsibility"
+      ]
+    }
+  ],
+  "ko-c2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The limits of efficiency metrics and the people they leave out",
+        "The merits of data-driven administration",
+        "Future technology for public transport in rural areas"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What new project does division head Park Cheol-su want to launch?",
+      "options": [
+        "A village loop bus",
+        "A smart mobility project",
+        "A center for older residents"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the ‘blind spot in the data’ refer to?",
+      "options": [
+        "A technical fault in the system",
+        "Bus drivers forgetting information",
+        "People who have lost the ability to travel"
+      ]
+    }
+  ],
+  "ko-c2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The costs hidden behind a public service",
+        "The importance of knowledge",
+        "Making library operations more efficient"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did a user justify asking the library to stay open later?",
+      "options": [
+        "It was a duty of public facilities.",
+        "The public pays for it through taxes.",
+        "Knowledge should be accessible."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the narrator feel about the decision to extend evening hours?",
+      "options": [
+        "Proud",
+        "Angry",
+        "Skeptical"
+      ]
+    }
+  ],
+  "ko-c2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "A critique of judging art by numbers",
+        "The successful management of a local theater company",
+        "Ways to make local government grants more transparent"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What kind of play did director Park Jin-woo want to stage?",
+      "options": [
+        "A modern romantic comedy",
+        "A classical tragedy",
+        "An original musical"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the threat of the theater company's breakup reveal?",
+      "options": [
+        "The local government valued the company’s artistic work and increased its grant.",
+        "Chair Choi Su-hyeon's romantic comedy was a commercial success.",
+        "Judging art by audience numbers can reduce artistic diversity."
+      ]
+    }
+  ],
+  "ko-c2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "How to record evidence of a disaster that never happened",
+        "The importance of preventing traffic accidents",
+        "Technical limits of safety systems at crosswalks"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Park Jun-woo originally write in his notebook?",
+      "options": [
+        "One potential collision",
+        "Nothing unusual to report",
+        "A vehicle breaking traffic rules"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is Park Jun-woo skeptical of the label ‘near miss’?",
+      "options": [
+        "It means that no penalty can be imposed.",
+        "The reporting process is complicated.",
+        "It fails to convey the reality of the physical danger."
+      ]
+    }
+  ],
+  "ko-c2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "Which option best captures the central argument of the passage?",
+      "options": [
+        "Letting students choose their own timetables can deepen inequalities.",
+        "The writer fully supports allowing students to choose their timetables.",
+        "Timetables should take students' learning rhythms into account."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What practical constraint on choosing a timetable does committee member Park Hyeon-woo point out?",
+      "options": [
+        "Few students attend private tutoring.",
+        "Families differ in how much learning support they can provide at home.",
+        "Teachers face an excessive workload when drawing up schedules."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does committee member Park Hyeon-woo use the image of a ship with an old anchor?",
+      "options": [
+        "To criticize the school's administrative incompetence",
+        "To urge students to chart their own course",
+        "To question the value of offering choice without the means to use it"
+      ]
+    }
+  ],
+  "ko-c2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The social inequality exposed by the way noise is managed",
+        "Technical solutions for noise in cities",
+        "Planning efficient routes for nighttime deliveries"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific effect did Seo Jun-ho's plan have?",
+      "options": [
+        "Noise across the whole city fell dramatically.",
+        "Noise decreased in the center but increased in outlying neighborhoods.",
+        "The economic value of Dalbit Village rose sharply."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the writer use the phrase ‘designing peace’?",
+      "options": [
+        "To sincerely celebrate the success of the plan",
+        "To praise the technology used to install sound barriers",
+        "To criticize the unfairness of shifting noise elsewhere"
+      ]
+    }
+  ],
+  "ko-c2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "Why the scope of measurement matters in environmental policy",
+        "Whether adopting reusable cups makes financial sense",
+        "Ways to run a washing center more efficiently"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific reason did Min-jun give for asking that the scheme be reviewed?",
+      "options": [
+        "Too few cups were being returned.",
+        "Washing the cups used too much energy.",
+        "Too few residents were taking part."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "On what grounds did Seo-yun challenge Min-jun's criticism?",
+      "options": [
+        "The data were inaccurate.",
+        "The scheme reduced costs.",
+        "The scheme had symbolic value for changing everyday habits."
+      ]
+    }
+  ],
+  "ko-c2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The hubris and limits of drawing firm boundaries",
+        "Improving the scientific accuracy of maps",
+        "The government's role in preventing natural disasters"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did village head Kim Cheol-su chiefly criticize Dr. Park's map?",
+      "options": [
+        "It cost too much to produce.",
+        "It undermined the village's sense of community.",
+        "Compensation for relocating was too low."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What did the actual flood damage reveal?",
+      "options": [
+        "The map's predictions were perfectly accurate.",
+        "The map had brought the uncertainty of nature entirely under control.",
+        "The water took a different course from the one shown on the map."
+      ]
+    }
+  ],
+  "ko-c2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The problem with pressuring people into taking part while calling it voluntary",
+        "The educational benefits of gardening",
+        "The student council's role in the school community and its limits"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did the school put pressure on students during the garden project?",
+      "options": [
+        "It had the student council president punish students physically.",
+        "It suggested that students' official school records could suffer.",
+        "It publicly embarrassed students over the school's announcement system."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What happened to Ji-hun at school after submitting a petition?",
+      "options": [
+        "The whole student body came to respect Ji-hun.",
+        "Ji-hun was immediately removed as student council president.",
+        "Ji-hun was labeled a troublemaker."
+      ]
+    }
+  ],
+  "ko-c2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The tension between personal responsibility and structural limits",
+        "The technical process of repairing water pipes",
+        "Effective policy proposals for environmental protection"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Kim begin keeping a record of the water meter readings?",
+      "options": [
+        "To reduce the cost of repairs",
+        "Out of a feeling of indebtedness to the environment",
+        "Because the landlord forced Kim to"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can we infer from landlord Lee Myeong-hui's attitude?",
+      "options": [
+        "Lee actively supports Kim's efforts to protect the environment.",
+        "Lee immediately replaces the old pipes and resolves the problem.",
+        "Lee prioritizes cost efficiency and avoids making improvements that address the cause."
+      ]
+    }
+  ],
+  "ko-c2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the passage?",
+      "options": [
+        "The ethical dilemmas of recording someone else's experiences",
+        "The value of preserving records and the advances in technology that make it possible",
+        "Practical methods for building an oral history archive"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What most troubled Seo-yun about Professor Park's records?",
+      "options": [
+        "The sound quality was too poor to listen to.",
+        "The professor's records had been annotated against his wishes.",
+        "The files were too large to store."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Seo-yun ultimately decide against reopening the archive room?",
+      "options": [
+        "Seo-yun realizes that the records have no value.",
+        "Seo-yun no longer has time to manage the archive.",
+        "Seo-yun wants to respect Professor Park's wishes and stop intervening."
+      ]
+    }
+  ]
+}

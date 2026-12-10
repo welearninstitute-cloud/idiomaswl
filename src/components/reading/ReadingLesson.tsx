@@ -26,7 +26,9 @@ declare global {
 const COPY = {
   es: {
     back: 'Todas las lecturas', preview: 'Vista editorial · no indexable', words: 'palabras',
-    catalog: 'Ruta de lectura', eyebrowLabel: 'Lectura · Inglés', textWord: 'Texto', of: 'de', progress: 'Progreso del ejercicio',
+    catalog: 'Ruta de lectura', skill: 'Lectura', textWord: 'Texto', of: 'de', progress: 'Progreso del ejercicio',
+    characters: 'caracteres', questions: 'preguntas',
+    download: 'Lectura y preguntas (PDF)', downloadDescription: 'Texto original con preguntas en inglés.',
     stages: ['Preparar', 'Leer', 'Comprobar', 'Producir', 'Cierre'],
     goRead: 'Ya estoy listo para leer', goCheck: 'Comprobar lo que entendí', goProduce: 'Ahora escribo yo', goResult: 'Ver mi resultado',
     nextReading: 'Siguiente lectura',
@@ -44,7 +46,9 @@ const COPY = {
   },
   en: {
     back: 'All readings', preview: 'Editorial preview · not indexable', words: 'words',
-    catalog: 'Reading path', eyebrowLabel: 'Reading · English', textWord: 'Text', of: 'of', progress: 'Exercise progress',
+    catalog: 'Reading path', skill: 'Reading', textWord: 'Text', of: 'of', progress: 'Exercise progress',
+    characters: 'characters', questions: 'questions',
+    download: 'Download reading & questions (PDF)', downloadDescription: 'The original passage with questions in English.',
     stages: ['Prepare', 'Read', 'Check', 'Produce', 'Wrap-up'],
     goRead: "I'm ready to read", goCheck: 'Check what I understood', goProduce: 'Now I write', goResult: 'See my result',
     nextReading: 'Next reading',
@@ -131,7 +135,7 @@ function ChoiceQuestion({
     <fieldset className={styles.questionCard}>
       <legend>{question.prompt}</legend>
       <div className={styles.optionList}>
-        {options.map((option) => {
+        {options.map((option, index) => {
           const optionValue: StoredAnswer = question.type === 'true-false' ? option.id === 'true' : option.id
           const selected = value === optionValue
           const isAnswer = question.answer === optionValue
@@ -145,9 +149,9 @@ function ChoiceQuestion({
                 name={question.id}
                 checked={selected}
                 disabled={answered}
-                onChange={() => undefined}
-                onClick={() => onAnswer(optionValue)}
+                onChange={() => onAnswer(optionValue)}
               />
+              <span className={styles.optionLetter} aria-hidden="true">{String.fromCharCode(65 + index)}</span>
               <span>{option.text}</span>
               {answered && isAnswer && <Check size={17} aria-label={locale === 'es' ? 'Respuesta correcta' : 'Correct answer'} />}
             </label>
@@ -348,9 +352,10 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
   const hubHref = readingHubPath(routeLocale, exercise.language, exercise.level.cefr)
   const currentIndex = Math.max(0, siblings.findIndex((item) => item.id === exercise.id))
   const nextSibling = siblings[currentIndex + 1]
+  const textUnit = exercise.language === 'ja' ? copy.characters : exercise.language === 'ko' ? 'eojeol' : copy.words
 
   return (
-    <div className={`listen-shell ${styles.lessonShell} ${advanced && siblings.length === 1 ? styles.singleReading : ''}`}>
+    <div className={`listen-shell ${styles.lessonShell} ${siblings.length < 2 ? styles.singleReading : ''}`}>
       <aside className={`listen-catalog ${catalogOpen ? styles.catalogOpen : ''}`} aria-label={copy.back}>
         <button type="button" className={styles.mobileCatalogToggle} aria-expanded={catalogOpen} aria-controls="reading-sibling-list" onClick={() => setCatalogOpen((open) => !open)}>
           <span><small>{copy.catalog} {exercise.level.cefr} · {currentIndex + 1}/{siblings.length || 1}</small><strong>{localized(exercise.content.title, locale)}</strong></span>
@@ -367,35 +372,49 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
               href={readingExercisePath(routeLocale, item.language, item.level.cefr, item.slug)}
               className={`listen-card${item.id === exercise.id ? ' is-active' : ''}`}
               onClick={() => setCatalogOpen(false)}
-              style={{ textDecoration: 'none' }}
+              aria-current={item.id === exercise.id ? 'page' : undefined}
             >
               <span>{index + 1}</span>
-              <div><b>{localized(item.content.title, locale)}</b><small>{item.content.estimatedMinutes} min · {item.content.wordCount} {item.language === 'ja' ? 'caracteres' : item.language === 'ko' ? 'eojeol' : copy.words}</small></div>
+              <div><b>{localized(item.content.title, locale)}</b><small>{item.content.estimatedMinutes} min · {item.content.wordCount} {textUnit}</small></div>
             </Link>
           ))}
         </section>
       </aside>
 
       <article className={`listen-work ${styles.lessonWork}`}>
-        <header className={advanced ? styles.lessonCover : undefined}>
+        <header>
           <Link href={hubHref} className="listen-back"><ArrowLeft size={14} /> {copy.back}</Link>
-          <p className="eyebrow"><span className="ink-line" />{advanced ? `${LANGUAGE_NAMES[locale][exercise.language]} ${exercise.level.cefr} · ${locale === 'es' ? 'Lectura' : 'Reading'} ${String(currentIndex + 1).padStart(2, '0')}/${String(siblings.length || 1).padStart(2, '0')}` : `${locale === 'es' ? 'Lectura' : 'Reading'} · ${LANGUAGE_NAMES[locale][exercise.language]} · ${exercise.level.cefr} · ${copy.textWord} ${currentIndex + 1} ${copy.of} ${siblings.length || 1}`}</p>
+          <p className="eyebrow"><span className="ink-line" />{copy.skill} · {LANGUAGE_NAMES[locale][exercise.language]} {exercise.level.cefr} · {copy.textWord} {currentIndex + 1} {copy.of} {siblings.length || 1}</p>
           <h1>{localized(exercise.content.title, locale)}</h1>
           <p className="listen-objective">{localized(exercise.content.intro, locale)}</p>
           <div className="listen-tags">
-            {!advanced && <span>{exercise.classification.topic}</span>}
-            <span>{exercise.content.wordCount} {exercise.language === 'ja' ? 'caracteres' : exercise.language === 'ko' ? 'eojeol' : copy.words}</span>
+            <span>{exercise.classification.topic}</span>
+            <span>{exercise.content.wordCount} {textUnit}</span>
             <span>~{exercise.content.estimatedMinutes} min</span>
-            {advanced ? <span>{exercise.questions.length} {locale === 'es' ? 'preguntas' : 'questions'}</span> : exercise.content.grammarFocus?.[0] && <span>{exercise.content.grammarFocus[0]}</span>}
+            <span>{exercise.questions.length} {copy.questions}</span>
+            {exercise.content.grammarFocus?.[0] && <span>{exercise.content.grammarFocus[0]}</span>}
             {exercise.status !== 'published' && <span>{copy.preview}</span>}
           </div>
         </header>
+
+        {exercise.status === 'published' && canRenderPdf(READING_LANG_SLUG[exercise.language] ?? '') && (
+          <div className="topic-download no-print">
+            <PdfDownloadButton
+              label={copy.download}
+              generate={async () => {
+                const { generateReadingPdf } = await import('@/lib/pdf/generateReadingPdf')
+                await generateReadingPdf(exercise, locale)
+              }}
+            />
+            <span>{copy.downloadDescription}</span>
+          </div>
+        )}
 
         {advanced && <ReadingPilotDirectory links={pilotLinks} currentLanguage={exercise.language} currentLevel={exercise.level.cefr} />}
 
         <ol className={`listen-steps ${styles.readingSteps}`} aria-label={copy.progress}>
           {copy.stages.map((label, index) => (
-            <li key={label} className={index === stage ? 'is-current' : index < stage ? 'is-done' : ''}>
+            <li key={label} className={index === stage ? 'is-current' : index < stage ? 'is-done' : ''} aria-current={index === stage ? 'step' : undefined}>
               <span>{index < stage ? '✓' : index + 1}</span><em>{label}</em>
             </li>
           ))}
@@ -472,8 +491,8 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
           {exercise.questions.map((question, index) => {
             const options = shuffledOptions.get(question.id) ?? []
             return (
-            <div key={question.id} className={styles.questionWrap}>
-              <p className={styles.questionLabel}>{advanced ? <><span className={styles.questionCount}>{String(index + 1).padStart(2, '0')}</span><span>{SKILL_LABELS[locale][question.skill]}</span></> : <>{SKILL_LABELS[locale][question.skill]} · {copy.question} {index + 1}</>}</p>
+            <div key={question.id} className={`listen-panel listen-question is-compact ${styles.questionWrap}`}>
+              <p className="listen-kicker">{copy.question} {index + 1} · {SKILL_LABELS[locale][question.skill]}</p>
               {question.type === 'ordering' ? (
                 <OrderingQuestion key={`${question.id}-${shuffleSeed}`} question={question} locale={locale} options={options} value={answers[question.id]} onAnswer={(value) => answerQuestion(question, value)} />
               ) : (
@@ -492,7 +511,7 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
         <p className="listen-kicker">4 · {copy.stages[3]}</p>
         <h2 id="production-task">{copy.use}</h2>
         <label className={styles.productionLabel} htmlFor="reading-production">{localized(exercise.production.prompt, locale)}</label>
-        <textarea id="reading-production" value={production} onChange={(event) => setProduction(event.target.value)} rows={5} placeholder={exercise.production.hints.join(' · ')} />
+        <textarea id="reading-production" className={styles.productionText} value={production} onChange={(event) => setProduction(event.target.value)} rows={5} placeholder={exercise.production.hints.join(' · ')} />
         <div className={styles.productionMeta}><span>{wordCount} / {exercise.production.maxWords} {exercise.language === 'ja' && advanced ? 'characters' : copy.words}</span><span>{copy.unscored}</span></div>
         <ReadingAiFeedback text={production} assignment={{
           taskId: exercise.id,
@@ -551,19 +570,6 @@ export function ReadingLesson({ exercise, locale: routeLocale, siblings = [], pi
       </section>
 
       {exercise.status !== 'published' && <aside className={styles.reviewNotice}><CircleHelp size={18} /><span>{copy.reviewRequired}</span></aside>}
-      {canRenderPdf(READING_LANG_SLUG[exercise.language] ?? '') && (
-        <div className="topic-download no-print">
-          <PdfDownloadButton
-            label={advanced ? 'Download this reading as a PDF' : 'Descargar esta lectura en PDF'}
-            generate={async () => {
-              const { generateReadingPdf } = await import('@/lib/pdf/generateReadingPdf')
-              await generateReadingPdf(exercise, locale)
-            }}
-          />
-          <span>{advanced ? 'Text, glossary, questions and answers with supporting evidence.' : 'El texto, el glosario, las preguntas y las soluciones con su evidencia.'}</span>
-        </div>
-      )}
-
       <div className={styles.lessonFooterLinks}>
         <Link className={styles.nextLink} href={hubHref}>{copy.back}<ArrowRight size={17} /></Link>
         {nextSibling && (

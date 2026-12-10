@@ -111,13 +111,15 @@ const PESOS: Array<['normal' | 'bold', number]> = [['normal', 400], ['bold', 700
 
 // Una vez por sesión y peso: bajar dos veces la misma fuente para dos PDF
 // seguidos del mismo idioma sería tirar el ancho de banda del estudiante.
+// Cambia la versión al regenerar los recortes para que los PDF nuevos no usen glifos cacheados.
+const FONT_SUBSET_VERSION = '20261210'
 const fontCache = new Map<string, string | null>()
 
 async function loadFontBase64(script: ScriptFont, peso: number): Promise<string | null> {
   const key = `${script}-${peso}`
   if (fontCache.has(key)) return fontCache.get(key)!
   try {
-    const res = await fetch(`/fonts/welearn-${key}.ttf`)
+    const res = await fetch(`/fonts/welearn-${key}.ttf?v=${FONT_SUBSET_VERSION}`)
     if (!res.ok) throw new Error(String(res.status))
     const buf = await res.arrayBuffer()
     // base64 sin desbordar la pila: los .apply con arrays grandes revientan.

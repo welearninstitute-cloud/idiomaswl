@@ -45,6 +45,8 @@
     --line-soft:  rgba(232, 236, 244, 0.10);
     --fg:         #e8ecf4;
     --surface:    #1a1f2e;
+    --pdf-download-ink: var(--ink);
+    --pdf-download-error: #fca5a5;
     --ink-bg:     #1c2040;
   }
 }
@@ -60,6 +62,8 @@
   --line-soft:  rgba(232, 236, 244, 0.10);
   --fg:         #e8ecf4;
   --surface:    #1a1f2e;
+  --pdf-download-ink: var(--ink);
+  --pdf-download-error: #fca5a5;
   --ink-bg:     #1c2040;
 }
 

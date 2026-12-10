@@ -26,12 +26,13 @@
  */
 
 import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { basename, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 // El MISMO saneador que usa el navegador al escribir el PDF. Compartirlo es lo
 // que garantiza que el recorte contenga exactamente lo que se va a imprimir.
 import { sanitize } from '../src/lib/pdf/sanitize.ts'
+import { listeningUi } from '../src/data/practica/listening-ui.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DEST = join(ROOT, 'public/fonts')
@@ -58,9 +59,9 @@ const BASE =
 export const PESOS = { normal: 400, bold: 700 }
 
 export const IDIOMAS = {
-  coreano: { fuente: 'NotoSansKR', codigo: 'ko', dirs: ['src/data/grammar/coreano', 'src/data/practica/historias/coreano'], lectura: 'ko-' },
-  japones: { fuente: 'NotoSansJP', codigo: 'ja', dirs: ['src/data/grammar/japones', 'src/data/practica/historias/japones'], lectura: 'ja-' },
-  ruso:    { fuente: 'NotoSans',   codigo: 'ru', dirs: ['src/data/grammar/ruso',    'src/data/practica/historias/ruso'],    lectura: 'ru-' },
+  coreano: { fuente: 'NotoSansKR', codigo: 'ko', dirs: ['src/data/grammar/coreano', 'src/data/practica/historias/coreano'], lectura: 'ko-', escucha: 'coreano-' },
+  japones: { fuente: 'NotoSansJP', codigo: 'ja', dirs: ['src/data/grammar/japones', 'src/data/practica/historias/japones'], lectura: 'ja-', escucha: 'japones-' },
+  ruso:    { fuente: 'NotoSans',   codigo: 'ru', dirs: ['src/data/grammar/ruso',    'src/data/practica/historias/ruso'],    lectura: 'ru-', escucha: 'ruso-' },
 }
 
 /** Nombre del archivo recortado que se commitea. */
@@ -85,8 +86,10 @@ function walk(dir, out = []) {
 export function caracteresDe(cfg) {
   const archivos = cfg.dirs.flatMap((d) => walk(join(ROOT, d)))
   const lecturas = walk(join(ROOT, 'src/data/reading/exercises')).filter((f) => f.includes('/' + cfg.lectura))
-  const set = new Set(sanitize(BASE, cfg.codigo))
-  for (const f of [...archivos, ...lecturas]) {
+  const escuchas = walk(join(ROOT, 'src/data/practica/series')).filter((f) => basename(f).startsWith(cfg.escucha))
+  const ui = listeningUi(cfg.codigo)
+  const set = new Set([BASE, ui.episode, ...Object.values(ui.pdf)].flatMap((text) => [...sanitize(text, cfg.codigo)]))
+  for (const f of [...archivos, ...lecturas, ...escuchas]) {
     for (const ch of sanitize(readFileSync(f, 'utf8'), cfg.codigo)) {
       const c = ch.codePointAt(0)
       if (c >= 0x20 && c !== 0x7f) set.add(ch)

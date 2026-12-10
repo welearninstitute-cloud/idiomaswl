@@ -1,0 +1,2612 @@
+{
+  "ja-a1-atarashii-jitensha": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text explain?",
+      "options": [
+        "That the bicycle is old in fact, but new to him because it is the first that has",
+        "It cost him too much money.",
+        "The bicycle is broken and cannot be used."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does it take to arrive at the station?",
+      "options": [
+        "5 minutes",
+        "20 minutes",
+        "3 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say you both are right?",
+      "options": [
+        "For “old” describes the object and “new” describes what is for it.",
+        "His friend was joking.",
+        "The two mistaken on a bicycle."
+      ]
+    }
+  ],
+  "ja-a1-basu-de-ikimasu": [
+    {
+      "id": "q-1",
+      "prompt": "Why did you write the instructions?",
+      "options": [
+        "Because your home is hard to find and so you send it to everyone.",
+        "Because it just changed.",
+        "He will give a party."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What number of buses do I take?",
+      "options": [
+        "The Twelve",
+        "The Five",
+        "The two"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do everyone call by phone on the small street?",
+      "options": [
+        "This street has no name and there is the reference lost.",
+        "It is too far from the park.",
+        "The street is cut."
+      ]
+    }
+  ],
+  "ja-a1-dare-mo-shirimasen": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator decide?",
+      "options": [
+        "He prefers not to find out: it seems good for him that the neighborhood has a mystery",
+        "He will open the door himself.",
+        "He will move from neighborhood."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does it take to look at the door?",
+      "options": [
+        "1 year",
+        "1 month",
+        "one week"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why not ask more?",
+      "options": [
+        "The mystery is more unresolved.",
+        "You are afraid of the answer.",
+        "The neighbors asked him not to ask."
+      ]
+    }
+  ],
+  "ja-a1-hachi-ji-juu-go-fun-no-basu": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text show?",
+      "options": [
+        "The bus delay has increased, and only one knows who takes it measuring six years.",
+        "The neighbors have made a formal complaint.",
+        "We will change the bus schedule."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much is the bus delayed?",
+      "options": [
+        "5 minutes",
+        "2 minutes",
+        "15 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is the narrator surprised?",
+      "options": [
+        "Because no one else had that data and she has measured it.",
+        "I didn’t know the bus was delayed.",
+        "The lady is bigger."
+      ]
+    }
+  ],
+  "ja-a1-ho-san-to-yobimasu": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text talking about?",
+      "options": [
+        "How he ended up accepting the Japanese name he was placed in the job",
+        "Difficulty in finding a job in Japan",
+        "A conversation with her mother by telephone"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What part of your name is difficult in Japanese?",
+      "options": [
+        "“Dualte”",
+        "“Hose”",
+        "The two parties are equally"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did she make her grace that her mother would say “Hoh”?",
+      "options": [
+        "His Japanese name came to Colombia, where it was not necessary.",
+        "His mother was wrong in name.",
+        "His mother didn’t like the name."
+      ]
+    }
+  ],
+  "ja-a1-itadakimasu": [
+    {
+      "id": "q-1",
+      "prompt": "What does the writer learn about the words people say before they eat?",
+      "options": [
+        "They show that the meal is starting.",
+        "They are only a way to be polite.",
+        "They show that it is hard to live alone."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do people say when they leave home?",
+      "options": [
+        "I'm going out.",
+        "I'm home.",
+        "Thanks for the meal."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the writer say the words even when eating alone?",
+      "options": [
+        "They help the writer start the meal.",
+        "The writer cannot stop saying them.",
+        "The writer wants the neighbors to hear."
+      ]
+    }
+  ],
+  "ja-a1-katakana-wa-muzukashii": [
+    {
+      "id": "q-1",
+      "prompt": "What is the idea of the text?",
+      "options": [
+        "Katakana is easy to read, but its words do not mean what it seems.",
+        "How to learn Japanese canans for years",
+        "What You Need to Know English to Learn Japanese"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does “appartement” mean in Japanese?",
+      "options": [
+        "A Normal Floor",
+        "A Mansion",
+        "A hotel"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you say that was the hardest thing?",
+      "options": [
+        "He had to stop thinking in English when he saw Katakana.",
+        "Remembering the signs took him two years.",
+        "I couldn’t speak them well."
+      ]
+    }
+  ],
+  "ja-a1-maiasa-roku-ji-ni-okimasu": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "A fixed routine from Monday to Friday and a Saturday in which he does nothing, which is what he likes the most",
+        "That your work likes you very much.",
+        "The train is always full."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you do in the train?",
+      "options": [
+        "Read a book",
+        "Sleeping",
+        "Listen to Radio"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why not sleep in the train?",
+      "options": [
+        "When you sleep, you go to the station.",
+        "There is too much noise.",
+        "The book is very interesting."
+      ]
+    }
+  ],
+  "ja-a1-neko-ga-imasu": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text say about the store?",
+      "options": [
+        "It has a lot of things, but people will see the cat.",
+        "The store will close.",
+        "The prices are very cheap"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many times a day do you eat your cat?",
+      "options": [
+        "Two times",
+        "once",
+        "Three times"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is the cat next to the door?",
+      "options": [
+        "Because from there he sees everyone in without having to move.",
+        "He wants to go out on the street.",
+        "That’s where you put the food."
+      ]
+    }
+  ],
+  "ja-a1-tabete-mo-ii-desu-ka": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "No one touched the sweets for three days, for no one asked, and the one who brought them didn't say.",
+        "That someone eats the sweetness of someone else.",
+        "They gave him a box of sweets for his birthday."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many days did you wait before you asked?",
+      "options": [
+        "Three days; asked the room",
+        "1 day",
+        "one week"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you always write a note?",
+      "options": [
+        "So that no one has to ask or wait three days.",
+        "Not to wear the table.",
+        "To know who brought them."
+      ]
+    }
+  ],
+  "ja-a2-ame-ga-furu-to": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text explain?",
+      "options": [
+        "Let the owner calculate the rice according to the weather forecast, because the rain fills the local.",
+        "The restaurant loses customers when it rains.",
+        "You want to change the menu and serve the bread."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you do when the rain comes by surprise in the afternoon?",
+      "options": [
+        "Take out bread because rice doesn’t come.",
+        "Close before time",
+        "Ask for more rice to another local"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you laugh at the customer’s comment?",
+      "options": [
+        "Because the bread delata that the weather forecast failed that day",
+        "The bread is bad.",
+        "He is a new customer."
+      ]
+    }
+  ],
+  "ja-a2-ashita-wa-yuki-deshou": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text defend?",
+      "options": [
+        "That fifty years looking at the sky are also data, even if there is no machine",
+        "The official forecast is useless.",
+        "Let the birds predict the weather safely"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much snow has fallen that day?",
+      "options": [
+        "40 cm",
+        "50 cm",
+        "not snowed"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do people look into the two predictions?",
+      "options": [
+        "Because they compare them, and when they do not agree, they trust Kudō.",
+        "Official forecast is mandatory.",
+        "They don’t understand the TV prediction."
+      ]
+    }
+  ],
+  "ja-a2-fuji-san-ni-nobotta-koto-ga-aru": [
+    {
+      "id": "q-1",
+      "prompt": "What did the writer learn about keeping a conversation going?",
+      "options": [
+        "Asking a question back helps others start talking.",
+        "Climbing Mount Fuji gives people nothing to talk about.",
+        "People prefer photos of the sunrise to a story about it."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When did the writer reach the top of Mount Fuji?",
+      "options": [
+        "At five in the morning.",
+        "At ten at night.",
+        "At eight in August."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is the writer’s new answer still true?",
+      "options": [
+        "The writer has not climbed Mount Fuji a second time.",
+        "The writer has never climbed Mount Fuji.",
+        "The writer climbed a different mountain."
+      ]
+    }
+  ],
+  "ja-a2-hanko-o-motte-konakereba-naranai": [
+    {
+      "id": "q-1",
+      "prompt": "What does the fourth visit reveal?",
+      "options": [
+        "That the problem could be solved from the beginning, but no one did it.",
+        "The bank was wrong with its name.",
+        "The law changed that year."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was missing in the second visit?",
+      "options": [
+        "The justification of home",
+        "The seal",
+        "The passport"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you keep using that bank even though there are others closer?",
+      "options": [
+        "What the employee did: someone who resolved instead of repeating the rule",
+        "It takes less commissions.",
+        "Because they speak Spanish."
+      ]
+    }
+  ],
+  "ja-a2-kabe-ni-kakareta-e": [
+    {
+      "id": "q-1",
+      "prompt": "What was decided by the meeting?",
+      "options": [
+        "Not to remove it, but not to approve it: not to say anything",
+        "Remove it as soon as possible",
+        "Prize to the person who painted it"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is painted on the wall?",
+      "options": [
+        "Two children and a dog in blue and white",
+        "The School Building",
+        "The name of the person who painted it"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the school not say that drawing is good?",
+      "options": [
+        "Because approving it would allow it to paint without permission.",
+        "Teachers don’t like it.",
+        "Because the law is prohibited."
+      ]
+    }
+  ],
+  "ja-a2-nagara-benkyou-shitari": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator conclude?",
+      "options": [
+        "Doing two things at once is fine if they use different senses.",
+        "You never have to study doing something else.",
+        "You can only study in the train."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which method worked best?",
+      "options": [
+        "Read in the train",
+        "Learning vocabulary by watching videos",
+        "Writing Kanji with Music"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why was studying on the train effective?",
+      "options": [
+        "Because there is nothing else to do.",
+        "He is sitting and comfortable.",
+        "Because people help you."
+      ]
+    }
+  ],
+  "ja-a2-naze-nihongo-o-benkyou-suru-n-desu-ka": [
+    {
+      "id": "q-1",
+      "prompt": "What did the narrator find out?",
+      "options": [
+        "The correct answer will close the conversation and the true will open it.",
+        "That anime is not a good reason to study Japanese",
+        "In Kyoto people talk more."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did the conversation last in the bar?",
+      "options": [
+        "40 minutes",
+        "5 years",
+        "10 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you say the truth that day in Kyoto?",
+      "options": [
+        "Because I was tired and didn’t want to think of the answer of ever.",
+        "I had drunk too much.",
+        "Because the neighbor of Bar was his friend."
+      ]
+    }
+  ],
+  "ja-a2-onigiri-bakari": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "That the dependent went adding food to him without saying it never openly",
+        "He took food without paying.",
+        "The price of the konbini is abusive."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much does a bentō cost in front of a rice ball?",
+      "options": [
+        "580 yen vs. 120",
+        "120 yen vs 580 yen",
+        "It costs the same"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the dependent keep the letter without reading it?",
+      "options": [
+        "To read it then alone and not break the discreet treatment of always",
+        "I couldn’t read",
+        "Because I was very hurry."
+      ]
+    }
+  ],
+  "ja-a2-shinbun-o-tori-ni-iku": [
+    {
+      "id": "q-1",
+      "prompt": "What happens to the narrator?",
+      "options": [
+        "That, when a step of his twenty-year routine disappears, the whole morning disappears.",
+        "I miss reading the newspaper.",
+        "Talk with your wife on a walk."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the newspaper stop?",
+      "options": [
+        "He closed the store of the neighborhood that distributed him.",
+        "He canceled the subscription.",
+        "Because the price is too high."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does your wife mean with the final phrase?",
+      "options": [
+        "That what you miss is not reading, but the act of going to look for it.",
+        "It is becoming greater",
+        "You should buy it in another store."
+      ]
+    }
+  ],
+  "ja-a2-yasai-o-moratta": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator do at the end?",
+      "options": [
+        "Repeat the same gesture with another neighbor, also without saying who it is",
+        "Paying the Vegetables to Satō",
+        "Stop accepting the bags."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did it take to find out who left the pockets?",
+      "options": [
+        "7 months",
+        "Six weeks",
+        "1 year"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you answer “I don’t know” to the student?",
+      "options": [
+        "So that the student does not feel in debt, just as Satō did with him.",
+        "You are not sure they are yours.",
+        "He wants to spend a joke."
+      ]
+    }
+  ],
+  "ja-b1-akisou-de-akanai-mise": [
+    {
+      "id": "q-1",
+      "prompt": "What does the owner explain?",
+      "options": [
+        "That it was his father’s store and keeping it so is his way not to get rid of it",
+        "Waiting for a license",
+        "He was sick these years."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How often do you go to the site?",
+      "options": [
+        "Three times a week to clean.",
+        "every day",
+        "once a month"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why not tell the traders?",
+      "options": [
+        "Because telling it would become a public matter what man does in private.",
+        "Because he was forgotten.",
+        "He is not sure it is true."
+      ]
+    }
+  ],
+  "ja-b1-jibun-no-soubetsukai-ni-okureta": [
+    {
+      "id": "q-1",
+      "prompt": "What does the anecdote say?",
+      "options": [
+        "He could not cross the door the last day, and it took three years to tell it.",
+        "The train made him late to say goodbye.",
+        "His boss laughed at him in front of all."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did the train stop?",
+      "options": [
+        "15 minutes",
+        "40 minutes",
+        "25 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you correct your own excuse not to have told it before?",
+      "options": [
+        "Because he acknowledges that there were occasions and that he simply did not want",
+        "I didn’t remember what happened.",
+        "In the company we could not talk about it."
+      ]
+    }
+  ],
+  "ja-b1-kare-wa-konai-hazu-datta": [
+    {
+      "id": "q-1",
+      "prompt": "What does the scene show?",
+      "options": [
+        "That three reasonable deductions may fail all, and that the real reason was much simpler",
+        "Nakamura was sick.",
+        "Nakamura was looking for another job."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was Mori based on for his deduction?",
+      "options": [
+        "In which he stopped bringing fire and went to buy in the konbini",
+        "I was calling at noon.",
+        "What I Did Before Work"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did Nakamura not explain his reason in September?",
+      "options": [
+        "Because saying it would have worried everyone and would have continued asking him.",
+        "He was ashamed by his memory of the school.",
+        "Because the company does not allow to eat out"
+      ]
+    }
+  ],
+  "ja-b1-kieteitsutsuaru-kotoba": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find out about his project?",
+      "options": [
+        "That you are not recording a dialect that is lost, but a person that goes away.",
+        "That the dialect can be saved if it is well documented",
+        "The university wants to finance its work."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did you abandon the method of the loose words?",
+      "options": [
+        "Because her grandmother didn’t know how to give definitions and answered with stories.",
+        "Because it took too much time.",
+        "His grandmother did not hear it well."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the recording rate rise after the cold?",
+      "options": [
+        "Because the cold reminded him that time with his grandmother is limited",
+        "His voice had changed.",
+        "The teacher asked it."
+      ]
+    }
+  ],
+  "ja-b1-kyuujuppun-narabu-hodo-ka": [
+    {
+      "id": "q-1",
+      "prompt": "What concludes the chronicle?",
+      "options": [
+        "For many, the tail is not time lost, and who makes it is the one who has that time.",
+        "The ram of that place is not good.",
+        "We should limit the cells."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the most frequent answer?",
+      "options": [
+        "“It’s good, but it’s not a matter of 90 minutes.”",
+        "Yes, it deserved it.",
+        "No, it was not worth it."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the 40-year-old woman value the tail?",
+      "options": [
+        "For it is 90 minutes without having to talk to anyone, and they don’t have to be left.",
+        "The price seems low.",
+        "Make friends on the tail."
+      ]
+    }
+  ],
+  "ja-b1-puuru-o-nokosu-beki-ka": [
+    {
+      "id": "q-1",
+      "prompt": "What changed in the debate?",
+      "options": [
+        "The question itself: passed from the cost per day to the price that a child does not know how to swim",
+        "The swimming pool was closed.",
+        "Money for maintenance appeared"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many days a year is the swimming pool used?",
+      "options": [
+        "9",
+        "50",
+        "30"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the room remain silent?",
+      "options": [
+        "Because the swimming pool had not been built for sport, and no one was taking it into account",
+        "The woman was much older.",
+        "The cost is higher than said."
+      ]
+    }
+  ],
+  "ja-b1-soroban-o-narawasareta": [
+    {
+      "id": "q-1",
+      "prompt": "What is the hospital conversation?",
+      "options": [
+        "That there was a concrete reason behind the seven years, and that the mother acknowledges not to have asked her",
+        "The mother asks him to go back to the abbey.",
+        "The family had problems with money."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What position did you play in the provincial championship?",
+      "options": [
+        "The 49th of the 56th",
+        "The fifty and six",
+        "The 10th"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he get angry that his mother did not oppose when he left him?",
+      "options": [
+        "For seven years of duty and no word when leaving it seemed uncoherent to him.",
+        "Because I wanted to go",
+        "They had already paid the whole course."
+      ]
+    }
+  ],
+  "ja-b1-sumimasen-o-kazoete-mita": [
+    {
+      "id": "q-1",
+      "prompt": "What did the narrator find out?",
+      "options": [
+        "That saying “thank you” instead of “sorry” can change the mood, even in the same situation.",
+        "The narrator was using the word “sumimasen” incorrectly.",
+        "The narrator talked too much at work."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did it take to say it naturally?",
+      "options": [
+        "Half year",
+        "3 months",
+        "1 year"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why was it so expensive at first?",
+      "options": [
+        "Because the word came out alone before the head decided.",
+        "I can’t say “thank” in Japanese.",
+        "Because it seemed thick not to apologize."
+      ]
+    }
+  ],
+  "ja-b1-sutete-shimatta-tegami": [
+    {
+      "id": "q-1",
+      "prompt": "What does the story say?",
+      "options": [
+        "He took the letters of his father and the coup came three months later, with which he survived.",
+        "A conversation with her mother for the move",
+        "A Mistake of the Migration Company"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many boxes were marked as ‘old paper’?",
+      "options": [
+        "Three of 40",
+        "All 40",
+        "30"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he say that the worst thing was that his mother didn’t get angry?",
+      "options": [
+        "Because anger would have relieved his guilt, and silence left it whole.",
+        "His mother did not understand it well.",
+        "He was angry later."
+      ]
+    }
+  ],
+  "ja-b1-yomeru-you-ni-suru-tame-ni": [
+    {
+      "id": "q-1",
+      "prompt": "What is the idea of the reporting?",
+      "options": [
+        "That the problem was always seen, but no one had measured it, and measuring it allowed to fix it for four thousand yen.",
+        "It is enough to increase the size of the letter.",
+        "More personal needs in the office."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which of the three changes worked best?",
+      "options": [
+        "Change the order: put the name first",
+        "Increase the size of the letter",
+        "Remove the technical terminology"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does it work to put the name first?",
+      "options": [
+        "Because it is written without thinking, and once the hand starts, it follows.",
+        "That’s what the law requires.",
+        "It takes less space on the printing."
+      ]
+    }
+  ],
+  "ja-b2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "Which best captures the overall theme of the story?",
+      "options": [
+        "How residents disagreed and reached a compromise over a place-name change.",
+        "Traffic problems caused by an increase in tourism.",
+        "A disagreement over preserving historic buildings."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "According to the passage, what was Murakami's main reason for opposing the name change?",
+      "options": [
+        "The town would lose its historical value.",
+        "It would seriously disrupt deliveries and emergency response.",
+        "Tourism would decline and the economy would suffer."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Which best describes how the characters regarded the compromise that was ultimately adopted?",
+      "options": [
+        "It left both sides satisfied.",
+        "Neither side accepted it.",
+        "It took both sides' views into account."
+      ]
+    }
+  ],
+  "ja-b2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the overall theme of the story?",
+      "options": [
+        "Balancing efficiency with support for vulnerable people.",
+        "The convenience of the latest app.",
+        "An example of poor hospital management."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Suzuki unable to use the new system?",
+      "options": [
+        "It was too cumbersome to use.",
+        "Suzuki had no suitable device or internet connection.",
+        "Suzuki arrived at the hospital too late."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did head nurse Sato probably feel when helping Suzuki?",
+      "options": [
+        "She wanted to reject the new system outright.",
+        "She was angry at Suzuki for being selfish.",
+        "She recognised the system's efficiency but worried about vulnerable patients."
+      ]
+    }
+  ],
+  "ja-b2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main view of the repair workshop?",
+      "options": [
+        "It is a good idea, but keeping it running sustainably remains a challenge.",
+        "The volunteers' dedication will completely solve the problem of discarded appliances.",
+        "Manufacturers should have exclusive control over repairs instead of relying on individual skills."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific problem arose during a repair?",
+      "options": [
+        "A tool was broken.",
+        "They did not have the necessary parts.",
+        "No technician was available."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the repair workshop serve as a social gathering place?",
+      "options": [
+        "Repairs take a long time.",
+        "The volunteers like to talk.",
+        "Older people gather there."
+      ]
+    }
+  ],
+  "ja-b2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main point?",
+      "options": [
+        "Free admission alone is not enough without better transport.",
+        "The museum should make evening visits more convenient.",
+        "The museum is expensive to operate."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How does the last bus affect visitors?",
+      "options": [
+        "They have to pay for taxis.",
+        "They have to cut their visit short.",
+        "It reduces the museum's operating costs."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do the museum and the city keep passing responsibility back and forth?",
+      "options": [
+        "There is a budget shortfall.",
+        "Visitor numbers have fallen.",
+        "Responsibility is split between them."
+      ]
+    }
+  ],
+  "ja-b2-mono-no-toshokan": [
+    {
+      "id": "q-1",
+      "prompt": "What matters most to the author?",
+      "options": [
+        "Whether everyone will still be able to use the service in the future.",
+        "Whether all the books will be removed.",
+        "Whether the price of sewing machines will go down."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why add more collection and return points?",
+      "options": [
+        "To sell heavy items.",
+        "To make it easier for people in outlying areas to use the service.",
+        "To reduce the number of staff running it."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the funding covering only six months?",
+      "options": [
+        "The library will definitely close after six months.",
+        "Borrowing will be free for only six months.",
+        "Long-term operating funds are uncertain."
+      ]
+    }
+  ],
+  "ja-b2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of the email?",
+      "options": [
+        "To start a discussion aimed at reaching agreement on the installation plan.",
+        "To call for solar panels to be installed immediately.",
+        "To notify residents of an increase in building fees."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are tenants reluctant to share the installation costs?",
+      "options": [
+        "They disagree with the building association's rules.",
+        "They cannot recoup the benefits when they move out.",
+        "They are not interested in environmental issues."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is Sato most worried about?",
+      "options": [
+        "The building association will run short of funds.",
+        "Relations between owners and tenants will deteriorate.",
+        "The plan will be abandoned if no agreement is reached."
+      ]
+    }
+  ],
+  "ja-b2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story?",
+      "options": [
+        "The tension between preserving seeds and following the rules.",
+        "The economic losses caused by drought.",
+        "The legal responsibilities involved in running a seed library."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which policy did Sato ultimately adopt?",
+      "options": [
+        "Requiring people to volunteer their time.",
+        "Waiving the obligation to return seeds.",
+        "Charging fines."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Tanaka probably suggest volunteering?",
+      "options": [
+        "To preserve the farmers' self-esteem.",
+        "To raise money to run the library.",
+        "To uphold the principle that borrowers give back what they take."
+      ]
+    }
+  ],
+  "ja-b2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the email mainly about?",
+      "options": [
+        "A disagreement between departments over equipment storage.",
+        "Cutting company costs.",
+        "A new system for booking meeting rooms."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did General Affairs respond to department head Suzuki's request?",
+      "options": [
+        "It signed a contract for off-site storage.",
+        "It used a meeting room to store materials.",
+        "It ordered the disposal of specialist equipment."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is General Affairs bringing the issue to next week's regular meeting?",
+      "options": [
+        "Sato wants the new office to be renovated.",
+        "Every other department wants to abolish hot-desking.",
+        "Delaying a decision could disrupt the way the organisation operates."
+      ]
+    }
+  ],
+  "ja-b2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article mainly about?",
+      "options": [
+        "The new date labels and the confusion they caused among shoppers.",
+        "An innovative effort to eliminate food waste altogether.",
+        "A store reform abandoned because customers opposed it."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened at the advice counter the store set up on the sales floor?",
+      "options": [
+        "Staff handled complaints and issued refunds.",
+        "Specialists demonstrated how to judge whether food was still suitable to eat.",
+        "The store held a sale on environmentally friendly products."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What was the main reason older shoppers kept criticising the change?",
+      "options": [
+        "The new labels required a smartphone and were hard to use.",
+        "The advice counter was too far from their homes for them to visit easily.",
+        "The loss of strict date labels undermined their confidence in food safety."
+      ]
+    }
+  ],
+  "ja-b2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article's main purpose?",
+      "options": [
+        "To discuss the complex effects of a change in transport on residents.",
+        "To describe in detail how a new transport system was introduced.",
+        "To explain how to use the on-demand van."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Kenta Sato dissatisfied?",
+      "options": [
+        "He objects to the bus service being discontinued.",
+        "He could not book a ride and had to pay for a taxi.",
+        "Older residents are the only people getting preferential treatment."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from Miyoko Tanaka's comments?",
+      "options": [
+        "She fully understands how to book the new service.",
+        "She opposed the discontinuation of the bus.",
+        "She found it difficult to get to the old bus stop."
+      ]
+    }
+  ],
+  "ja-b2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story?",
+      "options": [
+        "Balancing expanded public services with the demands placed on staff.",
+        "The importance of business strategy and efficiency in libraries.",
+        "Improving staff working conditions as the sole objective."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Tanaka urge Sato to reconsider the shift schedule?",
+      "options": [
+        "To safeguard the enjoyment of library users.",
+        "Out of concern that junior staff were becoming exhausted.",
+        "Because Tanaka's own workload had increased."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the significance of Sato and Tanaka continuing their conversation at the end?",
+      "options": [
+        "They solved the problem completely.",
+        "Their compromise kept things as they were.",
+        "They are still looking for a sustainable way to run the library."
+      ]
+    }
+  ],
+  "ja-b2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What was the main problem facing the small theatre?",
+      "options": [
+        "Its young audience was growing, but it lacked money and time for rehearsals.",
+        "Higher ticket prices had driven away young audiences altogether.",
+        "The stage director's opposition had forced every rehearsal to be cancelled."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Suzuki propose opening rehearsals to the public?",
+      "options": [
+        "To lighten the workload of the theatre's publicity staff.",
+        "To raise money to maintain the rehearsal space.",
+        "To sell cheaper tickets to young audiences."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Tanaka initially oppose open rehearsals?",
+      "options": [
+        "Tanaka distrusted the young actors' efforts to promote the theatre on social media.",
+        "Tanaka disagreed with Sato's plan to make the theatre's finances more transparent.",
+        "Tanaka feared that showing unfinished performances would diminish the company's reputation."
+      ]
+    }
+  ],
+  "ja-b2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article's main theme?",
+      "options": [
+        "The tension between road safety and traffic efficiency.",
+        "The clinic's management problems.",
+        "A plan to repair the roads."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened after the pedestrian crossing was installed on a trial basis?",
+      "options": [
+        "The number of accidents fell sharply.",
+        "Traffic jams developed.",
+        "Traffic lights were installed."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the city decide against making the crossing permanent?",
+      "options": [
+        "Residents were strongly opposed.",
+        "The police did not grant permission.",
+        "The city was concerned about economic losses and environmental effects."
+      ]
+    }
+  ],
+  "ja-b2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the email mainly about?",
+      "options": [
+        "The challenges of flexible school start times and the resulting change in policy.",
+        "The advantages of flexitime and plans to expand it across the school.",
+        "New transport subsidies for students who live farther away."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific problem occurred last Wednesday?",
+      "options": [
+        "A train delay made all students late.",
+        "Students missed the beginning of core classes.",
+        "There were too few teachers for classes to go ahead."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the principal really decide to reinstate a common start time?",
+      "options": [
+        "Parents submitted a petition demanding that it be abolished altogether.",
+        "The principal had given up on reducing teachers' workloads.",
+        "The school needed to preserve a shared learning rhythm and the quality of instruction."
+      ]
+    }
+  ],
+  "ja-b2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the article?",
+      "options": [
+        "The results and challenges of an evening pedestrian-only trial in Aoba's shopping district.",
+        "Specific strategies to raise sales and improve deliveries in a shopping district.",
+        "The effectiveness of restricting vehicles to reduce noise."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Tanaka, the general-store owner, dissatisfied?",
+      "options": [
+        "So many pedestrians are coming in that the shop is overcrowded.",
+        "The ban on vehicles makes it difficult to bring in merchandise.",
+        "Running the business at night has become more expensive than before."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did residents disagree about noise?",
+      "options": [
+        "Everyone agreed the street was quieter without cars.",
+        "The neighbourhood association set evening noise limits too strictly.",
+        "What counts as noise depends on people's lifestyles and values."
+      ]
+    }
+  ],
+  "ja-b2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article mainly about?",
+      "options": [
+        "The results of using reusable cups and the burden on customers.",
+        "Changes in cafe sales as tourist numbers rise.",
+        "How to install the latest automated return machines."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the main problem for weekend visitors?",
+      "options": [
+        "They pay more for drinks than residents do.",
+        "They do not have time to find a return point and get their deposits back.",
+        "They cannot buy a drink without bringing their own cups."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What best explains the difference in attitudes between local authorities and the stores?",
+      "options": [
+        "The authorities want to keep tourists out, while stores welcome them.",
+        "The authorities are considering ending the scheme, while stores strongly want it to continue.",
+        "The authorities focus on measurable results, while stores struggle with the practical burden."
+      ]
+    }
+  ],
+  "ja-b2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What best describes the article's main subject?",
+      "options": [
+        "Residents and officials debate whether paper flood maps are still necessary and look for a way forward.",
+        "Creating an efficient disaster information system with the latest digital technology.",
+        "Opportunities for new printing businesses and local government in ageing communities."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Tanaka, the city's disaster-prevention chief, reluctant to distribute paper maps again?",
+      "options": [
+        "Tanaka was certain that every resident already had a sufficiently capable smartphone.",
+        "The budget was limited, and paper maps could mislead people when updates were infrequent.",
+        "The city's price negotiations with a local printer had broken down."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author imply by saying the issue remains unresolved?",
+      "options": [
+        "The compromise has solved all of the city's problems.",
+        "The divide between residents who prefer paper and young people who favour digital maps has deepened beyond repair.",
+        "Finding a way to make the switch to digital both efficient and inclusive will remain a challenge."
+      ]
+    }
+  ],
+  "ja-b2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article's main theme?",
+      "options": [
+        "A dispute over how to run the school garden and efforts to resolve it.",
+        "Increasing students' motivation while managing the school garden over the summer.",
+        "Detailed legal arguments between parents and the school over education policy."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the main reason parents objected to the proposal?",
+      "options": [
+        "The quality of the vegetables.",
+        "The extra burden it would place on families.",
+        "Strong objections to increased responsibilities for safe school travel and drop-offs and pick-ups."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author assess the management programme involving the local community?",
+      "options": [
+        "It was a success.",
+        "It failed.",
+        "It created new challenges."
+      ]
+    }
+  ],
+  "ja-b2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main point?",
+      "options": [
+        "Introducing technology requires agreement on physical, legal and ethical matters.",
+        "Installing smart meters is the only way to address ageing infrastructure.",
+        "The neighbourhood association chair's management was the root cause of the loss of water service."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly caused the water supply to be shut off immediately?",
+      "options": [
+        "The water authority shut it off to harass residents.",
+        "The system's automatic shut-off activated.",
+        "The management association refused to repair the pipes."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did residents come to see the smart meters as surveillance devices?",
+      "options": [
+        "The water authority began recording when residents went about their daily activities.",
+        "Installing the meters infringed on residents' privacy.",
+        "Meter readings were used to hold residents responsible."
+      ]
+    }
+  ],
+  "ja-b2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story?",
+      "options": [
+        "The conflict between historical fact and human dignity.",
+        "The practical problems of running a library.",
+        "The importance of uplifting stories about the past."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Fujimura ask for the record to be changed?",
+      "options": [
+        "Fujimura had remembered it incorrectly.",
+        "Fujimura refused to let a false record stand.",
+        "Fujimura was embarrassed to have it made public."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be said about Sato's proposed solution?",
+      "options": [
+        "It rejected Fujimura's request completely.",
+        "It removed all the facts.",
+        "It set out the historical facts in a note."
+      ]
+    }
+  ],
+  "ja-c1-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "Which best captures the story's central theme?",
+      "options": [
+        "The conflict between memory and the official record.",
+        "The historical significance of maps.",
+        "The debate over whether the village should be renamed."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Saeki add a small symbol to the report?",
+      "options": [
+        "To show where the village was.",
+        "To preserve the memory of the place.",
+        "To point out a mistake in the map."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred about why Taki stayed calm when the officials altered the record?",
+      "options": [
+        "Taki was afraid of the officials' power.",
+        "Taki did not value the names on the map.",
+        "The village's memory lived on in its residents' daily lives."
+      ]
+    }
+  ],
+  "ja-c1-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story?",
+      "options": [
+        "The advantages and drawbacks of digital management in a clinic.",
+        "The day-to-day duties of the reception staff.",
+        "How a new healthcare system is introduced."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is the waiting time displayed on the monitor inaccurate?",
+      "options": [
+        "The staff deliberately manipulate the numbers.",
+        "The system does not account for differences in how long each appointment takes.",
+        "The system relies on outdated data."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the older man's resignation when he asks at reception suggest?",
+      "options": [
+        "He is angry that he cannot see a doctor.",
+        "He knows that his condition is serious.",
+        "He does not expect the system to get better."
+      ]
+    }
+  ],
+  "ja-c1-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What concern does the text raise as a whole?",
+      "options": [
+        "At the community repair cafe, participation is celebrated while unpaid work is unevenly distributed.",
+        "Repairing old appliances is financially difficult.",
+        "Community organisers need to know how to run successful events."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was happening with Murata's work at the repair cafe?",
+      "options": [
+        "Murata was satisfied with the generous compensation from the organisers.",
+        "Equipment damaged by amateurs was passed to Murata, leaving him with most of the burden.",
+        "Murata asked participants to pay him to teach them how to make repairs."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What best explains why Murata was growing visibly tired and resigned?",
+      "options": [
+        "The new digital mixer was so complex that Murata could not work out how to repair it.",
+        "Participants had criticised Murata directly for working too slowly.",
+        "Thanks were all Murata received for his expertise while the demanding, unpaid work continued."
+      ]
+    }
+  ],
+  "ja-c1-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main argument of the review?",
+      "options": [
+        "Free admission alone does not guarantee genuine access.",
+        "Free admission is essential for bringing culture to more people.",
+        "The museum should use event revenue to fund childcare."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the main reason Sato decided not to attend the event?",
+      "options": [
+        "There was no way to get to the museum.",
+        "The childcare service was too expensive.",
+        "Sato's child was not interested in the event."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author view the museum's free admission event?",
+      "options": [
+        "As a purely charitable effort to give local residents access to culture.",
+        "As a last resort to make up for a budget shortfall.",
+        "As a publicity exercise that uses free admission to justify a subsidy."
+      ]
+    }
+  ],
+  "ja-c1-chizu-no-futatsu-no-setsumei": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central tension in the text?",
+      "options": [
+        "How to describe the material accurately while explaining its historical context.",
+        "How the price of a reproduction relates to the cost of admission.",
+        "Whether the map or the building is older."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the museum promise to make public?",
+      "options": [
+        "Its visitor register.",
+        "Its acquisition records.",
+        "New nautical charts."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is it difficult to verify the names?",
+      "options": [
+        "The map is undated.",
+        "Visitors raised objections.",
+        "Only numbers were recorded."
+      ]
+    }
+  ],
+  "ja-c1-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What fundamental problem facing the building association does the email exchange point to?",
+      "options": [
+        "The limitations of making decisions by majority vote.",
+        "Technical defects in the solar panels.",
+        "The chair running the association unilaterally."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific measure did the chair propose to address concerns about repair costs?",
+      "options": [
+        "Waiving repair costs entirely.",
+        "Setting aside income from electricity sales.",
+        "Putting the installation on hold indefinitely."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Suzuki eventually consider taking legal action?",
+      "options": [
+        "Construction work has already begun.",
+        "The chair has amended the association's rules.",
+        "The discussion has reached a deadlock."
+      ]
+    }
+  ],
+  "ja-c1-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of the story?",
+      "options": [
+        "The legitimacy of official written history compared with memories passed down orally.",
+        "A legal dispute over seed ownership and how to share the financial benefits.",
+        "The conflict between traditional farming and modern breeding techniques."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Taizo Ando present to support his account?",
+      "options": [
+        "Radishes grown in the backyard.",
+        "An old ledger kept in a storehouse.",
+        "Records of rationing during the famine."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the most likely reason Chiyo did not donate the seeds to the library?",
+      "options": [
+        "Chiyo objected to managing them jointly with the Ando family.",
+        "Chiyo wanted to conceal that the seeds were not yet ready to germinate well.",
+        "Chiyo feared the family's story would be lost if it were left to the official record."
+      ]
+    }
+  ],
+  "ja-c1-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of the email?",
+      "options": [
+        "To justify shifting costs to employees.",
+        "To expand employee benefits.",
+        "To report on improvements in efficiency."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the company say about the cost of setting up workspaces?",
+      "options": [
+        "The company will cover it in full.",
+        "Employees must cover any amount their allowance does not cover.",
+        "Employees are ordered to pay from personal savings."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author emphasise professional responsibility?",
+      "options": [
+        "To encourage employees to take initiative.",
+        "To justify reducing the cost of maintaining offices.",
+        "To prevent work from being interrupted by inadequate infrastructure."
+      ]
+    }
+  ],
+  "ja-c1-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What does the author most want to get across?",
+      "options": [
+        "The gap between what the labels say and how consumers understand them is a problem.",
+        "Better labelling reduces waste.",
+        "Consumers should ignore labels."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did shoppers react to labels that offered guidance on food quality?",
+      "options": [
+        "They readily decided to buy the products.",
+        "They left the products in the back of the refrigerator.",
+        "They kept asking the store manager questions."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do consumers prefer labels that give a strict deadline?",
+      "options": [
+        "They mistakenly believe the food is safer.",
+        "The products are priced lower.",
+        "The products are carefully managed."
+      ]
+    }
+  ],
+  "ja-c1-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "Which point is the author most eager to stress?",
+      "options": [
+        "Efforts to improve efficiency can deprive vulnerable people of transport.",
+        "On-demand taxis should be introduced without delay.",
+        "The increase in the share of occupied seats was achieved through the authorities' efforts."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly caused residents of the northern settlement to give up using the bus?",
+      "options": [
+        "Bus fares went up sharply.",
+        "Moving the last bus earlier meant that residents might not be able to get home.",
+        "The booking system was so complicated that they could not secure seats."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the shrinking denominator suggest about the rise in the share of occupied seats?",
+      "options": [
+        "Smaller vehicles filled up more easily.",
+        "Younger people used the bus more often, so older riders accounted for a smaller share.",
+        "People who stopped using an inconvenient service disappeared from the statistics."
+      ]
+    }
+  ],
+  "ja-c1-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "Which best captures the story's main theme?",
+      "options": [
+        "The conflict between the pursuit of convenience and the public value the library provides.",
+        "The financial success brought by longer opening hours.",
+        "The need to improve working conditions for library staff."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the incident just before closing?",
+      "options": [
+        "The director enforced the rules unfairly.",
+        "A user disregarded the return deadline and refused to leave.",
+        "A junior librarian went too far in serving users."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the narrator distrust the director?",
+      "options": [
+        "The director is cutting the budget and lowering the quality of service.",
+        "The director decided the closing time without consulting the staff.",
+        "The director sees only the numbers."
+      ]
+    }
+  ],
+  "ja-c1-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the story mainly about?",
+      "options": [
+        "The gap between how artistic work is evaluated and the value it has for the people involved.",
+        "Shortcomings in the grant system.",
+        "A power struggle among committee members at a community theatre company."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does Tanaka argue about the report?",
+      "options": [
+        "It should document more welfare activities.",
+        "Audience numbers are what matter most.",
+        "The proposed revisions contain many mistakes."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Sato really add a notes section to the report?",
+      "options": [
+        "To increase the grant amount.",
+        "To prove the results of the welfare activities.",
+        "To record why the theatre company matters."
+      ]
+    }
+  ],
+  "ja-c1-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What does the article criticise most strongly?",
+      "options": [
+        "Dishonest manipulation of information in the transport department's report.",
+        "An insufficient number of traffic lights.",
+        "Residents' dissatisfaction with the lower speed limit."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the transport department deliberately conceal in its report?",
+      "options": [
+        "The cost of installing the traffic lights.",
+        "The change to the speed limit.",
+        "The number of accidents."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Takahashi's testimony suggest?",
+      "options": [
+        "The traffic lights made congestion worse.",
+        "Taxi drivers oppose the change to the speed limit.",
+        "Speed restrictions may have contributed more to the drop in accidents than the traffic lights did."
+      ]
+    }
+  ],
+  "ja-c1-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What do the two emails suggest when read together?",
+      "options": [
+        "A flexible system affects people differently depending on the role they hold.",
+        "Improving education always goes hand in hand with improving working conditions.",
+        "Teachers and external staff already have arrangements for working together."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specifically worries the cleaning staff?",
+      "options": [
+        "The lunch menu will change.",
+        "Their shifts end at a fixed time.",
+        "There is not enough cleaning equipment."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author ask whether someone is paying the price behind the scenes?",
+      "options": [
+        "To reduce teachers' workloads by cutting the time students spend learning.",
+        "To demand higher pay for catering and cleaning staff.",
+        "To show how decisions by teaching staff can place pressure on other workers."
+      ]
+    }
+  ],
+  "ja-c1-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text's main argument?",
+      "options": [
+        "Making one area quieter can shift the harm to nearby streets and create conflicts of interest.",
+        "Night-time traffic restrictions have had an economic impact.",
+        "Minato needs to preserve its historic buildings and modernise its transport network."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly angered Takahashi, a resident of Kamome Street?",
+      "options": [
+        "The authorities gave subsidies only to residents of Asahi Street.",
+        "Traffic diverted from elsewhere poured into Kamome Street.",
+        "A late-night cafe closed, making evening shopping less convenient."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author think of the statistics released by the environmental improvement committee?",
+      "options": [
+        "They were produced with the latest technology and can be trusted.",
+        "They are completely useless because they do not reflect residents' personal impressions.",
+        "The committee cherry-picked figures that suited its policy."
+      ]
+    }
+  ],
+  "ja-c1-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the article's main argument?",
+      "options": [
+        "The environmental report leaves out important information.",
+        "Getting rid of disposable cups was a success.",
+        "More washing facilities should be built."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What factor has been overlooked when considering cup reuse?",
+      "options": [
+        "The cost of making the cups.",
+        "The impact of washing and transporting them.",
+        "The amount of rubbish left by the audience."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author assess Sato's report?",
+      "options": [
+        "It is highly accurate and reliable.",
+        "It still has room for improvement.",
+        "Its omissions are deliberate."
+      ]
+    }
+  ],
+  "ja-c1-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What does the article emphasise most?",
+      "options": [
+        "The dispute over the map.",
+        "Delays in the authorities' disaster-prevention measures.",
+        "The importance of accurate scientific predictions."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specifically concerns Takahashi about the new map?",
+      "options": [
+        "Having to install flood barriers.",
+        "Higher insurance costs and falling property values.",
+        "Poor management of district boundaries."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the proposed compromise of a conditional warning zone provoke opposition?",
+      "options": [
+        "It covered too wide an area.",
+        "No information sessions were ever held.",
+        "Eligibility for assistance would depend on financial resources."
+      ]
+    }
+  ],
+  "ja-c1-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the biggest problem with the school garden project, according to the article?",
+      "options": [
+        "The organisers' self-righteous attitude and a system that excludes some families.",
+        "Crops dying because they were poorly tended.",
+        "Parents shouldering too much of the fundraising burden."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific disadvantage did families who could not help on weekdays face?",
+      "options": [
+        "The committee pressured them to leave.",
+        "They were put last in line when the vegetables were shared out.",
+        "Their children started refusing to go to school."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What was Principal Takase most likely trying to do by redefining coexistence?",
+      "options": [
+        "Change course flexibly to include more points of view.",
+        "Offer concrete assistance to reduce disparities among parents.",
+        "Reframe the issue to justify a system that excludes certain groups."
+      ]
+    }
+  ],
+  "ja-c1-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem the article identifies with the water consumption statistics?",
+      "options": [
+        "Shared meters do not reflect what individual households do to save water.",
+        "Higher water bills are putting pressure on residents.",
+        "The authorities have completely abandoned efforts to promote water conservation."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What made Tanaka realise that the figures did not reflect those efforts?",
+      "options": [
+        "A conversation with neighbours.",
+        "A bill from the water authority.",
+        "Findings from a city council investigation."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the city mainly want to keep the shared meters?",
+      "options": [
+        "It expects residents to become more aware of water conservation.",
+        "It is a technical measure to make leak investigations easier.",
+        "Shared meters cut the cost of taking readings and keep charges low."
+      ]
+    }
+  ],
+  "ja-c1-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story?",
+      "options": [
+        "The tension between accuracy and authenticity in an archive.",
+        "The preservation of records and freedom of expression.",
+        "Problems caused by digitising historical material."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Emma oppose Seto's edits?",
+      "options": [
+        "The record would be harder to read.",
+        "The irregular grammar preserved the speaker's authentic voice.",
+        "The record's scholarly value would be diminished."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why was Seto's revised manuscript left to gather dust?",
+      "options": [
+        "Seto gave up working on it.",
+        "The revised manuscript went missing.",
+        "The audience supported keeping the recording."
+      ]
+    }
+  ],
+  "ja-c2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What central idea does the author convey through this story?",
+      "options": [
+        "Mapmaking gives people the power to erase personal stories.",
+        "Maps are the only way to record a place accurately.",
+        "Maps exist to preserve all memories of the past."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the grandfather leave the name \"The Great Rock Where the Spirits Dwell\" off the map?",
+      "options": [
+        "The rock was of little geological importance.",
+        "He wanted to make the surveying process more efficient.",
+        "Local residents asked him to leave it out."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the author write place names in the margins of the map?",
+      "options": [
+        "To finish the map the grandfather had begun.",
+        "To correct geographical inaccuracies.",
+        "To reclaim the stories of the land through an act of resistance."
+      ]
+    }
+  ],
+  "ja-c2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "Which theme best captures the story as a whole?",
+      "options": [
+        "The act of waiting and what it means to exist.",
+        "Shortcomings in hospital administration.",
+        "The importance of sorting through one's memories."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did Nurse Sato react when she passed the room?",
+      "options": [
+        "She was startled and dropped her documents.",
+        "She continued on without showing any sign of disturbance.",
+        "She ignored the narrator and said hello."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the story suggest is behind the narrator's feeling of liberation?",
+      "options": [
+        "The narrator is about to be discharged from the hospital.",
+        "The narrator no longer has to wait for dawn.",
+        "The narrator is free from being seen and constrained by others."
+      ]
+    }
+  ],
+  "ja-c2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main argument of the review?",
+      "options": [
+        "The ideal of fixing things for oneself depends on the exploitation of care work.",
+        "Repair cafés are essential for passing technical skills on to others.",
+        "Repair cafés need more money to operate."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened while the radio was being repaired?",
+      "options": [
+        "Sato repaired the circuit unaided.",
+        "Misaki quietly offered help.",
+        "Participants identified the circuit unaided."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author question the repair café's ideal of self-reliance?",
+      "options": [
+        "The author sees little value in repairing tools.",
+        "Sato's repair skills are underdeveloped.",
+        "The ideal makes the care provided by others invisible."
+      ]
+    }
+  ],
+  "ja-c2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main argument?",
+      "options": [
+        "Free admission conceals more fundamental barriers.",
+        "Free admission is essential for spreading culture.",
+        "Museums should charge admission to maintain quality."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How does Director Vargas understand public access?",
+      "options": [
+        "Designing exhibitions with the public's intellectual backgrounds in mind.",
+        "Letting people enter the physical space.",
+        "Abolishing admission fees to bring in a wider range of visitors."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What was the real barrier the young visitor felt in the gallery?",
+      "options": [
+        "The high admission fee.",
+        "The difficulty of the exhibition labels.",
+        "The feeling that he did not belong."
+      ]
+    }
+  ],
+  "ja-c2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of this email?",
+      "options": [
+        "To outline why agreement is difficult and propose next steps.",
+        "To voice opposition to the installation plan.",
+        "To resolve the dispute between owners and tenants through legal action."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do the tenants fear about the installation?",
+      "options": [
+        "Disputes over how proceeds from selling electricity will be divided.",
+        "Maintenance costs being passed on in their rent.",
+        "A lengthy restriction on access to the roof."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the underlying reason owners and tenants struggle to agree?",
+      "options": [
+        "The owners disregard the tenants' interests.",
+        "They cannot agree on how to divide the costs.",
+        "They have different ideas about the timescale over which to assess sustainability."
+      ]
+    }
+  ],
+  "ja-c2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "The conflict between the logic of ownership and memories passed down by word of mouth.",
+        "The evolution of seed preservation techniques.",
+        "The importance of government support for agriculture."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Ren decline to register the \"Dawn Beans\" in the archive?",
+      "options": [
+        "It was unclear how to grow them.",
+        "There was no proof of ownership.",
+        "The variety was of little value as a rarity."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What most likely explains why Sayo refused to hand over the key to the storehouse?",
+      "options": [
+        "She wanted exclusive control over the seeds.",
+        "She looked down on Ren for his lack of knowledge.",
+        "She believed the seeds would lose their soul under institutional control."
+      ]
+    }
+  ],
+  "ja-c2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's fundamental objection to Sato's proposal?",
+      "options": [
+        "Its promise of free choice entrenches inequality.",
+        "The arrangement distributes costs unfairly.",
+        "There are too few quiet booths."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What direct consequence does the author identify for employees who use a quiet booth?",
+      "options": [
+        "Their productivity falls.",
+        "The extra charge reduces their effective pay.",
+        "They come into conflict with coworkers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author mean by \"true freedom\"?",
+      "options": [
+        "Being free to choose from many options.",
+        "Being able to use every facility at no cost.",
+        "Having a working environment where people are spared a forced choice."
+      ]
+    }
+  ],
+  "ja-c2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What does the author ultimately argue by describing the experience at Étoile?",
+      "options": [
+        "Labels can obscure who bears responsibility.",
+        "Trusting a food label is inherently dangerous.",
+        "Consumers alone are responsible for food safety."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the label on the dish served by Saeki indicate?",
+      "options": [
+        "The restaurant had generated no food waste.",
+        "The ingredients were past their use-by date.",
+        "The restaurant was accepting legal liability."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author describe consumers as being made \"accomplices\"?",
+      "options": [
+        "They share the restaurant's profits.",
+        "They agree to a legally binding contract.",
+        "The responsibility for making the judgment is shifted onto them."
+      ]
+    }
+  ],
+  "ja-c2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What does the author chiefly criticize?",
+      "options": [
+        "Officials' reliance on data at the expense of residents' lived experience.",
+        "The impact of bus service cuts on tourism.",
+        "The village's misguided budget decisions, which deprive older residents of transportation."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does Takahashi identify as the real reason ridership fell?",
+      "options": [
+        "Widespread car ownership made public transportation unnecessary.",
+        "Residents moved away as service deteriorated.",
+        "An aging population meant far fewer residents went out."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Sato add direct buses to the hot-spring resort?",
+      "options": [
+        "It was part of a long-term strategy to improve hotel guests' satisfaction.",
+        "It was a major overhaul designed to arrest the decline of tourism.",
+        "It was an improvised response that deflected residents' dissatisfaction."
+      ]
+    }
+  ],
+  "ja-c2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "Which theme best captures the story?",
+      "options": [
+        "The ethics of work in public services.",
+        "Making a library more efficient.",
+        "Trust between the public and the library."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What directly prompted Takahashi to start the petition?",
+      "options": [
+        "Something a library user said or did.",
+        "A reprimand from Saeki.",
+        "The decision to push ahead with late-night opening."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why might Saeki's hands have been shaking as he tried to tear up the petition?",
+      "options": [
+        "He was personally angry with Takahashi.",
+        "He feared the library would go bankrupt.",
+        "He was afraid his own authority was slipping."
+      ]
+    }
+  ],
+  "ja-c2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "The clash between artistic value and numerical targets.",
+        "A success story in theater management.",
+        "The effectiveness of social media in attracting audiences."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What approach did Murakami advocate for the theater?",
+      "options": [
+        "Continuing to stage avant-garde theater.",
+        "Putting on a modern adaptation of a classic.",
+        "Expanding the workshop program."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What was Saeki trying to achieve with the \"gamble\" at the end?",
+      "options": [
+        "To win more fans for Takayama.",
+        "To defy the authorities and shut down the theater.",
+        "To draw larger audiences while preserving artistic integrity."
+      ]
+    }
+  ],
+  "ja-c2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "Which theme best captures this piece?",
+      "options": [
+        "The relationship between what remains invisible and what gets recorded.",
+        "How to prevent traffic accidents.",
+        "A writer's everyday creative methods."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Saeki write in the notebook?",
+      "options": [
+        "A detailed account of the incident.",
+        "The same sentence over and over.",
+        "Reflections on the philosophy of law."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the story suggest passersby have forgotten the previous day's incident?",
+      "options": [
+        "Nothing happened in the first place.",
+        "They have unusually poor memories.",
+        "Collective forgetting helps society function."
+      ]
+    }
+  ],
+  "ja-c2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of the email?",
+      "options": [
+        "To expose the structural unfairness of the scheduling system.",
+        "To propose specific changes that would make the schedule more flexible.",
+        "To ask the principal for an exception involving a particular student's credits."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the author see as the biggest flaw in the flexible scheduling system?",
+      "options": [
+        "Inadequate internet access for online classes.",
+        "It overlooks differences in how much control students have over their time at home.",
+        "It increases teachers' workloads."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What would \"genuine fairness\" look like to the author?",
+      "options": [
+        "Teaching all students in the same time slots.",
+        "Giving students more options so they can build their own timetables.",
+        "Adjusting support to account for differences in students' home circumstances."
+      ]
+    }
+  ],
+  "ja-c2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main argument?",
+      "options": [
+        "Urban quiet conceals inequality.",
+        "The plan to reduce nighttime noise has succeeded.",
+        "The logistics industry needs to operate more efficiently."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What most directly prevented the residents' protest from having an effect?",
+      "options": [
+        "Too few people joined it.",
+        "The place they chose for the protest was quiet.",
+        "They ignored the delivery routes."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the phrase \"imported silence\" suggest?",
+      "options": [
+        "Quieter operations made possible by foreign technology.",
+        "Financial benefits from nighttime deliveries.",
+        "Quiet that affluent people gain at the expense of others."
+      ]
+    }
+  ],
+  "ja-c2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of the article?",
+      "options": [
+        "To examine the limits of how environmental policy is evaluated.",
+        "To encourage wider adoption of reusable cups.",
+        "To analyze a successful case of café management."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the reusable-cup system increase the overall environmental impact?",
+      "options": [
+        "The material used in the cups was harmful.",
+        "Washing and transporting the cups carried a high environmental cost.",
+        "Students stole the cups."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Sofia respond to Elena's argument?",
+      "options": [
+        "She sees the change in public attitudes as a major achievement.",
+        "She gives greater weight to good intentions than to the calculations.",
+        "She objects to using a shift in attitudes as an excuse for environmental damage."
+      ]
+    }
+  ],
+  "ja-c2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's central claim about the flood-risk map?",
+      "options": [
+        "Its human-drawn boundaries deepen social divisions and inequality.",
+        "The map is the only way to limit the damage caused by natural disasters.",
+        "Experts should regain residents' trust by making the map more accurate."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What immediately caused Murata's anger at Sato?",
+      "options": [
+        "Sato drew up the map without consulting local residents.",
+        "Murata's inn fell inside a high-risk zone, causing financial losses.",
+        "Sato refused to acknowledge an error in the weather model."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What most likely motivated Sato to write a letter of resignation?",
+      "options": [
+        "Sato's own miscalculations had harmed residents.",
+        "Sato could no longer withstand the intense protests from residents.",
+        "Sato realized those boundaries would undermine community solidarity."
+      ]
+    }
+  ],
+  "ja-c2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What central problem does the article raise about the school garden?",
+      "options": [
+        "Pressure to conform is disguised as volunteering.",
+        "Maintaining the garden puts a strain on the school's finances.",
+        "The school needs a new gardening program that respects student autonomy."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did the chair, Sato, justify making soil improvement mandatory?",
+      "options": [
+        "School staff had expressly instructed Sato to do so.",
+        "Maintaining the garden was a duty of belonging to the school.",
+        "The funding for the harvest festival had to be secured."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did school staff remain silent about Sato's hard-line stance?",
+      "options": [
+        "They concluded that Sato's plan would benefit the school.",
+        "They knew nothing about managing the garden.",
+        "They considered it a matter of student autonomy and avoided stepping in."
+      ]
+    }
+  ],
+  "ja-c2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What main point does the author make through this case?",
+      "options": [
+        "A sustainable society requires people to take responsibility for shared problems.",
+        "Repairing aging infrastructure requires a great deal of money.",
+        "Sato, the building manager, should have communicated more thoughtfully with residents."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What event finally set the repairs in motion?",
+      "options": [
+        "Sato insisted on bringing in a contractor.",
+        "A resident reported a problem with the quality of the water.",
+        "The maintenance reserve ran out."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did residents push back against Sato's attempt to persuade them?",
+      "options": [
+        "They suspected Sato of colluding with the contractor.",
+        "They had no understanding of why the repairs were needed.",
+        "They saw themselves as victims."
+      ]
+    }
+  ],
+  "ja-c2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "Which theme best captures this story?",
+      "options": [
+        "The harm preservation can do to the very thing it seeks to preserve.",
+        "The importance of digital technology for preserving historical records.",
+        "The methods historians use to interpret the words of the dead."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What concerned the elderly woman about Seto's work?",
+      "options": [
+        "The quality of the audio was deteriorating.",
+        "The ambiguity in the recordings was being erased.",
+        "The recordings were going to be released to the public."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What best explains why Seto leaves the noise in the recording at the end?",
+      "options": [
+        "Technical limitations made it impossible to remove.",
+        "Seto deliberately cut corners to protect a professional reputation.",
+        "Seto judged that the flawed recording conveyed something essential about the person whose voice it preserved."
+      ]
+    }
+  ],
+  "ja-c2-yorikoseina-junban": [
+    {
+      "id": "q-1",
+      "prompt": "What assumption does the ending call into question?",
+      "options": [
+        "That a faster housing queue is necessarily fairer.",
+        "That there is any housing available at all.",
+        "That public terminals cost too much."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who can quickly correct mistakes in an application?",
+      "options": [
+        "Members of the independent committee.",
+        "People with a reliable internet connection.",
+        "People who rely exclusively on public terminals."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What limits the effectiveness of the appeals process?",
+      "options": [
+        "It prevents applicants from gaming the system altogether.",
+        "It automatically restores everyone's place in the queue.",
+        "Applicants must first realize that they have lost their place."
+      ]
+    }
+  ]
+}

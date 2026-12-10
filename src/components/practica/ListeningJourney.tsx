@@ -1,13 +1,26 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
 import type { ListeningExercise, ListeningQuestion } from '@/data/practica/ingles-a1-listening'
 import { balanceOptions } from '@/data/practica/listening-shuffle'
 import { listeningUi } from '@/data/practica/listening-ui'
+import type { ListeningPdfKind } from '@/lib/pdf/generateListeningPdf'
 import ListeningPlayer from './ListeningPlayer'
+import PdfDownloadButton from './PdfDownloadButton'
+import styles from './ListeningJourney.module.css'
 
 type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+function subscribeToEpisodeLocation(onChange: () => void) {
+  window.addEventListener('popstate', onChange)
+  return () => window.removeEventListener('popstate', onChange)
+}
+
+function episodeFromLocation() {
+  return new URLSearchParams(window.location.search).get('episodio')
+}
 
 /** «47 s» para lo corto y «1:03» a partir del minuto, que es como se lee un audio. */
 function duracion(seconds: number) {
@@ -62,7 +75,10 @@ export default function ListeningJourney({
    */
   audioMode?: 'mp3' | 'navegador' | 'ninguno'
 }) {
-  const [selectedId, setSelectedId] = useState(exercises[0]?.id ?? '')
+  const linkedEpisode = useSyncExternalStore(subscribeToEpisodeLocation, episodeFromLocation, () => null)
+  const [selectedId, setSelectedId] = useState<string>()
+  const activeEpisodeId = selectedId ?? linkedEpisode
+  const [catalogOpen, setCatalogOpen] = useState(false)
   const [stage, setStage] = useState<Stage>(0)
   const [played, setPlayed] = useState(false)
   // La línea que suena ahora. La avisa el reproductor solo cuando cambia; el tiempo exacto
@@ -85,12 +101,13 @@ export default function ListeningJourney({
   // equilibrio solo se puede garantizar viendo todas las preguntas a la vez.
   // Ver src/data/practica/listening-shuffle.ts.
   const balanced = useMemo(() => balanceOptions(exercises), [exercises])
-  const exercise = useMemo(() => balanced.find(item => item.id === selectedId) ?? balanced[0], [balanced, selectedId])
+  const exercise = useMemo(() => balanced.find(item => item.id === activeEpisodeId) ?? balanced[0], [balanced, activeEpisodeId])
   const detailScore = exercise.details.filter((question, index) => answer(question, detailChoices[index])).length
   const totalQuestions = 1 + exercise.details.length + 1
   const score = (answer(exercise.gist, gistChoice) ? 1 : 0) + detailScore + (answer(exercise.consolidation, consolidationChoice) ? 1 : 0)
   const readyForNext = stage === 0 || played
   const audioAvailable = exercise.audioAvailable !== false
+  const audioSrc = `${audioBasePath}/${exercise.audioFile ?? `listening-${String(exercise.order).padStart(2, '0')}`}.mp3`
   // Si hay algo que escuchar —mp3 o voz del sistema— el recorrido puede avanzar.
   const canListen = audioMode === 'navegador' ? !voiceMissing : audioAvailable
   const hasTranslations = exercise.transcript.some(line => Boolean(line.es.trim()))
@@ -138,8 +155,24 @@ export default function ListeningJourney({
   function selectExercise(id: string) {
     // La voz del navegador sigue hablando aunque se cambie de ejercicio: se corta a mano.
     window.speechSynthesis?.cancel()
+    const episodeUrl = new URL(window.location.href)
+    episodeUrl.searchParams.set('episodio', id)
+    window.history.replaceState(window.history.state, '', episodeUrl)
+    setCatalogOpen(false)
     setSelectedId(id); setStage(0); setPlayed(false); setActiveLine(-1); setGistChoice(undefined); setDetailChoices({}); setConsolidationChoice(undefined); setShowTranslation(false)
     window.setTimeout(() => document.getElementById('listening-player')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  async function downloadPdf(kind: ListeningPdfKind) {
+    const { generateListeningPdf } = await import('@/lib/pdf/generateListeningPdf')
+    await generateListeningPdf(exercise, {
+      kind,
+      speechLang,
+      level,
+      skillLabel,
+      practicePath: `${backHref}/escucha`,
+      audioPath: audioMode === 'mp3' && audioAvailable ? audioSrc : undefined,
+    })
   }
 
   function nextStage() {
@@ -159,13 +192,25 @@ export default function ListeningJourney({
   const activeSentence = audioMode === 'navegador' ? ttsLine : activeLine
 
   return (
-    <div className="listen-shell">
-      <aside className="listen-catalog" aria-label={`${ui.exercises} ${level}`}>
-        <div className="listen-catalog__head"><span>{seriesTitle ?? `${skillLabel} ${level}`}</span><strong>{completed.length}/{exercises.length} {ui.completed}</strong></div>
-        {Array.from({ length: Math.ceil(exercises.length / 5) }, (_, block) => {
-          const set = exercises.slice(block * 5, block * 5 + 5)
-          return <section key={block} className="listen-block"><h2>{ui.block} {block + 1}</h2>{set.map(item => <button type="button" key={item.id} className={`listen-card${item.id === exercise.id ? ' is-active' : ''}`} onClick={() => selectExercise(item.id)}><span>{completed.includes(item.id) ? '✓' : item.order}</span><div><b>{item.title}</b><small>{item.audioAvailable === false ? ui.audioPreparing : `${duracion(item.duration)} · ${item.title}`}</small></div></button>)}</section>
-        })}
+    <div className={`listen-shell ${styles.shell}`}>
+      <aside className={`listen-catalog ${styles.catalog}`} aria-label={`${ui.exercises} ${level}`}>
+        <button
+          type="button"
+          className={styles.catalogToggle}
+          aria-expanded={catalogOpen}
+          aria-controls="listening-episode-list"
+          onClick={() => setCatalogOpen(open => !open)}
+        >
+          <span><small>{ui.exercises} {level} · {exercise.order}/{exercises.length}</small><strong>{exercise.title}</strong></span>
+          <ChevronDown size={20} aria-hidden="true" />
+        </button>
+        <div id="listening-episode-list" className={catalogOpen ? styles.catalogOpen : styles.catalogClosed}>
+          <div className="listen-catalog__head"><span>{seriesTitle ?? `${skillLabel} ${level}`}</span><strong>{completed.length}/{exercises.length} {ui.completed}</strong></div>
+          {Array.from({ length: Math.ceil(exercises.length / 5) }, (_, block) => {
+            const set = exercises.slice(block * 5, block * 5 + 5)
+            return <section key={block} className="listen-block"><h2>{ui.block} {block + 1}</h2>{set.map(item => <button type="button" key={item.id} className={`listen-card${item.id === exercise.id ? ' is-active' : ''}`} onClick={() => selectExercise(item.id)}><span>{completed.includes(item.id) ? '✓' : item.order}</span><div><b>{item.title}</b><small>{item.audioAvailable === false ? ui.audioPreparing : `${duracion(item.duration)} · ${item.title}`}</small></div></button>)}</section>
+          })}
+        </div>
       </aside>
 
       <section className="listen-work" id="listening-player">
@@ -173,6 +218,12 @@ export default function ListeningJourney({
         <p className="eyebrow"><span className="ink-line" />{skillLabel} · {targetLanguageName} {level} · {ui.episode} {exercise.order} {ui.of} {exercises.length}</p>
         <h1>🎧 {exercise.title}</h1>
         <div className="listen-tags">{exercise.grammar.map(tag => <span key={tag}>{tag}</span>)}<span>{duracion(exercise.duration)}</span></div>
+        <div className="topic-download no-print">
+          <PdfDownloadButton label={`${ui.pdf.questions} · PDF`} generate={() => downloadPdf('questions')} />
+          {exercise.transcript.length > 0 && (
+            <PdfDownloadButton label={`${ui.pdf.transcript} · PDF`} generate={() => downloadPdf('transcript')} />
+          )}
+        </div>
 
         <ol className="listen-steps" aria-label={`${ui.episode} ${exercise.order}`}>{ui.stages.map((label, index) => <li key={label} className={index === stage ? 'is-current' : index < stage ? 'is-done' : ''}><span>{index < stage ? '✓' : index + 1}</span><em>{label}</em></li>)}</ol>
 
@@ -190,7 +241,7 @@ export default function ListeningJourney({
                 </div>
           ) : audioAvailable ? (
             <ListeningPlayer
-              src={`${audioBasePath}/${exercise.audioFile ?? `listening-${String(exercise.order).padStart(2, '0')}`}.mp3`}
+              src={audioSrc}
               fallbackDuration={exercise.duration}
               lines={exercise.transcript.map(line => ({ chars: line.en.length }))}
               onFirstPlay={() => setPlayed(true)}

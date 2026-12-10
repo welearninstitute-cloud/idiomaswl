@@ -6,12 +6,13 @@ Qué hay publicado, qué lo comprueba y qué queda pendiente. Léelo antes de to
 ## Qué hay
 
 Cinco destrezas descargables en los ocho idiomas, todas sobre la misma plantilla
-membretada. La descarga es libre y de un clic: no pide correo.
+membretada. Los botones usan el acceso vigente a materiales. El PDF se genera al pulsar el botón.
 
 | Destreza | Generador | Enganchado en |
 |---|---|---|
 | Gramática (465 temas) | `generateGrammarPdf.ts` | `GrammarTopicClient` |
-| Lectura (210 lecturas) | `generateReadingPdf.ts` | `ReadingLesson` |
+| Lectura (720 lecturas A1–C2) | `generateReadingPdf.ts` | `ReadingLesson` |
+| Escucha (480 episodios A1–B1) | `generateListeningPdf.ts` | `ListeningJourney` |
 | Vocabulario | `generateVocabularyPdf.ts` | `VocabularyJourney` (páginas de BLOQUE) |
 | Historias | `generateStoryPdf.ts` | `StoryEngine` (pantalla de entrada) |
 | Escritura | `generateWritingPdf.ts` | `IntegratedWritingPractice` |
@@ -75,6 +76,27 @@ opciones y los canarios de privacidad. Corre en `prebuild`.
   generados de cada set. Sus rutas se obtienen de `transcript-resource.ts` y no
   se construyen desde texto visible ni desde datos de usuario.
 
+## Lectura y escucha de idiomas
+
+La ficha de lectura imprime primero el pasaje en el idioma de estudio. Las
+preguntas empiezan en la página siguiente y traen dos ejercicios de opción
+múltiple y uno de inferencia, en inglés. Los niveles iniciales piden una pista
+textual y los avanzados piden justificar la inferencia con evidencia. La ficha
+no imprime las respuestas.
+
+Los datos de `src/data/reading/worksheet-questions-en/` conservan los ID y la
+secuencia de opciones de las preguntas originales para que se puedan cotejar.
+La traducción se preparó localmente y se revisó contra los textos. Al cambiar o
+publicar una lectura no inglesa, mantén al día su entrada en inglés.
+`check:reading-content` comprueba que cada lectura publicada tenga las tres
+preguntas y opciones válidas. La plantilla cambia el orden de las opciones
+de manera estable al componer el PDF.
+
+La ficha de escucha permite descargar dos PDF separados, uno con las preguntas
+y otro con la transcripción. Ambos abren el MP3 y el episodio correcto. Los datos
+salen del mismo episodio que usa el reproductor. No se alojan copias nuevas de
+los cuadernillos ni se generan en una función de Vercel.
+
 ## Tipografías
 
 Los PDF en coreano, japonés y ruso llevan la tipografía dentro: Helvetica, la
@@ -127,8 +149,6 @@ python3 scripts/generate-clock-materials.py
 
 - El piloto de Reading B2–C2 añadió caracteres japoneses y coreanos. Los recortes `welearn-ja-{400,700}.ttf` y `welearn-ko-{400,700}.ttf` se regeneraron el 10 de noviembre de 2026 desde Noto Sans oficiales; `check:pdf-fonts` confirmó cobertura. Las fuentes rusas existentes ya cubrían el texto nuevo y se conservaron.
 
-- **Escucha general de idiomas** aún no tiene PDF. Los PDF de IELTS Listening,
-  Goethe Hören y TOEFL Listening son hojas de preguntas; el audio está en la web.
 - **Vocabulario** solo tiene datos de inglés A1 y A2. El generador ya sirve para
   los ocho idiomas: en cuanto haya catálogo, sale solo.
 - La lección `japones/b1/you-ni-naru-b1` compara con el coreano y ese ejemplo no

@@ -1,0 +1,2612 @@
+{
+  "fr-a1-colocataire-cherche": [
+    {
+      "id": "q-1",
+      "prompt": "What exactly does this ad look for?",
+      "options": [
+        "One person to occupy the floor free room",
+        "A new apartment for three friends that change",
+        "Someone who cleanses the floor once a week"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much does the rental cost and what does it include?",
+      "options": [
+        "€340 with the expenses included",
+        "$340 additional expenses",
+        "400 euros with the expenses included"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you ask if you work at night?",
+      "options": [
+        "Théo has exams and sleeps badly.",
+        "The building is closed at night.",
+        "The neighbors complain about the noise."
+      ]
+    }
+  ],
+  "fr-a1-la-chambre-de-yasmine": [
+    {
+      "id": "q-1",
+      "prompt": "What is the core idea of this entry?",
+      "options": [
+        "The narrator defends a small room that his family does not convince him.",
+        "The narrator complains that they have given him the worst room",
+        "The narrator explains how he organized the family shift"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where is the table inside the room?",
+      "options": [
+        "Under the window",
+        "In front of the wall, next to the bed",
+        "next to the door"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "The brother’s room is bigger.Why does the narrator not envy her?",
+      "options": [
+        "Because the brother’s window gives the parking",
+        "Because the brother's room is more noisy",
+        "The room of the brother is too narrow."
+      ]
+    }
+  ],
+  "fr-a1-la-recette-de-mamie-aicha": [
+    {
+      "id": "q-1",
+      "prompt": "In addition to explaining the steps, what does this recipe defend?",
+      "options": [
+        "That two small details, tomato and lemon, determine the result",
+        "The soup can be made in less than 15 minutes.",
+        "What is the cheapest recipe in the Magreb cuisine"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "To what height should the box be filled?",
+      "options": [
+        "Up to 3 cm below the edge",
+        "to the very edge",
+        "Half of the cage"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the grandmother insist on choosing tomatoes right from the beginning?",
+      "options": [
+        "Because a bad tomato ends noticing in the finished dish",
+        "Why mature tomatoes are cheaper",
+        "Why mature tomatoes grow faster"
+      ]
+    }
+  ],
+  "fr-a1-le-bus-de-7h12": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text above all?",
+      "options": [
+        "A small, silent community that can be understood without speaking.",
+        "A complaint about poor public transportation",
+        "An explanation of the city bus schedule"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What day of the month is it hard to find a free seat?",
+      "options": [
+        "Tuesday is the market day.",
+        "Friday, when everyone comes out.",
+        "On Monday, the start of the week"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "The last phrase says “We know all why.”",
+      "options": [
+        "That the deviation exists for the old lady who cannot walk",
+        "The bus arrives with two minutes of delay.",
+        "Bernard will retire next month."
+      ]
+    }
+  ],
+  "fr-a1-le-chat-du-troisieme-etage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the story mainly about?",
+      "options": [
+        "A cat eats at a neighbor’s home and causes a mix-up.",
+        "A cat gets sick and goes to the vet.",
+        "A woman moves to another floor."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which floor does Mr. Ozan live on?",
+      "options": [
+        "The first floor above the ground floor.",
+        "The third floor.",
+        "The ground floor."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the cat not eat at Mrs. Blanc’s home?",
+      "options": [
+        "He has already eaten fish at Mr. Ozan’s home.",
+        "He is sick.",
+        "Mrs. Blanc forgets to give him food."
+      ]
+    }
+  ],
+  "fr-a1-le-marche-du-samedi": [
+    {
+      "id": "q-1",
+      "prompt": "What kind of text is this, and what is it for?",
+      "options": [
+        "A sign with opening hours and rules for customers.",
+        "A recipe using ingredients from the market.",
+        "A letter from a seller to their customers."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What should customers bring from home?",
+      "options": [
+        "Their own bags.",
+        "Cash, because cards are not accepted.",
+        "A board to write down the prices."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is it a good idea to arrive before nine?",
+      "options": [
+        "The best fruit sells out early.",
+        "Everything is cheaper before nine.",
+        "The parking lot is closed after nine."
+      ]
+    }
+  ],
+  "fr-a1-le-premier-jour": [
+    {
+      "id": "q-1",
+      "prompt": "What does this report count?",
+      "options": [
+        "A first day full of failures where what saves the day is the people",
+        "The first day so bad that the narrator decides not to return.",
+        "The first day the narrator gets a good place."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "In which floor is your job?",
+      "options": [
+        "in the third",
+        "In the first",
+        "in the fourth"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "The narrator doesn’t drink coffee, but accepts what they offer.",
+      "options": [
+        "Rejecting it would be rejecting the welcome gesture.",
+        "He has a lot of thirst and there is nothing else.",
+        "Because in the company it is mandatory to drink coffee in the morning"
+      ]
+    }
+  ],
+  "fr-a1-trois-messages-et-un-retard": [
+    {
+      "id": "q-1",
+      "prompt": "What happens during this conversation?",
+      "options": [
+        "They stay for the movie, she delays and he calms her.",
+        "They stay for the movie and end up discussing the delay.",
+        "They stay for the movie and eventually cancel the plan."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time does the movie begin?",
+      "options": [
+        "at 20:40",
+        "at 20:20",
+        "at 19:30"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does Karim want to buy tickets before 7 pm?",
+      "options": [
+        "Before that time they are cheaper.",
+        "After that time there are no more tickets.",
+        "The movie is closed at 7 p.m."
+      ]
+    }
+  ],
+  "fr-a1-trop-de-sel": [
+    {
+      "id": "q-1",
+      "prompt": "What is the overall judgment of this review?",
+      "options": [
+        "A good restaurant with a concrete defect that has a fix",
+        "A bad restaurant that is not worth visiting.",
+        "A good restaurant but too expensive for what it offers"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the narrator’s sister ask?",
+      "options": [
+        "The fish",
+        "The Chicken",
+        "A salad"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t they say anything to the staff?",
+      "options": [
+        "Because they would have to lie to not be unpleasant, and they prefer to silence.",
+        "They don’t speak French well and don’t know how to say it.",
+        "Because they have a hurry and they go before they come."
+      ]
+    }
+  ],
+  "fr-a1-une-lettre-de-dakar": [
+    {
+      "id": "q-1",
+      "prompt": "What does Julien answer to the question of whether he is happy there?",
+      "options": [
+        "Yes, but the answer has matices according to the time of the day.",
+        "That's why he wants to go back to France soon.",
+        "You can’t know it until you learn the language."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who warns Julien when the tea is ready?",
+      "options": [
+        "The Fall",
+        "by Mireille",
+        "Children of the neighborhood"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does Julien mean with “C’est une rue avec un toit”?",
+      "options": [
+        "That the house is always open and full of people, like a street",
+        "The house is badly built and it rains.",
+        "That the house gives a very noisy street"
+      ]
+    }
+  ],
+  "fr-a2-a-propos-de-la-piste-cyclable": [
+    {
+      "id": "q-1",
+      "prompt": "What is the posture of the author?",
+      "options": [
+        "The road must be kept and expanded, even if the works were done wrong.",
+        "That the road should be removed because it damaged the trade",
+        "He has no formed opinion and requires more studies."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many bicycles does the author count between 8 and 9?",
+      "options": [
+        "Two hundred",
+        "one thirty",
+        "6"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does it mention that cyclists “buy bread like everyone”?",
+      "options": [
+        "To rebat that the road has evacuated the customers of the trade",
+        "Recommendation of the street bread",
+        "People who ride a bicycle eat better."
+      ]
+    }
+  ],
+  "fr-a2-l-eau-est-montee-en-vingt-minutes": [
+    {
+      "id": "q-1",
+      "prompt": "What does the news explain in addition to the flood?",
+      "options": [
+        "That a test done months before prevented that there were injured",
+        "The neighbors are guilty of not cleaning the river.",
+        "That Thursday's rain was the strongest of the century."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many houses were affected?",
+      "options": [
+        "12",
+        "2",
+        "60"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does the neighbor mean with “On wist all that ça would happen.On ne wist pas quand”?",
+      "options": [
+        "That the risk was known and yet did not act before.",
+        "No one could have predicted such a growth.",
+        "He is going to move from the city after what happened."
+      ]
+    }
+  ],
+  "fr-a2-la-librairie-qui-resiste": [
+    {
+      "id": "q-1",
+      "prompt": "How does the report explain Le Fil's survival?",
+      "options": [
+        "For the criterion of the bookstore and for being something more than a store",
+        "Selling Cheaper Than Big Chains",
+        "Subsidy for neighborhood trade"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many books does Vincent read a year, according to the text?",
+      "options": [
+        "A hundred",
+        "Some three hundred",
+        "one twenty"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Vincent says that leaving teens to study “is not generousness.”",
+      "options": [
+        "Investment for 15 years",
+        "An obligation imposed by the municipality",
+        "Heredity from the previous owner"
+      ]
+    }
+  ],
+  "fr-a2-la-ville-aura-plus-chaud": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main argument of the article?",
+      "options": [
+        "The soil of the city worsenes the heat, and that it can be changed",
+        "The heat is inevitable and you have to get used to it.",
+        "We need air conditioning in all schools."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many degrees of difference were measured between the parking and the tree?",
+      "options": [
+        "11 degrees",
+        "Three degrees",
+        "42 degrees"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why ends the article saying “The trees, eux, ne consomment rien”?",
+      "options": [
+        "To counter them to the air conditioning, which is expensive",
+        "To indicate that trees do not need irrigation",
+        "Planting trees does not cost money."
+      ]
+    }
+  ],
+  "fr-a2-les-etes-de-sete": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text from beginning to end?",
+      "options": [
+        "A routine of identical summer and the summer that broke it",
+        "The Family's Movement to the City of Sète",
+        "The renovation of an old house next to the port"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the grandmother do every afternoon before the bed?",
+      "options": [
+        "Closing the counterfeit",
+        "I went to the port for fish.",
+        "He took two chairs to the edge."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "No one explained them anything, but the children “understood immediately.”",
+      "options": [
+        "The grandmother was sick.",
+        "The family would move from home.",
+        "The house was to be sold that same summer."
+      ]
+    }
+  ],
+  "fr-a2-quarante-secondes": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text really about?",
+      "options": [
+        "Missing the train gave the narrator a night they would never have had otherwise.",
+        "Someone stole the narrator’s luggage after they missed the train.",
+        "The railway company compensated the narrator for the delay."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the narrator turn down the hotel the employee suggests?",
+      "options": [
+        "It is too expensive.",
+        "It is too far from the station.",
+        "It has no rooms available."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "How does that night seem to change the narrator?",
+      "options": [
+        "They take setbacks more calmly.",
+        "They arrive at stations much earlier.",
+        "They stop travelling by train."
+      ]
+    }
+  ],
+  "fr-a2-quatre-heures-du-matin": [
+    {
+      "id": "q-1",
+      "prompt": "What does the interview reveal at the end?",
+      "options": [
+        "That morning also for an hour of calm that is only yours.",
+        "What morning because the night turn is better paid",
+        "He wants to leave the job as soon as he can."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time does the worker arrive?",
+      "options": [
+        "At 4 a.m. less room",
+        "at three and a half",
+        "at 6"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What has changed in the office, according to her?",
+      "options": [
+        "The complaints: before they were physical, now they are about customer treatment",
+        "Now the machines do all the hard work.",
+        "Now you get to work later than before."
+      ]
+    }
+  ],
+  "fr-a2-repartition-des-taches": [
+    {
+      "id": "q-1",
+      "prompt": "What does this mail do, in addition to sharing tasks?",
+      "options": [
+        "The boss assumes a mistake last year and changes the method to avoid it",
+        "The boss warns the team that there will be dismissals.",
+        "Head congratulates team for the previous year’s work."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who is responsible for dating with customers?",
+      "options": [
+        "Nadia and Paul",
+        "by Karim",
+        "by Sonia"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you prefer to write the last point instead of saying it on the coffee machine?",
+      "options": [
+        "Let it be written and reach the same to everyone.",
+        "It’s a shame to talk to the team personally.",
+        "You don’t have time to talk to everyone."
+      ]
+    }
+  ],
+  "fr-a2-reunion-des-voisins": [
+    {
+      "id": "q-1",
+      "prompt": "What does the acta count?",
+      "options": [
+        "How a firm opposition disappears when a misunderstanding is clarified",
+        "How the neighbors rejected Mrs. Roux's proposal",
+        "How the cost of a building was distributed"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the result of the vote?",
+      "options": [
+        "17 for, no against and no abstinence.",
+        "18 for unanimously",
+        "The decision was delayed, so the decision was delayed."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why was Mr. Delatour really opposed?",
+      "options": [
+        "Because I thought it would be a party room with noise until midnight",
+        "He did not want to pay for the local reform.",
+        "Because I had a personal conflict with Mrs. Roux"
+      ]
+    }
+  ],
+  "fr-a2-trois-velos-un-budget": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the comparison?",
+      "options": [
+        "The best bicycle depends on where you live and how you circulate.",
+        "The most expensive is always the best purchase.",
+        "The cheapest is the best for everyone."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which of the three is the hardest?",
+      "options": [
+        "The Vélorette",
+        "The Brise",
+        "The Cormoran"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the Vélorette disadvantage those who live on a high floor without an elevator?",
+      "options": [
+        "With 18 pounds, you have to go up.",
+        "It is the one who is stolen.",
+        "Because it doesn’t fit in the hole of the stairs."
+      ]
+    }
+  ],
+  "fr-b1-apprendre-en-se-trompant": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central council of the text?",
+      "options": [
+        "Trying and spacing the sessions instead of releasing",
+        "Release the notes as many times as necessary.",
+        "Dedicate more hours to the study"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does it do more with the same total time?",
+      "options": [
+        "Twenty-minute sessions in three days",
+        "One hour followed the same day.",
+        "Two hours before the exam"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is it so tempting, according to the text?",
+      "options": [
+        "Because it is comfortable and gives an immediate feeling of progress",
+        "It allows you to finish the theme in less days.",
+        "This is the method they teach in school."
+      ]
+    }
+  ],
+  "fr-b1-ce-que-l-usine-a-laisse": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of the article?",
+      "options": [
+        "It’s not what is built, but if we’ll tell what has happened there.",
+        "The cost of the work and who must pay it",
+        "The number of houses to be built"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What element of the building will be preserved?",
+      "options": [
+        "The fireplace",
+        "Workshops of the Fund",
+        "The offices of 2004"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does Malika Ferrand remember the case of the 2004 offices?",
+      "options": [
+        "To show that the same diagnosis has already been made before and has been exaggerated",
+        "To calculate how much the restoration costs.",
+        "Date of establishment of the association"
+      ]
+    }
+  ],
+  "fr-b1-ce-que-nous-appelons-l-attention": [
+    {
+      "id": "q-1",
+      "prompt": "What does the column defend?",
+      "options": [
+        "That the problem is not the screens, but the task without a visible end",
+        "Reduce screen time as soon as possible.",
+        "Concentration is a capacity that can no longer be recovered."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What example do you use to show that concentration does not always fail?",
+      "options": [
+        "Let no one passionate about gardening stop reading a seed catalogue",
+        "People continue to read long novels without difficulty.",
+        "Children should focus better than adults."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why ends it saying that we talk so much about the screens because “these don’t defend themselves”?",
+      "options": [
+        "It is more convenient to blame an object than to someone’s decisions.",
+        "Because screens don’t have technical defense possible",
+        "Technology companies don’t respond to criticism"
+      ]
+    }
+  ],
+  "fr-b1-deux-fois-le-meme-roman": [
+    {
+      "id": "q-1",
+      "prompt": "What thesis does the critic defend?",
+      "options": [
+        "That adapting a book built on a silence requires betraying his letter.",
+        "The most faithful adaptation to the text is always the best.",
+        "The recent films are better than the old ones."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Sow do with the scenes he kept from the book?",
+      "options": [
+        "He shortened them half.",
+        "It extends them to give more context.",
+        "He scored them exactly as they were written."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the Lambert version fail despite being so faithful?",
+      "options": [
+        "Because an actor who pronounces the phrase cannot silence what the page silent",
+        "There was no budget for good decorations.",
+        "He chose unknown actors."
+      ]
+    }
+  ],
+  "fr-b1-la-lettre-jamais-envoyee": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator think about at the end?",
+      "options": [
+        "Two men who each chose to stay silent.",
+        "How to share an inheritance with his sister.",
+        "How to challenge the 1984 dismissal in court."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When did Antoine Béchard lose his job?",
+      "options": [
+        "In 1984.",
+        "In 1987.",
+        "In 2011."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does Béchard’s daughter ask if they are sure it was her father?",
+      "options": [
+        "She had never heard about the accusation or dismissal.",
+        "Her father actually had a different name.",
+        "She thinks they are asking for money."
+      ]
+    }
+  ],
+  "fr-b1-la-rumeur-du-gymnase": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the report?",
+      "options": [
+        "That the bull was born of a sum of attachments, without anyone lying.",
+        "That the teacher was responsible for the whole episode.",
+        "The city council had to sell the land."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What word disappeared in the first re-sending of the message?",
+      "options": [
+        "“Travaux” means works",
+        "“Juin”, that is, June",
+        "“Mairie”, that is, the municipality"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the report say that the father’s question “installs something that no one had said”?",
+      "options": [
+        "Why asking “why the mayor closes” gives by fact that it is a political decision",
+        "The father knew that the information was false.",
+        "He wrote it in a group he did not belong to."
+      ]
+    }
+  ],
+  "fr-b1-le-club-qui-ne-gagne-jamais": [
+    {
+      "id": "q-1",
+      "prompt": "What explains the growth of the club, according to the report?",
+      "options": [
+        "The rule that everyone plays, even if it costs matches",
+        "Renewed facilities and lower quotas",
+        "A lot of good sports results"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does the club guarantee to each player at least?",
+      "options": [
+        "A third of the party",
+        "Three minutes at the end of the game.",
+        "Half of the party"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why are the best players, according to the report?",
+      "options": [
+        "Because they have friends there and don’t want to win with strangers",
+        "The club pays them better than the rivals.",
+        "In other clubs there are no titles."
+      ]
+    }
+  ],
+  "fr-b1-le-dernier-accordeur": [
+    {
+      "id": "q-1",
+      "prompt": "What does the work of Vidal distinguish, according to the report?",
+      "options": [
+        "Who knows how to diagnose the state and value of an instrument, not just to fit it.",
+        "It costs less than any application.",
+        "It makes a piano faster than anyone else in the city."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many students did Vidal form and how many did they finish?",
+      "options": [
+        "It was four and only one ended.",
+        "It was 11 and it was 4",
+        "They got three and finished three."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the narrator close saying, “Je crois que c’était vrai”?",
+      "options": [
+        "To make it clear that Vidal's surprise was neither fictitious nor commercial.",
+        "To put in doubt everything Vidal has told him",
+        "To correct an erroneous data that you have given before"
+      ]
+    }
+  ],
+  "fr-b1-le-village-en-2040": [
+    {
+      "id": "q-1",
+      "prompt": "What does the report distinguish in its two parts?",
+      "options": [
+        "What is already decided on what still depends on decisions",
+        "The political leaders of the past and the present",
+        "The situation of Saint-Béat de la de Arbas"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "From which year will the school not be able to maintain their two classes?",
+      "options": [
+        "From 2032",
+        "From 2040",
+        "From 2019"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the report consider it relevant that empty houses and recent arrivals are similar figures?",
+      "options": [
+        "Because he suggests that one could solve the other, and no one has tried it.",
+        "Because it demonstrates that it is a simple statistical coincidence",
+        "It shows that housing prices will rise."
+      ]
+    }
+  ],
+  "fr-b1-si-on-travaillait-moins": [
+    {
+      "id": "q-1",
+      "prompt": "What is the test thesis?",
+      "options": [
+        "That the result came to reorganize the work, not to take a day away.",
+        "That the four-day week should apply everywhere.",
+        "The Grenoble experiment failed."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "From how many hours a week of meetings have passed to how many?",
+      "options": [
+        "from 11 to 4",
+        "From eight to four",
+        "from seven to four"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What would happen, according to the text, to a company that adopted the four-day week without changing anything else?",
+      "options": [
+        "I would end the same work in less hours and more tired.",
+        "Saving money on wages",
+        "It would get exactly the same results as in Grenoble."
+      ]
+    }
+  ],
+  "fr-b2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central subject of the story?",
+      "options": [
+        "The name change.",
+        "Tourism management.",
+        "The failure of the town hall."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Marc opposed to change?",
+      "options": [
+        "He hates history.",
+        "He fears confusion.",
+        "He wants to save money."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the mayor's implicit position?",
+      "options": [
+        "She wants the profit.",
+        "She's indecisive.",
+        "She prefers identity."
+      ]
+    }
+  ],
+  "fr-b2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "The limits of dematerialization.",
+        "The positive impact of digitisation on modern health care services.",
+        "The need to improve communication infrastructures in hospital centres."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why couldn't Mr. Diallo consult?",
+      "options": [
+        "He forgot his papers.",
+        "He didn't have a phone.",
+        "He didn't know how to use the digital interface."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the attitude of staff towards patients?",
+      "options": [
+        "They're cold.",
+        "They're not here.",
+        "They're very distant."
+      ]
+    }
+  ],
+  "fr-b2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main observation about the workshop?",
+      "options": [
+        "He's perfect.",
+        "He's useless.",
+        "He's a professional."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Sarah's coffee maker a problem?",
+      "options": [
+        "She's too old.",
+        "She's urgent.",
+        "It's very complex."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about volunteering?",
+      "options": [
+        "He lacks training.",
+        "He's indispensable.",
+        "He's not enough."
+      ]
+    }
+  ],
+  "fr-b2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central problem addressed in this text?",
+      "options": [
+        "The transport gap.",
+        "The saturation of urban infrastructure during peak hours.",
+        "The drastic decrease in tourist traffic in the centre."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What time does the museum close its doors?",
+      "options": [
+        "At midnight.",
+        "Twenty-two hours.",
+        "At twenty-three fifteen."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the author criticizing gratuity?",
+      "options": [
+        "The cost.",
+        "Time.",
+        "It excludes non-motorized people."
+      ]
+    }
+  ],
+  "fr-b2-la-bibliotheque-des-objets": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main issue raised by the article?",
+      "options": [
+        "Accessibility and length of service",
+        "The disappearance of books",
+        "The choice of sewing machines"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why create withdrawal points?",
+      "options": [
+        "To sell heavy goods",
+        "To help remote neighbourhoods",
+        "To replace all volunteers"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the six-month funding suggest?",
+      "options": [
+        "The library will necessarily close",
+        "Borrowing will be free of charge six months",
+        "Funding remains uncertain"
+      ]
+    }
+  ],
+  "fr-b2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this email?",
+      "options": [
+        "Financing solar panels.",
+        "Complete modernization of the electrical installation of the building.",
+        "A comprehensive strategy to reduce property taxes for co-owners."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who has to pay the initial investment according to the proposal?",
+      "options": [
+        "The tenants.",
+        "The owners.",
+        "The condominium reserve fund managed by the trustee."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the project likely to be abandoned?",
+      "options": [
+        "Something's wrong.",
+        "A mistake.",
+        "For lack of financial agreement."
+      ]
+    }
+  ],
+  "fr-b2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "Managing a crisis in a seed bank.",
+        "Drought control in the village of Val-des-Pins.",
+        "The conflict between two volunteers over the functioning of the library."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is Marc's proposal to solve the problem?",
+      "options": [
+        "Ask for volunteer help.",
+        "Exclude insolvent members.",
+        "Reduce future distributions."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Sarah oppose Marc's proposal?",
+      "options": [
+        "She fears the end of the project.",
+        "She wants to favor the richest.",
+        "She fears the weakening of the social bond."
+      ]
+    }
+  ],
+  "fr-b2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this e-mail?",
+      "options": [
+        "Management of technical equipment.",
+        "The reduction of real estate costs.",
+        "The transition to telework."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the 'Azur' project fail?",
+      "options": [
+        "The staff was absent.",
+        "A tablet was broken.",
+        "The equipment was stolen."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the author's position on the lockers?",
+      "options": [
+        "He wants to install them right now.",
+        "He refuses to buy them.",
+        "He fears for aesthetics."
+      ]
+    }
+  ],
+  "fr-b2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central topic of the text?",
+      "options": [
+        "The change of labels.",
+        "The total success of the initiative.",
+        "A review of fresh products."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What's Sophie's reaction?",
+      "options": [
+        "She's very excited.",
+        "She's worried.",
+        "She's indifferent."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the system criticized by experts?",
+      "options": [
+        "It's too expensive.",
+        "He's dangerous.",
+        "It's incomplete."
+      ]
+    }
+  ],
+  "fr-b2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The generational conflict related to transport.",
+        "The gradual deterioration of the municipal road.",
+        "The region's constant population decline."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Mrs. Delacroix unhappy?",
+      "options": [
+        "It's too long.",
+        "She's losing human contact.",
+        "The cost of the new transportation service has become prohibitive for pensioners."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What do young people think of the traditional bus?",
+      "options": [
+        "He was useless.",
+        "He was too old.",
+        "It was a waste."
+      ]
+    }
+  ],
+  "fr-b2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The conflict over schedules.",
+        "The total success of the initiative.",
+        "An internal management crisis."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Mr. Girard unhappy?",
+      "options": [
+        "There's a shortage of books.",
+        "The atmosphere has changed.",
+        "He prefers evenings."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is Marc's state of mind?",
+      "options": [
+        "It is motivated by change.",
+        "He wants to resign immediately.",
+        "It is exhausted by the new schedules."
+      ]
+    }
+  ],
+  "fr-b2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The difficult financial management of the theatre.",
+        "The organization of a general strike of technicians of the city of Saint-Lunaire.",
+        "The growing success of new reduced-price policies for young people."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What solution does the troupe propose to release the room?",
+      "options": [
+        "Reduce wages.",
+        "Repeat outside.",
+        "Cancel the shows."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does management hesitate to accept the proposal?",
+      "options": [
+        "Because of the cost of rehearsals.",
+        "Because the actors refuse.",
+        "For fear of damaging the equipment."
+      ]
+    }
+  ],
+  "fr-b2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The road safety conflict.",
+        "The complete renovation of the municipal road.",
+        "Financing of the medical centre's equipment."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What measure was tested by the municipality?",
+      "options": [
+        "Radar.",
+        "Temporary barriers.",
+        "The continuous shrinkage of the sidewalks by concrete blocks."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is Mr. Girard opposed to the tricolor lights?",
+      "options": [
+        "He prefers roundabouts.",
+        "He wants to save electricity.",
+        "He fears traffic delays."
+      ]
+    }
+  ],
+  "fr-b2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central topic of the discussion between management and parents?",
+      "options": [
+        "Management of pupils' arrivals.",
+        "The organization of the hours of teachers and administrative staff.",
+        "Structural change in the curricula during the school year."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are teachers unhappy?",
+      "options": [
+        "They have too many students per class.",
+        "They have to repeat the instructions.",
+        "They lack teaching materials."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the underlying position of parents?",
+      "options": [
+        "They're demanding.",
+        "They want to.",
+        "They value inclusion."
+      ]
+    }
+  ],
+  "fr-b2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "The mixed record of a local initiative.",
+        "The total success of pedestrianization.",
+        "The challenges of modern urban life."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Marc encounter difficulties with his deliveries?",
+      "options": [
+        "Suppliers refuse to work.",
+        "Unloading is too far away.",
+        "There is a shortage of storage personnel."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Mr. Morel think about the disappearance of cars?",
+      "options": [
+        "He prefers cars.",
+        "He's very satisfied.",
+        "The noise is replaced."
+      ]
+    }
+  ],
+  "fr-b2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this text?",
+      "options": [
+        "The challenges of a directive.",
+        "Administrative management of municipal waste.",
+        "A sociological study of urban consumption patterns."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are tourists unhappy?",
+      "options": [
+        "The price is too high.",
+        "The constraint of return.",
+        "Coffee is closed at night."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the impact on staff?",
+      "options": [
+        "They're more effective.",
+        "There are fewer of them.",
+        "They're overburdened."
+      ]
+    }
+  ],
+  "fr-b2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "Conflict on access to risk cards.",
+        "The cost of flooding.",
+        "Modernization of municipal management tools."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Marc have trouble?",
+      "options": [
+        "His screen was too small.",
+        "The card was unreadable on his phone.",
+        "He didn't have an internet connection."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What's the town hall's position?",
+      "options": [
+        "She wants to delete the cards.",
+        "She supports the collective's project.",
+        "It favours real-time updating."
+      ]
+    }
+  ],
+  "fr-b2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central issue addressed in this article?",
+      "options": [
+        "Summer management of the garden.",
+        "The lack of fresh vegetables.",
+        "The high cost of leaving school."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is it difficult to recruit a gardener?",
+      "options": [
+        "The parents won't.",
+        "The budget is limited.",
+        "The garden is too small."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the position of teachers?",
+      "options": [
+        "They want to close the garden.",
+        "They demand a city gardener paid for by the city.",
+        "They think parents have to help."
+      ]
+    }
+  ],
+  "fr-b2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The social conflict related to technology.",
+        "Energy optimisation of communicating meters.",
+        "The administrative procedure for the renovation of old buildings."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Mr. Durand dispute the costs?",
+      "options": [
+        "The amount is excessive.",
+        "The leak is in the common areas.",
+        "The leak is located in its private areas."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the limit of smart meters?",
+      "options": [
+        "The price.",
+        "The breakdown.",
+        "They lack context."
+      ]
+    }
+  ],
+  "fr-b2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the text?",
+      "options": [
+        "The ethical conflict around the publication of a testimony.",
+        "Technical management of digital archives.",
+        "The detailed biography of Mr. Morel in Saint-Céneri."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Mr. Morel want to change his testimony?",
+      "options": [
+        "He wants to correct date errors.",
+        "He fears for his reputation.",
+        "He forgot what he said."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is Élise's position in response to Mr Morel's request?",
+      "options": [
+        "She agrees to change everything.",
+        "It rejects as a matter of principle.",
+        "It is divided between two requirements."
+      ]
+    }
+  ],
+  "fr-c1-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "Conflict between official toponymy and local oral memory.",
+        "The discovery of a treasure hidden in the Haute-Sève mountains.",
+        "The betrayal of an imperial official for the benefit of smugglers."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How do the villagers call the rocky parade?",
+      "options": [
+        "The Fall of the Dead",
+        "The Dawn's Pas",
+        "The Throat of Schiste"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the real attitude of the villagers to Alary's work?",
+      "options": [
+        "They welcome the surveyor with obvious physical violence.",
+        "They cooperate fully by revealing all their secrets to him.",
+        "They manifest polite indifference and obstinate silence."
+      ]
+    }
+  ],
+  "fr-c1-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this logbook?",
+      "options": [
+        "Technology is shifting patient anxiety.",
+        "Successful modernisation of the medical care system thanks to artificial intelligence",
+        "Definitive decrease in the number of consulting patients in the health facility"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Mrs. Mercier spend forty minutes standing outside?",
+      "options": [
+        "The inner waiting room was strictly forbidden for the elderly",
+        "The software indicated an imminent support despite the unexpected",
+        "She stubbornly refused to enter the institution before her appeal."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the incident of the young woman with a blind face reveal?",
+      "options": [
+        "The deliberate will of patients to sabotage computer equipment",
+        "The well-known incompetence of the receptionist to manipulate interfaces",
+        "The bureaucratic coldness and inadaptation of the system in the face of distress"
+      ]
+    }
+  ],
+  "fr-c1-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main point of this critical article?",
+      "options": [
+        "It exposes the tension between the valorisation of citizen participation and the exploitation of technical experts.",
+        "It demonstrates the total failure of participatory repair shops to meet the demands of modern industry.",
+        "It tells of the successful birthday party of a neighborhood association dedicated to recycling."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What role do Marc and Sophie play during the evening?",
+      "options": [
+        "They moderate the official speeches with the municipality.",
+        "They repair complex objects in the shadow.",
+        "They discover the art of sewing for the first time."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How do experts react to this situation of unpaid work?",
+      "options": [
+        "They immediately abandon the association to found a lucrative competing company.",
+        "They take advantage of the situation to be elected to head the municipal office.",
+        "They are being held prisoner by a moral injunction that prevents them from claiming recognition."
+      ]
+    }
+  ],
+  "fr-c1-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this critical text?",
+      "options": [
+        "Critical analysis of the limits of free museum in the face of real socio-economic barriers.",
+        "The absolute need to privatize large cultural institutions in order to ensure their financial survival and modernise their host infrastructure.",
+        "The indisputable success of the policies of democratic openness carried out by modern museums among the most modest populations."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific fees prevent Elodie from enjoying the museum's free service?",
+      "options": [
+        "The cost of the entrance tickets and the rental of the mandatory audio guides for the visit.",
+        "Rail transport and the remuneration of a child carer.",
+        "Buying books."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author interpret the increase in museum attendance?",
+      "options": [
+        "It proves democratisation.",
+        "It's artificial.",
+        "It is the result of overconsumption by an already privileged public."
+      ]
+    }
+  ],
+  "fr-c1-les-deux-etiquettes": [
+    {
+      "id": "q-1",
+      "prompt": "What tension structure the text?",
+      "options": [
+        "Accuracy of the object and historical context",
+        "Digital copies and ticket prices",
+        "Age of the map and museum size"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the museum promise?",
+      "options": [
+        "Selling the card",
+        "His acquisition archives",
+        "Remove the first label"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is verification of names difficult?",
+      "options": [
+        "The card has never been dated",
+        "Visitors refuse archives",
+        "Registers reduce people to numbers"
+      ]
+    }
+  ],
+  "fr-c1-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central problem addressed in this email exchange?",
+      "options": [
+        "A conflict of legitimacy between usufructier and bare owner",
+        "A disagreement on the financing of the work",
+        "A breach of contract on the part of Citizen Energy"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What action did the bare owner take the morning after the general meeting?",
+      "options": [
+        "He assigned the trustee in court to cancel the vote.",
+        "He notified his formal opposition by extrajudicial act.",
+        "He contacted the Citizen Energy company directly."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the lawyer qualify the legal position adopted by the bare owner?",
+      "options": [
+        "Based exclusively on the ecological protection of the building",
+        "Totally unfounded and without any legal basis",
+        "Argument but motivated by opportunistic financial interests"
+      ]
+    }
+  ],
+  "fr-c1-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this text?",
+      "options": [
+        "Ownership and conservation of family seeds.",
+        "The creation of a municipal agricultural market to export rare seeds.",
+        "The total failure of negotiations between the inhabitants of Val-des-Sables and the agronomists."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What solution was finally adopted during the compromise?",
+      "options": [
+        "The total exclusivity of seed management was entrusted to Girard.",
+        "The name of the grain library was shared and the reserves were divided into two lots according to both methods.",
+        "The cooperative destroyed traditional stocks to impose its own crosses."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be deduced from Anselme Girard's attitude at the end of the text?",
+      "options": [
+        "He categorically refused to implement the compromise and left the village permanently.",
+        "He admits that his family has made serious mistakes in sorting seeds.",
+        "He accepts the cohabitation of methods by pragmatism, while keeping a certain bitterness."
+      ]
+    }
+  ],
+  "fr-c1-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main objective of this managerial message?",
+      "options": [
+        "Transfer the office load to the home.",
+        "Reorganize the days of presence to strengthen cooperation between teams.",
+        "Reduce common spending while fully reimbursing employees."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How does the company justify abandoning the reimbursement of actual energy costs?",
+      "options": [
+        "Because energy costs less.",
+        "To avoid intrusive control and ease management.",
+        "To comply with a legal prohibition to reimburse domestic costs."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be deduced as to the real financial impact of this measure for employees?",
+      "options": [
+        "An automatic increase and guarantee of their net purchasing power.",
+        "An unlimited reimbursement of all expenses incurred on a daily basis.",
+        "A potential transfer of burdens and risks of inflation to their private sphere."
+      ]
+    }
+  ],
+  "fr-c1-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of Elodie Varin's critical report?",
+      "options": [
+        "Criticism of two labelling policies.",
+        "The failure of a campaign to standardize health controls.",
+        "Comparison of logistical benefits obtained by two brands."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific incident occurred in the supermarket of the Halles district following the introduction of the participatory label?",
+      "options": [
+        "A drop in sales.",
+        "An increase in returns of products deemed abnormal.",
+        "An open health inspection following complaints from clients."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the analysis suggest about the real motivation of the \"Consumer Just\" brand behind its participatory label?",
+      "options": [
+        "Reduce the cost of manufacturing plastic packaging.",
+        "Obtain a recognized international ecological certification.",
+        "Transfer moral and financial responsibility to the client."
+      ]
+    }
+  ],
+  "fr-c1-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in this article?",
+      "options": [
+        "Statistical success masks rural exclusion.",
+        "The increase in attendance demonstrates the effectiveness of an ecological transition.",
+        "The article compares several models of local transport financing."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How does the management explain the reduction in bus schedules?",
+      "options": [
+        "To reduce pollution.",
+        "To balance the public budget.",
+        "To overcome a shortage of qualified drivers throughout the valley."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the increase in the bus filling rate?",
+      "options": [
+        "It proves that the inhabitants leave the car.",
+        "It reflects recent population growth.",
+        "It is the result of a forced concentration on the remaining links only."
+      ]
+    }
+  ],
+  "fr-c1-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in Juliette's diary?",
+      "options": [
+        "Expanded hours, always unequal access.",
+        "The reduction in the cultural budget explains the closure of libraries.",
+        "Finally, digital modernisation ensures access for all audiences."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific incident illustrates the paradox of the new rules of the library?",
+      "options": [
+        "A break in the doors.",
+        "The denial of entry to a grandmother and her granddaughter.",
+        "A protest from students who were deprived of access to the rooms and the network."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Juliette perceive new users enjoying nighttimes?",
+      "options": [
+        "People are missing from other public places.",
+        "New readers from outlying neighborhoods.",
+        "Already favored users who use the night as a second show."
+      ]
+    }
+  ],
+  "fr-c1-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme addressed in the text?",
+      "options": [
+        "The gap between the profitability measured by ticketing and the real social impact of the workshops.",
+        "The drastic reduction in public subsidies allocated to the Belleville theatre.",
+        "The necessity for all participants of a workshop to go on stage."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the main source of disagreement between Hélène Morvan and Marc Lemaire?",
+      "options": [
+        "The choice of plays played at the end of the season.",
+        "The need to value profitability in the face of financiers.",
+        "The distribution of the budget between communication and decors."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred with respect to the impact of management requirements on some participants?",
+      "options": [
+        "They have strengthened group cohesion through increased visibility.",
+        "They have made it possible to attract a younger and richer audience.",
+        "They have led to the abandonment of people fleeing the public exhibition."
+      ]
+    }
+  ],
+  "fr-c1-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this critical article?",
+      "options": [
+        "Critical analysis of an official report masking a regulatory cause",
+        "The complete transformation of the urban road network by the municipality",
+        "Violent protest by traders against pedestrianization"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What regulatory measure was applied at the same time as the inauguration of the passage?",
+      "options": [
+        "The total ban on commercial vehicles in the area",
+        "Repeal of maximum speed reduced to 30 kilometres per hour",
+        "Free public transport for all residents"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the municipality favour physical planning in its communication?",
+      "options": [
+        "Because concrete is less expensive than educational radars",
+        "To avoid admitting that motorists comply with the new laws",
+        "To value a concrete and photogenic realization rather than an unpopular rule"
+      ]
+    }
+  ],
+  "fr-c1-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this exchange of e-mails between the two teachers?",
+      "options": [
+        "The uneven effects of flexible school hours.",
+        "Removal of optional courses for senior students.",
+        "Difficulties in recruiting contract teachers after the reform."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What concrete incident, according to Marc, illustrates the negative impact of these changes on the youngest students?",
+      "options": [
+        "Missing manuals.",
+        "A cancelled permanence left students without supervision.",
+        "A workshop removed due to lack of staff, despite rooms open to seconds."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the authors' reaction to the new schedule?",
+      "options": [
+        "A unanimous rejection of the reform.",
+        "A cost-free overall success for the seconds.",
+        "Benefits for seniors, but risks for the second."
+      ]
+    }
+  ],
+  "fr-c1-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic addressed in this article?",
+      "options": [
+        "The confrontation between the municipal quantitative vision and the experiences of the residents regarding the reduction of night traffic.",
+        "The radical decision of the municipality to completely prohibit access to vehicles in the historic centre.",
+        "The indisputable success of the new road traffic counting technologies adopted by all town halls."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "According to the counter-report of the association \"Living Tardoire\", what paradoxical acoustic phenomenon was observed?",
+      "options": [
+        "A total suppression of all night noise thanks to the permanent closure of the streets.",
+        "An increase in peaks of night noise due to maneuvers and sudden braking.",
+        "A general decline in decibels that immediately benefits the quality of the sleep of the residents."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the municipality refuse to give in to its definition of success?",
+      "options": [
+        "Because the inhabitants demand the total reimbursement of the property taxes collected.",
+        "Because the electronic sensors installed in the street are technically blameless and infallible.",
+        "Because it fears that this will lead to co-management of infrastructure with citizens."
+      ]
+    }
+  ],
+  "fr-c1-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the text?",
+      "options": [
+        "The gap between ecological communication and logistics reality.",
+        "The legal obligation to selectively sort office waste to reduce the overall environmental impact of the company.",
+        "The financial complexity of replacing plastic utensils with sustainable and eco-responsible containers."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where do the ceramic cups used by the Novae firm come from?",
+      "options": [
+        "From Lyon.",
+        "From Bohemia.",
+        "From Germany."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does management initially perceive Marc Vasseur's remarks?",
+      "options": [
+        "She listens to them carefully to adjust the budget.",
+        "It shall immediately forward them to the external auditor.",
+        "It rejects them because they interfere with their communication."
+      ]
+    }
+  ],
+  "fr-c1-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this article?",
+      "options": [
+        "The consequences of a new flood risk map.",
+        "The modernisation of water infrastructure led by the Aquathèque consortium",
+        "The complete history of floods and urban development policies in Val-de-Sorne"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the direct consequence of the new plan according to the text?",
+      "options": [
+        "The immediate displacement of all the inhabitants of the Tilleuls to another area",
+        "The transformation of the neighbourhood into an administrative grey zone blocking transactions",
+        "Automatic increase in property taxes to finance new dykes"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How can we qualify Camille Jaurès' position in front of the new models?",
+      "options": [
+        "It fully supports the use of algorithms to modernise crisis management",
+        "It proposes to entrust the whole of urban planning to an independent body",
+        "She firmly rejects the models she considers disconnected from topographic reality."
+      ]
+    }
+  ],
+  "fr-c1-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this article?",
+      "options": [
+        "The gap between an inclusive school project and the real social inequalities it masks",
+        "The technical difficulty of growing rare vegetables in urban areas",
+        "The indisputable success of an ecological initiative led by a visionary school principal"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What category of parents are particularly subject to an injunction to volunteer according to the text?",
+      "options": [
+        "Executives with excessively rigid schedules",
+        "People with broken schedules and precarious contracts",
+        "Trade union representatives on the board of directors"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the principal react to the objections raised by Madame Vasseur?",
+      "options": [
+        "It immediately changes the schedule of work to incorporate the constraints of each",
+        "He decided to cancel the educational garden project altogether.",
+        "He rejects his arguments by interpreting his criticism as resistance to change"
+      ]
+    }
+  ],
+  "fr-c1-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central problem raised by the text on official water statistics?",
+      "options": [
+        "They mask the realities of shared metered buildings.",
+        "They incorporate data from polluting industrial enterprises.",
+        "They voluntarily overestimate the cost of living in urban areas."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the water bill increase for some low-income households in large households?",
+      "options": [
+        "Because the town hall unilaterally increased the price of the cubic metre.",
+        "Because the total bill is distributed according to the thousandths of property.",
+        "Because the cost of repairs to leaks is charged to tenants."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the likely consequence of this situation for the future?",
+      "options": [
+        "Immediate privatisation of network management.",
+        "Fast installation of individual meters everywhere.",
+        "A potential social conflict in the next budget."
+      ]
+    }
+  ],
+  "fr-c1-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central issue between the two protagonists in this story?",
+      "options": [
+        "The method of storage and transcription of oral memory.",
+        "The financing of the institution's literary publications.",
+        "The selection of the sailors interviewed for the archival project."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly is Marc criticizing the initial transcription prepared by Helen?",
+      "options": [
+        "It contains factual errors on the ninety-nine storm.",
+        "His malfeasances and repetitions add to the reading.",
+        "It is too short to appear in the future published collection."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Helen perceive the act of normalizing the syntax of a testimony?",
+      "options": [
+        "As a respectful tribute to the author of the story.",
+        "As an indispensable technical step for any successful publication.",
+        "Like a betrayal that makes a standardized false testimony."
+      ]
+    }
+  ],
+  "fr-c2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What tension is at the centre of the text?",
+      "options": [
+        "The conflict between memory and standardisation",
+        "The technique of mapmaking",
+        "The forgotten history of an isolated valley"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Elias Thorne rename the places?",
+      "options": [
+        "To modernise them",
+        "To erase emotional associations",
+        "For administrative reasons"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the narrator's attitude towards the residents?",
+      "options": [
+        "He considers them backward.",
+        "He feels superior to them.",
+        "He admires their struggle."
+      ]
+    }
+  ],
+  "fr-c2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "The removal of individuals by the institution.",
+        "The technical failure of a hospital.",
+        "Patient revolt against staff."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happens when the door locks?",
+      "options": [
+        "The system is restarting.",
+        "The lobby is empty of interactions.",
+        "Patients run away."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the nurse ignore patients?",
+      "options": [
+        "She's too tired.",
+        "She doesn't think they're sick.",
+        "They're invisible to the system."
+      ]
+    }
+  ],
+  "fr-c2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central message of this article about Repair Café?",
+      "options": [
+        "He hides an addiction to invisible work.",
+        "This is an essential initiative for ecology.",
+        "It promotes the technical autonomy of all participants."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why wasn't the student with his computer helped?",
+      "options": [
+        "He didn't make an appointment.",
+        "There was a lack of specific pieces.",
+        "Mr. Morel was too tired."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about the role of Élise?",
+      "options": [
+        "She wants to become a sewing professional.",
+        "She is the real organizer of the event.",
+        "His work is underestimated and unrecognized."
+      ]
+    }
+  ],
+  "fr-c2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central message of this article about gratuitous museum?",
+      "options": [
+        "Free speech masks persistent social and temporal barriers.",
+        "Free is an effective solution to democratize art.",
+        "Free access is the only way to guarantee access to culture."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the \"Free Time\" collective contest free time?",
+      "options": [
+        "The museum is too far from their place of residence.",
+        "Opening hours are not adapted to their reality.",
+        "The security of works prevents free movement."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about the management of Élise Vaneau?",
+      "options": [
+        "She is an incompetent administrator unable to manage a budget.",
+        "She actively seeks to exclude the popular classes from the museum.",
+        "It favours media image rather than real inclusion."
+      ]
+    }
+  ],
+  "fr-c2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of this exchange?",
+      "options": [
+        "A divergence on funding and equity.",
+        "A disagreement about the aesthetics of the panels.",
+        "A technical problem related to solar installation."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the immediate consequence announced by Mr Lemaire?",
+      "options": [
+        "He's gonna challenge the vote in court.",
+        "He's planning to leave his home.",
+        "He refuses to pay the charges."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Mrs Desforges perceive Mr Lemaire's position?",
+      "options": [
+        "Like a legitimate demand for reduction.",
+        "Like proof of bad faith.",
+        "As an obstacle to collective progress."
+      ]
+    }
+  ],
+  "fr-c2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict in this story?",
+      "options": [
+        "The tension between archival rigour and oral tradition.",
+        "A power struggle between two archivists.",
+        "Disagreement on the financing of the regional conservatory."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the board require strict traceability?",
+      "options": [
+        "To sell the seeds to companies.",
+        "To validate integration into the national register.",
+        "To replace cloth bags with plastic."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Solange's refusal to comply with Elias' demands suggest?",
+      "options": [
+        "It ignores climate issues.",
+        "She wants to keep the seeds for herself.",
+        "It favours living survival rather than classification."
+      ]
+    }
+  ],
+  "fr-c2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the heart of the disagreement between Mark and Elise?",
+      "options": [
+        "The moral legitimacy of pricing.",
+        "Technical management of premises.",
+        "The actual cost of the services offered."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Marc support the new tariff segmentation?",
+      "options": [
+        "To maximize profits.",
+        "To meet the diversity of needs.",
+        "To reduce the size of the workshop."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Elise suggest about the social consequences of this change?",
+      "options": [
+        "An increase in productivity.",
+        "A better relationship between colleagues.",
+        "A loss of community cohesion."
+      ]
+    }
+  ],
+  "fr-c2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "Criticism of a labelling strategy.",
+        "Food waste management.",
+        "The conflict between a galerist and a caterer."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Marc-André using this new label?",
+      "options": [
+        "To raise its prices.",
+        "To reduce waste.",
+        "To test a new design."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the author's position regarding consumer 'discernment'?",
+      "options": [
+        "He thinks it's enough.",
+        "He thinks he's dangerous.",
+        "He considers it inappropriate."
+      ]
+    }
+  ],
+  "fr-c2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central problem raised by the author regarding transport management?",
+      "options": [
+        "Transport is judged by cost-effectiveness rather than access.",
+        "Underinvestment in electric vehicles and their infrastructure.",
+        "The increase in tariffs imposed on the most remote villages."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why can't Mrs Mercier use line 402 anymore?",
+      "options": [
+        "She moved.",
+        "The judgment was deleted.",
+        "The bus is always full."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is Mr Morel's position on the situation?",
+      "options": [
+        "It wants to improve access for all citizens.",
+        "He thinks the service is already too expensive for the region.",
+        "It considers that profitability is above spatial planning."
+      ]
+    }
+  ],
+  "fr-c2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "Access obtained at the expense of staff.",
+        "The automation of libraries.",
+        "Conflict between management and staff."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Élodie oppose the Horizon 24 project?",
+      "options": [
+        "She fears the loss of her job.",
+        "She sees a rampant dehumanization.",
+        "It considers the cost of machines excessive."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the steering reaction suggest after the electrical failure?",
+      "options": [
+        "A desire to modernise procedures.",
+        "A will to punish Elodie for her incompetence.",
+        "A lack of knowledge of the realities of the field."
+      ]
+    }
+  ],
+  "fr-c2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central topic of the text?",
+      "options": [
+        "Conflict between management and creation.",
+        "The financial bankruptcy of the theatre.",
+        "The need for public subsidies."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What decision was made by management after the play \"The Echo of the Tidals\"?",
+      "options": [
+        "Reduce prices.",
+        "Change the directory.",
+        "Licencing the actors."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is Vaugrenard's resignation significant?",
+      "options": [
+        "It marks the failure of the artistic vision.",
+        "It proves that the theatre has become profitable.",
+        "She refuses to reduce art to one figure."
+      ]
+    }
+  ],
+  "fr-c2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this article?",
+      "options": [
+        "Nature of the evidence",
+        "Road safety",
+        "Urban psychology"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why didn't the accident leave traces?",
+      "options": [
+        "Brakes dropped",
+        "There was no shock",
+        "The car was slow"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How do the protagonists perceive the event after the fact?",
+      "options": [
+        "Like a common mistake.",
+        "As a mere coincidence",
+        "Like a psychological shock"
+      ]
+    }
+  ],
+  "fr-c2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is Marc-Aurèle Vasseur's main argument about the flexibility project?",
+      "options": [
+        "It promotes systemic inequality.",
+        "The project is too expensive.",
+        "The technology used is obsolete."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Mr Arnault mentioned in the text?",
+      "options": [
+        "He quit.",
+        "He's going through the prescribed hours.",
+        "He designed the algorithm."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the author's view of asynchronous communication?",
+      "options": [
+        "It is the ideal solution to scheduling conflicts.",
+        "It is too complex for older teachers.",
+        "It is insufficient to maintain cohesion."
+      ]
+    }
+  ],
+  "fr-c2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's central argument about Valmont's sound management policy?",
+      "options": [
+        "It moves nuisances to vulnerable areas.",
+        "It promotes better logistics efficiency.",
+        "It seeks to achieve total acoustic equality."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the direct consequence of the Vaugirard directive for the inhabitants of rue des Forgerons?",
+      "options": [
+        "A reduction in road traffic.",
+        "An increase in night vibrations.",
+        "An improvement in sleep quality."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author claim that silence has become a \"brand\" in certain neighbourhoods?",
+      "options": [
+        "Because these neighborhoods are naturally isolated from the noise.",
+        "Because the inhabitants demand absolute silence.",
+        "Because it serves as a commercial argument for real estate."
+      ]
+    }
+  ],
+  "fr-c2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central message of this text?",
+      "options": [
+        "The measurement is complex.",
+        "Sorting is useless.",
+        "The festival must stop."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is the cup system criticized?",
+      "options": [
+        "It's too expensive.",
+        "It's polluting.",
+        "He's inefficient."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the consequence on the festival itself?",
+      "options": [
+        "A total financial bankruptcy.",
+        "An increase in spectators.",
+        "A loss of artistic quality."
+      ]
+    }
+  ],
+  "fr-c2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this article?",
+      "options": [
+        "The conflict between rigid mapping and fluid reality.",
+        "Technical flood management.",
+        "The history of the city of Aethlgard and its housing problems."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the value of the properties fluctuate after the card was published?",
+      "options": [
+        "Because of a flood tax.",
+        "Because of the administrative classification of the land.",
+        "Because insurance has lowered their rates for everyone."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about the nature of bureaucracy?",
+      "options": [
+        "She's able to handle uncertainty.",
+        "It is the only way to protect citizens.",
+        "She's incapable of managing uncertainty."
+      ]
+    }
+  ],
+  "fr-c2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this article?",
+      "options": [
+        "The social pressure behind volunteering.",
+        "The importance of school permaculture.",
+        "Administrative management of a garden."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Mr Morel punished?",
+      "options": [
+        "He's degraded the garden.",
+        "He refused to help.",
+        "He criticized the director."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the exclusion of Mr. Morel's daughter reveal?",
+      "options": [
+        "A lack of talent.",
+        "A technical problem.",
+        "An indirect punishment."
+      ]
+    }
+  ],
+  "fr-c2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main issue of the text?",
+      "options": [
+        "Water management.",
+        "Domestic repair.",
+        "The housing crisis."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Julien finally fix the leak?",
+      "options": [
+        "To reduce his bills.",
+        "To calm his neighbor down.",
+        "Out of ecological consciousness."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about Julien's responsibility?",
+      "options": [
+        "He's guilty of negligence.",
+        "He has to bear the costs alone.",
+        "He's a victim of an unfair system."
+      ]
+    }
+  ],
+  "fr-c2-une-file-plus-juste": [
+    {
+      "id": "q-1",
+      "prompt": "What does the last sentence question?",
+      "options": [
+        "Equivalence between speed and justice",
+        "The legality of any waiting list",
+        "The cost of public terminals"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who could quickly correct a file?",
+      "options": [
+        "A member of the Committee",
+        "A well-connected candidate",
+        "A candidate at the public terminal"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the time limit for appeal?",
+      "options": [
+        "It prohibits any adaptation of the answers",
+        "It automatically restores every place",
+        "We need to know the loss"
+      ]
+    }
+  ],
+  "fr-c2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of this story?",
+      "options": [
+        "The ethical conflict between archiving and the right to forget.",
+        "The technical difficulty of audio restoration.",
+        "The importance of oral history for future generations."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does Clara's recording contain?",
+      "options": [
+        "His companion's name.",
+        "The story of a cold night.",
+        "A confession about his life."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Elias feel like a jailer?",
+      "options": [
+        "Because he works in a prison.",
+        "Because he has to keep an eye on the archives.",
+        "Because it prevents the subject from evolving."
+      ]
+    }
+  ]
+}

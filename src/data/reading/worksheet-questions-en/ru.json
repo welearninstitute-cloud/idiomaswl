@@ -1,0 +1,2612 @@
+{
+  "ru-a1-bukvy-obmanyvayut": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "That the cirillic letters deceive at the beginning, and that the mistake ended liking him.",
+        "They sold something wrong in the store.",
+        "He changed his diet since he lived in Moscow."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much did you buy believing it was salad?",
+      "options": [
+        "200 grams",
+        "10 grams",
+        "1 kg"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you end up saying ‘specially’?",
+      "options": [
+        "Because now you buy it intentionally: it really liked it",
+        "He wants to make his neighbor laugh.",
+        "This is how you practice the reading of the poster."
+      ]
+    }
+  ],
+  "ru-a1-komu-dedushka-pishet": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "Let the grandfather write to several people and the grandson write everything, not just the good.",
+        "The Russian mail works badly.",
+        "Her Omsk sister is sick."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much does the grandfather write to the narrator?",
+      "options": [
+        "every month",
+        "Every week",
+        "once a year"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t you show the last post to your mother?",
+      "options": [
+        "Because that post is for him and says things that grandfather doesn’t write to her",
+        "Because she has lost it.",
+        "It contains a bad news."
+      ]
+    }
+  ],
+  "ru-a1-kuryer-timur": [
+    {
+      "id": "q-1",
+      "prompt": "What portrays the text?",
+      "options": [
+        "A job of moving all day, and a final walk he chooses.",
+        "Companies are badly paid.",
+        "The operation of the Ekaterimburg Metro"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did you once bring in a box?",
+      "options": [
+        "A Cat",
+        "by Tartas",
+        "Documents"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say that people look at the pocket and not him?",
+      "options": [
+        "Because in work you see it as the division, not as a person.",
+        "Because they doubt him.",
+        "The stock is very large and attracts attention."
+      ]
+    }
+  ],
+  "ru-a1-moya-sosedka-vera-ivanovna": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text talking about?",
+      "options": [
+        "The TV noise is the company of a woman who lives alone.",
+        "A complaint against the neighbor for noise",
+        "The narrator wants to change the floor."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Vera Ivanovna do?",
+      "options": [
+        "She was a teacher and is retired.",
+        "He is a doctor and continues to work.",
+        "He has never worked"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the narrator not discuss when she calls him ‘malchik’?",
+      "options": [
+        "Relationship is more important than the word.",
+        "Because you don’t understand what it means.",
+        "In fact, he is very young."
+      ]
+    }
+  ],
+  "ru-a1-prikhodite-v-sem": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text explain?",
+      "options": [
+        "That at seven there are three people and at nine forty, and that is why the order has meaning.",
+        "Nikolai Petróvich treats clients badly",
+        "The bathroom will close."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many minutes do you say you have to be in the steam room?",
+      "options": [
+        "5",
+        "20",
+        "7"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does it mean to look at the clock and then the narrator without talking?",
+      "options": [
+        "He is remembering the order without having to repeat it.",
+        "The bathroom is closing.",
+        "He is glad to see it."
+      ]
+    }
+  ],
+  "ru-a1-pyat-dverey-pyat-tsvetov": [
+    {
+      "id": "q-1",
+      "prompt": "What is described in the text?",
+      "options": [
+        "A system of colors on the doors that serves to communicate without talking",
+        "Reform of the floor that went wrong",
+        "The move of the uncle to Kazan"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the blue door mean?",
+      "options": [
+        "The tea is hot.",
+        "I’m sleeping, don’t go in.",
+        "then"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does it mean that the black color means “potom”?",
+      "options": [
+        "That's what's going to be ordered one day and never ordered.",
+        "It only opens at night.",
+        "It is forbidden to enter"
+      ]
+    }
+  ],
+  "ru-a1-skolko-stoit-khleb": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text show?",
+      "options": [
+        "Let the grandmother walk twenty minutes for thirteen rubles, and let the narrator admire that",
+        "That bread is too expensive in the neighborhood",
+        "The fourth store is closed."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How Much Does Bread Cost in the Third Shop?",
+      "options": [
+        "50 and 2 rubles",
+        "Thirty and nine rubles",
+        "45 rubles"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What does the answer mean “three rubles are thirteen rubles”?",
+      "options": [
+        "That money is worth it and there is nothing more to discuss.",
+        "He did not understand the question.",
+        "The bread doesn’t like it."
+      ]
+    }
+  ],
+  "ru-a1-v-shkole-no-na-rabote": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "When there is no rule, making a list helps the writer remember.",
+        "The teacher cannot explain grammar.",
+        "Russian is easier than it seems."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which of these goes with “n” according to the text?",
+      "options": [
+        "by mail (in mail)",
+        "in the bank (in the bank)",
+        "in the pharmacy (in the pharmacy)"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the teacher say “three times well”?",
+      "options": [
+        "Because in one response the three prepositions were correct.",
+        "This is the third time he approves.",
+        "There are three classes without missing."
+      ]
+    }
+  ],
+  "ru-a1-voditel-kotoryy-ne-sprashivaet": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find about Serguéi?",
+      "options": [
+        "Who doesn’t ask for respect: offers him a while without having to answer",
+        "It’s antipatic and doesn’t like people.",
+        "He does not speak Russian well."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why not put the radio?",
+      "options": [
+        "I think the narrator doesn’t like it.",
+        "Radio is broken.",
+        "It does not tolerate noise."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the narrator stop asking him too?",
+      "options": [
+        "Because it returns the same silence as a way to thank you.",
+        "He was angry with the answer.",
+        "It’s a shame to speak Russian."
+      ]
+    }
+  ],
+  "ru-a1-vosem-chasov-utra": [
+    {
+      "id": "q-1",
+      "prompt": "What does the scene show?",
+      "options": [
+        "How a four-year-old family gets empty from the floor in 15 minutes",
+        "A family discussion for the bathroom",
+        "They want to give the cat."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the father’s job?",
+      "options": [
+        "The Master",
+        "The Doctor",
+        "Student"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the text end up saying that the cat is “smart”?",
+      "options": [
+        "Because it’s the only one who remains in the hot place without having to go.",
+        "The Cat Understand Russian",
+        "Because the cat helps at home"
+      ]
+    }
+  ],
+  "ru-a2-chelovek-kotoryy-chinit-chasy": [
+    {
+      "id": "q-1",
+      "prompt": "What has Rustam learned over the years?",
+      "options": [
+        "The watches people bring him carry stories, and fixing the parts is only part of the job.",
+        "Fixing watches no longer pays enough.",
+        "It is better to sell new watches."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When did Rustam start working in this shop?",
+      "options": [
+        "In 1987.",
+        "In 1961.",
+        "Ten years ago."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do some customers over sixty want their watches in one piece, even if the watches do not work?",
+      "options": [
+        "The watches are family objects they want to keep.",
+        "It costs less to fix a whole watch.",
+        "They find the time hard to read."
+      ]
+    }
+  ],
+  "ru-a2-esli-by-ya-nachala-ranshe": [
+    {
+      "id": "q-1",
+      "prompt": "What is the narrative conclusion?",
+      "options": [
+        "He did not lack courage, he did not lack the right teacher.",
+        "At the age of 50 it is too late to learn.",
+        "The river accident ruined his life."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did you do in the first class?",
+      "options": [
+        "They sat on the edge and put their feet, for 40 minutes.",
+        "Swimming 25 meters",
+        "They gave a theoretical class."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do we separate “thirty years” from “four months”?",
+      "options": [
+        "For thirty years were fear and four months, real learning.",
+        "Because it means that it started too late.",
+        "They learn more slowly than young people."
+      ]
+    }
+  ],
+  "ru-a2-nikogda-ne-vykhodi-s-mokrymi-volosami": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator understand with time?",
+      "options": [
+        "That every line in the list is someone’s bad experience.",
+        "The list exaggerated and was not necessary.",
+        "The Russian winter is softer than they say"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How early do you recommend going out in winter?",
+      "options": [
+        "Twenty minutes before",
+        "5 minutes before",
+        "2 minutes before"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the hat rule not say “because it’s cold”?",
+      "options": [
+        "Because the specific reason is the ear pain, which Igor suffered in 1998",
+        "Because in Russia the hat is a matter of elegance",
+        "It is mandatory by law."
+      ]
+    }
+  ],
+  "ru-a2-odinnadtsat-dney-ya-krasil-dver": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "11 days of process until I could finally say that the door was painted",
+        "A conflict with a neighbor",
+        "Who bought a painting of poor quality"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did you do on the second day?",
+      "options": [
+        "washed the door.",
+        "I bought the painting and the pincel.",
+        "He was waiting for him to"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the neighbor not understand his answers?",
+      "options": [
+        "Because she asked for the result and he answered with the process",
+        "Because I did not hear well.",
+        "He did not speak Russian."
+      ]
+    }
+  ],
+  "ru-a2-prishel-ushel-vernulsya": [
+    {
+      "id": "q-1",
+      "prompt": "What does the Guard Register count?",
+      "options": [
+        "The waiting night of a father, told by who points the entrances and exits",
+        "A safety problem in the hospital",
+        "A class about the Russian prefixes"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the man ask at one and ten in the morning?",
+      "options": [
+        "The water burning",
+        "A phone",
+        "and a mantle"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he stop a minute in the corner and then run?",
+      "options": [
+        "Because she needed a moment to assimilate the news before she went out running to tell her.",
+        "I didn’t know what direction to go.",
+        "I had forgotten something at the hospital."
+      ]
+    }
+  ],
+  "ru-a2-samyy-korotkiy-put": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator conclude?",
+      "options": [
+        "He chose the bus for the window, not for time or price.",
+        "Bicycle is the best choice of the year.",
+        "The metro is the most reasonable."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long does it take in the metro?",
+      "options": [
+        "Thirty one minute",
+        "26 minutes",
+        "42 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say that the year was not lost, even if your wife thinks yes?",
+      "options": [
+        "Because now he knows it with certainty and has ceased to decide it every morning.",
+        "Because walking so much improved your health.",
+        "He ended up saving money."
+      ]
+    }
+  ],
+  "ru-a2-skolko-lyudey-prikhodit": [
+    {
+      "id": "q-1",
+      "prompt": "What is the real problem of the dining room?",
+      "options": [
+        "There are twenty eight chairs for a hundred people and people eat standing.",
+        "Few food in winter",
+        "There are not enough volunteers"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many people come in January?",
+      "options": [
+        "Between a hundred twenty and a hundred and forty",
+        "between thirty and forty",
+        "28"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is it better not to know the names?",
+      "options": [
+        "Because the anonymity takes away the stress of who comes to eat",
+        "They are too many to remember.",
+        "The parish prohibits it."
+      ]
+    }
+  ],
+  "ru-a2-v-derevnyu-i-v-derevne": [
+    {
+      "id": "q-1",
+      "prompt": "What is this text about?",
+      "options": [
+        "A village almost empty in winter where the narrator disconnect, and a tante that prefers the winter",
+        "He wants to buy a home.",
+        "We need to bring the internet to the villages."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When is the ambulance store?",
+      "options": [
+        "Wednesday and Saturday",
+        "every day",
+        "It doesn’t happen: you have to go to the town next to it."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What do you mean with your final response?",
+      "options": [
+        "That the winter with four people feels better than the summer with twenty-two",
+        "They want to visit more in winter.",
+        "It is too hot in July."
+      ]
+    }
+  ],
+  "ru-a2-ya-pozvonyu-i-budu-zvonit": [
+    {
+      "id": "q-1",
+      "prompt": "What is the subject of the text?",
+      "options": [
+        "That the two airport promises were different, and she respected what touched each.",
+        "That Irkutsk is too far to keep the contact",
+        "The mother was angry when the son failed on Sunday."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did the child take to make the first call?",
+      "options": [
+        "16 hours",
+        "5 hours",
+        "one week"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is it only to ask “how you’re” and not why it calls?",
+      "options": [
+        "Because he wants the call to remain his and not an account to render.",
+        "I don’t know how to ask the other question.",
+        "Calls are too short."
+      ]
+    }
+  ],
+  "ru-a2-ya-rabotayu-perevodchikom": [
+    {
+      "id": "q-1",
+      "prompt": "What does the newspaper explain?",
+      "options": [
+        "The difficult thing is not to translate well, but to be forced to translate it all.",
+        "Interpreters are badly paid.",
+        "Spanish and Russian are very different languages."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do you write on paper and not on paper?",
+      "options": [
+        "The pen can be removed.",
+        "The pen is cheaper.",
+        "The paper writes faster."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why go home in silence, without music?",
+      "options": [
+        "For the day has passed speaking with words that are not yours.",
+        "The bus is too full.",
+        "You can't listen to music in the bus."
+      ]
+    }
+  ],
+  "ru-b1-chem-kholodnee-tem-luchshe": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find out about the club?",
+      "options": [
+        "People are left for the group, even if they have come for health.",
+        "Bathing in ice prevents illnesses",
+        "That is a dangerous practice from a certain age"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is, according to the text, the most difficult part?",
+      "options": [
+        "Clothing and above all clothing.",
+        "The time to get into the water",
+        "40 minutes of tea."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What is it wrong, according to the narrator?",
+      "options": [
+        "The age does matter there, but vice versa: the more antiquity, the more respect",
+        "The youngest man is believed when he is not.",
+        "The bathroom will make you stronger."
+      ]
+    }
+  ],
+  "ru-b1-chitalnyy-zal-kotoryy-ne-zakryvaetsya": [
+    {
+      "id": "q-1",
+      "prompt": "What does the library defend?",
+      "options": [
+        "Open the library that exists, instead of building a new library.",
+        "Building a new and modern library",
+        "Increased book loans at home"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you need to do to open at night?",
+      "options": [
+        "One person by turn and the light lighted",
+        "A bookmaker, a bookmaker and a bookmaker.",
+        "Nothing: could be done without staff"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is it important that no one ask if the room was open?",
+      "options": [
+        "Because it demonstrates that there were people waiting for that possibility, not that it collars by chance.",
+        "Because it proves that the library is insecure",
+        "This means that the rule is not clear."
+      ]
+    }
+  ],
+  "ru-b1-chto-ya-sdelayu-v-subbotu": [
+    {
+      "id": "q-1",
+      "prompt": "What did the narrator discover with his list?",
+      "options": [
+        "That the tasks I never did were written as unfinished processes.",
+        "He is a good person and needs to be better organized.",
+        "The lists of tasks do not serve anything."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many tasks did you plan and how many did you do between September and December?",
+      "options": [
+        "He planned forty and four and made thirty and nine.",
+        "He planned a hundred eighty-seven and made a seventy-one.",
+        "He planned eleven and made fourteen."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he accept that he deceived himself?",
+      "options": [
+        "Because the deception produced a real result: the balcony is empty",
+        "Your sister is always right.",
+        "Because the tasks are less expensive."
+      ]
+    }
+  ],
+  "ru-b1-govorya-v-mikrofon-v-tri-nochi": [
+    {
+      "id": "q-1",
+      "prompt": "What did the speaker discover over the years?",
+      "options": [
+        "They call people who work, not people alone.",
+        "The night audience is smaller than I thought.",
+        "That insomnia is a widespread health problem"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much did he talk to the boy?",
+      "options": [
+        "8 minutes",
+        "4 hours",
+        "2 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the mother thank you for what she did not say?",
+      "options": [
+        "Because a promise that everything would go well would have seemed false and would not have called it again.",
+        "I didn’t want you to talk about the exam.",
+        "He did not tell the name of his son."
+      ]
+    }
+  ],
+  "ru-b1-minutochku": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the decrease?",
+      "options": [
+        "Do not stop the matter: stop the request",
+        "They are used to talk about small objects.",
+        "What are children’s language that adults should avoid"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What said the box?",
+      "options": [
+        "“I’m waiting for a second, I’ve got my tick.”",
+        "Wait for a minute.”",
+        "“Give me the fair money.”"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say “donny” you need to use it carefully?",
+      "options": [
+        "Why Softing a Money Request Can Soon False",
+        "Because it is a thick form.",
+        "No one says it anymore."
+      ]
+    }
+  ],
+  "ru-b1-net-kassy-net-problem": [
+    {
+      "id": "q-1",
+      "prompt": "How does the text present the Artiom system?",
+      "options": [
+        "As a practical solution that was born of not having money, not as an alternative idea",
+        "Ideological criticism of money",
+        "A charity for people without resources"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How often does Artiom estimate that people cheat him?",
+      "options": [
+        "One person in every thirty",
+        "never",
+        "Approximately half"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why doesn't Artiom work in construction all year if it pays better?",
+      "options": [
+        "Nobody brings him jam on the construction site. What he gets at the workshop is more than payment.",
+        "Work is too hard for your age.",
+        "Because his brother lives in another city and does not want to move."
+      ]
+    }
+  ],
+  "ru-b1-on-govoril-chto-priedet": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator understand?",
+      "options": [
+        "That his father never promised to come: he said he would try, and he heard something else.",
+        "His father did not come because of the lack of money.",
+        "His father didn’t want to see him."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many days was the father left when he finally came?",
+      "options": [
+        "11 days",
+        "9 days",
+        "2 months"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you answer “buy the ticket and then you tell me it”?",
+      "options": [
+        "Because he already distinguishes an intention from a fact and does not want to wait again.",
+        "He is angry and speaks hard to him.",
+        "Because he wants his father to pay the trip himself."
+      ]
+    }
+  ],
+  "ru-b1-ona-ne-doshla": [
+    {
+      "id": "q-1",
+      "prompt": "What does the report portray?",
+      "options": [
+        "A job that supports four older people and no one wants to inherit",
+        "The dangers of snow in the region of Costa Rica",
+        "The poor management of the mail service"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many kilometers more will the river surround in winter?",
+      "options": [
+        "three kilometers",
+        "14 kilometers",
+        "eight hundred meters"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you wear the silbato every day if you say it doesn’t need?",
+      "options": [
+        "Because a companion gave it and taking it is accepting the gesture.",
+        "Because the office is demanding it from the accident",
+        "Because in the background he is afraid to be lost again."
+      ]
+    }
+  ],
+  "ru-b1-provodnitsa-nochnogo-poezda": [
+    {
+      "id": "q-1",
+      "prompt": "What does the portrait explain?",
+      "options": [
+        "That your real function is not to serve tea: it is to be available at 4 a.m.",
+        "The work is poorly paid for the hours that are",
+        "Smoking in the train is a safety problem."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "In how many parts do you divide your work?",
+      "options": [
+        "Three: clothes and tea, questions, and the night",
+        "Two: Day and Night",
+        "Four rounds of nine hours"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the woman want to ask someone she didn’t know her brother?",
+      "options": [
+        "Because I needed a response without family history behind",
+        "I thought the assistant would know what to say at a funeral.",
+        "I didn’t know how to say it in Russian."
+      ]
+    }
+  ],
+  "ru-b1-vsyo-chto-zdes-sdelano": [
+    {
+      "id": "q-1",
+      "prompt": "Why did the neighbors put up a second plaque?",
+      "options": [
+        "To record work they had done that no one else had recorded.",
+        "To make a formal complaint against the government.",
+        "To attract visitors to the building."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many of the eleven trees are still alive?",
+      "options": [
+        "Eight.",
+        "All eleven.",
+        "Fourteen."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did Viktor Gurov’s grandson ask where Tamara Petrovna lived?",
+      "options": [
+        "He saw his grandfather’s name on the plaque and wanted to thank her.",
+        "He wanted his grandfather’s name taken off the plaque.",
+        "He wanted to buy an apartment in the building."
+      ]
+    }
+  ],
+  "ru-b2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the text?",
+      "options": [
+        "Dispute about the return of the historical name.",
+        "Development of tourism infrastructure of the region.",
+        "Economic problems of roadside business."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who opposed the change in the name of the city?",
+      "options": [
+        "The young historian Andrei, who initiated the renaming.",
+        "Entrepreneurs and hotel owners.",
+        "Archivist Victor Pavlovich."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why are entrepreneurs afraid of renaming?",
+      "options": [
+        "Because they didn't like the local history.",
+        "Due to the sharp rise in property taxes.",
+        "They were afraid of losses due to confusion."
+      ]
+    }
+  ],
+  "ru-b2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the text read?",
+      "options": [
+        "The clash of digital innovation with the vulnerability of some people.",
+        "The need to completely abandon new technologies.",
+        "Advantages of Old Registry Methods."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Ivan Petrovich miss his reception time?",
+      "options": [
+        "He was late for the start of the clinic.",
+        "He had a button phone without messengers.",
+        "The doctor canceled the appointment due to an emergency operation."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Vera Andreevna feel about the current situation in the clinic?",
+      "options": [
+        "She believes that all patients should buy smartphones.",
+        "It fully supports the position of IT specialists.",
+        "She sees both the benefits of innovation and its cruelty."
+      ]
+    }
+  ],
+  "ru-b2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the author about the workshop?",
+      "options": [
+        "The project needs reform.",
+        "It's a completely failed idea.",
+        "The workshop is perfect for the city."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the conflict with the young man?",
+      "options": [
+        "Faulty technique.",
+        "Violation of safety regulations.",
+        "Refusing to wait your turn."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the workshop difficult to work?",
+      "options": [
+        "Because of bad publicity.",
+        "Because of a lack of interest.",
+        "Because of a lack of tools."
+      ]
+    }
+  ],
+  "ru-b2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "The success and problems of the evening museum",
+        "History of the Spectrum Museum",
+        "Economics of urban transport"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When exactly does the museum close?",
+      "options": [
+        "20:30.",
+        "22:00.",
+        "17:00."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the students stay in the lobby of the museum?",
+      "options": [
+        "They studied art.",
+        "They were waiting for a taxi.",
+        "They didn't have time for transportation."
+      ]
+    }
+  ],
+  "ru-b2-biblioteka-veshchey": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main question raised by the text?",
+      "options": [
+        "Availability of services in the future",
+        "Rejection of ordinary books",
+        "The price of sewing machines"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do we need new delivery points?",
+      "options": [
+        "To sell heavy stuff.",
+        "To help the residents of the suburbs",
+        "To replace volunteers"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the funding mean for only six months?",
+      "options": [
+        "The project will definitely close.",
+        "Things are only free for six months.",
+        "Funding in question"
+      ]
+    }
+  ],
+  "ru-b2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main subject of the letter?",
+      "options": [
+        "Conflict of interest of tenants.",
+        "Tariff dispute.",
+        "Panel installation plan."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is Mr. Petrov against the project?",
+      "options": [
+        "Because of the cost.",
+        "Because of the lack of deductions.",
+        "Out of distrust of the board."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What will happen if no agreement is reached?",
+      "options": [
+        "Prices will go up.",
+        "The tenants will move.",
+        "The project will be postponed."
+      ]
+    }
+  ],
+  "ru-b2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Conflict of interest of the community.",
+        "Vegetable technology.",
+        "The history of the library."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly did Anna demand from the gardeners?",
+      "options": [
+        "Repay the debt.",
+        "Buy seeds.",
+        "Wait for the rain."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Peter insist on amnesty?",
+      "options": [
+        "Because of love for people.",
+        "Because of accounting errors.",
+        "Because of the poverty of the participants."
+      ]
+    }
+  ],
+  "ru-b2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this email?",
+      "options": [
+        "Balance of economy and convenience of work.",
+        "Overview of the firm's financial results for the quarter",
+        "Complete transition of the entire studio to a remote format of work from home"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What problem did designer Ilya Sokolov have?",
+      "options": [
+        "He left his laptop at home and could not connect to the corporate network.",
+        "His screen was taken over and damaged.",
+        "He was fired for being late for an important presentation in front of a key client."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why can't management completely abolish the flexible table system?",
+      "options": [
+        "This will result in the dismissal of all remote employees.",
+        "Because the company doesn't have the money to buy new tables.",
+        "Removing flexible tables will boost rents and cut quarterly premiums."
+      ]
+    }
+  ],
+  "ru-b2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the text read?",
+      "options": [
+        "The controversy surrounding the new labeling of freshness.",
+        "Complete refusal of the supermarket from the sale of perishable goods.",
+        "A lawsuit between a store owner and a disgruntled engineer."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific step did Anna Smirnova take after Alexei Morozov’s claim?",
+      "options": [
+        "She completely canceled the new labels and returned the old dates.",
+        "She placed information booths with instructions at the entrance.",
+        "She closed the store for a health check."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How can you characterize the initial reaction of Irina Petrova to the innovation?",
+      "options": [
+        "She demanded material compensation for the damaged goods.",
+        "She remained completely indifferent to the changes.",
+        "She expressed approval and decided to rely on her feelings."
+      ]
+    }
+  ],
+  "ru-b2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Conflict over the replacement of transport",
+        "Transport innovations",
+        "Problems of digital literacy of pensioners"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What should residents do to travel in the evening?",
+      "options": [
+        "Wait for a bus in the main square without a record.",
+        "Book a seat in advance.",
+        "Buy a ticket directly from the driver when boarding."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why can't Anna Petrovna use the new transport?",
+      "options": [
+        "The buses are always full.",
+        "She doesn't want to pay the fare.",
+        "She doesn't have a smartphone."
+      ]
+    }
+  ],
+  "ru-b2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the text?",
+      "options": [
+        "Difficulties in implementing an early schedule.",
+        "Detailed analysis of the financial statements of the organization for the past reporting period.",
+        "A detailed description of the architectural features of the building of the new city library."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the cause of Victor's dissatisfaction?",
+      "options": [
+        "Noise.",
+        "Change of schedule.",
+        "Canceling lunch break due to new corporate management requirements"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the principal compromise?",
+      "options": [
+        "Because of visitors' complaints.",
+        "To close the project.",
+        "To calm down the staff."
+      ]
+    }
+  ],
+  "ru-b2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "The troupe found a way out",
+        "Theatre raises prices",
+        "Actors left the troupe"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who proposed to temporarily cancel youth discounts?",
+      "options": [
+        "Ilya Morozov",
+        "Anna Smirnova",
+        "Elena Vasnetsova"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did the CFO react to the artist's offer?",
+      "options": [
+        "Delighted.",
+        "Neutral.",
+        "Skeptically"
+      ]
+    }
+  ],
+  "ru-b2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Conflict over transition",
+        "Transportation collapse in the city",
+        "Budgetary problems of the district"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What decision did the administration make after the experiment was completed?",
+      "options": [
+        "Installation of an elevated bridge",
+        "Leave the zebra and irregularities",
+        "Dismantling of all signs"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did drivers start driving through the yards?",
+      "options": [
+        "Because of road repairs.",
+        "To get there quicker.",
+        "Because of traffic jams."
+      ]
+    }
+  ],
+  "ru-b2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main subject of this letter?",
+      "options": [
+        "Revision of the flexible schedule",
+        "Complete cancellation of classes",
+        "Construction of a new school"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the morning arrival interval proposed as a compromise?",
+      "options": [
+        "From eight to nine.",
+        "From eight thirty to nine",
+        "Exactly nine o'clock in the morning."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is it difficult for teachers to work in the current sliding schedule?",
+      "options": [
+        "School is closed in the morning.",
+        "Textbooks are missing.",
+        "Students come randomly"
+      ]
+    }
+  ],
+  "ru-b2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the text?",
+      "options": [
+        "The complexity of urban change.",
+        "The need for a complete restructuring of the infrastructure of the metropolis.",
+        "Benefits of developing bicycle paths in the city center."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the bakery \"Grain\" suffer losses?",
+      "options": [
+        "A cash register malfunction.",
+        "Delivery problems.",
+        "Poor quality baking."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What about the noise in the area?",
+      "options": [
+        "No passers-by can be heard at night.",
+        "The traffic noise became even louder.",
+        "The sound of the motors was replaced by the voices of the people."
+      ]
+    }
+  ],
+  "ru-b2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the text read?",
+      "options": [
+        "Consequences of deposit cups in a coffee shop.",
+        "The success of environmental reforms in large corporations.",
+        "Conflict of tourists and local residents in the metropolis."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are tourists struggling with the new system?",
+      "options": [
+        "They were forbidden to buy coffee in reusable dishes.",
+        "They couldn't get the glass back because of the rush and the departure.",
+        "The deposit for a glass was higher than the cost of the drink itself."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How has the innovation affected the work of staff?",
+      "options": [
+        "The barista began to work faster thanks to new techniques.",
+        "Employees have more free time to rest.",
+        "Explanations and washing dishes became more."
+      ]
+    }
+  ],
+  "ru-b2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the article?",
+      "options": [
+        "The challenge of affordability",
+        "Technological progress",
+        "City Hall budget"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Anna Petrovna propose printed maps?",
+      "options": [
+        "To save money",
+        "Because of poor visibility.",
+        "For advertising."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why didn’t the City Council print the maps?",
+      "options": [
+        "Because of the cost.",
+        "Because of laziness.",
+        "Due to obsolescence"
+      ]
+    }
+  ],
+  "ru-b2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Difficulty managing the school garden.",
+        "The need to introduce new educational technologies into the learning process.",
+        "The positive impact of physical labor on the development of teamwork skills."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Irina Sergeevna offer to save the project?",
+      "options": [
+        "Hire a gardener.",
+        "Minimum care garden.",
+        "Selling crops to residents."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why were my parents against the summer schedule?",
+      "options": [
+        "They didn't like the schedule.",
+        "They didn't like the garden.",
+        "They wanted to rest in the summer."
+      ]
+    }
+  ],
+  "ru-b2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem described in the text?",
+      "options": [
+        "Conflict over payment for water losses",
+        "New sensors malfunction",
+        "Reluctance of residents to save resources"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why can't Anna Petrovna fix the leak?",
+      "options": [
+        "She has no money.",
+        "The basement is inaccessible.",
+        "She doesn't know where to leak."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What role does the management company play in this conflict?",
+      "options": [
+        "Protecting the interests of the tenants",
+        "Funding pipe repairs",
+        "Shifting the blame to the residents"
+      ]
+    }
+  ],
+  "ru-b2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this story?",
+      "options": [
+        "The conflict between facts and memory",
+        "Technical aspects of archiving",
+        "History of a factory"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly did Nikolai Petrovich want to change in the text?",
+      "options": [
+        "Date of strike",
+        "Your absence.",
+        "Name of curator"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Nikolai Petrovich refuse the editor's note?",
+      "options": [
+        "Didn't trust Elena.",
+        "I thought he was a lie.",
+        "Afraid of criticism"
+      ]
+    }
+  ],
+  "ru-c1-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text's main theme?",
+      "options": [
+        "The clash between official place names and collective memory",
+        "Statistical analysis of living standards in rural areas",
+        "Methods for conducting archaeological excavations in northern regions"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the authorities rename Lisiy Ovrag as Svetly Put in the past?",
+      "options": [
+        "There was a change of government.",
+        "The old name sounded unpleasant and suggested wild nature.",
+        "They wanted to attract foreign specialists and investors to the region."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred about how residents use the name Svetly Put today?",
+      "options": [
+        "It has completely replaced the old local name.",
+        "They do not use it even in official documents.",
+        "They use it only in formal situations."
+      ]
+    }
+  ],
+  "ru-c1-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem of implementing the Virtual Foyer system described in the text?",
+      "options": [
+        "Transferring uncertainty and the stress of waiting beyond the clinic.",
+        "The need for constant technical support of terminals in all branches.",
+        "Lack of resources to regularly update the queue software."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Vadim Petrovich miss his invitation to the doctor?",
+      "options": [
+        "He accidentally fell asleep on a bench.",
+        "He's had a mobile internet crash.",
+        "A technical glitch in the terminal itself completely nullified the entire electronic record."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be concluded about the reactions of patients to being in a physical queue versus a virtual queue?",
+      "options": [
+        "The virtual queue calms patients with the opportunity to walk outside.",
+        "Patients are equally irritated, regardless of the format of the wait.",
+        "Visibility of the physical queue gives a sense of control, which deprives the virtual system."
+      ]
+    }
+  ],
+  "ru-c1-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the text?",
+      "options": [
+        "The workshop is based on the unpaid work of experts.",
+        "The workshop was completely shut down due to financial difficulties.",
+        "All volunteers are paid for the repair of complex equipment."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who purchased and set up fees for the new zone?",
+      "options": [
+        "Project coordinator Marina",
+        "Electronics Engineer Ilya",
+        "Accidental rank-and-file visitors"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did the organizers react to Ilya’s proposal to introduce payment for complex orders?",
+      "options": [
+        "They agreed to allocate funds from the budget.",
+        "They closed the workshop indefinitely.",
+        "They accused the engineer of being mercantile."
+      ]
+    }
+  ],
+  "ru-c1-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the text read?",
+      "options": [
+        "Free entry hides barriers for the poor.",
+        "Museums should completely abandon free admission in order to improve the quality of service.",
+        "State museums are more effective than private galleries in attracting visitors."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What particular item of expenditure was the main reason for the author’s financial losses when visiting the museum?",
+      "options": [
+        "Buying bus tickets to travel to the other end of the city.",
+        "Payment for the services of a professional nanny to look after the child.",
+        "Acquisition of exhibition catalogs and souvenir products."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author assess the reaction of the curator Mr. Vasnetsov to her remarks?",
+      "options": [
+        "As a sincere desire to help and correct shortcomings.",
+        "As an admission of the complete incompetence of the leadership.",
+        "As a manifestation of indifference and bureaucratic cynicism."
+      ]
+    }
+  ],
+  "ru-c1-dve-tablichki": [
+    {
+      "id": "q-1",
+      "prompt": "What kind of contradiction organizes the text?",
+      "options": [
+        "Accuracy of description and historical context",
+        "Price of copies and tickets",
+        "Age of map and building"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the museum promise to publish?",
+      "options": [
+        "List of visitors",
+        "Acquisition archives",
+        "New route map"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is it so hard to check names?",
+      "options": [
+        "There is no date on the map.",
+        "Visitors don't like archives.",
+        "People were called numbers."
+      ]
+    }
+  ],
+  "ru-c1-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the controversy between Irina Sergeevna and Pavel Andreevich?",
+      "options": [
+        "Legitimacy and Legal Risks of Installing Solar Panels Without Business Consent",
+        "The need to increase tariffs for the maintenance of elevators and lighting entrances",
+        "Conflict of residents of the upper floors with owners of commercial premises due to parking"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What condition did the owners of the commercial premises put forward in exchange for their signatures under the protocol?",
+      "options": [
+        "Give them ownership of part of the attic",
+        "Exempt them from contributions for major repairs for three years",
+        "Fully pay for delivery and installation of inverters"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Irina Sergeevna feel about the board's arguments about illegal ventilation shafts in shops?",
+      "options": [
+        "He considers them absolutely indisputable and strong in any court of law.",
+        "Sees them as a useful lever for official compromise",
+        "Sees them as weak and unable to resist a good lawyer."
+      ]
+    }
+  ],
+  "ru-c1-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the story read?",
+      "options": [
+        "A family dispute over a rare bean variety.",
+        "History of Agronomy in Remote Villages",
+        "Problems of Public Library Financing"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where did Matvey's grandfather hide the grains during the drought?",
+      "options": [
+        "In a cellar under an old house.",
+        "In the double bottom of the stove pipe",
+        "In a clay pot on the north slope"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Irina feel about the peasant approach to plant conservation?",
+      "options": [
+        "It is considered the only reliable and proven method for centuries.",
+        "It is proposed to replace it with modern laboratories.",
+        "He thinks he is chaotic and subject to superstition."
+      ]
+    }
+  ],
+  "ru-c1-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of this letter?",
+      "options": [
+        "Replace the system of reimbursement of real costs with a fixed allowance.",
+        "Announce the transition of the company to a completely remote mode of operation.",
+        "Notify employees of upcoming pay cuts."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How will the procedure for compensation of related expenses change?",
+      "options": [
+        "The company will continue to pay all checks on individual requests.",
+        "Staff members will receive a fixed monthly salary supplement.",
+        "Internet and furniture costs will no longer be reimbursed."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the real financial impact of the new regulation on employees?",
+      "options": [
+        "They are guaranteed to get more money than they used to spend.",
+        "All the costs of expensive gadgets will be fully covered.",
+        "Employees pay for the home office."
+      ]
+    }
+  ],
+  "ru-c1-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the review?",
+      "options": [
+        "Analysis of the conflicting consequences of the use of different formulations of shelf life.",
+        "Comparison of the financial performance of the trading network before and after the experiment.",
+        "Description of new sanitary standards for dairy products in regional stores."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What, in the opinion of Viktor Zaitsev, led to the use of the phrase “Yoden before”?",
+      "options": [
+        "To increase sales of goods with a discount.",
+        "The need to dispose of quality products.",
+        "To the constant complaints of buyers about the quality of kefir."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did some customers react negatively to the phrase \"check the freshness yourself\"?",
+      "options": [
+        "They were not able to determine the freshness of products by appearance and smell.",
+        "They demanded a complete reduction in the prices of goods with such labels.",
+        "The store shifted the risk to the customers."
+      ]
+    }
+  ],
+  "ru-c1-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main point of the presented text?",
+      "options": [
+        "Formal statistical success hides the real deterioration of people’s lives.",
+        "The Department of Transportation has successfully solved the problem of staff shortages.",
+        "Residents of the village completely refused to travel to the district center."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Which flights were cancelled by the Transportation Authority?",
+      "options": [
+        "Day at twelve and night at two.",
+        "Morning at six and evening at nine.",
+        "Only the morning flight at seven o'clock in the morning."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How has the real behavior of the residents changed after the reduction of flights?",
+      "options": [
+        "They began to strictly adhere to the new management schedule.",
+        "They began to use taxi services throughout the area.",
+        "Some people moved to private owners, and the rest stopped driving."
+      ]
+    }
+  ],
+  "ru-c1-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main point of Anna's diary entries?",
+      "options": [
+        "Formal extension of working hours without maintaining functionality creates only the illusion of real availability.",
+        "The director of the library is right in his desire to improve the city's visitor statistics.",
+        "Modern libraries should completely abandon reading rooms in favor of Wi-Fi zones."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why didn’t Ilya take advantage of the working conditions in the evening?",
+      "options": [
+        "The library was completely powerless due to an accident on the line.",
+        "Specialized work areas were closed at eight p.m. to save money.",
+        "He was denied a library card due to the lack of a local residence permit."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author think of the library’s morning visitors?",
+      "options": [
+        "She sees them as promising researchers who are preparing to enter the university.",
+        "She is deeply outraged that pensioners are taking the place of students and architects.",
+        "Visitors seek warmth, not knowledge."
+      ]
+    }
+  ],
+  "ru-c1-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem described in the text?",
+      "options": [
+        "The Contradiction Between Formal Grant Metrics and the Real Value of Invisible Work",
+        "The inefficiency of the director and the conflict within the technical team.",
+        "Low quality of scenery and lack of interest of the audience to the evening performances."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the grant fund decide to cut funding for the daytime workshop?",
+      "options": [
+        "Due to regular delays in the production of props for the autumn season.",
+        "Due to the lack of public performances of its participants and the lack of direct income.",
+        "Due to negative reviews in the local media about the work of the masters."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What did the cancellation of the production of scenery by the participants of the day workshop lead to?",
+      "options": [
+        "The Fund immediately increased the budget for technical equipment.",
+        "The theater was forced to close the evening studio completely.",
+        "Screenings and ticket sales fell through."
+      ]
+    }
+  ],
+  "ru-c1-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main point of this article?",
+      "options": [
+        "The success of the new transition is exaggerated by ignoring the accompanying slowdown in speed.",
+        "The department's report is silent on the slowdown.",
+        "The city authorities intend to scale the successful experience of installing smart traffic lights."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific changes in the traffic regime preceded the opening of the transition?",
+      "options": [
+        "Total ban on truck traffic on the avenue.",
+        "Installation of cameras and lower speed limit.",
+        "Organization of one-way traffic on Klenova Street."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Anna Vlasova call the statistics of the department evil?",
+      "options": [
+        "Because it's based on falsified data on the number of cars.",
+        "Because the report does not indicate the exact figures for reducing road accidents.",
+        "The speed was slowed down before the crossing was opened."
+      ]
+    }
+  ],
+  "ru-c1-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main reason for the conflict between the administration and the department of exact sciences?",
+      "options": [
+        "Contradiction between the concept of flexibility and the need for stability",
+        "Lack of qualified teachers of mathematics in the current academic year",
+        "Inconsistency between management and staff leave schedules"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where were the physics students forced to conduct a practical class due to a lack of space?",
+      "options": [
+        "In the lobby.",
+        "In the stairwell.",
+        "In the basement of the sports complex"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How has the new schedule system impacted the lives of students outside of school?",
+      "options": [
+        "It allowed children to spend more time on sports.",
+        "It has led to better relationships within families.",
+        "Students miss out on outside classes."
+      ]
+    }
+  ],
+  "ru-c1-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of discussion in the submitted text?",
+      "options": [
+        "The Criteria for the Success of Reform.",
+        "Technical Problems of Installation of Noise Sensors",
+        "The economic difficulties of bakery owners."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How has the traffic on Olkhovaya Street changed according to sensors?",
+      "options": [
+        "Traffic stopped completely for the whole night.",
+        "Traffic fell by forty percent.",
+        "The intensity of the machines increased in the morning hours."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why didn't the Department of Transportation report reflect the real situation in the area?",
+      "options": [
+        "Because the nighttime surveillance devices were malfunctioning.",
+        "Because officials were deliberately tampering with the sensors.",
+        "Not counting traffic on the neighboring streets."
+      ]
+    }
+  ],
+  "ru-c1-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the presented text?",
+      "options": [
+        "The contradiction between the image of the company and the real impact on the environment.",
+        "The need for complete automation of dishwashing at airports.",
+        "The superiority of reusable dishes over plastic in aviation."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the flight to the northern capital to be delayed?",
+      "options": [
+        "Refusal to work with heavy containers.",
+        "Logistical delay with the delivery of clean glasses.",
+        "A dishwasher malfunction in the hub."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author consider the use of water in the project wasteful?",
+      "options": [
+        "Due to the lack of modern filters at the company \"AquaService\".",
+        "Due to the high cost of chemical reagents for water purification.",
+        "Due to the lack of water resources at the airport."
+      ]
+    }
+  ],
+  "ru-c1-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the text read?",
+      "options": [
+        "The conflict between the two risk maps and its social consequences for Prirechensk residents",
+        "The need for urgent demolition of all residential buildings in the area of the Lower Luzhki due to the threat of flooding",
+        "Technical features of design and construction of modern concrete dams"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the independent bureau HydroProject assess the risk of flooding as catastrophic?",
+      "options": [
+        "The Ministry of regional development demanded to revise all the old master plans of the city",
+        "The rapid development of the upper reaches of the river and the inability of the old dams to withstand a new volume of runoff were taken into account.",
+        "Residents of the Lower Luzhka district themselves appealed to experts with a request to overstate the level of danger."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What led to the emergence of an alternative risk map for the real estate market of the Lower Luzhkovs?",
+      "options": [
+        "To a sharp rise in house prices due to increased investor interest in protected neighborhoods",
+        "To the complete termination of any sales transactions by the decision of the city administration",
+        "To the instant collapse of prices and the refusal of banks to issue mortgage loans to local residents"
+      ]
+    }
+  ],
+  "ru-c1-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the text read?",
+      "options": [
+        "Formal inclusion can mask social inequality.",
+        "School environmental projects are always good for children.",
+        "School principals must strictly supervise parent committees."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What kind of demands on parents caused the most tension?",
+      "options": [
+        "Mandatory financing of the construction of the greenhouse through personal savings.",
+        "Allocation of at least four hours every weekend for land work and purchase of inventory.",
+        "Providing income certificates for participation in the environmental program."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did the school respond to criticism from its parents?",
+      "options": [
+        "Admitted to their mistakes and revised the schedule.",
+        "Criticism is explained by the lack of funding.",
+        "Accused the dissatisfied of indifference to environmental education."
+      ]
+    }
+  ],
+  "ru-c1-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the published article?",
+      "options": [
+        "Hidden water loss behind beautiful reports.",
+        "The success of municipal authorities in reducing the expenditure of resources",
+        "Technical features of the installation of smart metering devices"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why is the actual consumption of water in some homes not reflected in the reports?",
+      "options": [
+        "Residents of these houses refused to allow inspectors to the devices",
+        "The general meter readings were lost in the reports.",
+        "In these buildings there were no meters at all."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What prompted the leadership of the water utility to make concessions to the protesting residents?",
+      "options": [
+        "Desire to improve the environmental situation in the area",
+        "Direct instructions from the ministry",
+        "Fear of publicity and fines."
+      ]
+    }
+  ],
+  "ru-c1-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this story?",
+      "options": [
+        "The clash of two approaches to processing oral speech",
+        "Technical problems of digitizing old audio recordings",
+        "The financial crisis in the research fund"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What specific detail led Ilya to point out the shortcomings of the text?",
+      "options": [
+        "The use of archaisms",
+        "Confusion in cases",
+        "Long descriptions of barges"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Kira reject Elijah’s compromise?",
+      "options": [
+        "She didn't have time to flip the app.",
+        "The director of the fund has banned the publication of dialectisms",
+        "She considered the division of the text humiliating for live speech."
+      ]
+    }
+  ],
+  "ru-c2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this work?",
+      "options": [
+        "An ethical choice between history and function.",
+        "Technical aspects of the creation of marine navigation charts.",
+        "The history of colonization of the northern archipelago by the authorities."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why doesn't Clara approve of Elias' decision?",
+      "options": [
+        "She fears the anger of the colonial authorities.",
+        "She believes the map should be useful for navigation.",
+        "She is convinced that the old names have no historical value."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the “memory palimpsest” symbolize in the context of Elias’ work?",
+      "options": [
+        "Difficulty in restoring ancient manuscripts.",
+        "The need to completely remove modern names from maps.",
+        "Coexistence of old and new names."
+      ]
+    }
+  ],
+  "ru-c2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this story?",
+      "options": [
+        "Finding Freedom by Giving Up Expectations",
+        "Difficulties of the registry",
+        "The Patient’s Struggle for Quality Care"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the catalyst for Mark's realization of the futility of his expectation?",
+      "options": [
+        "A conversation with a young man",
+        "Closing of the registry window",
+        "Shoulder pain"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why didn't the other patients in the room show outrage?",
+      "options": [
+        "They were too sick.",
+        "They were hoping for a speedy reception.",
+        "They embraced their invisibility."
+      ]
+    }
+  ],
+  "ru-c2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author’s main criticism of the workshop?",
+      "options": [
+        "The rhetoric of self-sufficiency hides dependence on invisible labor.",
+        "The workshop does not cope with repair training due to a lack of tools.",
+        "Mark and Elena need to switch roles in order to be effective."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the conflict between Peter and Mark?",
+      "options": [
+        "Peter broke the instrument.",
+        "Peter couldn't fix the coffee maker.",
+        "Mark refused to help."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author think Mark doesn't acknowledge Elena's contribution?",
+      "options": [
+        "He believes that Elena does not have the necessary skills.",
+        "Elena herself asks not to mention her in the reports.",
+        "It would destroy his image as a lone hero."
+      ]
+    }
+  ],
+  "ru-c2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of the author in this text?",
+      "options": [
+        "Discover the hidden barriers to free play.",
+        "Criticize the financial policy of the gallery.",
+        "Describe the process of organizing the exhibition in Apeyron."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the formal reason for refusing access to a group of artists?",
+      "options": [
+        "No tickets.",
+        "Lack of pre-registration.",
+        "Failure to comply with the dress code set for evening visitors."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is it that free entrance to the gallery is not a sign of democratization?",
+      "options": [
+        "Because the gallery still charges for additional services.",
+        "Because free exhibitions always have low quality exhibits.",
+        "Because there are non-financial barriers that require cultural capital."
+      ]
+    }
+  ],
+  "ru-c2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem described in the letter?",
+      "options": [
+        "Conflict of Interests of Owners and Tenants",
+        "Roof malfunction",
+        "Legal Dispute with Solar Panel Supplier"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are tenants opposed to the project?",
+      "options": [
+        "They don't believe in ecology.",
+        "They're paying for benefits they can't see.",
+        "They are afraid that the panels will spoil the view from the windows of their apartments."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author mean by “social justice” in this context?",
+      "options": [
+        "Equal distribution of expenses among all residents",
+        "Exemption of tenants from payment of utilities",
+        "Protection of tenants from owners"
+      ]
+    }
+  ],
+  "ru-c2-ochered-spravedlivee": [
+    {
+      "id": "q-1",
+      "prompt": "What calls into question the last sentence?",
+      "options": [
+        "Equality of speed and justice",
+        "Existence of the queue",
+        "Terminal cost"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who could have corrected the mistake quickly?",
+      "options": [
+        "Member",
+        "People with a reliable Internet",
+        "User of the public terminal"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the time limit for appeal?",
+      "options": [
+        "He rules out any strategy.",
+        "It automatically returns the seat.",
+        "The loss needs to be noticed first."
+      ]
+    }
+  ],
+  "ru-c2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of the conflict in the story?",
+      "options": [
+        "The clash of tradition with bureaucracy.",
+        "The need for digitalization of archives.",
+        "Environmental problems in the modern world."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly did the archive require to recognize seeds as heritage?",
+      "options": [
+        "Pictures of the harvest.",
+        "Land papers.",
+        "A neighbor's certificate."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Martha hide the seeds in the table at the end of the story?",
+      "options": [
+        "She wanted to sell them later.",
+        "She feared Ignat's wrath over the seeds left behind.",
+        "She realized the value of informal heritage."
+      ]
+    }
+  ],
+  "ru-c2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of this message?",
+      "options": [
+        "Explanation of the new tariff system",
+        "Notification of price increases",
+        "Proposal to improve the office"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why would residents opting for quiet booths pay more?",
+      "options": [
+        "Because of the high demand for them",
+        "Due to loss of profit compensation",
+        "Because of the cost of sound insulation"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author feel about those who disagree with the new policy?",
+      "options": [
+        "He's ready to negotiate.",
+        "He encourages them to engage in dialogue.",
+        "He thinks it's natural for them to leave."
+      ]
+    }
+  ],
+  "ru-c2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the presented text?",
+      "options": [
+        "Analysis of manipulations through packaging.",
+        "Criticism of environmental initiatives.",
+        "Evaluation of the quality of products in the gallery."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly caused the guests discomfort at the reception?",
+      "options": [
+        "Poor quality food.",
+        "Label pressure.",
+        "Uncomfortable furniture."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author find the calls on the labels insincere?",
+      "options": [
+        "They're too expensive to implement.",
+        "Designers don't like them.",
+        "They ignore the real problems of production."
+      ]
+    }
+  ],
+  "ru-c2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem described in the article?",
+      "options": [
+        "The distortion of reality by numbers.",
+        "There is a shortage of drivers on the route.",
+        "Technical malfunction of all buses."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why are the turnstiles data incomplete?",
+      "options": [
+        "The technique was broken throughout the year.",
+        "They did not record people with limited mobility.",
+        "Residents refused to pay with cards."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author mean by “statistical ghosts”?",
+      "options": [
+        "Passengers who drive for free.",
+        "Employees of the transport department, hiding the real figures.",
+        "People whose needs are ignored by the system because of their lack of data."
+      ]
+    }
+  ],
+  "ru-c2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Criticism of Library Management",
+        "History of the development of library business",
+        "Description of the daily life of readers"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the reason for the heroine to realize the injustice of the system?",
+      "options": [
+        "Equipment breakdown",
+        "The ink incident",
+        "Conflict with the director"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did she stop staying after ten o'clock?",
+      "options": [
+        "She decided to quit.",
+        "She was forced to do it by Mr. Arkadyev.",
+        "She didn't want to maintain the facade anymore."
+      ]
+    }
+  ],
+  "ru-c2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of this article?",
+      "options": [
+        "The conflict between market metrics and the quality of art.",
+        "Difficulties in funding theaters.",
+        "The success story of the Grani Theatre in attracting young people."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the immediate reason for the dismissal of Elena Markova?",
+      "options": [
+        "Reduced theater revenue.",
+        "Refusal to stage a comedy.",
+        "Conflict with regular viewers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why has Arkady Velesov’s strategy failed in the long run?",
+      "options": [
+        "The marketing campaign was too expensive.",
+        "The theater was unable to receive state subsidies.",
+        "The new audience was disloyal and the old one was gone."
+      ]
+    }
+  ],
+  "ru-c2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the article?",
+      "options": [
+        "Conflict of perception of risk.",
+        "The need for traffic lights.",
+        "Road safety."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Gromov refuse to put a traffic light?",
+      "options": [
+        "It's too high a price.",
+        "No accidents in the statistics.",
+        "There's little evidence."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Arkady Petrovich feel about his role?",
+      "options": [
+        "Feels like a hero.",
+        "He thinks it's a routine.",
+        "Feels like a guard."
+      ]
+    }
+  ],
+  "ru-c2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main purpose of this letter?",
+      "options": [
+        "Convince teachers to have a flexible schedule.",
+        "Apologise for mistakes in planning.",
+        "Cancel all evening elective classes."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does the director think is the true form of justice?",
+      "options": [
+        "Equal results.",
+        "Equal rights.",
+        "Equal conditions."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the author relate to the socio-economic problems of families?",
+      "options": [
+        "He considers them the responsibility of the school.",
+        "He intends to fully compensate them through grants.",
+        "He believes that they should not influence the schedule."
+      ]
+    }
+  ],
+  "ru-c2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main topic of the article?",
+      "options": [
+        "Ethics of Urban Noise Distribution",
+        "Technical improvement of roads",
+        "History of the Night Avenue"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the complaints of residents of the “Northern Territory”?",
+      "options": [
+        "High housing prices",
+        "Vibration of trucks",
+        "Lack of lighting"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Somov decide to sabotage the algorithm?",
+      "options": [
+        "He wants revenge on Elena.",
+        "He wants to be the boss.",
+        "He wants justice."
+      ]
+    }
+  ],
+  "ru-c2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of this text?",
+      "options": [
+        "Environmental initiatives often fail because of a narrow approach to system evaluation.",
+        "Reusable dishes are always more harmful than disposable ones.",
+        "The management of EcoSphere is incompetent in environmental matters."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why have ceramic cups become an environmental problem?",
+      "options": [
+        "Their production is too expensive.",
+        "They often have to be replaced because of the loss.",
+        "They require toxic washing agents."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What position does the author take in relation to the decision of the management to leave everything as it is?",
+      "options": [
+        "Neutral.",
+        "Approval.",
+        "Critical."
+      ]
+    }
+  ],
+  "ru-c2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main problem described in the article?",
+      "options": [
+        "Moral Conflict in Making Maps",
+        "Technical complexity of flood forecasting",
+        "Corruption in municipal authorities"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Mayor Thorne want to change the boundaries on the map?",
+      "options": [
+        "Because of his personal dislike of Mark.",
+        "To save the vineyards.",
+        "For the safety of the people of the city."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did Mark feel at the end of the story?",
+      "options": [
+        "The triumph of justice",
+        "Facilitation of project completion",
+        "Profound professional dissatisfaction"
+      ]
+    }
+  ],
+  "ru-c2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main idea of the presented text?",
+      "options": [
+        "Criticism of forced participation in school projects.",
+        "School garden as a method of teaching biology.",
+        "The success story of the school garden Green Vector."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the formal reason for Maxim’s public censure?",
+      "options": [
+        "Late for the lineup.",
+        "Refusing to work in the garden.",
+        "Poor grades in physics."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Maxim decide to leave school?",
+      "options": [
+        "Because of the family's move.",
+        "Because of a change of interest.",
+        "Because of the system pressure."
+      ]
+    }
+  ],
+  "ru-c2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this text?",
+      "options": [
+        "Psychological perception of responsibility through the domestic situation.",
+        "Technical aspects of sanitary repair.",
+        "Criticism of modern systems of accounting of municipal resources."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly caused the water leak in the apartment?",
+      "options": [
+        "Breakdown of the main pipe.",
+        "Float mechanism malfunction.",
+        "Wearing the gaskets in the kitchen faucet."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Arkady Lvovich feel emptiness after fixing the malfunction?",
+      "options": [
+        "He failed to achieve perfect accuracy when assembling the tank mechanism.",
+        "He realized that the meter would still show incorrect data.",
+        "Fixing didn't solve the family conflict."
+      ]
+    }
+  ],
+  "ru-c2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main theme of this story?",
+      "options": [
+        "The conflict between preserving history and distorting it",
+        "Technical aspects of digitization of archives",
+        "The Ethical Responsibility of the Family to the Memory of the Dead"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly did the professor's daughter demand from the archivist?",
+      "options": [
+        "Add a comment to the recording",
+        "Delete the recording from access",
+        "Modify the content of the audio recording"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Ilya Markovich feel like a co-author of a lie?",
+      "options": [
+        "Forgery of archival data",
+        "Due to pressure from colleagues",
+        "For refusing to change the record"
+      ]
+    }
+  ]
+}

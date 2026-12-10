@@ -33,6 +33,14 @@ La serie es la **única fuente de verdad**: el script que genera el audio lee lo
 turnos que se pintan en pantalla, así que audio y transcripción no pueden desincronizarse.
 Nunca edites un fichero `*-listening.ts` para cambiar contenido; deriva de su serie.
 
+## Descargas por episodio
+
+`ListeningJourney` muestra un PDF de preguntas, un PDF separado de transcripción
+y el acceso al audio. `generateListeningPdf.ts` compone los PDF en el navegador
+desde el mismo episodio, con el diseño horizontal de WeLearn. Cada PDF abre el
+MP3 y la ficha del episodio a través de `?episodio=`. El control de acceso es
+el mismo de los demás materiales de la página.
+
 ## Las comprobaciones
 
 ```bash
