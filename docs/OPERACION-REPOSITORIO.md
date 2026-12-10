@@ -21,7 +21,7 @@ Vercel debe estar conectado al repositorio canónico y desplegar únicamente des
 
 - Haz las inspecciones y las pruebas en local. Si hay que verificar producción, prueba primero la versión que ya está activa. Omite previews de prueba y despliegues directos por CLI.
 - Agrupa los cambios validados para generar un solo despliegue por lote. Deja que la integración Git publique el commit de `main`. Si Vercel ya está compilando ese commit, consulta su estado y sus registros antes de actuar. Evita redesplegar el mismo commit sin resolver el motivo del fallo.
-- El [filtro de compilación](../scripts/skip-vercel-build.mjs) compara el commit entrante con el último despliegue exitoso. Omite cambios limitados a `AGENTS.md`, `CLAUDE.md`, este manual y el propio filtro. Si Vercel trae un historial incompleto, recupera la referencia exacta desde GitHub sin descargar los archivos. Vercel compila si no puede verificar la comparación o si cambia el código, el material o la configuración del sitio.
+- El [filtro de compilación](../scripts/skip-vercel-build.mjs) compara en GitHub el commit entrante con el último despliegue exitoso. Omite cambios limitados a `AGENTS.md`, `CLAUDE.md`, este manual y el propio filtro. Vercel compila si la comparación no es verificable o si cambia el código, el material o la configuración del sitio.
 - Confirma en Vercel que el dominio público apunta al commit previsto y prueba las rutas afectadas en ese dominio. Conserva al menos el despliegue anterior verificado para una reversión con Vercel o `git revert`. Mantén el historial de `main`.
 
 ## Límites de Vercel y control del gasto
