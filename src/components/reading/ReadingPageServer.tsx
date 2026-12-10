@@ -112,7 +112,7 @@ export function ExercisePage({ exercise, locale }: { exercise: ReadingExercise; 
   const pilotLinks = advanced ? readingPilotLinks() : []
   return (
     <section className="wl-section">
-      <div className={`wrap ${styles.readingRoot} ${advanced ? styles.premiumRoot : ''}`}>
+      <div className={`wrap ${styles.readingRoot}`}>
         <ReadingStructuredData exercise={exercise} locale={locale} />
         <ReadingLesson exercise={exercise} locale={locale} siblings={siblings} pilotLinks={pilotLinks}
           />

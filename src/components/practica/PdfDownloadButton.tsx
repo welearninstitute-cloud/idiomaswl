@@ -75,6 +75,7 @@ export default function PdfDownloadButton({
       data-exam-download="true"
       onClick={onClick}
       disabled={state === 'busy'}
+      aria-busy={state === 'busy'}
       className="no-print"
       aria-label={`${label} — material de Idiomas WeLearn`}
       style={{
@@ -86,7 +87,7 @@ export default function PdfDownloadButton({
         cursor: state === 'busy' ? 'wait' : 'pointer',
         border: `1.5px solid ${state === 'error' ? '#c8202e' : `${tono}44`}`,
         background: state === 'error' ? 'rgba(200,32,46,0.06)' : `${tono}0d`,
-        color: state === 'error' ? '#c8202e' : tono,
+        color: state === 'error' ? 'var(--pdf-download-error, #c8202e)' : `var(--pdf-download-ink, ${tono})`,
         fontWeight: 700,
         fontSize: compact ? '0.8rem' : '0.86rem',
         fontFamily: 'inherit',

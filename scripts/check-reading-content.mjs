@@ -4,6 +4,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { validateReadingExercise } from './lib/reading-content-validator.mjs'
 import { BLUEPRINT_SCHEMA_VERSION, grammarCoverage, validateBlueprintExercise } from './lib/reading-blueprint.mjs'
+import { WORKSHEET_INFERENCE_EN } from '../src/data/reading/worksheet-inference-en.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const exerciseDir = path.join(root, 'src/data/reading/exercises')
@@ -31,6 +32,42 @@ for (const file of files) {
     console.log(`✓ ${file} (${exercise.status}, esquema ${exercise.schemaVersion})`)
   }
 }
+
+// A published reading PDF needs two answerable choices and an inference.
+const published = exercises.filter(({ exercise }) => exercise.status === 'published')
+const worksheetCatalogs = new Map()
+for (const language of new Set(published.map(({ exercise }) => exercise.language).filter((language) => language !== 'en'))) {
+  const catalog = path.join(root, 'src/data/reading/worksheet-questions-en', language + '.json')
+  worksheetCatalogs.set(language, JSON.parse(await readFile(catalog, 'utf8')))
+}
+const hasWorksheetChoice = (question) => question.options?.length > 1 &&
+  question.options.some((option) => option.id === question.answer)
+const hasWorksheetSequence = (question) => question.type === 'ordering' && question.options?.length > 1 &&
+  Array.isArray(question.answer) && question.answer.length === question.options.length
+const isUsableEnglish = (text) => typeof text === 'string' && text.trim() && !/�|⁇|▁|<unk>/iu.test(text)
+
+for (const { file, exercise } of published) {
+  let valid
+  if (exercise.language === 'en') {
+    const choiceCount = exercise.questions.filter((question) => question.skill !== 'inference' && hasWorksheetChoice(question)).length
+    valid = (choiceCount >= 2 || (choiceCount === 1 && exercise.questions.some(hasWorksheetSequence)))
+      && (exercise.questions.some((question) => question.skill === 'inference') || isUsableEnglish(WORKSHEET_INFERENCE_EN[exercise.id]))
+  } else {
+    const rows = worksheetCatalogs.get(exercise.language)[exercise.id]
+    valid = rows?.length === 3 && rows.every(({ id, prompt, options }, index) => {
+      const source = exercise.questions.find((question) => question.id === id)
+      return source?.skill === ['global', 'detail', 'inference'][index] && hasWorksheetChoice(source)
+        && isUsableEnglish(prompt) && options.length === source.options.length
+        && options.every(isUsableEnglish)
+        && new Set(options.map((option) => option.toLowerCase().replace(/[^a-z0-9]+/g, ''))).size === options.length
+    })
+  }
+  if (!valid) {
+    failed = true
+    console.error(`✗ ${file}: el PDF necesita dos preguntas de opción múltiple y una de inferencia en inglés.`)
+  }
+}
+console.log(`· Descarga de lectura: ${published.length} fichas publicadas comprobadas.`)
 
 // B2–C2 conserva las fichas existentes mientras se amplía el catálogo. La cantidad
 // exigida para lanzamiento se comprueba por separado con check:reading-advanced-scale.

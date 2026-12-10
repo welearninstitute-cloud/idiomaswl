@@ -1,0 +1,2612 @@
+{
+  "pt-a1-a-lista-da-mudanca": [
+    {
+      "id": "q-1",
+      "prompt": "What makes the list special?",
+      "options": [
+        "There is a box they always take but never open.",
+        "It shows that moving will cost very little.",
+        "It shows that the family has too many books."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many letters are in Box 12?",
+      "options": [
+        "Forty-one.",
+        "Twenty-two.",
+        "Twelve."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do they take Box 12 every time they move?",
+      "options": [
+        "It holds letters from their grandfather that mean a lot to them.",
+        "It is the lightest box.",
+        "It is in the middle of the list."
+      ]
+    }
+  ],
+  "pt-a1-a-praca-atras-do-mercado": [
+    {
+      "id": "q-1",
+      "prompt": "What portrays the text?",
+      "options": [
+        "A neighborhood square and the logic of those who use it",
+        "A municipality that is delayed.",
+        "The business of a hot dog seller"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where is the hot dog cart?",
+      "options": [
+        "Near the entrance",
+        "next to the source",
+        "Under the trees"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does no one in the neighborhood respond to the warnings?",
+      "options": [
+        "There are six people broken, and all four people.",
+        "It would cost the neighbors money.",
+        "There is no one who can read the publication of the municipality."
+      ]
+    }
+  ],
+  "pt-a1-cartao-de-belem": [
+    {
+      "id": "q-1",
+      "prompt": "What does the postal contain?",
+      "options": [
+        "Impressions of the city and three plans for the next few days",
+        "A complaint for the heat and the rain of Belem",
+        "The announcement that he will stay there."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What time is it raining every day?",
+      "options": [
+        "at 3 pm",
+        "at two and a half",
+        "in the morning"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say “This year may be true”?",
+      "options": [
+        "Because he promises to write more every year and knows that he does not fulfill it.",
+        "This year, he will live closer to his mother.",
+        "This year you will have more free time."
+      ]
+    }
+  ],
+  "pt-a1-cento-e-oito-copos": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text say about the uncle?",
+      "options": [
+        "It assigns one glass to each person and remembers who is of whom.",
+        "It collects old vessels for its value.",
+        "He wants to get rid of his things."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How is the narrator’s glass?",
+      "options": [
+        "Blue with a white flower",
+        "Green",
+        "Thick crystal, no drawing"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "What is the story of the narrator about the uncle?",
+      "options": [
+        "If you really remember each glass or choose it at the moment",
+        "If it really has a hundred eight glasses",
+        "If you really are 72 years old"
+      ]
+    }
+  ],
+  "pt-a1-eu-nao-estou-bravo": [
+    {
+      "id": "q-1",
+      "prompt": "What is the text talking about?",
+      "options": [
+        "How your face would be misinterpreted in Brazil",
+        "Difficulty in learning Portuguese",
+        "A Conflict with a Working Partner"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did your friend ask you in the first month?",
+      "options": [
+        "If I was angry",
+        "If I was sad",
+        "Where it was"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do people get confused again at the end?",
+      "options": [
+        "Because after saying that you don’t smile, you smile.",
+        "They don’t understand their colombian accent.",
+        "He is angry when giving an explanation."
+      ]
+    }
+  ],
+  "pt-a1-eu-nao-vendo-nada": [
+    {
+      "id": "q-1",
+      "prompt": "What does the narrator find out about his work?",
+      "options": [
+        "Your value is that customers come back, not what they sell.",
+        "He will be dismissed by the end of the month.",
+        "You are paid for a fee and you have to sell more."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many books did you sell in the first two weeks?",
+      "options": [
+        "No one",
+        "20",
+        "2"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why are the numbers of Marcus up and not yours?",
+      "options": [
+        "Because customers come back another day and buy with Marcos",
+        "Marcus speaks better of the books.",
+        "Marcus works more hours."
+      ]
+    }
+  ],
+  "pt-a1-feira-da-praca": [
+    {
+      "id": "q-1",
+      "prompt": "What kind of text is it and what does it do?",
+      "options": [
+        "A poster that reports the schedule and explains how the fair works",
+        "A Recipe of Cake Fair",
+        "News about the closure of the fair"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "At what time are the best bananas?",
+      "options": [
+        "Before the nine",
+        "at 6",
+        "at noon"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the poster mention the supermarket at the end?",
+      "options": [
+        "To warn that in the fair he talks, and whoever has a hurry does not fit.",
+        "To complain of the supermarket competition",
+        "Information about the supermarket time"
+      ]
+    }
+  ],
+  "pt-a1-mensagens-sobre-o-sofa": [
+    {
+      "id": "q-1",
+      "prompt": "What happens in the conversation?",
+      "options": [
+        "Buy a sofa without measuring the stairs, and it appears that you may not get up",
+        "The sofa is too expensive.",
+        "They don’t get a car to carry it."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How much does the sofa cost?",
+      "options": [
+        "300 real",
+        "Three real",
+        "Thirty real"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is the last thing that the lady tells “happy”?",
+      "options": [
+        "Because the sofa has failed before on his own son's stairs",
+        "The sofa was a wedding gift.",
+        "The boy chose the beige color."
+      ]
+    }
+  ],
+  "pt-a1-o-jogo-da-rua-quinze": [
+    {
+      "id": "q-1",
+      "prompt": "What is the chronicle?",
+      "options": [
+        "A street party where authority has a neighbor sitting at the door",
+        "A complaint for the noise of the kids on the street",
+        "The danger of playing on a street with cars"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many children are playing?",
+      "options": [
+        "8",
+        "15",
+        "20"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t anyone discuss Donna Cida’s decisions?",
+      "options": [
+        "He sees the whole game from the door and everyone accepts it.",
+        "Because one of the cars in the gate is yours.",
+        "It is the biggest neighbor in the street."
+      ]
+    }
+  ],
+  "pt-a1-o-que-voce-vende-mais": [
+    {
+      "id": "q-1",
+      "prompt": "What does the interview reveal at the end?",
+      "options": [
+        "That the seller doesn't eat sweet and never liked it",
+        "He will close his position after twenty-two years.",
+        "He wants to start selling salts."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many units of the best-selling ship per day?",
+      "options": [
+        "Two hundred",
+        "22",
+        "5"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why only sell sweet and not salty?",
+      "options": [
+        "Because salad has a lot of competition and sweet is purchased by emotion.",
+        "Sweet is easier to prepare.",
+        "Sweets are sold more expensive"
+      ]
+    }
+  ],
+  "pt-a2-a-agua-que-vem-de-longe": [
+    {
+      "id": "q-1",
+      "prompt": "What does the article defend?",
+      "options": [
+        "There are three possible measures and the most effective is the one no one mentioned.",
+        "The water problem has no solution.",
+        "Everything depends on the rain."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What percentage of water is lost in flows?",
+      "options": [
+        "Thirty one percent",
+        "5 per cent",
+        "Fourteen percent"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is there no change in the price of water?",
+      "options": [
+        "It would be an impopular measure.",
+        "Because the law does not allow",
+        "It does not reduce consumption."
+      ]
+    }
+  ],
+  "pt-a2-a-biblioteca-do-predio": [
+    {
+      "id": "q-1",
+      "prompt": "What does the news say?",
+      "options": [
+        "A neighborhood library that has grown so much that it can no longer",
+        "The book robbery in a building",
+        "The closure of a library for lack of use"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many books are there today?",
+      "options": [
+        "A thousand four hundred",
+        "9",
+        "30"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the second floor not cost anything?",
+      "options": [
+        "It was built by a neighbor who was a carpenter.",
+        "She was given by a neighborhood store.",
+        "They reused the first"
+      ]
+    }
+  ],
+  "pt-a2-a-cozinheira-das-cinco": [
+    {
+      "id": "q-1",
+      "prompt": "What does the chef defend?",
+      "options": [
+        "The first one allows you to choose, and therefore it doesn’t change in turn.",
+        "Morning is good for health.",
+        "The feijão is the most important dish in the menu."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you do in the first hour?",
+      "options": [
+        "Look at what has come and decide the menu",
+        "Put the feijão to cook",
+        "Clean the kitchen before starting."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say that you don’t use an awakening device anymore?",
+      "options": [
+        "After so many years, the body is awake alone.",
+        "The noise of the street is awakening.",
+        "He comes to work later."
+      ]
+    }
+  ],
+  "pt-a2-a-oficina-do-seu-jorge": [
+    {
+      "id": "q-1",
+      "prompt": "What does the report portray?",
+      "options": [
+        "A workshop that survives arranging the uncatalogated, and the record that holds it",
+        "The closure of an old workshop",
+        "A complaint against the brands of household equipment"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the problem of the bottle?",
+      "options": [
+        "A separate cable",
+        "The burned engine",
+        "The broken glass"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does Your Jorge respond with the notebook instead of giving a number?",
+      "options": [
+        "Because for him work is counted in people, not in apparatus.",
+        "I don't remember how many things I fix.",
+        "He doesn’t want to reveal his numbers."
+      ]
+    }
+  ],
+  "pt-a2-carta-sobre-o-recreio": [
+    {
+      "id": "q-1",
+      "prompt": "What does the letter ask?",
+      "options": [
+        "Let the time be searched elsewhere, not in the recreation.",
+        "The problem of mathematics is ignored",
+        "Let the recreation extend to forty and five minutes"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened when the school already tried this last year?",
+      "options": [
+        "Notes did not rise.",
+        "The notes have risen a lot.",
+        "He never tried."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say that 15 minutes are not enough to rest?",
+      "options": [
+        "Because they would go on the wing of the bathroom, without going out and playing.",
+        "It takes 15 minutes to leave the classroom.",
+        "I don’t give time to eat."
+      ]
+    }
+  ],
+  "pt-a2-como-usar-o-onibus": [
+    {
+      "id": "q-1",
+      "prompt": "What does the text offer?",
+      "options": [
+        "Four practical rules that do not appear on maps",
+        "Hours of bus lines",
+        "A complaint about public transportation"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How early do you need to press the button to go down?",
+      "options": [
+        "50 meters before",
+        "Just at the stop.",
+        "Eight hours ago"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why is the fourth advice “the most useful”?",
+      "options": [
+        "Because the driver knows the route better than any map",
+        "Because it does not cost money.",
+        "It makes the journey short"
+      ]
+    }
+  ],
+  "pt-a2-faz-tempo-que-eu-nao-paro": [
+    {
+      "id": "q-1",
+      "prompt": "What does the column count?",
+      "options": [
+        "He left without free Saturday and decided to reserve four in advance.",
+        "He hates his job and wants to change.",
+        "The Mobile Calendar Works Bad"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many Sabbaths are reserved?",
+      "options": [
+        "4",
+        "11",
+        "2"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say it’s not a lie to say you’ve already had a commitment?",
+      "options": [
+        "Because the commitment is with itself, and you have it noted.",
+        "It really works those days.",
+        "Because it is family commitment."
+      ]
+    }
+  ],
+  "pt-a2-o-erro-de-trinta-mil": [
+    {
+      "id": "q-1",
+      "prompt": "What is the idea that the report supports?",
+      "options": [
+        "That the decision was not the mistake, but who gave the news first.",
+        "That a mistake costs the job.",
+        "The company’s billing system is bad."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What exactly caused the error?",
+      "options": [
+        "Changed two figures from the CNPJ",
+        "I put a wrong date.",
+        "Write the amount."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the boss remain silent ten seconds before he spoke?",
+      "options": [
+        "Because I was deciding how to deal with the matter.",
+        "Because I was screaming.",
+        "I was listening to another call."
+      ]
+    }
+  ],
+  "pt-a2-tres-bairros-um-aluguel": [
+    {
+      "id": "q-1",
+      "prompt": "What is the conclusion of the comparison?",
+      "options": [
+        "That the choice depends on the schedule and whether you work out of the house",
+        "It is always the cheapest neighborhood.",
+        "Let the most beautiful neighborhood compense the noise"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What is the cheapest neighborhood and how much it costs?",
+      "options": [
+        "Garden of Aurora, a thousand two hundred",
+        "Villa Serena, a thousand eighty hundred",
+        "North Park, a thousand six hundred"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t you want to go out of the hotel despite being the cheapest?",
+      "options": [
+        "The bus passes every half an hour and it comes out at 7 a.m.",
+        "This is the least safe neighborhood.",
+        "Apartments are too small."
+      ]
+    }
+  ],
+  "pt-a2-voltar-para-a-cidade-pequena": [
+    {
+      "id": "q-1",
+      "prompt": "What does the chronicle say?",
+      "options": [
+        "That was left because it earned time, although the city remains small",
+        "He returned from his childhood nostalgia.",
+        "He came back because he was bad in the big city."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did you think to stay when you came back?",
+      "options": [
+        "6 months",
+        "4 years",
+        "12 years"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say it’s not easy to separate the two things?",
+      "options": [
+        "For they changed the city and he at the same time, and they don't know how much of each one is.",
+        "I don't remember how the city was before.",
+        "Your friends tell you different versions."
+      ]
+    }
+  ],
+  "pt-b1-a-preposicao-que-mudou-o-contrato": [
+    {
+      "id": "q-1",
+      "prompt": "What advice does the writer give about contracts?",
+      "options": [
+        "Choose verbs with a clear meaning, because people sometimes choose unclear words on purpose.",
+        "Ask a lawyer to review every contract.",
+        "Allow more time because construction is always delayed."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did work on the site stop?",
+      "options": [
+        "Five weeks.",
+        "Eleven years.",
+        "Two years."
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did both sides agree to split the cost even though neither thought it was fair?",
+      "options": [
+        "The delay had already cost more than the amount in dispute.",
+        "A judge had told them to share the cost.",
+        "They had been friends before the work began."
+      ]
+    }
+  ],
+  "pt-b1-a-rotina-que-eu-nao-escolhi": [
+    {
+      "id": "q-1",
+      "prompt": "What does the chronicle say?",
+      "options": [
+        "He stopped waiting until the routine ended to start living.",
+        "That he has reconciled with the situation and no longer weighs him.",
+        "He made his brother take office."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long should I wait between the first medicine and breakfast?",
+      "options": [
+        "40 minutes",
+        "20 minutes",
+        "10 minutes"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did you get angry that your friends call him a good child?",
+      "options": [
+        "Because he didn’t feel like this: he felt caught.",
+        "Because I knew they said it without believing it.",
+        "His brother received the same praises."
+      ]
+    }
+  ],
+  "pt-b1-como-dar-uma-noticia-ruim": [
+    {
+      "id": "q-1",
+      "prompt": "What is the rule that the author highlights above the others?",
+      "options": [
+        "Silence after giving the news and let the other speak first.",
+        "Prepare the environment before speaking",
+        "Avoid Euphemism"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What do you recommend to do before telling anything?",
+      "options": [
+        "Find out what the person knows.",
+        "Explain the available treatment",
+        "Calling a family member"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why don’t you recommend euphemisms?",
+      "options": [
+        "Because the patient can go out without understanding what he has.",
+        "It extends the consultation.",
+        "Because the law requires to say the exact diagnosis"
+      ]
+    }
+  ],
+  "pt-b1-ela-nao-esta-professora-ela-e": [
+    {
+      "id": "q-1",
+      "prompt": "What distinguishes this profile from a current life change story?",
+      "options": [
+        "That she first made the accounts and decided afterwards, and doesn’t recommend it.",
+        "It presents change as a romantic impulse.",
+        "He left the lawyer because he was wrong."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How long did you work as a lawyer?",
+      "options": [
+        "27 years",
+        "8 years",
+        "Fifty and two years"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did he say that in the last eight years he was “advocate”?",
+      "options": [
+        "Because it did not make that part of who it was.",
+        "I had a temporary contract.",
+        "He was a low medical"
+      ]
+    }
+  ],
+  "pt-b1-o-caderno-que-ninguem-tinha-aberto": [
+    {
+      "id": "q-1",
+      "prompt": "What does the notebook reveal?",
+      "options": [
+        "That grandfather stopped collecting almost two years of work, and never told it.",
+        "The grandfather had hidden debts with his clients.",
+        "The grandfather had a false accounting."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many nights did the aunt take to understand the column?",
+      "options": [
+        "3",
+        "2",
+        "40"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does he say that what the grandfather complained “was true and at the same time was not”?",
+      "options": [
+        "Because they paid him late, but also he himself renounced to charge.",
+        "He actually earned a lot of money.",
+        "It was too hard to hurt the family."
+      ]
+    }
+  ],
+  "pt-b1-o-melhor-cafe-nao-e-o-mais-caro": [
+    {
+      "id": "q-1",
+      "prompt": "What does the article conclude?",
+      "options": [
+        "Expensive coffee doesn't taste better, but it tastes the same every time. That consistency is what consumers pay for.",
+        "Expensive coffee is a scam.",
+        "Only professional tasters can choose coffee."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Where did the most expensive coffee rank?",
+      "options": [
+        "Seventh",
+        "first",
+        "Fourth"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did the tasters like the expensive coffee less?",
+      "options": [
+        "It tasted different from the coffee they usually drink.",
+        "The coffee was past its expiry date.",
+        "It was too strong."
+      ]
+    }
+  ],
+  "pt-b1-o-predio-que-foi-tombado": [
+    {
+      "id": "q-1",
+      "prompt": "What contradiction does the report describe?",
+      "options": [
+        "The rules are followed exactly, yet the building empties out.",
+        "The residents carry out illegal building work.",
+        "The city council wants to demolish the building."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "On average, how long does it take to approve building work?",
+      "options": [
+        "11 months",
+        "6 months",
+        "2 years"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why did all four families move out?",
+      "options": [
+        "They could not afford the renovations required by the rules.",
+        "The city council evicted them.",
+        "They sold their apartments at a good price."
+      ]
+    }
+  ],
+  "pt-b1-o-que-a-testemunha-disse": [
+    {
+      "id": "q-1",
+      "prompt": "What is the reporting thesis?",
+      "options": [
+        "What badly asking contaminates the test and the damage does not leave a trace",
+        "The witness lies to favour the driver",
+        "The judge made a mistake in accepting the first testimony."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the witness say about the semaphore in his first statement?",
+      "options": [
+        "That I didn’t know",
+        "I was in red",
+        "It was in green"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the text ask to fix on the form of the lawyer's question in 2021?",
+      "options": [
+        "Because the question already contained the detail of the red semaphore",
+        "Because the lawyer was gross with the witness",
+        "Why it was the same question of 2019"
+      ]
+    }
+  ],
+  "pt-b1-quando-a-agua-chegar": [
+    {
+      "id": "q-1",
+      "prompt": "What does the report propose?",
+      "options": [
+        "That the houses will stop worth a long time before flooding, and you have to decide already",
+        "The rise of the sea is not shown.",
+        "It is necessary to build a containment wall."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many property in the street changed ownership in four years?",
+      "options": [
+        "Thirty and one",
+        "Four hundred twelve",
+        "22"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why does the report call “silent transfer” to what is happening?",
+      "options": [
+        "The market knows the risk and who sells not.",
+        "Shopping is made illegally.",
+        "Operations are signed at night."
+      ]
+    }
+  ],
+  "pt-b1-se-eu-tivesse-dito-nao": [
+    {
+      "id": "q-1",
+      "prompt": "What does the author doubt?",
+      "options": [
+        "From the story he tells himself, because he deletes the other versions",
+        "His vocation as a teacher",
+        "The chance exists"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "When did the opposition respond?",
+      "options": [
+        "in October",
+        "in March",
+        "In 2005, the replacement"
+      ]
+    },
+    {
+      "id": "q-4",
+      "prompt": "Why do you say that people respond that “the fate knows what it does”?",
+      "options": [
+        "Because it comforts more to believe that there was a plan that accepted the coincidence.",
+        "Because most people are religious.",
+        "This is what is taught in school."
+      ]
+    }
+  ],
+  "pt-b2-a-biblioteca-de-objetos": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central concern of the text?",
+      "options": [
+        "Access to and continuity of service",
+        "The removal of books from libraries",
+        "The price of sewing machines"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why create withdrawal points?",
+      "options": [
+        "To sell heavy goods",
+        "To faraway neighborhoods",
+        "To replace the volunteers"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does support indicate for six months?",
+      "options": [
+        "The project will be closed due",
+        "The loan is only free for six months",
+        "Future resources are uncertain"
+      ]
+    }
+  ],
+  "pt-b2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict in Vila das Pedras?",
+      "options": [
+        "Whether to keep the current name or restore the old one",
+        "A shortage of funds to modernise the railway",
+        "A dispute between business owners and historians over control of the town council"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Dona Elza oppose changing the town's name?",
+      "options": [
+        "She thinks the name is ugly.",
+        "She fears financial losses.",
+        "She prefers modern names."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Lucas's reaction suggest about his view of technology?",
+      "options": [
+        "He dismisses the use of maps on mobile devices.",
+        "He believes technology will prevent historical change.",
+        "He trusts modern digital systems to adapt."
+      ]
+    }
+  ],
+  "pt-b2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "Digital social exclusion.",
+        "The implementation of new urban infrastructure policies.",
+        "The detailed analysis of resource management in hospitals."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why hasn't Mr. Jorge been served?",
+      "options": [
+        "He forgot the document.",
+        "The phone was dead.",
+        "The password system was in maintenance."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does the receptionist view patient complaints?",
+      "options": [
+        "With empathy and help.",
+        "In anger and aggression.",
+        "With technical indifference."
+      ]
+    }
+  ],
+  "pt-b2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the text on the workshop?",
+      "options": [
+        "The project lacks structure.",
+        "The workshop is a total success.",
+        "Volunteering is unnecessary."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do residents give up their devices?",
+      "options": [
+        "For lack of coffee.",
+        "For the long wait.",
+        "For lack of interest."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What happens to devices that don't get fixed?",
+      "options": [
+        "They're recycled properly.",
+        "They're returned to the repaired owners.",
+        "They pile up like junk on the spot."
+      ]
+    }
+  ],
+  "pt-b2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "The failure to integrate culture and transport.",
+        "The financial management of the Aurora Museum.",
+        "The increase in the number of visitors to museums."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do visitors leave before closing?",
+      "options": [
+        "The museum closes early.",
+        "The buses stop circulating.",
+        "They don't like art."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Lucas Mendes realize the current free policy?",
+      "options": [
+        "As an efficient marketing strategy.",
+        "As an important advance for the city.",
+        "As a form of disguised social exclusion."
+      ]
+    }
+  ],
+  "pt-b2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What's the central objective of the email?",
+      "options": [
+        "Propose a solar energy plan.",
+        "Criticize the management of the condo.",
+        "Complain about the increase in accounts."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does Mr. Marcos suggest?",
+      "options": [
+        "Let the owners pay for everything themselves.",
+        "Let the economy pay for the investment.",
+        "Let the project be cancelled immediately."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why do owners fear the proposed model?",
+      "options": [
+        "For the cost of annual maintenance.",
+        "For the lack of support from the board.",
+        "For the instability of the tenants."
+      ]
+    }
+  ],
+  "pt-b2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict faced by the seed library?",
+      "options": [
+        "The scarcity caused by the drought.",
+        "The physical deterioration of the library facilities.",
+        "the absence of interested parties to carry out the annual harvest."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What does Marcos stand for at the meeting?",
+      "options": [
+        "The flexibilization.",
+        "The maintenance of the rule.",
+        "The immediate acquisition of new hybrid seeds."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is Helena's solution considered a risky bet?",
+      "options": [
+        "Because the farmers didn't take the deal.",
+        "Because the seed bank will be closed.",
+        "Because it depends on an uncertain future harvest."
+      ]
+    }
+  ],
+  "pt-b2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central objective of the manager's message?",
+      "options": [
+        "Solve infrastructure problems.",
+        "Implement an internal office rotation system in the company.",
+        "Request immediate hiring of new logistics experts."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why do engineers suffer from the current system?",
+      "options": [
+        "Lack of tools.",
+        "They're wasting their time building equipment.",
+        "They need to switch tables every day of the week."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What is the manager's position on hybrid work policy?",
+      "options": [
+        "She considers it a total mistake.",
+        "She wants to expand it to everyone.",
+        "She wants to keep her up to date."
+      ]
+    }
+  ],
+  "pt-b2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the text?",
+      "options": [
+        "The change in food labelling and the conflict of trust generated.",
+        "The bankruptcy of the Central Market due to mismanagement of stocks.",
+        "The need for new federal laws on food waste."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the market come to offer to help customers?",
+      "options": [
+        "Discounts on expired products.",
+        "Visual guides on deterioration.",
+        "Cooking lessons for customers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Dona Helena refuse to buy the lentils?",
+      "options": [
+        "The price of lentils increased after changing labels.",
+        "She prefers brands that aren't sold in the Central Market.",
+        "She does not trust her own ability to evaluate the safety of food."
+      ]
+    }
+  ],
+  "pt-b2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the text?",
+      "options": [
+        "The debate about the change in the night transport.",
+        "The complete bankruptcy of the municipal public transport system.",
+        "The growing preference of young people for the use of ride apps."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Lucas prefer the new system?",
+      "options": [
+        "For the price.",
+        "For the convenience of landing.",
+        "For being a more efficient and fast service for all passengers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does digital exclusion mean for the elderly?",
+      "options": [
+        "Access.",
+        "Fear.",
+        "The loss of autonomy."
+      ]
+    }
+  ],
+  "pt-b2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of the text?",
+      "options": [
+        "Employees' resistance to changing schedules.",
+        "The budget deficit for the maintenance of the physical collection of the institution.",
+        "The drastic reduction in the number of users who attend the space during the day."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the cleaning crew have trouble with the new schedule?",
+      "options": [
+        "They wanted to use the lobby.",
+        "Readers kept cleaning up.",
+        "The noise was getting in the way of the readers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the final decision suggest about Helena's management?",
+      "options": [
+        "That she's authoritarian.",
+        "That she prioritized the well-being of the team.",
+        "That she failed to reconcile opposite needs."
+      ]
+    }
+  ],
+  "pt-b2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict faced by the Theatre Star Guide?",
+      "options": [
+        "The high cost of testing versus limited revenue.",
+        "The drastic reduction in public interest in the cutting edge pieces presented by the group.",
+        "The constant internal dispute between the cast and the direction on the artistic quality of the works."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the actors suggest to solve the financial problem?",
+      "options": [
+        "Increase the value of tickets.",
+        "Conduct open trials with solidarity contribution.",
+        "Reduce the preparation time of the group's cutting edge pieces."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why was the artistic director initially hesitant about the proposal?",
+      "options": [
+        "She doubted the quality.",
+        "She was afraid of the lack of audience.",
+        "She was afraid showing the process would damage the premiere."
+      ]
+    }
+  ],
+  "pt-b2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central idea of the text?",
+      "options": [
+        "The dispute over the installation of a track.",
+        "The ineffectiveness of traffic laws.",
+        "The need to reform the medical center."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the town hall do after the trial period?",
+      "options": [
+        "You removed the track.",
+        "He kept the track.",
+        "He's installed traffic lights."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the drivers oppose the track?",
+      "options": [
+        "For the cost of the work.",
+        "For the lack of visibility.",
+        "For fear of delays."
+      ]
+    }
+  ],
+  "pt-b2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central purpose of this email?",
+      "options": [
+        "Adjust school hours.",
+        "Banish late entry.",
+        "To criticize urban traffic."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the incident with Mr. Mendes?",
+      "options": [
+        "The lack of materials.",
+        "The absence of students.",
+        "The delay in the lab."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did some parents formally complain?",
+      "options": [
+        "Because the traffic was too intense.",
+        "Because the teacher changed the contents.",
+        "Because your kids lost time in class."
+      ]
+    }
+  ],
+  "pt-b2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the article?",
+      "options": [
+        "The impact of the project on the neighborhood.",
+        "The failure of local trade.",
+        "The total ban on cars in Vila Serena."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Dona Helena's bakery harmed?",
+      "options": [
+        "For the lack of pedestrians.",
+        "For the drop in the deliveries.",
+        "Increased pollution."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Clara's experience suggest about urban silence?",
+      "options": [
+        "That he's impossible to reach.",
+        "That it depends on the acoustics of the buildings.",
+        "That traffic masked other sounds."
+      ]
+    }
+  ],
+  "pt-b2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the text?",
+      "options": [
+        "Sustainability dilemas.",
+        "The total success of the system.",
+        "The bankruptcy of the Urban Grand."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the system cause frustration?",
+      "options": [
+        "For bad quality.",
+        "For the hidden fee.",
+        "For the lack of glasses."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did local businessmen react?",
+      "options": [
+        "They supported management.",
+        "They ignored the problem.",
+        "They've asked for change."
+      ]
+    }
+  ],
+  "pt-b2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "Digital exclusion at risk.",
+        "The failure of technology.",
+        "The cost of printed maps."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the digital map fail for the elderly?",
+      "options": [
+        "For the lack of signal.",
+        "Because of the screen.",
+        "Because of the complexity."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What's Mariana's position on security?",
+      "options": [
+        "You're betting on technology.",
+        "He prefers isolation.",
+        "It defends redundancy."
+      ]
+    }
+  ],
+  "pt-b2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict faced by the Horizon School?",
+      "options": [
+        "The maintenance of the vegetable garden during the holidays.",
+        "The need to hire professional gardeners for the period.",
+        "The administrative decision to convert the garden space into a block."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the director propose as a consequence of the lack of membership?",
+      "options": [
+        "The loss of points.",
+        "The decommissioning of the garden.",
+        "The definitive closure of school activities in summer."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the parents oppose the rotation?",
+      "options": [
+        "They don't like plants.",
+        "They prefer to buy food.",
+        "They consider it an unfair burden."
+      ]
+    }
+  ],
+  "pt-b2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text on the Água Viva project?",
+      "options": [
+        "The conflict between technology and infrastructure.",
+        "The technical failure of the meters.",
+        "The reduction of water consumption in the city."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did the student Ricardo refuse to pay for the work?",
+      "options": [
+        "He didn't have any money.",
+        "The work would value the property.",
+        "The owner should pay."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the text suggest about the attitude of the city council to the problem?",
+      "options": [
+        "She's negligent.",
+        "She's indifferent.",
+        "She's technocratic."
+      ]
+    }
+  ],
+  "pt-b2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of the narrative?",
+      "options": [
+        "The dispute over Helena's speech edition.",
+        "The impossibility of external funding for the continuity of the research project.",
+        "The divergence between researchers on the methodology of oral data collection."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the library propose as an initial solution?",
+      "options": [
+        "The censorship.",
+        "The technical standardization.",
+        "The complete change in the narrative structure to attract a younger audience."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did Helena feel at the end of the process?",
+      "options": [
+        "Thank you.",
+        "Happy.",
+        "Still at odds with the method."
+      ]
+    }
+  ],
+  "pt-c1-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "The conflict between official cartography and oral memory in defining a place.",
+        "The evolution of the techniques of surveying in the 19th century.",
+        "The difficulty of access to isolated villages due to lack of roads."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did the original founders justify the name Várzea dos Whispers?",
+      "options": [
+        "It was a secret tribute to the troupers crossing the region.",
+        "By the sound of the wind between the rocks at dusk.",
+        "It reflected an imperial decree lost in the capital archives."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the adoption of the official name by the younger ones suggest about the community?",
+      "options": [
+        "A peaceful agreement between elders and surveyors.",
+        "The complete oblivion of the geographical location of the camp.",
+        "A gradual break with affective memory in favor of modernization."
+      ]
+    }
+  ],
+  "pt-c1-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the short story about the reception of the clinic?",
+      "options": [
+        "The paradoxical impact of technology that only moves disorder into the street.",
+        "The moral superiority of patients waiting outside.",
+        "The absolute technical inefficiency of computers in the area of health."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened to Vicente after he came running back from the cafeteria?",
+      "options": [
+        "He managed to negotiate his service directly with the board of directors.",
+        "His number was purged from the system by absence in the face-to-face call.",
+        "He was invited to wait in the indoor air-conditioned lobby."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How did the patients inside the lobby react to Vincent's discussion?",
+      "options": [
+        "They showed solidarity and demanded that the system be changed immediately.",
+        "They abandoned the site in protest against the rigidity of digital protocol.",
+        "They maintained a tacit pact of selfish neutrality to ensure their own preservation."
+      ]
+    }
+  ],
+  "pt-c1-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis defended by the author of the text on the Phoenix Workshop?",
+      "options": [
+        "The workshop explores technicians and idealizes volunteers.",
+        "The city handles financial data to justify the closure of the workshop.",
+        "The residents of the neighborhood show total disinterest in urban sustainability."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did the new volunteers and experienced professionals share the work in the workshop?",
+      "options": [
+        "All participants operated electronic plates and soldered engines together.",
+        "Newbies cleaned and photographed; veterans took over the most technical repairs.",
+        "The veterans photographed the event and the newbies fixed the microwaves."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the episode involving the batch of industrial microwaves reveal about project management?",
+      "options": [
+        "That the administration prioritizes the continuous technical training of amateur citizens at nighttimes.",
+        "That regional hospitals often donate perfectly functional testing equipment.",
+        "The inclusive rhetoric of management fails in the face of complex repairs."
+      ]
+    }
+  ],
+  "pt-c1-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main thesis defended by the author of the review?",
+      "options": [
+        "Free entry does not remove access barriers.",
+        "Freeness in museums solves all social inequalities and ensures full access to culture.",
+        "The collection of entry fees must be maintained in order to preserve the exclusiveness of works of art."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What was the initial financial obstacle faced by Beatriz Lima?",
+      "options": [
+        "The abusive price charged for admission to the main box office.",
+        "The high cost of public transport without an integrated tariff on Saturdays.",
+        "The charge of a special fee for visitors who carried children."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the text suggest about the statistical increase in the turnstiles celebrated by the board?",
+      "options": [
+        "It reflects the successful inclusion of marginalized populations on the urban periphery.",
+        "It was caused by a drastic fall in the visitation of foreign tourists.",
+        "It mainly benefits people who already had conditions to attend the space."
+      ]
+    }
+  ],
+  "pt-c1-duas-legendas": [
+    {
+      "id": "q-1",
+      "prompt": "What tension organizes the text?",
+      "options": [
+        "Accuracy of the object and historical context",
+        "Cost of copies and tickets",
+        "Age of the map and building"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the museum promise to publish?",
+      "options": [
+        "The names of the visitors",
+        "Purchase records",
+        "A new commercial route"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why can checking names be difficult?",
+      "options": [
+        "Map lost date",
+        "Visitors rejected the collection",
+        "People showed up as numbers"
+      ]
+    }
+  ],
+  "pt-c1-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme discussed in the exchange of messages between Beatriz and Joaquim?",
+      "options": [
+        "The legality and form of approval of a solar energy project on the roof of the condominium.",
+        "The immediate need to reform the historic facade of the Aurora Building.",
+        "the financial allocation of the reserve fund for ordinary maintenance expenses."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What, according to Beatriz, would be required by the building convention to approve structural interventions?",
+      "options": [
+        "The absolute unanimity of all owners in face-to-face voting.",
+        "A qualified majority of two-thirds of the holders, discounted the defaulters.",
+        "The direct authorization of the municipal funding agency without prior consultation."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred about Joaquim's position in relation to the lawsuit proposed by Beatriz?",
+      "options": [
+        "Joaquim fully supports the precautionary measure and wishes to paralyze the work immediately.",
+        "Joaquim believes that a lawsuit will result in financial gain for all residents.",
+        "Joaquim considers that the process will bring financial losses and risks of sucumbence to the opponent."
+      ]
+    }
+  ],
+  "pt-c1-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the conflict between the two families?",
+      "options": [
+        "The dispute over the merit of preserving a traditional variety of beans.",
+        "The land dispute for large-scale commercial planting.",
+        "The financial competition for exclusivity in the sale of grain to the government."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did Arnaldo use to support his allegation of exclusivity in seed preservation?",
+      "options": [
+        "Official documents issued by the city of São Vicente das Pedras.",
+        "The rigorous annual selection by his late father without the use of notes.",
+        "Ancient notebooks with detailed botanical notes left by their ancestors."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Helena argue that the absence of written records was, in fact, a deliberate choice?",
+      "options": [
+        "Because your family couldn't read or write at the time you started growing.",
+        "Because written records were considered prohibited by local religious laws.",
+        "To prevent outside companies from taking ownership of traditional knowledge without registration."
+      ]
+    }
+  ],
+  "pt-c1-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the statement sent by the management?",
+      "options": [
+        "Remote work costs go to employees.",
+        "The final closure of face-to-face activities and the sale of physical headquarters.",
+        "The expansion of corporate benefits focused on the team's leisure."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What will the company continue to provide to employees during the hybrid model?",
+      "options": [
+        "Ergonomic furniture and help for light beads.",
+        "Software licenses and security guidelines.",
+        "High performance connectivity and computers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does redirecting the headquarters’ financial resources to innovation suggest on the company’s priorities?",
+      "options": [
+        "The company intends to eliminate all administrative positions in the coming months.",
+        "The profits will be distributed in full among the majority shareholders.",
+        "The priority is to reduce building expenditure to invest in strategic growth."
+      ]
+    }
+  ],
+  "pt-c1-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central focus of the discussion between Beatriz and Ricardo in the municipal distributor?",
+      "options": [
+        "The ideological and behavioral impact of two competing labels aimed at waste.",
+        "The need to impose severe fines on manufacturers who violate refrigeration standards.",
+        "The urgency of replacing all natural foods with ultra-processed and durable options."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the preliminary reports reveal about the performance of the \"Integral Cycle\" stamp?",
+      "options": [
+        "It completely eliminated the use of plastic packaging in the local supply chain.",
+        "It reduced the organic waste in the residences, but increased the purchases by replacement impulse.",
+        "It led to the immediate bankruptcy of the distributor due to the massive rejection of consumers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the public's preference for ultra-processed foods suggest, according to Beatriz's analysis?",
+      "options": [
+        "A successful return to ancestral farming practices with low environmental impact.",
+        "The scientific evidence that such foods never deteriorate under any circumstances.",
+        "A public escape from the moral rigidity of labels in search of artificial chemical guarantees."
+      ]
+    }
+  ],
+  "pt-c1-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the journalistic text?",
+      "options": [
+        "The efficiency of the numbers conceals the exclusion of passengers caused by time cuts of the line.",
+        "The significant improvement in the quality of rural public transport thanks to cost reduction.",
+        "The urgent need to privatise intermunicipal bus lines to increase the circulating fleet."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Rosa Maria de Souza have to leave her formal job?",
+      "options": [
+        "Because the definitive closure of the line where he worked left his entire region without transport cover.",
+        "Because the extinction of the first bus of the day made her arrive two hours late to work.",
+        "Because the collection of abusive tariffs made it impossible to pay the daily ticket to the industrial zone."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the administrative logic of the Metropolitan Transport Company?",
+      "options": [
+        "It prioritizes social welfare to the detriment of fiscal balance.",
+        "She performs constant public consultations to adjust schedules to local needs.",
+        "Limited metrics validate cuts that exclude part of the passengers from the line."
+      ]
+    }
+  ],
+  "pt-c1-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the diary of director Marta Vasconcelos?",
+      "options": [
+        "More hours open, but less inclusion.",
+        "The urgency of modernizing the technological infrastructure of the municipal collection.",
+        "The need to fire employees to cover operational costs."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who were the main beneficiaries of the new extended library schedule?",
+      "options": [
+        "Workers from the industrial zone.",
+        "An urban intellectual elite.",
+        "Kids from the neighborhoods."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be deduced from the city's reaction to the criticisms presented?",
+      "options": [
+        "The city will immediately cancel the nighttime program.",
+        "The rulers plan to further expand the budget for the neighborhoods.",
+        "The city prefers numbers to inclusion."
+      ]
+    }
+  ],
+  "pt-c1-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict addressed in the text on the community theater project?",
+      "options": [
+        "The clash between quantitative bureaucratic requirements and the intangible social value of the work of a bastinator.",
+        "The court fight between directors and actors about paying cashiers during public exhibitions.",
+        "The lack of interest of the residents of the periphery by the performing arts promoted by the Secretariat of Culture."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened to a group of forty participants during the project process?",
+      "options": [
+        "They refused to participate in the initial workshops and demanded to enter directly into the main piece.",
+        "They abandoned the final assembly by conflict, but their prior participations transformed their relations.",
+        "They were expelled by the steering due to the low technical performance demonstrated in the tests."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the state's demand for spectacularization suggest about the official view of culture?",
+      "options": [
+        "That the government prioritizes individual emotional development to the detriment of mass entertainment.",
+        "That the cultural secretariats have unlimited funds to finance theatrical presentations in auditoriums.",
+        "That culture is treated under a commercialist and consumerist logic, requiring visible and scalable products."
+      ]
+    }
+  ],
+  "pt-c1-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the article?",
+      "options": [
+        "The dispute over the real cause of the crash.",
+        "The financial cost of the new high crossing.",
+        "The resistance of residents against the speed limit."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What simultaneous factor was omitted by the city's official report?",
+      "options": [
+        "The installation of security cameras.",
+        "The reclassification of the track as a slow zone.",
+        "The asphalt paving complete."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the deliberative council's refusal suggest on the management's stance?",
+      "options": [
+        "I wish to save resources.",
+        "Total transparency in management.",
+        "Resistance to external surveillance."
+      ]
+    }
+  ],
+  "pt-c1-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the main message transmitted by Beatriz in the message?",
+      "options": [
+        "Flexibility has brought difficulties to the school and family routine that require adjustments.",
+        "The new curriculum model was an absolute success between students and teachers.",
+        "The school must immediately eliminate all classrooms and adopt remote teaching."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did last year's students react to the flexibility of schedules?",
+      "options": [
+        "They dropped out of mass classes to work in full shifts.",
+        "They used the intervals to study and do mentoring.",
+        "They complained about the lack of extracurricular activities at night."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred on the impact of flexibility on the families of students?",
+      "options": [
+        "They were able to easily align their professional routines with their children's new outings.",
+        "They realized that the school took full responsibility for education.",
+        "Family work routines do not adjust to frequent schedule changes."
+      ]
+    }
+  ],
+  "pt-c1-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text on the night blockade?",
+      "options": [
+        "The contrast between official traffic statistics and the uncomfortable reality experienced by residents",
+        "The ineffectiveness of technological measures in the final disposal of all vehicles in the city",
+        "The urgent need to extend the circulation schedule to benefit commercial delivery agents"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "According to the report, what was the immediate reaction of the city to the complaints of the residents at the public meeting?",
+      "options": [
+        "He immediately suspended the decree of night circulation to reassess the project.",
+        "He installed new information boards and refused to redesign the perimeter of the blockade.",
+        "Redistributed the municipal budget to indemnify families affected by noise"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be deduced from the view of traffic engineering in relation to the side impacts of the measure?",
+      "options": [
+        "Engineers closely monitor the increase of noise in secondary streets through logbooks",
+        "The city considers the effects on secondary roads as a temporary problem that will disappear alone",
+        "Unwanted effects on neighboring streets are ignored because they do not appear in official performance spreadsheets"
+      ]
+    }
+  ],
+  "pt-c1-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the Aurora Foundation text?",
+      "options": [
+        "The contradiction between apparent waste reduction and increased hidden environmental impacts.",
+        "The unanimous celebration of ecological success achieved by the end of the use of plastic cups.",
+        "The financial failure resulting from the excessive purchase of mugs for all employees."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the significant increase in the institution’s consumption of resources?",
+      "options": [
+        "The waste of drinking water by the staff in the hearts during working hours.",
+        "The need to wash the mugs daily in industrial machines with heated water.",
+        "The installation of new bathrooms to meet the growth of the staff."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the replacement of the lost mugs?",
+      "options": [
+        "They were locally manufactured by artisans to encourage the economy of the city itself.",
+        "The loss of units was insignificant and did not affect the company's budget or logistics.",
+        "The transport of the new units generated polluting emissions that contradicted the ecological purpose."
+      ]
+    }
+  ],
+  "pt-c1-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict discussed in the text?",
+      "options": [
+        "The divergence between two risk maps that alter the qualification of housing for humanitarian aid.",
+        "The political dispute between the federal government and the town hall over the construction of a new mountain dam.",
+        "The revolt of the residents against the weathermen who missed the weather forecast of the storm."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What did the supporters of the Predictive Atlas of Vulnerability stand for?",
+      "options": [
+        "The immediate transfer of all residents of the historical valley to a new planned city.",
+        "The concentration of resources in areas of future risk rather than spending money on places with obsolete risk.",
+        "The total suspension of any financial transfer for engineering works in the watershed."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred from the nature of cartographic choices according to the narrative?",
+      "options": [
+        "They are purely neutral mathematical tools that eliminate human subjectivity.",
+        "They reflect exclusively aesthetic preferences of the urban designers of the state.",
+        "They constitute deep political decisions that define who receives state aid."
+      ]
+    }
+  ],
+  "pt-c1-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the article?",
+      "options": [
+        "Inclusive garden excludes families without free time.",
+        "The inability of a school principal to administer financial resources for gardening.",
+        "The absolute success of a community garden in integrating all the social classes of a school."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What motivated the writing of the open letter written by Claudia?",
+      "options": [
+        "The cut of the budget for the purchase of tools and seeds for the maintenance of high beds.",
+        "Rates and warnings to families absent from the mutyrions.",
+        "The explicit prohibition that scholarship students participate in composting and irrigation activities."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the dynamics of participation in the garden reveal about the social structure of the school community?",
+      "options": [
+        "That the availability of free time is distributed equally among all families.",
+        "That civic engagement depends exclusively on individual interest, disregarding economic factors.",
+        "That the requirement of temporal dedication acts as a subtle mechanism of exclusion for those who have exhaustive journeys."
+      ]
+    }
+  ],
+  "pt-c1-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "Hiding average collective consumption.",
+        "The increase in water tariffs.",
+        "The scarcity of water resources."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did the municipal authority justify its position in the face of the condominiums' claim?",
+      "options": [
+        "You promised to install new meters.",
+        "He assigned the costs to the buildings.",
+        "He denied the existence of any problem."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What can be inferred about consumption behavior in the vertical condominiums mentioned?",
+      "options": [
+        "They save water because of the fare.",
+        "They consume less than the houses.",
+        "There is no incentive for the economy."
+      ]
+    }
+  ],
+  "pt-c1-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict that polarizes the positions of Hector and Beatriz throughout the narrative?",
+      "options": [
+        "The conflict between grammatical correction and fidelity to the original voice in transcription.",
+        "The urgency of finalizing the dossier before dawn to avoid administrative punishment.",
+        "The financial dispute over the authorship of footnotes in the hybrid compendium."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What argument does Hector initially use to justify the need to correct the transcription of Dona Caurica?",
+      "options": [
+        "Magnetic tapes are deteriorated and require full rewriting to ensure acoustic readability.",
+        "The cultured norm of written language has sovereign laws and avoids exposing informants to academic ridicule.",
+        "The evaluation committee requires all statements to strictly follow the poetic metric."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the metaphor of surgical scissors used by Beatriz suggest about grammatical intervention?",
+      "options": [
+        "That the spelling edition modernizes the text and facilitates the understanding of future generations.",
+        "That the archivist's work is essentially medicinal and cures language addictions.",
+        "That syntactic change destroys the living essence of narrative to impose an artificial pattern."
+      ]
+    }
+  ],
+  "pt-c2-a-name-on-the-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the narrative?",
+      "options": [
+        "The contest for memory.",
+        "Urban modernization.",
+        "The fault of the cartography."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why would the mayor want to change the name of the village?",
+      "options": [
+        "To erase the story.",
+        "To attract investments.",
+        "By legal demand."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How do you view the change of names?",
+      "options": [
+        "With conformism.",
+        "With indifference.",
+        "Skepticism."
+      ]
+    }
+  ],
+  "pt-c2-a-place-to-wait": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the text on Beatriz's clinical experience?",
+      "options": [
+        "Waiting turns the subject into part of the structure.",
+        "Administrative inefficiency generates long waits.",
+        "The receptionist doesn't answer for personal ill will."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happens to Beatriz when she tries to talk to the receptionist?",
+      "options": [
+        "She's ignored.",
+        "He doesn't understand her.",
+        "He tells her to sit down."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does Dr. Arnaldo turn off the lights without attending Beatriz?",
+      "options": [
+        "He's done working hours.",
+        "He forgot she was in the room.",
+        "He doesn't recognize you as a client anymore."
+      ]
+    }
+  ],
+  "pt-c2-a-room-for-repairs": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the text on the studio environment?",
+      "options": [
+        "Autonomy is a dependent illusion.",
+        "The atelier is a space of resistance.",
+        "Technical repair is an individual act."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the interruption of activities in the workshop?",
+      "options": [
+        "The crack of the coffee maker.",
+        "An electric short circuit.",
+        "The technical maintenance failure."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "How does Elijah react to Cleide’s decision to close the studio?",
+      "options": [
+        "With total understanding.",
+        "With absolute indifference.",
+        "With indignation and selfishness."
+      ]
+    }
+  ],
+  "pt-c2-a-ticket-for-the-museum": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the text on the gratuity policy of the Lume-Sombra Gallery?",
+      "options": [
+        "Gratuity masks structural exclusion barriers.",
+        "Gratuity is an ineffective marketing strategy.",
+        "Gratuity is an essential right of all citizens."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does sociologist Ricardo Mendes criticize the location of the gallery?",
+      "options": [
+        "For the lack of parking.",
+        "For the distance from public transport.",
+        "For the high cost of the local rent."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the text suggest about the demography of the gallery audience after the inauguration?",
+      "options": [
+        "That she became more diverse and inclusive.",
+        "That the gallery began to attract mostly local students.",
+        "That the public remained similar to that of the paid institutions."
+      ]
+    }
+  ],
+  "pt-c2-notes-from-the-roof": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed by the manager in the e-mail?",
+      "options": [
+        "The divergence of interests between owners and tenants in the vote.",
+        "The technical difficulty of SolarTech.",
+        "The urgent need for renovation on the roof of the building."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Mr. Lucas oppose Helena's proposal?",
+      "options": [
+        "He doesn't believe in solar efficiency.",
+        "The benefit wouldn't make up for your short contract.",
+        "He prefers to pay higher bills of light."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the text suggest about the impact of voting on the community?",
+      "options": [
+        "It unified the residents around a sustainable project.",
+        "It has increased the market value of all apartments.",
+        "It generated instability due to the departure of tenants."
+      ]
+    }
+  ],
+  "pt-c2-seeds-on-loan": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict of the narrative?",
+      "options": [
+        "The shock between state bureaucracy and community oral tradition.",
+        "Alzira's difficulty in accepting new agricultural technologies.",
+        "The trade competition between the cooperative and biotechnology companies."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does auditor Hector want to seal the seeds?",
+      "options": [
+        "Because they're contaminated.",
+        "Because they're not certified.",
+        "Because the co-op went bankrupt."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does Alzira's final action suggest about her view of the law?",
+      "options": [
+        "She intends to collaborate with the state after distributing the seeds to her neighbors.",
+        "She expects seed distribution to force the government to change the rules.",
+        "She believes the law is unfair and must be ignored to save her estate."
+      ]
+    }
+  ],
+  "pt-c2-shared-desks": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis defended by the author of the letter?",
+      "options": [
+        "High costs guarantee efficiency.",
+        "Autonomy is an illusion.",
+        "The tax system is unfair."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does the author justify the cost of meeting rooms?",
+      "options": [
+        "To generate extra profit.",
+        "To prevent the collapse.",
+        "To punish tenants."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about Mr. Arantes leaving?",
+      "options": [
+        "It was an irrational decision.",
+        "It was a mismanagement.",
+        "It's a response to the market."
+      ]
+    }
+  ],
+  "pt-c2-the-food-label": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central argument of the text on changing the labeling of the company?",
+      "options": [
+        "The company transfers risks to the customer.",
+        "The company seeks sustainability.",
+        "The company improves technical quality."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did chef Ricardo Alencar criticize the company's new stance?",
+      "options": [
+        "For the lack of staff training.",
+        "The use of labels to sell old cheeses.",
+        "By changing the validity date of the cheeses."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about consumer autonomy promoted by the brand?",
+      "options": [
+        "It's an advance on individual freedom.",
+        "It's a way to educate the public.",
+        "It's an illusory marketing strategy."
+      ]
+    }
+  ],
+  "pt-c2-the-last-bus": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central argument of the text on transport management?",
+      "options": [
+        "Data efficiency can hide real social needs.",
+        "Rural transport is unfeasible without government subsidies.",
+        "Planalto is operating with constant technical damage."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why did Dona Alzira stop using the bus?",
+      "options": [
+        "She's changed residence.",
+        "The time has been cancelled.",
+        "The price is expensive."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about the 'occupancy rate' mentioned by the company?",
+      "options": [
+        "It has increased due to improved quality of service.",
+        "It reflects a population increase in the Valley of Brumas.",
+        "She's a deceptive indicator that ignores overcrowding."
+      ]
+    }
+  ],
+  "pt-c2-the-library-window": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict that permeates the narrative?",
+      "options": [
+        "The tension between public availability and human cost.",
+        "The lack of funds for building renovation.",
+        "The political dispute between the director and the university students."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was the library schedule extended?",
+      "options": [
+        "To increase the revenue.",
+        "To meet students.",
+        "To hold cultural events."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the stained coffee book represent for Helena?",
+      "options": [
+        "An administrative error.",
+        "A sign of disrespect from students.",
+        "The evidence of institutional negligence."
+      ]
+    }
+  ],
+  "pt-c2-the-local-stage": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central conflict presented in the text?",
+      "options": [
+        "The disagreement on the purpose of Community theatre.",
+        "The financial dispute between the government and the theater.",
+        "The difficulty of finding actors for modern plays."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did director Sílvia Mendes react to Hector Viana's departure?",
+      "options": [
+        "Like an irreparable loss.",
+        "Like a modernization.",
+        "Like a mismanagement."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why is the silence in the foyer after the play considered relevant?",
+      "options": [
+        "It reflects respect for the work presented.",
+        "It shows the shyness of young spectators.",
+        "It indicates a lack of public engagement."
+      ]
+    }
+  ],
+  "pt-c2-the-new-crossing": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the essay on the event described?",
+      "options": [
+        "The invisibility of avoided accidents sustains social fluidity.",
+        "The need to reform urban signs.",
+        "The psychological trauma of pedestrians requires new traffic laws."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How did Helena react when she saw Elias on the crossing?",
+      "options": [
+        "It stopped abruptly.",
+        "He made a precise detour.",
+        "You completely ignored the pedestrian."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did the event affect Elijah so differently from Helena?",
+      "options": [
+        "Elias was a sensitive architect.",
+        "Helena didn't realize the seriousness of the risk.",
+        "Elias felt the threat to his existence."
+      ]
+    }
+  ],
+  "pt-c2-the-open-schedule": [
+    {
+      "id": "q-1",
+      "prompt": "What is the author's main objective when sending this email to the faculty?",
+      "options": [
+        "To criticize flexibility without equity.",
+        "Implement a rigid grid.",
+        "Defend seniority as a criterion."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Professor Camila's request denied by the school system?",
+      "options": [
+        "For lack of openings on the shift.",
+        "For seniority conflict.",
+        "By mistake in the formal request."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the author suggest about the meritocracy defended by Professor Ricardo?",
+      "options": [
+        "That she's the best model for school.",
+        "That she is ineffective for the teaching of exacts.",
+        "That she ignores the social inequalities of teachers."
+      ]
+    }
+  ],
+  "pt-c2-the-quiet-street": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text on urban management of Vila Serena?",
+      "options": [
+        "The inequality in the distribution of urban noise.",
+        "The need to modernize historical streets.",
+        "The success of the Nights of Peace project in the city."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened on Industry Street that marked the collapse of the project?",
+      "options": [
+        "A violent protest.",
+        "The asphalt caved in.",
+        "Traffic's been blocked."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why does the author claim that peace in Vila Serena is an illusion?",
+      "options": [
+        "Because the mayor doesn't have the technical skills to manage traffic.",
+        "Because the population does not want the silence promised by the project.",
+        "Because it's based on the transference of suffering to peripheral areas."
+      ]
+    }
+  ],
+  "pt-c2-the-returnable-cup": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text?",
+      "options": [
+        "The failure of sustainability metrics.",
+        "The inefficiency of recycling.",
+        "The success of the EcoVibes festival in waste management."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "How many times, on average, would a glass need to be used to overcome disposal?",
+      "options": [
+        "Ten times.",
+        "Fifty times.",
+        "A hundred times."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did drinking increase at the festival?",
+      "options": [
+        "For the reduction in the price of drinks.",
+        "Because of the quality of the material.",
+        "Because of the moral comfort of the system."
+      ]
+    }
+  ],
+  "pt-c2-the-river-map": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central thesis of the text on the implementation of the risk map?",
+      "options": [
+        "Bureaucracy distorts the natural reality.",
+        "Cartography is a tool that fails by nature.",
+        "The engineer acted with deliberate bad faith."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why was Rua das Pedras chosen as a limit?",
+      "options": [
+        "For being a high point.",
+        "Because it's a visible landmark.",
+        "For being the limit of the river."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What was the immediate social consequence of the creation of the cartographic line?",
+      "options": [
+        "The real estate valuation on the south side.",
+        "The mandatory evacuation of the entire village.",
+        "The exclusion of insurance to the south side."
+      ]
+    }
+  ],
+  "pt-c2-the-school-garden": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme addressed in the text on the vegetable garden of Colégio Horizonte?",
+      "options": [
+        "The contradiction between volunteering and social coercion.",
+        "The importance of education in agriculture.",
+        "The financial management of sustainable school projects."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What happened to families who could not participate in activities on Saturdays?",
+      "options": [
+        "They got heavy parking tickets.",
+        "They were marginalized.",
+        "They were invited out."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Director Helena insist that participation was voluntary?",
+      "options": [
+        "To avoid lawsuits for forced labor.",
+        "Because she believed that real volunteering was the only way.",
+        "To maintain the facade of a democratic and virtuous institution."
+      ]
+    }
+  ],
+  "pt-c2-the-water-meter": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central theme of the reflection proposed by the text?",
+      "options": [
+        "The intersection between individual responsibility and conservation.",
+        "The urgent need for urban infrastructure reform.",
+        "The technical difficulty of performing hydraulic repairs in buildings."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "What caused the situation in the apartment to get worse?",
+      "options": [
+        "The lack of proper tools.",
+        "An internal pipe failure.",
+        "The negligence of the building manager."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "Why did Elijah feel the need to organize a water rotation system?",
+      "options": [
+        "To reduce the cost of the emergency plumber.",
+        "Because the building didn't have a technical water supply.",
+        "To mitigate the impact of your failure on your neighbors' lives."
+      ]
+    }
+  ],
+  "pt-c2-uma-fila-mais-justa": [
+    {
+      "id": "q-1",
+      "prompt": "What does the last sentence question?",
+      "options": [
+        "If speed equals justice for all",
+        "If queue has been deleted",
+        "If the terminal is expensive"
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Who quickly corrected the form?",
+      "options": [
+        "A member of the committee",
+        "Who had stable internet",
+        "A candidate in the public terminal"
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What's the time limit?",
+      "options": [
+        "Eliminates all strategies",
+        "Automatically restore each position",
+        "It is necessary to notice the loss"
+      ]
+    }
+  ],
+  "pt-c2-voices-in-the-archive": [
+    {
+      "id": "q-1",
+      "prompt": "What is the central dilemma faced by curator Elias Vane in the narrative?",
+      "options": [
+        "The ethics of fixing human voices in immutable records.",
+        "The lack of money for digitisation.",
+        "The technical difficulty in restoring old magnetic tapes."
+      ]
+    },
+    {
+      "id": "q-2",
+      "prompt": "Why does Elijah refuse to edit the accounts according to the counsel?",
+      "options": [
+        "Because the corrections required were technically impossible to perform.",
+        "Because he values hesitations and contradictions as part of human truth.",
+        "Because he wanted to protect the reputation of former factory workers."
+      ]
+    },
+    {
+      "id": "q-3",
+      "prompt": "What does the metaphor of 'historical taxidermy' suggest about archiving work?",
+      "options": [
+        "That the archive is a vibrant place of life.",
+        "That the file preserves the essence of people.",
+        "That the file makes the stories artificial and inert."
+      ]
+    }
+  ]
+}
