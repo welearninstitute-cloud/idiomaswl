@@ -8,9 +8,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Repository and production guardrail
+## Repositorio, producción y consumo de Vercel
 
-Read `docs/OPERACION-REPOSITORIO.md` before changing content, deploying, merging, or changing Git remotes. The canonical repository is `idiomaswl`; production must come from its `main` branch only. Do not use `Welearnmiguel` as a source or publish from an uncommitted working tree.
+Lee [`docs/OPERACION-REPOSITORIO.md`](docs/OPERACION-REPOSITORIO.md) antes de cambiar contenido, integrar, publicar o cambiar remotos. `www.idiomaswl.com` se publica desde `main` de `welearninstitute-cloud/idiomaswl`.
+
+Haz las inspecciones y validaciones en local. Cuando la tarea incluya publicar, consulta primero el consumo de Vercel y deja que la integración Git genere un solo despliegue por lote validado. Evita previews de prueba, despliegues por CLI y redeploys duplicados. Conserva el despliegue anterior verificado para recuperación.
+
+Mantén el proyecto comercial en Pro y los presupuestos como alertas, con la pausa automática desactivada. Si llega una alerta de gasto o aparece un pico sin explicar, detén las compilaciones y verificaciones masivas que no sean urgentes, informa del consumo y mantén producción activa.
 
 ## Identidad de WeLearn
 
@@ -24,11 +28,11 @@ Si tu rama nació antes del **7 de agosto de 2026**, `main` lleva por delante tr
 está en ella. Integrar sin actualizar primero **borra ese trabajo de producción**, y lo hace
 en silencio: nadie lo borra a propósito, se pierde al resolver el merge.
 
-Haz esto siempre, en este orden:
+Usa `publish` en el worktree de operación. En un clon que lo llame `origin`, confirma primero que apunta al mismo repositorio y sustituye el nombre. Haz esto en orden antes de integrar código o contenido de producción:
 
 ```bash
-git fetch origin
-git rebase origin/main        # o merge; lo que no vale es integrar sin actualizar
+git fetch publish main
+git rebase publish/main
 npm run check:practica-catalog
 npx tsc --noEmit
 npm run build
@@ -36,7 +40,7 @@ npm run build
 
 Si `check:practica-catalog` falla, **no lo silencies ni bajes ningún umbral**: te está
 diciendo que tu rama se llevó por delante algo publicado. Recupéralo con
-`git checkout origin/main -- <ruta>`.
+`git checkout publish/main -- <ruta>`.
 
 ### Lo que hay en `main` y no debe caerse
 
@@ -75,12 +79,11 @@ invalida su auditoría. Antes de integrar exige 20/20 escenarios, cinco perfiles
 `check:habla-release:<objetivo>`, `check:habla-acompanada`, catálogo, TypeScript y build. Nunca
 bajes pisos ni publiques un `12/12` como si certificara un conjunto de 20.
 
-### Tu rama solo existe en este portátil
+### Respaldo de ramas de trabajo
 
-Las ramas `codex/*` no están en `origin`. Compruébalo con
-`git ls-remote --exit-code --heads origin <rama>`. Si además tu worktree está bajo `/tmp`,
-macOS lo borra solo y no hay copia en ningún sitio. Empuja como respaldo antes de nada:
+Antes de dar una rama `codex/*` por respaldada, comprueba si ya está en GitHub con
+`git ls-remote --exit-code --heads publish <rama>`. Si necesitas respaldarla, usa el remoto canónico:
 
 ```bash
-git push -u origin HEAD
+git push -u publish HEAD
 ```

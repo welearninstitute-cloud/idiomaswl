@@ -6,7 +6,7 @@
       "VERCEL_SUPPORT_LARGE_FUNCTIONS": "1"
     }
   },
-  "ignoreCommand": "exit 1",
+  "ignoreCommand": "node scripts/skip-vercel-build.mjs",
   "git": {
     "deploymentEnabled": {
       "**": false,

@@ -2,7 +2,7 @@
 
 ## Fuente oficial
 
-`git@github.com:idiomaswlduartekorzh/idiomaswl.git` es el único repositorio canónico de Idiomas WeLearn. Su rama `main` debe representar producción.
+[`welearninstitute-cloud/idiomaswl`](https://github.com/welearninstitute-cloud/idiomaswl) es el repositorio canónico de Idiomas WeLearn. Su rama `main` es la fuente de producción de [`www.idiomaswl.com`](https://www.idiomaswl.com).
 
 El repositorio histórico `git@github.com:idiomaswlduartekorzh/Welearnmiguel.git` se conserva únicamente como archivo recuperable. No se borra ni se usa para publicar ni para iniciar trabajo nuevo.
 
@@ -10,20 +10,28 @@ El repositorio histórico `git@github.com:idiomaswlduartekorzh/Welearnmiguel.git
 
 Antes de modificar contenido o código, todo agente debe partir de `main` actualizado del repositorio canónico. No se trabaja sobre una copia local desactualizada ni se mezclan ramas de los dos repositorios.
 
-1. `git switch main`
-2. `git pull --ff-only origin main`
-3. Crear una rama de trabajo desde allí.
-4. Ejecutar `npm run check:practica-catalog` y `npx tsc --noEmit` antes de integrar.
-5. Integrar en `main` mediante commit verificable.
+1. Comprueba con `git remote -v` qué remoto corresponde al repositorio canónico. Los comandos usan `publish`, como el worktree de operación. Si tu clon lo llama `origin`, verifica la misma URL y sustituye el nombre.
+2. Actualiza `main` con `git switch main` y `git pull --ff-only publish main`. Crea la rama de trabajo desde esa versión.
+3. Valida localmente los cambios de código o contenido con `npm run check:practica-catalog`, `npx tsc --noEmit` y `npm run build` antes de integrar.
+4. Cuando la tarea incluya publicar, integra el lote con un commit verificable en `main`.
 
 ## Publicación
 
-Vercel debe estar conectado al repositorio canónico y desplegar únicamente desde `main`.
+Vercel debe estar conectado al repositorio canónico y desplegar únicamente desde `main`. La configuración Git de `vercel.json` limita los despliegues automáticos a esa rama.
 
-- No ejecutar despliegues directos desde un árbol de trabajo con cambios sin commit.
-- Cada publicación debe poder señalar un commit de `main`.
-- Para una corrección urgente: crear rama, validar, integrar en `main`, y dejar que Vercel publique ese commit.
-- Una reversión es un `git revert` o el rollback de Vercel; nunca se reescribe `main` con force-push.
+- Haz las inspecciones y las pruebas en local. Si hay que verificar producción, prueba primero la versión que ya está activa. Omite previews de prueba y despliegues directos por CLI.
+- Agrupa los cambios validados para generar un solo despliegue por lote. Deja que la integración Git publique el commit de `main`. Si Vercel ya está compilando ese commit, consulta su estado y sus registros antes de actuar. Evita redesplegar el mismo commit sin resolver el motivo del fallo.
+- El [filtro de compilación](../scripts/skip-vercel-build.mjs) compara el commit entrante con el último despliegue exitoso. Omite únicamente cambios a `AGENTS.md`, `CLAUDE.md` y este manual. Si cambia la aplicación, el material, la configuración o falta la base de comparación, Vercel debe compilar.
+- Confirma en Vercel que el dominio público apunta al commit previsto y prueba las rutas afectadas en ese dominio. Conserva al menos el despliegue anterior verificado para una reversión con Vercel o `git revert`. Mantén el historial de `main`.
+
+## Límites de Vercel y control del gasto
+
+- Mantén Pro para el sitio comercial. Vercel reserva Hobby para uso personal y no comercial. [Planes de Vercel](https://vercel.com/pricing)
+- Usa la máquina Basic de **2 vCPU y 8 GB de RAM** y deja desactivada la concurrencia bajo demanda. El máximo de la plataforma es **45 minutos por compilación**. Si el log indica memoria insuficiente o tiempo excedido, diagnostica el fallo antes de volver a intentar. [Máquina Basic](https://vercel.com/changelog/basic-build-machines) · [Límites de compilación](https://vercel.com/docs/builds)
+- Usa Spend Management para avisos al **50 %, 75 % y 100 %** del presupuesto configurado. Mantén apagada la pausa automática de producción para el equipo y para el proyecto. Vercel puede facturar uso bajo demanda si se agota la cobertura incluida. [Presupuestos y alertas de Vercel](https://vercel.com/changelog/set-budgets-for-projects-and-products-in-spend-management)
+- Antes de publicar o lanzar auditorías masivas, consulta `Usage` del ciclo vigente filtrado por `idiomaswl` y revisa los avisos del equipo. Observa transferencia de datos, solicitudes, invocaciones y cómputo de funciones, y compilaciones. Usa muestreo en producción y ejecuta las comprobaciones masivas en local siempre que permitan verificar el mismo comportamiento. [Uso y optimización en Vercel](https://vercel.com/docs/pricing/manage-and-optimize-usage)
+- Revisa `Deployment Storage` si se acumulan versiones. Cada versión retenida puede sumar almacenamiento. Conserva producción y el respaldo verificado, y revisa los alias antes de retirar un despliegue obsoleto. [Almacenamiento de despliegues](https://vercel.com/docs/deployment-storage)
+- Ante una alerta de gasto o un pico sin explicar, detén las compilaciones y pruebas masivas que no sean urgentes. Identifica y comunica la métrica, el período y la ruta o despliegue que la explica. Mantén la versión pública en servicio mientras se corrige el origen del consumo.
 
 ## Contenido protegido
 
