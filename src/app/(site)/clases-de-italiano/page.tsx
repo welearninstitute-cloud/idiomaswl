@@ -86,7 +86,7 @@ const WHY_CARDS = [
   { icon: '🎯', title: 'Diagnóstico de pago', desc: 'Evaluamos tu nivel real, entendemos tu objetivo (ciudadanía, CILS, viaje o trabajo) y diseñamos tu plan personalizado.' },
   { icon: '🇮🇹', title: 'Tutor especializado', desc: 'Docentes con experiencia en CILS/CELI y en enseñanza del italiano a hispanohablantes.' },
   { icon: '🗣️', title: 'Énfasis en la fluidez', desc: 'Pronunciación, entonación y confianza para hablar desde la primera semana. El italiano se aprende hablando.' },
-  { icon: '✅', title: 'Preparación CILS y CELI', desc: 'Comprensione orale, comprensione scritta, produzione scritta e produzione orale. Los cuatro componentes del examen.' },
+  { icon: '✅', title: 'Preparación CILS y CELI', desc: 'Practica con tareas del examen y del nivel que te piden. Tu tutor te ayuda a reconocer qué habilidad necesita más trabajo.' },
 ];
 
 const LEVELS = [
@@ -99,13 +99,13 @@ const LEVELS = [
   {
     tag: 'B1 – B2',
     title: 'Italiano funcional',
-    desc: 'Congiuntivo, condizionale, vocabulario laboral y cultural. El B1 es el nivel mínimo para la ciudadanía italiana. El B2 abre puertas a universidades y trabajo formal en Italia.',
+    desc: 'Congiuntivo, condizionale y vocabulario laboral y cultural. Para practicar B1, busca CILS UNO o CELI 2. Para B2, CILS DUE o CELI 3.',
     time: '7–14 meses',
   },
   {
     tag: 'C1 – C2',
     title: 'Italiano avanzado',
-    desc: 'Italiano académico, debates, escritura formal, DALF cultural italiano. Para profesores, traductores y profesionales que trabajan directamente con Italia.',
+    desc: 'Italiano académico, debates, escritura formal y análisis de textos en italiano. Para profesores, traductores y profesionales que trabajan directamente con Italia.',
     time: '14–22 meses',
   },
 ];
@@ -113,33 +113,33 @@ const LEVELS = [
 const EXAMS = [
   {
     name: 'CILS',
-    range: 'A2 · B1 · B2 · C1 · C2',
-    desc: 'La Certificazione di Italiano come Lingua Straniera de la Universidad para Extranjeros de Siena. Reconocida para ciudadanía italiana, visas y universidades en Italia.',
-    skills: ['Comprensione orale', 'Comprensione scritta', 'Produzione scritta', 'Produzione orale'],
+    range: 'A1 · A2 · UNO (B1) · DUE (B2) · TRE (C1) · QUATTRO (C2)',
+    desc: 'La Universidad para Extranjeros de Siena expide la Certificazione di Italiano come Lingua Straniera. Para el CILS UNO B1 general, prepara las cinco habilidades.',
+    skills: ['Ascolto', 'Lettura', 'Analisi', 'Scrittura', 'Parlato'],
   },
   {
     name: 'CELI',
-    range: '1 (A2) · 2 (B1) · 3 (B2) · 4 (C1) · 5 (C2)',
-    desc: 'El Certificato di Conoscenza della Lingua Italiana de la Universidad para Extranjeros de Perugia. Igualmente reconocido por el gobierno italiano para ciudadanía y visas.',
+    range: 'Impatto (A1) · 1 (A2) · 2 (B1) · 3 (B2) · 4 (C1) · 5 (C2)',
+    desc: 'La Universidad para Extranjeros de Perugia expide el Certificato di Conoscenza della Lingua Italiana. Consulta el modelo del CELI general de tu nivel para conocer las tareas.',
     skills: ['Ascolto', 'Lettura', 'Scrittura', 'Parlato'],
   },
 ];
 
 const FAQS = [
   { q: '¿Necesito saber italiano para empezar?', a: 'No. Empezamos desde A1 absoluto. El italiano es el idioma más cercano al español — progresarás más rápido de lo que esperas.' },
-  { q: '¿Para qué sirve el CILS?', a: 'El CILS es la certificación oficial de la Universidad para Extranjeros de Siena. Es reconocida para ciudadanía italiana, visas de estudio y trabajo en Italia, y universidades italianas.' },
-  { q: '¿Qué nivel necesito para la ciudadanía italiana?', a: 'El gobierno italiano exige demostrar nivel B1 para la ciudadanía por naturalización. El CILS B1 o el CELI 2 son certificados aceptados.' },
-  { q: '¿Cuánto tiempo toma llegar al CILS B2?', a: 'Para hispanohablantes, alcanzar B2 toma entre 12 y 18 meses con práctica constante. El italiano es el más fácil para hispanohablantes entre las lenguas no hispanas.' },
-  { q: '¿Cuál es la diferencia entre CILS y CELI?', a: 'El CILS es de Siena; el CELI es de Perugia. Ambos son reconocidos por el gobierno italiano. WeLearn prepara para los dos.' },
-  { q: '¿El examen B1 de italiano para la ciudadanía se puede hacer online?', a: 'No. Ni el CILS ni el CELI tienen versión online: son presenciales, en un centro autorizado y con documento de identidad. Lo que sí es online es toda la preparación, incluidos los simulacros.' },
-  { q: '¿Dónde puedo presentar el CILS o el CELI en Colombia?', a: 'El CILS se presenta en el Istituto Italiano di Cultura de Bogotá, su sede en el país. El PLIDA lo administra la Sociedad Dante Alighieri, con comités en Bogotá y Cartagena, y también se presenta en Medellín a través de la Universidad EAFIT. No hay sede en Bucaramanga ni en Santander, así que desde aquí toca viajar. El calendario cambia cada año: confirma sede y fecha antes de inscribirte.' },
-  { q: '¿Cuánto se demora el resultado del CILS B1?', a: 'Cuenta con meses, no con semanas. La corrección del CILS toma alrededor de tres meses y el certificado físico puede llegar medio año después del examen. El CELI publica resultados en torno a los tres meses. Si tienes cita consular con fecha fija, planea hacia atrás desde ahí: es el error de cálculo más común.' },
+  { q: '¿Para qué sirve el CILS?', a: 'El CILS acredita tu nivel de italiano. Si lo necesitas para un programa de estudios o un trámite, confirma qué nivel y qué versión admite la institución que recibirá tu certificado.' },
+  { q: '¿Qué nivel necesito para la ciudadanía italiana?', a: 'Para la ciudadanía por matrimonio, el Instituto Italiano de Cultura de Bogotá indica un mínimo B1. Consulta con la autoridad que lleva tu expediente los requisitos y las posibles excepciones para tu caso.' },
+  { q: '¿Cuánto tiempo toma llegar al CILS B2?', a: 'Depende de tu nivel actual y de las horas que puedas dedicar cada semana. Empieza por resolver tareas del CILS DUE B2 y revisa con tu tutor en qué habilidades necesitas más tiempo.' },
+  { q: '¿Cuál es la diferencia entre CILS y CELI?', a: 'Siena expide el CILS y Perugia el CELI. Ambos cubren los niveles A1 a C2, pero sus tareas y criterios de evaluación son distintos. CILS UNO y CELI 2 corresponden al B1 general.' },
+  { q: '¿El examen B1 de italiano para la ciudadanía se puede hacer online?', a: 'Puedes prepararte por videollamada. Antes de inscribirte en el examen oficial, confirma con el centro autorizado la modalidad, la sede y los documentos que debes presentar.' },
+  { q: '¿Dónde puedo presentar el CILS o el CELI en Colombia?', a: 'El directorio de Siena incluye centros CILS en Bogotá y Barranquilla. Para el CELI, consulta el directorio de Perugia. Confirma con cada centro la disponibilidad de tu nivel y convocatoria.' },
+  { q: '¿Cuánto se demora el resultado del CILS B1?', a: 'Consulta los plazos de evaluación y de entrega del diploma con la sede. Si necesitas el certificado antes de una fecha concreta, confirma qué comprobante admite la institución que te lo pide.' },
   { q: '¿Cuánto tiempo toma llegar a B1 en italiano si ya hablo español?', a: 'Entre 6 y 12 meses estudiando de 3 a 5 horas por semana. Es más rápido que la referencia general del MCER porque compartes gramática y buena parte del vocabulario con el italiano.' },
   { q: '¿Dónde puedo estudiar italiano en Bucaramanga?', a: 'En Idiomas WeLearn, en la Calle 47 # 29-33, barrio Sotomayor. Damos clases presenciales en Bucaramanga, Floridablanca, Girón y Piedecuesta, y online al resto del país. Varias universidades de la ciudad tienen cursos de italiano, pero suelen quedarse en niveles iniciales y estar dirigidos a su propia comunidad; nosotros llevamos hasta el B1 de ciudadanía y más allá. El diagnóstico inicial es de pago: escríbenos al 300 500 4253.' },
   { q: '¿Hay consulado de Italia en Bucaramanga?', a: 'Sí. Italia tiene un consulado honorario en Bucaramanga cuya jurisdicción cubre Santander, Norte de Santander y Arauca, y atiende con cita previa. Ojo con la confusión más común: el consulado gestiona el trámite, pero el examen de italiano no se presenta ahí ni en la ciudad — para eso hay que viajar, normalmente a Bogotá.' },
-  { q: '¿Puedo presentar el examen B1 de italiano en Bucaramanga?', a: 'No. No hay sede de CILS, CELI ni PLIDA en Bucaramanga ni en Santander. El CILS se presenta en Bogotá y el PLIDA en Bogotá, Cartagena o Medellín. Lo que sí puedes hacer desde Bucaramanga es toda la preparación, presencial u online, y viajar solo el día del examen.' },
-  { q: '¿Todavía existe el examen corto de "B1 Ciudadanía" en Bogotá?', a: 'No. La sede de Bogotá pasó a administrar únicamente los exámenes de los seis niveles del Marco Común Europeo y dejó de ofrecer las versiones hechas a la medida de un trámite, como el B1 de ciudadanía. Quien lo presente allí debe rendir el CILS B1 completo: cinco habilidades, cerca de cuatro horas de escrito más el oral, y un mínimo exigido en cada habilidad por separado. Casi todas las guías en español siguen describiendo el examen viejo.' },
-  { q: '¿Necesito certificar italiano si voy por ciudadanía por descendencia?', a: 'Ojo, aquí hay mucha información contradictoria circulando. El requisito de certificar B1 aplica claramente a las vías por matrimonio y por residencia. Para la vía por descendencia, la Embajada de Italia en Bogotá no lista un requisito de idioma en su información oficial, pese a que varios medios lo han dado por hecho. Como las reglas cambiaron en 2025 y siguen discutiéndose, confirma tu caso concreto con el consulado antes de pagar cualquier examen.' },
+  { q: '¿Puedo presentar el examen B1 de italiano en Bucaramanga?', a: 'El directorio de Siena incluye centros CILS en Bogotá y Barranquilla. Comprueba la convocatoria antes de hacer planes de viaje. En Bucaramanga puedes preparar el examen con un tutor.' },
+  { q: '¿Todavía existe el examen corto de "B1 Ciudadanía" en Bogotá?', a: 'El Istituto Italiano di Cultura de Bogotá informa que dejó de ofrecer la versión específica B1 Ciudadanía. Su convocatoria de B1 corresponde al CILS estándar, que evalúa cinco habilidades.' },
+  { q: '¿Necesito certificar italiano si voy por ciudadanía por descendencia?', a: 'Pide a la autoridad que lleva tu expediente que confirme qué documentos necesitas según tu situación. Antes de pagar el examen, verifica si debes acreditar el idioma, qué certificado aceptan y qué nivel exigen.' },
   { q: '¿Cuánto cuestan las clases de italiano en Bucaramanga?', a: 'Depende de la intensidad semanal y de si tomas clases sueltas o un paquete de horas, porque el valor por hora baja a mayor volumen. El diagnóstico inicial es de pago y ahí definimos objetivo, nivel y frecuencia para darte el precio exacto de tu caso.' },
 ];
 
@@ -194,18 +194,18 @@ export default function ClasesDeItalianoPage() {
               <div className={s.heroCard}>
                 <span className={s.heroCardFlag}>🇮🇹</span>
                 <p className={s.heroCardTitle}>CILS · CELI</p>
-                <p className={s.heroCardSub}>Certificaciones oficiales del Ministerio de Asuntos Exteriores de Italia</p>
+                <p className={s.heroCardSub}>Certificaciones de las universidades para extranjeros de Siena y Perugia</p>
                 <div className={s.levelBadges}>
-                  {['A2','B1','B2','C1','C2'].map(l => <span key={l} className={s.levelBadge}>{l}</span>)}
+                  {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(l => <span key={l} className={s.levelBadge}>{l}</span>)}
                 </div>
               </div>
               <div className={s.heroCard}>
                 <p className={s.heroCardTitle}>¿Por qué italiano?</p>
                 <p className={s.heroCardSub}>
-                  • Ciudadanía italiana por residencia (B1 requerido)<br />
-                  • Universidades gratuitas en Italia hasta nivel B2<br />
-                  • Moda, gastronomía, diseño, arquitectura — 4ª economía de la UE<br />
-                  • El idioma más fácil del mundo para hispanohablantes
+                  • Conversar en viajes y reuniones de trabajo<br />
+                  • Estudiar en una universidad italiana<br />
+                  • Preparar el certificado de idioma que te pidan<br />
+                  • Leer y comentar obras italianas en su idioma original
                 </p>
               </div>
             </div>
@@ -280,8 +280,8 @@ export default function ClasesDeItalianoPage() {
         <section id="preparacion-cils-celi" className={s.sectionDark} style={{ scrollMarginTop: '5rem' }}>
           <div className={s.wrap}>
             <p className={s.sectionEyebrow}>Certificaciones</p>
-            <h2 className={s.h2}>CILS y CELI: las certificaciones oficiales</h2>
-            <p className={s.sectionSub}>Ambas son reconocidas por el gobierno italiano. La diferencia está en la universidad que las emite, no en el valor oficial.</p>
+            <h2 className={s.h2}>CILS y CELI de A1 a C2</h2>
+            <p className={s.sectionSub}>Compara las equivalencias de los exámenes generales. Antes de elegir, confirma qué certificado y nivel acepta la institución que te lo solicita.</p>
             <div className={s.examGrid}>
               {EXAMS.map(e => (
                 <div key={e.name} className={s.examCard}>
@@ -313,11 +313,10 @@ export default function ClasesDeItalianoPage() {
         <section className={s.sectionDark}>
           <div className={s.wrap}>
             <p className={s.sectionEyebrow}>Santander y el trámite italiano</p>
-            <h2 className={s.h2}>Vas por la ciudadanía italiana desde Bucaramanga: esto es lo que nadie te cuenta</h2>
+            <h2 className={s.h2}>Cómo preparar tu examen de italiano desde Bucaramanga</h2>
             <p className={s.sectionSub}>
-              Bucaramanga tiene consulado honorario de Italia, pero no tiene dónde presentar el
-              examen de italiano. Esa distancia entre el trámite y la certificación es el problema
-              real de quien vive en Santander — y planearlo mal cuesta meses.
+              Si necesitas acreditar el idioma, confirma primero los requisitos de tu trámite y la sede
+              del examen. Así podrás organizar la preparación y, si corresponde, el viaje.
             </p>
             <div className={s.levelsGrid}>
               <div className={s.levelCard}>
@@ -331,32 +330,24 @@ export default function ClasesDeItalianoPage() {
               </div>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>El examen</span>
-                <p className={s.levelTitle}>Pero el examen no</p>
+                <p className={s.levelTitle}>Confirma la sede</p>
                 <p className={s.levelDesc}>
-                  No hay sede de CILS, CELI ni PLIDA en Bucaramanga ni en Santander. Toca viajar,
-                  normalmente a Bogotá. Súmale el viaje al cronograma: no es solo el día del
-                  examen, es la inscripción con fecha límite y la espera del resultado.
+                  Consulta el directorio del certificado que necesitas. Pregunta al centro por el nivel,
+                  el cierre de inscripciones y la fecha en que podrás consultar los resultados.
                 </p>
               </div>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>La preparación</span>
                 <p className={s.levelTitle}>Eso sí lo resolvemos acá</p>
                 <p className={s.levelDesc}>
-                  Las universidades de la ciudad llegan a niveles iniciales y suelen ser para su
-                  propia comunidad. Nosotros te llevamos hasta el B1 completo, con las cuatro
-                  pruebas entrenadas, sin que tengas que salir de Bucaramanga hasta el día del
-                  examen.
+                  Prepara el CILS UNO B1 en Bucaramanga. Practica la escucha, la lectura, el análisis de
+                  estructuras, la escritura y la expresión oral con tu tutor.
                 </p>
               </div>
             </div>
             <p className={s.sectionSub} style={{ marginTop: '2.5rem' }}>
-              <strong>Ojo con esto si vas por descendencia:</strong> en 2025 Italia endureció las
-              reglas de reconocimiento para descendientes nacidos en el exterior, y la aplicación
-              de esa reforma todavía tiene discusiones abiertas en los tribunales italianos. Si tu
-              vía deja de ser la de descendencia directa, es muy probable que sí termines
-              necesitando certificar tu italiano. Confirma tu caso concreto con el consulado antes
-              de inscribirte a cualquier examen — nosotros no asesoramos el trámite, preparamos el
-              idioma.
+              <strong>Si solicitas la ciudadanía por descendencia,</strong> confirma con el consulado
+              si necesitas acreditar el idioma antes de inscribirte. En WeLearn te ayudamos a preparar el examen.
             </p>
           </div>
         </section>
@@ -367,18 +358,16 @@ export default function ClasesDeItalianoPage() {
             <p className={s.sectionEyebrow}>Dónde y cuándo</p>
             <h2 className={s.h2}>Dónde se presenta el examen de italiano en Colombia</h2>
             <p className={s.sectionSub}>
-              Ningún examen oficial de italiano se hace online: CILS, CELI y PLIDA son presenciales,
-              en sede autorizada y con documento de identidad. Si alguien te ofrece &ldquo;el examen
-              oficial por internet&rdquo;, no es un certificado válido ante el Estado italiano.
+              La convocatoria depende del certificado y del centro. Antes de reservar el viaje,
+              confirma la sede, la fecha y los documentos que debes presentar.
             </p>
             <div className={s.levelsGrid}>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>CILS</span>
-                <p className={s.levelTitle}>Solo en Bogotá</p>
+                <p className={s.levelTitle}>Bogotá y Barranquilla</p>
                 <p className={s.levelDesc}>
-                  El Istituto Italiano di Cultura de Bogotá es la sede del CILS en el país. Los
-                  cupos por sesión son limitados y la inscripción cierra con bastante antelación
-                  a la fecha del examen, así que no se puede dejar para última hora.
+                  El <a href="https://cils.unistrasi.it/1/180/140/COLOMBIA.htm">directorio de Siena</a> incluye
+                  centros en ambas ciudades. Pregunta al centro si ofrece tu nivel en la próxima convocatoria.
                 </p>
               </div>
               <div className={s.levelCard}>
@@ -392,11 +381,10 @@ export default function ClasesDeItalianoPage() {
               </div>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>Santander</span>
-                <p className={s.levelTitle}>Aquí no hay sede: toca viajar</p>
+                <p className={s.levelTitle}>Opciones para el CELI</p>
                 <p className={s.levelDesc}>
-                  No existe sede de CILS, CELI ni PLIDA en Bucaramanga ni en ningún municipio de
-                  Santander. Suma el viaje al cronograma: no es solo el día del examen, es también
-                  la inscripción con fecha límite y la espera del resultado.
+                  Si vives en Santander, revisa las <a href="https://cvcl.unistrapg.it/pagine/iscrizione-esami-celi-000">indicaciones
+                  de Perugia</a> para encontrar una sede y confirmar la disponibilidad del CELI.
                 </p>
               </div>
             </div>
@@ -406,46 +394,41 @@ export default function ClasesDeItalianoPage() {
         {/* ══════════════ EL B1 CIUDADANÍA YA NO EXISTE EN BOGOTÁ (AEO diferencial) ══════════════ */}
         <section className={s.sectionDark}>
           <div className={s.wrap}>
-            <p className={s.sectionEyebrow}>El dato que casi nadie te dice</p>
-            <h2 className={s.h2}>En Bogotá ya no existe el examen corto de &ldquo;B1 Ciudadanía&rdquo;</h2>
+            <p className={s.sectionEyebrow}>El B1 en Bogotá</p>
+            <h2 className={s.h2}>Qué versión del CILS B1 ofrece el Instituto Italiano de Cultura</h2>
             <p className={s.sectionSub}>
-              Desde 2025, el Istituto Italiano di Cultura de Bogotá administra únicamente los
-              exámenes de los seis niveles del Marco Común Europeo. Dejó de ofrecer las versiones
-              hechas a la medida de un trámite, entre ellas el B1 de ciudadanía. Casi todas las
-              guías en español siguen describiendo el examen corto — y quien llega con esa idea
-              se lleva la sorpresa el día de la inscripción.
+              El <a href="https://iicbogota.esteri.it/es/lingua-e-cultura/certificazioni/">Instituto Italiano de Cultura de Bogotá</a> informa
+              que dejó de ofrecer el B1 Ciudadanía. En su calendario figura el CILS B1 estándar.
             </p>
             <div className={s.levelsGrid}>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>Antes</span>
                 <p className={s.levelTitle}>El examen corto de ciudadanía</p>
                 <p className={s.levelDesc}>
-                  Cuatro secciones, alrededor de dos horas y un oral breve. Estaba diseñado
-                  específicamente para cumplir el requisito de idioma del trámite, y nada más.
+                  Esta modalidad se diseñó para acreditar el idioma en trámites de ciudadanía.
+                  Si tu material menciona esta versión, comprueba qué tareas debes practicar para la convocatoria actual.
                 </p>
               </div>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>Ahora</span>
                 <p className={s.levelTitle}>El CILS B1 completo</p>
                 <p className={s.levelDesc}>
-                  Cinco habilidades y cerca de cuatro horas de prueba escrita más el oral. No basta
-                  con el puntaje global: hay que alcanzar un mínimo en cada habilidad por separado,
-                  así que una sola debilidad tumba el examen entero.
+                  Prepara las cinco habilidades. Siena exige alcanzar el mínimo en cada una.
+                  Revisa tus resultados por separado para decidir qué practicar a continuación.
                 </p>
               </div>
               <div className={s.levelCard}>
                 <span className={s.levelTag}>Qué significa</span>
-                <p className={s.levelTitle}>Necesitas prepararte más, no menos</p>
+                <p className={s.levelTitle}>Practica con una tarea de muestra</p>
                 <p className={s.levelDesc}>
-                  El listón subió de verdad. Por eso el plan no puede ser un repaso de tres
-                  semanas: hay que entrenar las cinco habilidades, y la que más se descuida
-                  —producción oral y escrita— es justo la que decide.
+                  Lee un mensaje que propone una cita. Escribe una respuesta para cambiar la hora y,
+                  después, grábate explicando el cambio en voz alta.
                 </p>
               </div>
             </div>
             <p className={s.sectionSub} style={{ marginTop: '2rem', fontSize: '0.9rem' }}>
-              Los calendarios y las condiciones de inscripción cambian cada año. Confirma siempre
-              con la sede antes de pagar: nosotros preparamos el idioma, no gestionamos el trámite.
+              Consulta la convocatoria antes de pagar. La duración, las tareas y los criterios de evaluación
+              dependen del examen y la versión que elijas.
             </p>
           </div>
         </section>
@@ -463,8 +446,8 @@ export default function ClasesDeItalianoPage() {
             { href: '/practica/italiano/a1/escritura', title: 'Escritura integrada', desc: 'Lee, prepara vocabulario y escribe una respuesta real — con modelo de nivel para comparar la tuya.' },
             { href: '/practica/italiano/a1/habla', title: 'Expresión oral', desc: 'Frases y estructuras para hablar desde el primer día. Clave para la prueba oral del B1 de ciudadanía.' },
             { href: '/herramientas/quizes/italiano', title: 'Quiz de tiempos verbales', desc: 'Elige los tiempos y completa seis niveles. La corrección aparece únicamente al terminar cada nivel.' },
-            { href: '/practica/italiano/b1', title: 'Nivel B1 completo', desc: 'El nivel exacto que exige el Estado italiano para la ciudadanía: gramática, escucha, lectura y escritura.' },
-            { href: '/examenes/cils-celi', title: 'Simulacros CILS y CELI', desc: 'Practica con el formato real del examen y recibe un informe con tu desempeño por sección.' },
+            { href: '/practica/italiano/b1', title: 'Nivel B1 completo', desc: 'Refuerza la gramática, la escucha, la lectura y la escritura con ejemplos de nivel intermedio.' },
+            { href: '/examenes/cils-celi', title: 'Simulacros CILS y guía CELI', desc: 'Compara los niveles de ambas certificaciones y practica las habilidades del CILS.' },
             { href: '/nivel-radar', title: 'Descubre tu nivel real', desc: 'Si no sabes por dónde empezar, el diagnóstico de nivel te ubica en el MCER antes de la primera clase.' },
           ]}
         />

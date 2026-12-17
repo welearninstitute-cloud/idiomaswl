@@ -1,0 +1,92 @@
+import { expect, test, type Locator } from '@playwright/test'
+
+const hub = '/herramientas/ajedrez'
+const base = '/kids/ingles-ajedrez/practica/actividad/'
+const activities = [
+  ['mate', /\bmates?\b/i, /checkmates?/i],
+  ['tactic', /táctic/i, /tactics?/i],
+  ['principles', /Conceptos/i, /principles?/i],
+  ['opening', /aperturas?/i, /openings?/i],
+  ['gambit', /gambitos?/i, /gambits?\b/i],
+  ['endgame', /finales?\b|\bfinal\b/i, /endgames?/i],
+] as const
+
+async function expectNoOverflow(root: Locator) {
+  await expect.poll(() => root.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0)
+}
+
+test.use({ viewport: { width: 320, height: 640 }, contextOptions: { reducedMotion: 'reduce' } })
+
+test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ page }) => {
+  await page.goto('/herramientas')
+  const card = page.getByRole('link', { name: /Práctica de ajedrez/i })
+  await expect(card).toHaveAttribute('href', hub)
+  await card.click()
+  await expect(page).toHaveURL(hub)
+  await expect(page.locator(`a[href^="${base}"]`)).toHaveCount(activities.length)
+  for (const [mode, spanish, english] of activities) {
+    const link = page.locator(`a[href="${base}${mode}"]`)
+    await expect(link).toBeVisible()
+    await expect(link.locator('h2')).toHaveText(spanish)
+    await expect(link.locator('[lang="en"]')).toHaveText(english)
+  }
+  await expectNoOverflow(page.locator('html'))
+})
+
+for (const [mode] of activities) {
+  test(`Ajedrez móvil · ${mode} abre su ejercicio aunque se haya guardado otro modo`, async ({ page }) => {
+    await page.goto(hub)
+    await page.evaluate(selected => {
+      const previous = selected === 'mate'
+        ? { lastMode: 'tactic', lastRoute: 'fork' }
+        : { lastMode: 'mate', lastRoute: 'mateIn3' }
+      localStorage.setItem('matecraft-progress-v4', JSON.stringify({ ...previous, solved: 7 }))
+      localStorage.setItem('matecraft.opening-principles.v1', JSON.stringify({ unit: 1, step: 1 }))
+    }, mode)
+
+    const path = base + mode
+    await page.locator(`a[href="${path}"]`).click()
+    await expect(page).toHaveURL(path)
+    const frame = page.frameLocator('iframe[src*="/kids/ingles-ajedrez/practica/"]')
+    await expect(frame.locator('.app')).toHaveAttribute('data-practice-mode', mode)
+    await expect(frame.locator('.modes')).toBeHidden()
+
+    if (mode === 'principles') {
+      const lesson = frame.locator('#openings-play-16')
+      await expect(lesson.locator('.op-title')).toHaveText('Develop your pieces')
+      await expect(lesson.locator('.op-counter')).toHaveText('Practice 1 / 5')
+      await lesson.getByRole('button', { name: /Knight to f3/ }).click()
+      await expect(lesson.locator('.op-board')).toHaveAttribute('aria-label', /Knight to f3/)
+      await expect(frame.locator('#board')).toBeHidden()
+    } else {
+      await expect(frame.locator('#openings-play-16')).toBeHidden()
+      await expect(frame.locator('#board svg rect.square[data-square]')).toHaveCount(64)
+      await expect(frame.locator('#board')).toBeVisible()
+      const options = frame.locator('#activityOptions')
+      await expect(options).not.toHaveAttribute('open', '')
+      await options.locator('#activitySummary').click()
+      if (mode === 'opening' || mode === 'gambit') {
+        const opening = mode === 'opening'
+        await expect(frame.locator('#openingPicker')).toHaveValue(opening ? 'italian-quiet' : 'gambit-queen-accepted')
+        await expect(frame.locator(opening ? '#openingExplorer' : '#gambitLevels')).toBeVisible()
+      } else {
+        const titles = { mate: 'Find mate in 1', tactic: 'Find the idea: Fork', endgame: 'Convert the advantage' }
+        await expect(frame.locator('#puzzleTitle')).toHaveText(titles[mode])
+        await expect(frame.locator('#solvedValue')).toHaveText('7')
+      }
+      await options.locator('#activitySummary').click()
+      const moves = frame.locator('#moveSelect')
+      await expect(moves).toBeEnabled()
+      await moves.selectOption({ index: 1 })
+      await expect(moves).not.toHaveValue('')
+    }
+
+    await expectNoOverflow(frame.locator('html'))
+    await expectNoOverflow(page.locator('html'))
+    const back = page.locator(`a[href="${hub}"]`)
+    await expect(back).toBeVisible()
+    await back.click()
+    await expect(page).toHaveURL(hub)
+    await expect(page.locator(`a[href="${path}"]`)).toBeVisible()
+  })
+}

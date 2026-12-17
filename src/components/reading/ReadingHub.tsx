@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { readingWordCount } from '@/lib/reading/layout'
+import { getReadingExtension } from '@/data/reading/worksheet-extensions'
 import { ArrowRight, BookOpenCheck, BookOpenText, Clock3, Sparkles } from 'lucide-react'
 import { LANGUAGE_NAMES, readingExercisePath } from '@/lib/reading/routes'
 import { localized } from '@/lib/reading/validate'
@@ -73,6 +75,7 @@ export function ReadingHub({
             <Link
               key={exercise.id}
               className={styles.topicRow}
+              prefetch={false}
               href={readingExercisePath(routeLocale, exercise.language, exercise.level.cefr, exercise.slug)}
             >
               <span className={styles.topicNumber}>{advanced ? String(index + 1).padStart(2, '0') : index + 1}</span>
@@ -85,7 +88,7 @@ export function ReadingHub({
                 <span className={styles.topicLead}>{localized(exercise.content.intro, locale)}</span>
                 <span className={styles.topicMeta}>
                   <span><Clock3 size={13} /> {exercise.content.estimatedMinutes} min</span>
-                  <span><Sparkles size={13} /> {exercise.content.wordCount} {exercise.language === 'ja' ? 'caracteres' : exercise.language === 'ko' ? 'eojeol' : copy.words}</span>
+                  <span><Sparkles size={13} /> {readingWordCount(exercise, exercise.status === 'published' ? getReadingExtension(exercise.language, exercise.id) : undefined)} {exercise.language === 'ja' ? (locale === 'es' ? 'caracteres' : 'characters') : exercise.language === 'ko' ? 'eojeol' : copy.words}</span>
                   {advanced && <span><BookOpenCheck size={13} /> {exercise.questions.length} {locale === 'es' ? 'preguntas' : 'questions'}</span>}
                 </span>
               </span>

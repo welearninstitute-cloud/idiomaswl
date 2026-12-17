@@ -200,7 +200,7 @@ export default function ChessMoveHarness() {
         </details>
       </noscript>
       <p className={styles.afterBoard}>
-        <Link href="/kids/ingles-ajedrez/practica">Practicar mates, tácticas y aperturas en inglés</Link>
+        <Link href="/herramientas/ajedrez" prefetch={false}>Practicar mates, tácticas y aperturas en inglés</Link>
       </p>
     </section>
   );

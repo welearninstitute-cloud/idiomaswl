@@ -78,18 +78,34 @@ opciones y los canarios de privacidad. Corre en `prebuild`.
 
 ## Lectura y escucha de idiomas
 
-La ficha de lectura imprime primero el pasaje en el idioma de estudio. Las
-preguntas empiezan en la página siguiente y traen dos ejercicios de opción
-múltiple y uno de inferencia, en inglés. Los niveles iniciales piden una pista
-textual y los avanzados piden justificar la inferencia con evidencia. La ficha
-no imprime las respuestas.
+Las 720 fichas comparten el texto y el recuento de la web mediante
+`src/lib/reading/layout.ts`. El encabezado utiliza el mismo dibujo de
+`src/lib/reading/art.ts` que la lección. Si falta la ilustración, el título
+aprovecha todo el ancho. La descarga mantiene el control de acceso y el
+membrete común. La composición se realiza en el navegador al pulsar el botón.
 
-Las 80 lecturas A1 incluyen una continuación en el idioma de estudio. Se
-muestra al final del pasaje en la web y antes de las preguntas en el PDF.
-El audio y las preguntas siguen vinculados al pasaje principal. El formato
-mide el texto disponible y deja espacio para anotaciones cuando cabe en la
-misma página. Estas continuaciones viven en
-`src/data/reading/worksheet-extensions/` y se comprueban con el catálogo.
+Las 80 lecturas A1 integran la continuación de
+`src/data/reading/worksheet-extensions/` en el pasaje, con los mismos párrafos
+que la web. La pista de audio, cuando existe, sigue asociada al texto inicial.
+El PDF ajusta la tipografía según la extensión y los saltos reales de página.
+Los pasajes cortos dejan espacio para notas. En japonés, coreano y ruso, si
+falla la fuente, el alumno puede reintentar la descarga para evitar una ficha
+con caracteres perdidos.
+
+Las preguntas comienzan en una página nueva. Se conservan dos preguntas de
+selección y una inferencia en inglés con el apoyo previsto para cada nivel.
+La actividad escrita usa la consigna original de la lección y deja renglones
+para la respuesta. Los textos y las actividades largas pueden ocupar más
+páginas. La ficha no incluye claves.
+
+En “My Morning at the Café”, el desenlace ya revela dónde come Emma. La
+inferencia de la zona de notas pregunta por la cena. El reverso reproduce
+las cinco actividades de la muestra, incluida la secuencia desordenada, y
+la escritura sobre la rutina de la mañana.
+
+`node --test tests/reading-pdf.test.mjs` comprueba el caso del café y tres
+fichas con fuentes incrustadas. Revisa el texto completo, las preguntas,
+la paginación y la ausencia opcional de la ilustración.
 
 Los datos de `src/data/reading/worksheet-questions-en/` conservan los ID y la
 secuencia de opciones de las preguntas originales para que se puedan cotejar.

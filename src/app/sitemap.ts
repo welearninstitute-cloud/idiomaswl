@@ -35,6 +35,7 @@ import {
   PHRASAL_VERBS_BASE_PATH,
 } from '@/data/herramientas/vocabulario';
 import { grammarVisualUrl } from '@/lib/grammar-visual';
+import { chessActivities, chessActivityPath } from '@/data/herramientas/ajedrez';
 import { LANGUAGES as CONJUGATOR_LANGUAGES } from '@/lib/conjugador/shared';
 
 // www es el dominio canónico (idiomaswl.com hace 307 → www.idiomaswl.com).
@@ -80,6 +81,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Los idiomas salen del registro, no de una lista a mano: así añadir uno no puede
     // dejarlo fuera del sitemap.
     { url: `${BASE}/herramientas`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/herramientas/conjugador`, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${BASE}/herramientas/ajedrez`, changeFrequency: 'monthly', priority: 0.75 },
+    ...chessActivities.map(({ mode }) => ({
+      url: `${BASE}${chessActivityPath(mode)}`, changeFrequency: 'monthly' as const, priority: 0.7,
+    })),
     { url: `${BASE}/conjugador`, changeFrequency: 'monthly', priority: 0.75 },
     ...Object.keys(CONJUGATOR_LANGUAGES).map((language) => ({
       url: `${BASE}/conjugador/${language}`, changeFrequency: 'monthly' as const, priority: 0.75,

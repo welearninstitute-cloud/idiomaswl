@@ -2,17 +2,21 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { readingArt } from '@/lib/reading/art'
+import { ReadingQuestions, answersMatch, type StoredAnswer } from './ReadingQuestions'
+import ui from './lesson.module.css'
 import {
-  ArrowLeft, ArrowRight, BookOpenCheck, Check, CheckCircle2, ChevronDown,
-  ChevronUp, CircleHelp, Pause, RotateCcw, Sparkles, Target, Volume2,
+  AlignLeft, ArrowLeft, ArrowRight, BookOpen, BookOpenText, CheckCircle2, ChevronDown, CircleHelp,
+  Clock, ListChecks, Maximize, Mic, Minimize, Pause, PenLine, RotateCcw, Target, Volume2,
 } from 'lucide-react'
 import { ReadingRecorder } from './ReadingRecorder'
 import { ReadingAiFeedback } from './ReadingAiFeedback'
 import { ReadingWritingSubmission } from './ReadingWritingSubmission'
 import { ReadingPilotDirectory, type ReadingPilotLink } from './ReadingPilotDirectory'
 import { GERMAN_A1_READING_TASK_ID } from '@/lib/writing-feedback-shared'
-import { normalizeReadingLookup, splitReadingParagraphs, tokenizeReadingText } from '@/lib/reading/adapters'
-import { LANGUAGE_NAMES, readingExercisePath, readingHubPath } from '@/lib/reading/routes'
+import { normalizeReadingLookup, tokenizeReadingText } from '@/lib/reading/adapters'
+import { LANGUAGE_NAMES, languageSlug, readingHubPath } from '@/lib/reading/routes'
 import { localized } from '@/lib/reading/validate'
 import PdfDownloadButton from '@/components/practica/PdfDownloadButton'
 import { canRenderPdf } from '@/lib/pdf/languages'
@@ -26,16 +30,14 @@ declare global {
 const COPY = {
   es: {
     back: 'Todas las lecturas', preview: 'Vista editorial · no indexable', words: 'palabras',
-    catalog: 'Ruta de lectura', skill: 'Lectura', textWord: 'Texto', of: 'de', progress: 'Progreso del ejercicio',
+    skill: 'Lectura', of: 'de', progress: 'Actividades de lectura',
     characters: 'caracteres', questions: 'preguntas',
-    download: 'Lectura y preguntas (PDF)', downloadDescription: 'Texto original con preguntas en inglés.',
-    stages: ['Preparar', 'Leer', 'Comprobar', 'Producir', 'Cierre'],
-    goRead: 'Ya estoy listo para leer', goCheck: 'Comprobar lo que entendí', goProduce: 'Ahora escribo yo', goResult: 'Ver mi resultado',
+    download: 'Descargar PDF', listenStart: 'Escuchar el inicio', record: 'Grabar mi lectura',
+    quiz: 'Preguntas', write: 'Tu turno', index: 'Índice', focus: 'Solo texto', guide: 'Mostrar la guía',
+    goCheck: 'Ir a las preguntas', goResult: 'Ver mi resultado',
     nextReading: 'Siguiente lectura',
-    before: 'Antes de leer', mission: 'Tu misión', vocabulary: 'Vocabulario clave',
-    read: 'Lee a tu ritmo', continuation: 'Sigue leyendo', markRead: 'Marcar como leído', readDone: 'Texto leído', listen: 'Escuchar la lectura', pausePlayback: 'Pausar',
-    check: 'Comprueba lo que entendiste', question: 'Pregunta', evidence: 'Evidencia', strategy: 'Estrategia', preparingQuestions: 'Preparando una versión distinta de las preguntas…',
-    orderHelp: 'Usa los botones para cambiar el orden y luego comprueba tu respuesta.', submitOrder: 'Comprobar orden',
+    mission: 'Al leer', vocabulary: 'Vocabulario', smaller: 'Reducir letra', larger: 'Aumentar letra',
+    markRead: 'Marcar como leído', readDone: 'Texto leído', listen: 'Escuchar la lectura', pausePlayback: 'Pausar',
     use: 'Usa el idioma', unscored: 'Esta producción no cambia tu puntaje ni se envía a analítica.',
     result: 'Tu resultado', answered: 'preguntas respondidas', correct: 'correctas', retry: 'Reintentar', success: '¡Buen trabajo!', keepGoing: 'Sigue practicando',
     finishPrompt: 'Responde todas las preguntas para ver tu resultado completo.',
@@ -46,16 +48,14 @@ const COPY = {
   },
   en: {
     back: 'All readings', preview: 'Editorial preview · not indexable', words: 'words',
-    catalog: 'Reading path', skill: 'Reading', textWord: 'Text', of: 'of', progress: 'Exercise progress',
+    skill: 'Reading', of: 'of', progress: 'Reading activities',
     characters: 'characters', questions: 'questions',
-    download: 'Download reading & questions (PDF)', downloadDescription: 'The original passage with questions in English.',
-    stages: ['Prepare', 'Read', 'Check', 'Produce', 'Wrap-up'],
-    goRead: "I'm ready to read", goCheck: 'Check what I understood', goProduce: 'Now I write', goResult: 'See my result',
+    download: 'Download PDF', listenStart: 'Listen to the start', record: 'Record my reading',
+    quiz: 'Questions', write: 'Your turn', index: 'Contents', focus: 'Text only', guide: 'Show guide',
+    goCheck: 'Go to questions', goResult: 'See my result',
     nextReading: 'Next reading',
-    before: 'Before you read', mission: 'Your mission', vocabulary: 'Key vocabulary',
-    read: 'Read at your pace', continuation: 'Read a little more', markRead: 'Mark as read', readDone: 'Text read', listen: 'Listen to the reading', pausePlayback: 'Pause',
-    check: 'Check what you understood', question: 'Question', evidence: 'Evidence', strategy: 'Strategy', preparingQuestions: 'Preparing a fresh question order…',
-    orderHelp: 'Use the buttons to change the order, then check your answer.', submitOrder: 'Check order',
+    mission: 'As you read', vocabulary: 'Vocabulary', smaller: 'Smaller text', larger: 'Larger text',
+    markRead: 'Mark as read', readDone: 'Text read', listen: 'Listen to the reading', pausePlayback: 'Pause',
     use: 'Use the language', unscored: 'This response does not affect your score and is not sent to analytics.',
     result: 'Your result', answered: 'questions answered', correct: 'correct', retry: 'Try again', success: 'Great work!', keepGoing: 'Keep practising',
     finishPrompt: 'Answer every question to see your full result.',
@@ -71,7 +71,7 @@ const SKILL_LABELS: Record<TutorLocale, Record<ReadingQuestion['skill'], string>
   en: { global: 'Main idea', detail: 'Detail', vocabulary: 'Vocabulary', inference: 'Inference', organization: 'Organization', reference: 'Reference', purpose: 'Purpose', tone: 'Tone' },
 }
 
-type StoredAnswer = string | boolean | string[]
+type Mode = 'read' | 'quiz' | 'write' | 'result'
 
 function currentTimeMs() {
   return Date.now()
@@ -115,137 +115,34 @@ function track(event: string, exercise: ReadingExercise, sessionId: string, star
   })
 }
 
-function answersMatch(question: ReadingQuestion, value: StoredAnswer) {
-  if (Array.isArray(question.answer) && Array.isArray(value)) return question.answer.join('|') === value.join('|')
-  return question.answer === value
-}
-
-function ChoiceQuestion({
-  question, locale, value, options, onAnswer,
-}: {
-  question: ReadingQuestion
-  locale: TutorLocale
-  value?: StoredAnswer
-  options: NonNullable<ReadingQuestion['options']>
-  onAnswer: (value: StoredAnswer) => void
-}) {
-  const answered = value !== undefined
-  const correct = answered && answersMatch(question, value)
-  return (
-    <fieldset className={styles.questionCard}>
-      <legend>{question.prompt}</legend>
-      <div className={styles.optionList}>
-        {options.map((option, index) => {
-          const optionValue: StoredAnswer = question.type === 'true-false' ? option.id === 'true' : option.id
-          const selected = value === optionValue
-          const isAnswer = question.answer === optionValue
-          return (
-            <label
-              key={option.id}
-              className={`${styles.option} ${answered && selected ? (correct ? styles.optionCorrect : styles.optionWrong) : ''} ${answered && isAnswer ? styles.optionAnswer : ''}`}
-            >
-              <input
-                type="radio"
-                name={question.id}
-                checked={selected}
-                disabled={answered}
-                onChange={() => onAnswer(optionValue)}
-              />
-              <span className={styles.optionLetter} aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-              <span>{option.text}</span>
-              {answered && isAnswer && <Check size={17} aria-label={locale === 'es' ? 'Respuesta correcta' : 'Correct answer'} />}
-            </label>
-          )
-        })}
-      </div>
-      {answered && (
-        <div className={`${styles.feedback} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`} role="status">
-          <strong>{localized(correct ? question.feedback.correct : question.feedback.incorrect, locale)}</strong>
-          <span><BookOpenCheck size={15} /> {COPY[locale].evidence}: {question.evidence}</span>
-          <span><Sparkles size={15} /> {COPY[locale].strategy}: {localized(question.feedback.strategy, locale)}</span>
-        </div>
-      )}
-    </fieldset>
-  )
-}
-
-function OrderingQuestion({
-  question, locale, value, options, onAnswer,
-}: {
-  question: ReadingQuestion
-  locale: TutorLocale
-  value?: StoredAnswer
-  options: NonNullable<ReadingQuestion['options']>
-  onAnswer: (value: StoredAnswer) => void
-}) {
-  const initial = options.map((option) => option.id)
-  const [order, setOrder] = useState<string[]>(Array.isArray(value) ? value : initial)
-  const answered = Array.isArray(value)
-  const correct = answered && answersMatch(question, value)
-  const labels = new Map(options.map((option) => [option.id, option.text]))
-
-  function move(index: number, direction: -1 | 1) {
-    const target = index + direction
-    if (target < 0 || target >= order.length) return
-    const next = [...order]
-    ;[next[index], next[target]] = [next[target], next[index]]
-    setOrder(next)
-  }
-
-  return (
-    <fieldset className={styles.questionCard}>
-      <legend>{question.prompt}</legend>
-      <p className={styles.questionHelp}>{COPY[locale].orderHelp}</p>
-      <ol className={styles.orderList}>
-        {order.map((id, index) => (
-          <li key={id}>
-            <span className={styles.orderNumber}>{index + 1}</span>
-            <span>{labels.get(id)}</span>
-            <span className={styles.orderControls}>
-              <button type="button" onClick={() => move(index, -1)} disabled={answered || index === 0} aria-label={`${locale === 'es' ? 'Subir' : 'Move up'} ${labels.get(id)}`}><ChevronUp size={16} /></button>
-              <button type="button" onClick={() => move(index, 1)} disabled={answered || index === order.length - 1} aria-label={`${locale === 'es' ? 'Bajar' : 'Move down'} ${labels.get(id)}`}><ChevronDown size={16} /></button>
-            </span>
-          </li>
-        ))}
-      </ol>
-      {!answered && <button type="button" className={styles.secondaryButton} onClick={() => onAnswer(order)}>{COPY[locale].submitOrder}</button>}
-      {answered && (
-        <div className={`${styles.feedback} ${correct ? styles.feedbackCorrect : styles.feedbackWrong}`} role="status">
-          <strong>{localized(correct ? question.feedback.correct : question.feedback.incorrect, locale)}</strong>
-          <span><BookOpenCheck size={15} /> {COPY[locale].evidence}: {question.evidence}</span>
-          <span><Sparkles size={15} /> {COPY[locale].strategy}: {localized(question.feedback.strategy, locale)}</span>
-        </div>
-      )}
-    </fieldset>
-  )
-}
-
-// Los códigos del esquema de lectura ('en', 'pt'…) no son los slugs de las
-// rutas ('ingles', 'portugues'), que es lo que entiende canRenderPdf.
-const READING_LANG_SLUG: Record<string, string> = {
-  en: 'ingles', fr: 'frances', it: 'italiano', de: 'aleman',
-  ru: 'ruso', ja: 'japones', ko: 'coreano', pt: 'portugues',
-}
-
 export function ReadingLesson({
-  exercise, locale: routeLocale, siblings = [], pilotLinks = [], continuation,
+  exercise, locale: routeLocale, siblings = [], pilotLinks = [], continuation, paragraphs, length,
 }: {
   exercise: ReadingExercise
   locale: TutorLocale
-  siblings?: ReadingExercise[]
+  siblings?: { id: string; title: string; href: string }[]
+  paragraphs: string[]
+  length: number
   pilotLinks?: ReadingPilotLink[]
   continuation?: string
 }) {
   const advanced = exercise.schemaVersion === '1.2.0'
   const locale = advanced ? 'en' : routeLocale
   const copy = COPY[locale]
-  const [stage, setStage] = useState(0)
+  const [mode, setMode] = useState<Mode>('read')
+  const [size, setSize] = useState(20)
+  const [focus, setFocus] = useState(false)
+  const [audioError, setAudioError] = useState(false)
+  const [round, setRound] = useState(0)
+  const bar = useRef<HTMLDivElement>(null)
+  const onlyText = focus && mode === 'read'
+  const es = locale === 'es'
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [answers, setAnswers] = useState<Record<string, StoredAnswer>>({})
   const [readComplete, setReadComplete] = useState(false)
   const [audioPlaying, setAudioPlaying] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
-  const [activeGloss, setActiveGloss] = useState<string | null>(null)
+  const [activeGloss, setActiveGloss] = useState<{ surface: string; key: string } | null>(null)
   const [production, setProduction] = useState('')
   const [shuffleSeed, setShuffleSeed] = useState<number | null>(null)
   const sessionId = useRef('')
@@ -255,8 +152,22 @@ export function ReadingLesson({
   const glossOpenCount = useRef(0)
   const uniqueGlosses = useRef(new Set<string>())
   const glossarySurfaces = useMemo(() => exercise.content.vocabulary.map((item) => item.surface), [exercise])
-  const paragraphs = useMemo(() => (advanced ? splitReadingParagraphs(exercise.content.targetText, exercise.language) : [exercise.content.targetText])
-    .map((paragraph) => tokenizeReadingText(paragraph, exercise.language, glossarySurfaces)), [advanced, exercise, glossarySurfaces])
+  const tokens = useMemo(() => paragraphs.map(p => tokenizeReadingText(p, exercise.language, glossarySurfaces)),
+    [exercise.language, paragraphs, glossarySurfaces])
+  const examples = useMemo(() => {
+    const samples = new Map<string, string>()
+    const segmenter = new Intl.Segmenter(exercise.language, { granularity: 'sentence' })
+    for (const paragraph of paragraphs) {
+      for (const { segment } of segmenter.segment(paragraph)) {
+        const line = normalizeReadingLookup(segment)
+        for (const surface of glossarySurfaces) {
+          if (!samples.has(surface) && line.includes(normalizeReadingLookup(surface))) samples.set(surface, segment.trim())
+        }
+      }
+      if (samples.size === glossarySurfaces.length) break
+    }
+    return samples
+  }, [exercise.language, paragraphs, glossarySurfaces])
   const vocabulary = useMemo(() => new Map(exercise.content.vocabulary.map((item) => [normalizeReadingLookup(item.surface), item])), [exercise])
   const shuffledOptions = useMemo(() => {
     if (shuffleSeed === null) return new Map<string, NonNullable<ReadingQuestion['options']>>()
@@ -331,9 +242,9 @@ export function ReadingLesson({
     }
   }
 
-  function toggleGloss(surface: string, lemma: string) {
-    const isOpening = activeGloss !== surface
-    setActiveGloss(isOpening ? surface : null)
+  function toggleGloss(surface: string, lemma: string, key: string) {
+    const isOpening = activeGloss?.key !== key
+    setActiveGloss(isOpening ? { surface, key } : null)
     if (!isOpening) return
     glossOpenCount.current += 1
     uniqueGlosses.current.add(lemma)
@@ -353,8 +264,35 @@ export function ReadingLesson({
     glossOpenCount.current = 0
     uniqueGlosses.current.clear()
     startedAt.current = currentTimeMs()
-    setStage(0)
+    setRound(previous => previous + 1)
+    setShuffleSeed(hashSeed(sessionId.current + startedAt.current))
+    audioRef.current?.pause()
+    if (audioRef.current) audioRef.current.currentTime = 0
+    changeMode('read')
     trackEvent('reading_retry')
+  }
+
+  function changeMode(next: Mode) {
+    setMode(next)
+    setActiveGloss(null)
+    if (next === 'result') audioRef.current?.pause()
+    if (bar.current && bar.current.getBoundingClientRect().top < 72) {
+      bar.current.scrollIntoView({ block: 'start' })
+    }
+  }
+
+  async function playAudio() {
+    const audio = audioRef.current
+    if (!audio) return
+    if (!audio.paused) { audio.pause(); return }
+    setAudioError(false)
+    audio.playbackRate = exercise.audio?.defaultRate ?? 1
+    try {
+      await audio.play()
+      trackEvent('reading_audio_played')
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) setAudioError(true)
+    }
   }
 
   const hubHref = readingHubPath(routeLocale, exercise.language, exercise.level.cefr)
@@ -362,194 +300,176 @@ export function ReadingLesson({
   const nextSibling = siblings[currentIndex + 1]
   const textUnit = exercise.language === 'ja' ? copy.characters : exercise.language === 'ko' ? 'eojeol' : copy.words
 
+  const title = localized(exercise.content.title, locale)
+  const audioLabel = continuation ? copy.listenStart : copy.listen
+  const tabs = [
+    { id: 'read', label: copy.skill, Icon: BookOpen },
+    { id: 'quiz', label: copy.quiz, Icon: ListChecks },
+    { id: 'write', label: copy.write, Icon: PenLine },
+  ] as const
   return (
-    <div className={`listen-shell ${styles.lessonShell} ${siblings.length < 2 ? styles.singleReading : ''}`}>
-      <aside className={`listen-catalog ${catalogOpen ? styles.catalogOpen : ''}`} aria-label={copy.back}>
-        <button type="button" className={styles.mobileCatalogToggle} aria-expanded={catalogOpen} aria-controls="reading-sibling-list" onClick={() => setCatalogOpen((open) => !open)}>
-          <span><small>{copy.catalog} {exercise.level.cefr} · {currentIndex + 1}/{siblings.length || 1}</small><strong>{localized(exercise.content.title, locale)}</strong></span>
-          <ChevronDown aria-hidden="true" size={20} />
-        </button>
-        <div className="listen-catalog__head">
-          <span>{copy.catalog} {exercise.level.cefr}</span>
-          <strong>{currentIndex + 1}/{siblings.length || 1}</strong>
-        </div>
-        <section id="reading-sibling-list" className="listen-block">
-          {siblings.map((item, index) => (
-            <Link
-              key={item.id}
-              href={readingExercisePath(routeLocale, item.language, item.level.cefr, item.slug)}
-              className={`listen-card${item.id === exercise.id ? ' is-active' : ''}`}
-              onClick={() => setCatalogOpen(false)}
-              aria-current={item.id === exercise.id ? 'page' : undefined}
-            >
-              <span>{index + 1}</span>
-              <div><b>{localized(item.content.title, locale)}</b><small>{item.content.estimatedMinutes} min · {item.content.wordCount} {textUnit}</small></div>
-            </Link>
-          ))}
-        </section>
-      </aside>
-
-      <article className={`listen-work ${styles.lessonWork}`}>
-        <header>
-          <Link href={hubHref} className="listen-back"><ArrowLeft size={14} /> {copy.back}</Link>
-          <p className="eyebrow"><span className="ink-line" />{copy.skill} · {LANGUAGE_NAMES[locale][exercise.language]} {exercise.level.cefr} · {copy.textWord} {currentIndex + 1} {copy.of} {siblings.length || 1}</p>
-          <h1>{localized(exercise.content.title, locale)}</h1>
-          <p className="listen-objective">{localized(exercise.content.intro, locale)}</p>
-          <div className="listen-tags">
-            <span>{exercise.classification.topic}</span>
-            <span>{exercise.content.wordCount} {textUnit}</span>
-            <span>~{exercise.content.estimatedMinutes} min</span>
-            <span>{exercise.questions.length} {copy.questions}</span>
-            {exercise.content.grammarFocus?.[0] && <span>{exercise.content.grammarFocus[0]}</span>}
-            {exercise.status !== 'published' && <span>{copy.preview}</span>}
-          </div>
-        </header>
-
-        {exercise.status === 'published' && canRenderPdf(READING_LANG_SLUG[exercise.language] ?? '') && (
-          <div className="topic-download no-print">
+    <article className={ui.lesson} lang={locale} onKeyDown={event => {
+      if (event.key === 'Escape') { setActiveGloss(null); setCatalogOpen(false); setFocus(false) }
+    }}>
+      <div className={ui.top}>
+        <Link className={ui.back} href={hubHref} prefetch={false} aria-label={copy.back}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>{LANGUAGE_NAMES[locale][exercise.language]} {exercise.level.cefr}</span>
+        </Link>
+        {siblings.length > 1 && (
+          <button type="button" className={ui.indexButton} aria-expanded={catalogOpen} aria-controls="reading-sibling-list" onClick={() => setCatalogOpen(open => !open)}>
+            {copy.index} <ChevronDown size={15} aria-hidden="true" />
+          </button>
+        )}
+        {exercise.status === 'published' && canRenderPdf(languageSlug('es', exercise.language)) && (
+          <div className={ui.download}>
             <PdfDownloadButton
-              label={copy.download}
+              label={copy.download} compact
               generate={async () => {
                 const { generateReadingPdf } = await import('@/lib/pdf/generateReadingPdf')
-                await generateReadingPdf(exercise, locale, continuation)
+                await generateReadingPdf(exercise, locale, continuation, { number: currentIndex + 1, total: siblings.length })
               }}
             />
-            <span>{copy.downloadDescription}</span>
           </div>
         )}
-
-        {advanced && <ReadingPilotDirectory links={pilotLinks} currentLanguage={exercise.language} currentLevel={exercise.level.cefr} />}
-
-        <ol className={`listen-steps ${styles.readingSteps}`} aria-label={copy.progress}>
-          {copy.stages.map((label, index) => (
-            <li key={label} className={index === stage ? 'is-current' : index < stage ? 'is-done' : ''} aria-current={index === stage ? 'step' : undefined}>
-              <span>{index < stage ? '✓' : index + 1}</span><em>{label}</em>
-            </li>
-          ))}
-        </ol>
-
-      <div hidden={stage !== 0}>
-      <section className="listen-panel" aria-labelledby="before-reading">
-        <p className="listen-kicker">1 · {copy.stages[0]}</p>
-        <h2 id="before-reading">{copy.before}</h2>
-        <div className={styles.beforeGrid}>
-          <div>
-            <h3>{copy.mission}</h3>
-            <div className={styles.missionBox}><Target aria-hidden="true" /><p>{localized(exercise.content.mission, locale)}</p></div>
-          </div>
-          <div>
-            <h3>{copy.vocabulary}</h3>
-            <div className={styles.vocabGrid}>
-              {exercise.content.vocabulary.map((item) => (
-                <button key={item.surface} type="button" className={styles.vocabChip} onClick={() => toggleGloss(item.surface, item.lemma)} aria-expanded={activeGloss === item.surface}>
-                  <strong>{item.surface}</strong><span>{localized(item.glosses, locale)}</span>
-                  {activeGloss === item.surface && item.reading && <em>{item.reading}</em>}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <button type="button" className="listen-primary" onClick={() => setStage(1)}>{copy.goRead}</button>
-      </section>
       </div>
-
-      <div hidden={stage !== 1}>
-      <section className="listen-panel" aria-labelledby="assisted-reading">
-        <p className="listen-kicker">2 · {copy.stages[1]}</p>
-        <h2 id="assisted-reading">{copy.read}</h2>
-        <div className={`${styles.readingText} ${exercise.language === 'ko' ? styles.hangulText : ''}`} lang={exercise.variant}>
-          {paragraphs.map((tokens, paragraphIndex) => <p key={paragraphIndex} className={styles.readingParagraph}>{tokens.map((token, index) => {
-            const entry = vocabulary.get(token.lookup)
-            if (!entry) return <span key={`${token.raw}-${index}`}>{token.raw}</span>
-            const open = activeGloss === entry.surface
-            return (
-              <span className={styles.glossWrap} key={`${token.raw}-${index}`}>
-                <button type="button" className={styles.glossWord} aria-expanded={open} onClick={() => toggleGloss(entry.surface, entry.lemma)}>{token.raw}</button>
-                {open && <span className={styles.glossPopover} role="tooltip"><strong>{localized(entry.glosses, locale)}</strong>{entry.reading && <em>{entry.reading}</em>}</span>}
-              </span>
-            )
-          })}</p>)}
+      <nav id="reading-sibling-list" className={ui.index} aria-label={copy.back} hidden={!catalogOpen}>
+        {siblings.map((item, index) => (
+          <Link key={item.id} href={item.href} prefetch={false} onClick={() => setCatalogOpen(false)} aria-current={item.id === exercise.id ? 'page' : undefined}>
+            <span>{String(index + 1).padStart(2, '0')}</span>{item.title}
+          </Link>
+        ))}
+      </nav>
+      <header className={ui.hero}>
+        <div className={ui.heading}>
+          <p className={ui.eyebrow}>{copy.skill} {String(currentIndex + 1).padStart(2, '0')} {copy.of} {siblings.length || 1}</p>
+          <h1>{title}</h1>
         </div>
-        {exercise.audio && (
-          <>
-            <audio ref={audioRef} src={exercise.audio.src} preload="none" onPlay={() => setAudioPlaying(true)} onPause={() => setAudioPlaying(false)} onEnded={() => setAudioPlaying(false)} />
-            <button type="button" className={styles.secondaryButton} onClick={() => {
-              const el = audioRef.current
-              if (!el) return
-              if (el.paused) { el.playbackRate = exercise.audio?.defaultRate ?? 1; void el.play(); trackEvent('reading_audio_played') } else { el.pause() }
-            }}>
-              {audioPlaying ? <Pause size={17} /> : <Volume2 size={17} />} {audioPlaying ? copy.pausePlayback : copy.listen}
+        <Image className={ui.art} alt="" src={readingArt(exercise)} width={420} height={204} unoptimized loading="eager" />
+        <div className={ui.meta}>
+          <span><AlignLeft size={15} /> {length} {textUnit}</span>
+          <span><Clock size={15} /> {exercise.content.estimatedMinutes} min</span>
+          <span><ListChecks size={15} /> {exercise.questions.length} {copy.questions}</span>
+          {exercise.status !== 'published' && <span>{copy.preview}</span>}
+        </div>
+      </header>
+
+      <div ref={bar} className={ui.bar}>
+        <nav aria-label={copy.progress} className={ui.tabs}>
+          {tabs.map(({ id, label, Icon }) => (
+            <button type="button" key={id} aria-pressed={mode === id} onClick={() => changeMode(id)}>
+              <Icon size={17} aria-hidden="true" /> {label}
             </button>
-          </>
-        )}
-        {continuation && (
-          <section className={styles.readingExtension} aria-labelledby="reading-extension">
-            <h3 id="reading-extension">{copy.continuation}</h3>
-            <div className={`${styles.readingText} ${exercise.language === 'ko' ? styles.hangulText : ''}`} lang={exercise.variant}>
-              {continuation.split(/\n\s*\n/u).map((block) => <p className={styles.readingParagraph} key={block}>{block}</p>)}
-            </div>
-          </section>
-        )}
-        <button type="button" className={readComplete ? styles.completedButton : styles.secondaryButton} onClick={() => { setReadComplete(true); trackEvent('reading_text_marked_read') }}>
-          <CheckCircle2 size={17} /> {readComplete ? copy.readDone : copy.markRead}
-        </button>
-        <ReadingRecorder exerciseId={exercise.id} locale={locale} />
-        <div><button type="button" className="listen-primary" onClick={() => setStage(2)}>{copy.goCheck}</button></div>
-      </section>
-      </div>
-
-      <div hidden={stage !== 2}>
-      <section className="listen-panel" aria-labelledby="comprehension-check">
-        <p className="listen-kicker">3 · {copy.stages[2]}</p>
-        <h2 id="comprehension-check">{copy.check}</h2>
-        {shuffleSeed === null ? <p className={styles.questionLoading} aria-live="polite">{copy.preparingQuestions}</p> : (
-        <div className={styles.questionGrid}>
-          {exercise.questions.map((question, index) => {
-            const options = shuffledOptions.get(question.id) ?? []
-            return (
-            <div key={question.id} className={`listen-panel listen-question is-compact ${styles.questionWrap}`}>
-              <p className="listen-kicker">{copy.question} {index + 1} · {SKILL_LABELS[locale][question.skill]}</p>
-              {question.type === 'ordering' ? (
-                <OrderingQuestion key={`${question.id}-${shuffleSeed}`} question={question} locale={locale} options={options} value={answers[question.id]} onAnswer={(value) => answerQuestion(question, value)} />
-              ) : (
-                <ChoiceQuestion question={question} locale={locale} options={options} value={answers[question.id]} onAnswer={(value) => answerQuestion(question, value)} />
-              )}
-            </div>
-          )})}
+          ))}
+          {mode === 'result' && <span aria-current="page">{copy.result}</span>}
+        </nav>
+        <div className={ui.tools} hidden={mode === 'result'}>
+          {exercise.audio && (
+            <>
+              <audio ref={audioRef} src={exercise.audio.src} preload="none" onPlay={() => setAudioPlaying(true)} onPause={() => setAudioPlaying(false)} onEnded={() => setAudioPlaying(false)} />
+              <button type="button" className={ui.listen} onClick={playAudio}>
+                {audioPlaying ? <Pause size={17} /> : <Volume2 size={17} />}
+                {audioPlaying ? copy.pausePlayback : audioLabel}
+              </button>
+            </>
+          )}
+          <button type="button" onClick={() => setSize(size - 2)} disabled={size <= 16} aria-label={copy.smaller}>A−</button>
+          <button type="button" onClick={() => setSize(size + 2)} disabled={size >= 28} aria-label={copy.larger}>A+</button>
+          {mode === 'read' && (
+            <button type="button" aria-pressed={focus} aria-label={copy.focus} title={focus ? copy.guide : copy.focus}
+              onClick={() => { setFocus(!focus); setActiveGloss(null) }}>
+              {onlyText ? <Minimize size={16} /> : <Maximize size={16} />}
+            </button>
+          )}
         </div>
-        )}
-        <button type="button" className="listen-primary" onClick={() => setStage(3)}>{copy.goProduce}</button>
-      </section>
+      </div>
+      {audioError && <p role="alert">{es ? 'No se pudo reproducir el audio.' : 'Audio could not be played.'}</p>}
+      <div className={ui.layout} hidden={mode === 'result'} data-focus={onlyText} data-study={mode !== 'read'}>
+        <div className={ui.textSide}>
+          <div className={ui.passage} data-reading-passage="" lang={exercise.language} style={{ '--reader-size': size + 'px' } as CSSProperties}>
+            {tokens.map((line, paragraphIndex) => (
+              <p key={paragraphIndex}>{line.map((token, index) => {
+                const entry = vocabulary.get(token.lookup)
+                if (onlyText || !entry) return token.raw
+                const key = paragraphIndex + '-' + index
+                const open = activeGloss?.key === key
+                return (
+                  <span key={key}>
+                    <button type="button" className={ui.word} aria-expanded={open} onClick={() => toggleGloss(entry.surface, entry.lemma, key)}>{token.raw}</button>
+                    {open && <span className={ui.translation} lang={locale} role="status">{localized(entry.glosses, locale)}{entry.reading && <em lang={exercise.language}> · {entry.reading}</em>}</span>}
+                  </span>
+                )
+              })}</p>
+            ))}
+          </div>
+          <div className={ui.actions} hidden={mode !== 'read'}>
+            <button type="button" className={ui.primary} onClick={() => changeMode('quiz')}>{copy.goCheck}<ArrowRight size={17} /></button>
+            <button type="button" className={ui.mark} disabled={readComplete} onClick={() => { setReadComplete(true); trackEvent('reading_text_marked_read') }}>
+              <CheckCircle2 size={16} /> {readComplete ? copy.readDone : copy.markRead}
+            </button>
+          </div>
+        </div>
+        <aside className={ui.guide} hidden={mode !== 'read' || onlyText}>
+          <div className={ui.goal}>
+            <h2><Target size={19} aria-hidden="true" />{copy.mission}</h2>
+            <p>{localized(exercise.content.mission, locale)}</p>
+          </div>
+          <div className={ui.dictionary}>
+            <h2><BookOpenText size={19} aria-hidden="true" />{copy.vocabulary}</h2>
+            {exercise.content.vocabulary.map((item, index) => {
+              const open = activeGloss?.surface === item.surface
+              const example = examples.get(item.surface)
+              return (
+                <div key={item.surface}>
+                  <button type="button" className={ui.term} aria-expanded={open} onClick={() => toggleGloss(item.surface, item.lemma, open ? activeGloss.key : 'term-' + index)}>
+                    <strong lang={exercise.language}>{item.surface}</strong>
+                    <span>{localized(item.glosses, locale)}</span>
+                    <ChevronDown size={15} />
+                  </button>
+                  {open && <div className={ui.example} lang={exercise.language}>
+                    {item.reading && <em>{item.reading}</em>}
+                    {example ?? item.lemma}
+                  </div>}
+                </div>
+              )
+            })}
+          </div>
+        </aside>
+        <div className={ui.exercise} hidden={mode !== 'quiz'}>
+          {shuffleSeed !== null && (
+            <ReadingQuestions key={round} questions={exercise.questions} locale={locale}
+              options={shuffledOptions} answers={answers} onAnswer={answerQuestion} onFinish={() => changeMode('write')} />
+          )}
+        </div>
+        <section className={ui.exercise} aria-labelledby="production-task" hidden={mode !== 'write'}>
+          <h2 id="production-task">{copy.use}</h2>
+          <label className={styles.productionLabel} htmlFor="reading-production">{localized(exercise.production.prompt, locale)}</label>
+          <textarea id="reading-production" lang={exercise.language} className={styles.productionText} value={production} onChange={(event) => setProduction(event.target.value)} rows={5} placeholder={exercise.production.hints.join(' · ')} />
+          <div className={styles.productionMeta}><span>{wordCount} / {exercise.production.maxWords} {exercise.language === 'ja' && advanced ? 'characters' : copy.words}</span><span>{copy.unscored}</span></div>
+          <ReadingAiFeedback text={production} assignment={{
+            taskId: exercise.id,
+            title: localized(exercise.content.title, locale),
+            language: ({ en: 'inglés', fr: 'francés', it: 'italiano', de: 'alemán', ru: 'ruso', ja: 'japonés', ko: 'coreano', pt: 'portugués' } as Record<string, string>)[exercise.language] ?? exercise.language,
+            level: exercise.level.cefr,
+            prompt: localized(exercise.production.prompt, locale),
+            sourceText: paragraphs.join('\n\n'),
+            objectives: exercise.content.objectives.map(item => localized(item, locale)),
+            focus: exercise.content.grammarFocus ?? [],
+            ...(advanced ? { feedbackLanguage: exercise.language } : {}),
+          }} locale={locale} freeReview={advanced} requirements={exercise.id === GERMAN_A1_READING_TASK_ID ? {
+            minWords: 25, maxWords: 60, minSentences: 5, maxSentences: 7, maxCharacters: 700,
+          } : exercise.language === 'ja' && advanced ? { minCharacters: exercise.production.minWords, maxCharacters: exercise.production.maxWords } : { minWords: exercise.production.minWords, maxWords: exercise.production.maxWords }} />
+          {advanced && <ReadingWritingSubmission exercise={exercise} text={production} />}
+
+          <button type="button" className={ui.primary} onClick={() => changeMode('result')}>{copy.goResult}<ArrowRight size={17} /></button>
+        </section>
       </div>
 
-      <div hidden={stage !== 3}>
-      <section className="listen-panel" aria-labelledby="production-task">
-        <p className="listen-kicker">4 · {copy.stages[3]}</p>
-        <h2 id="production-task">{copy.use}</h2>
-        <label className={styles.productionLabel} htmlFor="reading-production">{localized(exercise.production.prompt, locale)}</label>
-        <textarea id="reading-production" className={styles.productionText} value={production} onChange={(event) => setProduction(event.target.value)} rows={5} placeholder={exercise.production.hints.join(' · ')} />
-        <div className={styles.productionMeta}><span>{wordCount} / {exercise.production.maxWords} {exercise.language === 'ja' && advanced ? 'characters' : copy.words}</span><span>{copy.unscored}</span></div>
-        <ReadingAiFeedback text={production} assignment={{
-          taskId: exercise.id,
-          title: localized(exercise.content.title, locale),
-          language: ({ en: 'inglés', fr: 'francés', it: 'italiano', de: 'alemán', ru: 'ruso', ja: 'japonés', ko: 'coreano', pt: 'portugués' } as Record<string, string>)[exercise.language] ?? exercise.language,
-          level: exercise.level.cefr,
-          prompt: localized(exercise.production.prompt, locale),
-          sourceText: exercise.content.targetText,
-          objectives: exercise.content.objectives.map(item => localized(item, locale)),
-          focus: exercise.content.grammarFocus ?? [],
-          ...(advanced ? { feedbackLanguage: exercise.language } : {}),
-        }} locale={locale} freeReview={advanced} requirements={exercise.id === GERMAN_A1_READING_TASK_ID ? {
-          minWords: 25, maxWords: 60, minSentences: 5, maxSentences: 7, maxCharacters: 700,
-        } : exercise.language === 'ja' && advanced ? { minCharacters: exercise.production.minWords, maxCharacters: exercise.production.maxWords } : { minWords: exercise.production.minWords, maxWords: exercise.production.maxWords }} />
-        {advanced && <ReadingWritingSubmission exercise={exercise} text={production} />}
-        <button type="button" className="listen-primary" onClick={() => setStage(4)}>{copy.goResult}</button>
-      </section>
-      </div>
-
-      <div hidden={stage !== 4}>
-      <section className="listen-panel" aria-labelledby="reading-result">
-        <p className="listen-kicker">5 · {copy.stages[4]}</p>
+      <details className={ui.recorder}>
+        <summary><Mic size={16} /> {copy.record}<ChevronDown size={15} /></summary>
+        <ReadingRecorder exerciseId={exercise.id} locale={locale} />
+      </details>
+      <section className={ui.results} hidden={mode !== 'result'} aria-labelledby="reading-result">
         <h2 id="reading-result">{copy.result}</h2>
         <div className={styles.resultGrid}>
           <div
@@ -563,39 +483,37 @@ export function ReadingLesson({
             <button type="button" className={styles.secondaryButton} onClick={reset}><RotateCcw size={16} /> {copy.retry}</button>
           </div>
           <div className={styles.skillBars}>
-            {(['global', 'detail', 'vocabulary', 'organization'] as const).map((skill) => {
+            {Array.from(new Set(exercise.questions.map(item => item.skill))).map((skill) => {
               const skillQuestions = exercise.questions.filter((question) => question.skill === skill)
               if (!skillQuestions.length) return null
               const skillCorrect = skillQuestions.filter((question) => answers[question.id] !== undefined && answersMatch(question, answers[question.id])).length
               const percent = Math.round((skillCorrect / skillQuestions.length) * 100)
-              return <div key={skill}><span>{skill}</span><div><i style={{ width: `${percent}%` }} /></div><strong>{percent}%</strong></div>
+              return <div key={skill}><span>{SKILL_LABELS[locale][skill]}</span><div><i style={{ width: `${percent}%` }} /></div><strong>{percent}%</strong></div>
             })}
           </div>
         </div>
-      </section>
+        <section className={styles.supportContent}>
+          <div><h2>{copy.practised}</h2><ul>{exercise.content.objectives.map((objective) => <li key={localized(objective, locale)}>{localized(objective, locale)}</li>)}</ul></div>
+          {exercise.content.spanishSpeakerNote && <div><h2>{copy.commonError}</h2><p>{localized(exercise.content.spanishSpeakerNote, locale)}</p></div>}
+          {exercise.content.culturalNote && <div><h2>{copy.cultural}</h2><p>{localized(exercise.content.culturalNote, locale)}</p></div>}
+          <div>
+            <h2>{copy.faq}</h2>
+            <details><summary>{copy.faqLevel}</summary><p>{exercise.level.cefr}. {exercise.level.mappingDisclaimer && localized(exercise.level.mappingDisclaimer, locale)}</p></details>
+            <details><summary>{copy.faqHelp}</summary><p>{copy.faqHelpAnswer}</p></details>
+          </div>
+        </section>
 
-      <section className={styles.supportContent}>
-        <div><h2>{copy.practised}</h2><ul>{exercise.content.objectives.map((objective) => <li key={localized(objective, locale)}>{localized(objective, locale)}</li>)}</ul></div>
-        {exercise.content.spanishSpeakerNote && <div><h2>{copy.commonError}</h2><p>{localized(exercise.content.spanishSpeakerNote, locale)}</p></div>}
-        {exercise.content.culturalNote && <div><h2>{copy.cultural}</h2><p>{localized(exercise.content.culturalNote, locale)}</p></div>}
-        <div>
-          <h2>{copy.faq}</h2>
-          <details><summary>{copy.faqLevel}</summary><p>{exercise.level.cefr}. {exercise.level.mappingDisclaimer && localized(exercise.level.mappingDisclaimer, locale)}</p></details>
-          <details><summary>{copy.faqHelp}</summary><p>{copy.faqHelpAnswer}</p></details>
+        {exercise.status !== 'published' && <aside className={styles.reviewNotice}><CircleHelp size={18} /><span>{copy.reviewRequired}</span></aside>}
+        <div className={styles.lessonFooterLinks}>
+          <Link className={styles.nextLink} href={hubHref} prefetch={false}>{copy.back}<ArrowRight size={17} /></Link>
+          {nextSibling && (
+            <Link className={styles.nextLink} prefetch={false} href={nextSibling.href}>
+              {copy.nextReading}<ArrowRight size={17} />
+            </Link>
+          )}
         </div>
       </section>
-
-      {exercise.status !== 'published' && <aside className={styles.reviewNotice}><CircleHelp size={18} /><span>{copy.reviewRequired}</span></aside>}
-      <div className={styles.lessonFooterLinks}>
-        <Link className={styles.nextLink} href={hubHref}>{copy.back}<ArrowRight size={17} /></Link>
-        {nextSibling && (
-          <Link className={styles.nextLink} href={readingExercisePath(routeLocale, nextSibling.language, nextSibling.level.cefr, nextSibling.slug)}>
-            {copy.nextReading}<ArrowRight size={17} />
-          </Link>
-        )}
-      </div>
-      </div>
-      </article>
-    </div>
+      {advanced && <ReadingPilotDirectory links={pilotLinks} currentLanguage={exercise.language} currentLevel={exercise.level.cefr} />}
+    </article>
   )
 }

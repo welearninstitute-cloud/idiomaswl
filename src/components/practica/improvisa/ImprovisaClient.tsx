@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react'
 import type { ImprovisaExercise, ImprovisaLanguage, ImprovisaLevel } from '@/data/practica/improvisa/config'
-import { LANGUAGE_NAMES } from '@/data/practica/improvisa/config'
+import { LANGUAGE_NAMES, improvisaPath } from '@/data/practica/improvisa/config'
 import { TARGET_COPY } from './target-copy'
 import { readCompleted, saveCompleted } from './progress'
 import styles from './improvisa.module.css'
@@ -159,7 +159,7 @@ export default function ImprovisaClient({ language, level, exercises }: { langua
   function advance() {
     if (!allChecked || exerciseIndex === exercises.length - 1) return
     const nextIndex = exerciseIndex + 1
-    window.history.replaceState(null, '', `${SOLO_PATH}?ejercicio=${nextIndex + 1}`)
+    window.history.replaceState(null, '', `${improvisaPath(language, level)}?ejercicio=${nextIndex + 1}`)
     reset(nextIndex)
     window.setTimeout(() => stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
   }

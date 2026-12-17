@@ -1,56 +1,17 @@
-.conjugators { margin-bottom: 3rem; }
-
-.sectionHeading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .5rem 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.sectionHeading h2, .moreHeading {
-  margin: 0;
+.moreHeading {
+  margin: 0 0 1rem;
   font-size: clamp(1.4rem, 3vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -.035em;
 }
-.moreHeading { margin-bottom: 1rem; }
 .moreTools :global(.wl-exams-catalog) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 
-.sectionHeading a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 44px;
-  font-weight: 650;
-  text-underline-offset: .2em;
+/* Seis actividades en dos filas. La cuadrícula de idiomas usa cuatro columnas. */
+@media (min-width: 900px) {
+  .choices.chess { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .choices { grid-template-columns: minmax(0, 1fr); }
 }
 
-.languageGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: .75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.languageCard {
-  position: relative;
-  display: block;
-  height: 100%;
-  padding: 1rem 2.3rem 1rem 1rem;
-  border: 1px solid var(--line-soft);
-  border-radius: .75rem;
-  background: var(--surface);
-  color: inherit;
-  text-decoration: none;
-}
-
-.languageCard h3 { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.3; font-weight: 690; }
-.languageCard p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.45; }
-.languageCard svg { position: absolute; top: 1.05rem; right: .85rem; }
-.languageCard:hover { border-color: currentColor; }
-.languageCard:hover h3 { text-decoration: underline; text-underline-offset: .18em; }
-.languageCard:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.choices a:focus-visible { outline: 2px solid var(--wlp-accent); outline-offset: 3px; }

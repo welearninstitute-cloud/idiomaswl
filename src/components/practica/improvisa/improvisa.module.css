@@ -17,3 +17,21 @@
 .wordGloss{display:block;margin-top:3px;color:#66738a;font-size:12px;line-height:1.3}
 .allQuestions{display:inline-flex;align-items:center;gap:8px;color:#b95735;font-size:14px;font-weight:800;text-decoration:none;margin-top:4px}.allQuestions:hover{text-decoration:underline}
 .questionTranslation{font-size:14px!important;line-height:1.5;color:#64748b!important;margin:9px 0 16px!important}
+.storyBrief, .livePanel { min-width: 0 }
+.storyBrief h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.storyBrief h2:is(:lang(ja), :lang(ko)) {
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+@media (max-width: 620px) {
+  .stageTop { flex-wrap: wrap; gap: 8px }
+  .stageKicker, .stagePill { font-size: 9px; letter-spacing: .08em }
+  .stagePill { white-space: nowrap }
+}

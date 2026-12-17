@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test'
+
+test('francés B1 alterna tareas y conserva el avance al recargar', async ({ page }) => {
+  await page.clock.install()
+  const path = '/practica/frances/b1/habla/solo'
+  await page.goto(path)
+  const cards = page.locator('ol a[href*="/solo/improvisa?ejercicio="]')
+  await expect(cards).toHaveCount(20)
+  const questions = await cards.locator('h2').allTextContents()
+  expect(questions[3]).toContain('Qu’avez-vous trouvé')
+  expect(questions[4]).toContain('Qui s’occupera')
+  expect(questions[5]).toContain('Invite-le à ta table')
+
+  await cards.nth(3).click()
+  await expect(page).toHaveURL(path + '/improvisa?ejercicio=4')
+  const heading = page.locator('section h2[lang="fr"]')
+  await expect(heading).toHaveText(questions[3])
+  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await page.clock.fastForward(11_500)
+  const firstCue = page.getByRole('img', { name: /1 \/ 6/ })
+  await expect(firstCue).toBeVisible()
+  await page.getByRole('button', { name: 'Mettre en pause' }).click()
+  await page.clock.fastForward(25_000)
+  await expect(firstCue).toBeVisible()
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
+  await page.clock.fastForward(85_000)
+
+  const words = page.locator('label').filter({ has: page.getByRole('checkbox') })
+  await expect(words).toHaveCount(6)
+  const advance = page.getByRole('button', { name: 'Exercice suivant' })
+  await expect(advance).toBeHidden()
+  for (let i = 0; i < 6; i++) await words.nth(i).click()
+  await advance.click()
+  await expect(page).toHaveURL(path + '/improvisa?ejercicio=5')
+  await page.reload()
+  await expect(heading).toHaveText(questions[4])
+  await expect(page.getByText(/1 \/ 20/).first()).toBeVisible()
+})

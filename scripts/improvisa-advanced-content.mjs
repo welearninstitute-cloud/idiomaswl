@@ -1,26 +1,4 @@
-/** Editorial prompts and discourse moves for advanced improvised speaking. */
-export const advancedModeNamesEs = {
-  b2: ['Pros y contras', 'Un conflicto', 'Lo que viene'],
-  c1: ['Los supuestos', 'Dos perspectivas', 'Efectos imprevistos'],
-  c2: ['La premisa oculta', 'Dos lecturas', 'Una conclusión matizada'],
-}
-export const advancedModeNames = {
-  ingles: { b2: ['Pros and cons', 'A conflict', 'The next decade'], c1: ['Assumptions', 'Two perspectives', 'Unintended effects'], c2: ['A hidden premise', 'Two interpretations', 'A nuanced conclusion'] },
-  frances: { b2: ['Pour et contre', 'Un conflit', 'La décennie à venir'], c1: ['Les présupposés', 'Deux perspectives', 'Les effets imprévus'], c2: ['Une prémisse cachée', 'Deux lectures', 'Une conclusion nuancée'] },
-  aleman: { b2: ['Vor- und Nachteile', 'Ein Konflikt', 'Das nächste Jahrzehnt'], c1: ['Annahmen', 'Zwei Sichtweisen', 'Unbeabsichtigte Folgen'], c2: ['Eine verborgene Prämisse', 'Zwei Deutungen', 'Ein differenziertes Fazit'] },
-  italiano: { b2: ['Pro e contro', 'Un conflitto', 'Il prossimo decennio'], c1: ['I presupposti', 'Due prospettive', 'Effetti imprevisti'], c2: ['Una premessa nascosta', 'Due letture', 'Una conclusione sfumata'] },
-  portugues: { b2: ['Prós e contras', 'Um conflito', 'A próxima década'], c1: ['Os pressupostos', 'Duas perspectivas', 'Efeitos imprevistos'], c2: ['Uma premissa oculta', 'Duas leituras', 'Uma conclusão ponderada'] },
-  ruso: { b2: ['За и против', 'Конфликт', 'Следующее десятилетие'], c1: ['Предположения', 'Две позиции', 'Неожиданные последствия'], c2: ['Скрытая предпосылка', 'Две интерпретации', 'Взвешенный вывод'] },
-  japones: { b2: ['長所と短所', '対立', 'これからの十年'], c1: ['前提', '二つの視点', '予期しない影響'], c2: ['隠れた前提', '二つの解釈', '慎重な結論'] },
-  coreano: { b2: ['장점과 단점', '갈등', '앞으로의 10년'], c1: ['전제', '두 관점', '예상 밖의 결과'], c2: ['숨은 전제', '두 해석', '섬세한 결론'] },
-}
-
-export const advancedFocus = {
-  b2: { es: 'Sostén una opinión con un ejemplo y un contraste.', en: 'Support an opinion with an example and a contrast.', fr: 'Appuie ton avis sur un exemple et un contraste.', de: 'Begründe deine Meinung mit einem Beispiel und einem Gegensatz.', it: 'Sostieni la tua opinione con un esempio e un contrasto.', pt: 'Defenda sua opinião com um exemplo e um contraste.', ru: 'Подкрепи своё мнение примером и противопоставлением.', ja: '例と対比を使って意見を述べてください。', ko: '예시와 대비를 들어 의견을 뒷받침해 보세요.' },
-  c1: { es: 'Examina un supuesto, concede un matiz y explica una consecuencia.', en: 'Examine an assumption, concede a nuance, and explain a consequence.', fr: 'Examine un présupposé, apporte une nuance et explique une conséquence.', de: 'Prüfe eine Annahme, räume eine Nuance ein und erkläre eine Folge.', it: 'Esamina un presupposto, ammetti una sfumatura e spiega una conseguenza.', pt: 'Examine um pressuposto, reconheça uma nuance e explique uma consequência.', ru: 'Рассмотри предположение, признай нюанс и объясни последствие.', ja: '前提を検討し、別の側面を認め、結果を説明してください。', ko: '전제를 검토하고 다른 면도 인정한 뒤 결과를 설명해 보세요.' },
-  c2: { es: 'Cuestiona una premisa, integra una objeción fuerte y formula una conclusión precisa.', en: 'Challenge a premise, incorporate a strong objection, and reach a precise conclusion.', fr: 'Remets en cause une prémisse, intègre une objection forte et formule une conclusion précise.', de: 'Hinterfrage eine Prämisse, berücksichtige einen starken Einwand und formuliere ein genaues Fazit.', it: 'Metti in discussione una premessa, affronta una forte obiezione e formula una conclusione precisa.', pt: 'Questione uma premissa, incorpore uma forte objeção e formule uma conclusão precisa.', ru: 'Оспорь предпосылку, учти сильное возражение и сформулируй точный вывод.', ja: '前提を問い直し、強い反論を踏まえて、正確な結論を述べてください。', ko: '전제에 의문을 제기하고 강한 반론을 반영해 정확한 결론을 내리세요.' },
-}
-
+/** Discourse markers for advanced improvised speaking. */
 const split = (value) => value.split('|')
 export const advancedTermGlosses = {
   b2: split('sin embargo|en cambio|a pesar de ello|como resultado|siempre que|mientras que|hasta cierto punto|además|a largo plazo|por ejemplo'),

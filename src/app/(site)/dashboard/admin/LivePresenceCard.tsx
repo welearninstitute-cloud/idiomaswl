@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Activity, Bot, RefreshCw, Users } from 'lucide-react'
 
 interface PresenceStats {
@@ -43,64 +43,61 @@ export default function LivePresenceCard() {
   const [error, setError] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
 
-  const refresh = useCallback(async () => {
+  async function refresh() {
     setRefreshing(true)
+    setError(false)
     try {
       const response = await fetch('/api/admin/presence', { cache: 'no-store' })
       if (!response.ok) throw new Error('presence_unavailable')
       setStats(await response.json() as PresenceStats)
-      setError(false)
     } catch {
       setError(true)
     } finally {
       setRefreshing(false)
     }
-  }, [])
-
-  useEffect(() => {
-    const initial = window.setTimeout(() => void refresh(), 0)
-    const interval = window.setInterval(() => void refresh(), 10_000)
-    return () => {
-      window.clearTimeout(initial)
-      window.clearInterval(interval)
-    }
-  }, [refresh])
+  }
 
   return (
     <section
       aria-labelledby="live-presence-title"
       style={{ background: '#fff', borderRadius: 16, padding: 20, boxShadow: '0 1px 6px rgba(0,0,0,0.06)' }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start', marginBottom: 14 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ width: 9, height: 9, borderRadius: '50%', background: error ? '#9ca3af' : '#16a34a', boxShadow: error ? 'none' : '0 0 0 4px rgba(22,163,74,.12)' }} />
-            <h2 id="live-presence-title" style={{ margin: 0, color: TEXT, fontSize: 15 }}>En el sitio ahora</h2>
-          </div>
-          <p style={{ margin: '5px 0 0 17px', color: MUTED, fontSize: 11 }}>
-            {error
-              ? 'La medición no está disponible en este momento.'
-              : stats
-                ? `Actualizado ${new Date(stats.updatedAt).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Bogota' })}`
-                : 'Cargando actividad…'}
+          <h2 id="live-presence-title" style={{ margin: 0, color: TEXT, fontSize: 15 }}>Actividad en el sitio</h2>
+          <p role="status" style={{ margin: '5px 0 0', color: MUTED, fontSize: 12 }}>
+            {stats ? (
+              <>Última medición <time dateTime={stats.updatedAt}>{new Date(stats.updatedAt).toLocaleString('es-CO', {
+                day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Bogota',
+              })}</time> (Bogotá)</>
+            ) : refreshing ? 'Consultando actividad…' : 'Pulsa Actualizar para consultar la actividad reciente.'}
           </p>
         </div>
         <button
           type="button"
-          onClick={() => void refresh()}
+          onClick={refresh}
           disabled={refreshing}
-          aria-label="Actualizar presencia"
-          style={{ width: 34, height: 34, display: 'grid', placeItems: 'center', borderRadius: 9, border: `1px solid ${BORDER}`, background: '#fff', color: MUTED, cursor: refreshing ? 'wait' : 'pointer' }}
+          aria-label={refreshing ? 'Actualizando presencia' : 'Actualizar presencia'}
+          style={{ minHeight: 44, padding: '0 14px', display: 'inline-flex', alignItems: 'center', gap: 7, borderRadius: 9, border: `1px solid ${BORDER}`, background: '#fff', color: TEXT, fontSize: 13, fontWeight: 700, cursor: refreshing ? 'wait' : 'pointer' }}
         >
           <RefreshCw size={14} aria-hidden="true" style={{ opacity: refreshing ? 0.45 : 1 }} />
+          {refreshing ? 'Actualizando…' : 'Actualizar'}
         </button>
       </div>
 
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <Metric icon={Users} label="Personas activas" value={stats?.people ?? 0} color="#16a34a" />
-        <Metric icon={Bot} label="Bots detectados" value={stats?.bots ?? 0} color="#7c3aed" />
-        <Metric icon={Activity} label="Total observado" value={stats?.total ?? 0} color="#c87941" />
-      </div>
+      {error && (
+        <p role="alert" style={{ margin: '10px 0 0', color: '#a13b2c', fontSize: 12 }}>
+          No se pudo actualizar. {stats ? 'Se muestra la última medición disponible.' : 'Inténtalo de nuevo.'}
+        </p>
+      )}
+
+      {stats && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+          <Metric icon={Users} label="Personas activas" value={stats.people} color="#16a34a" />
+          <Metric icon={Bot} label="Bots detectados" value={stats.bots} color="#7c3aed" />
+          <Metric icon={Activity} label="Total observado" value={stats.total} color="#c87941" />
+        </div>
+      )}
 
       {stats && stats.topPages.length > 0 && (
         <div style={{ marginTop: 14, borderTop: `1px solid ${BORDER}`, paddingTop: 12 }}>
@@ -115,9 +112,11 @@ export default function LivePresenceCard() {
         </div>
       )}
 
-      <p style={{ margin: '12px 0 0', color: MUTED, fontSize: 10, lineHeight: 1.45 }}>
-        Activos durante los últimos {stats?.windowSeconds ?? 90} segundos. La separación entre personas y bots es una estimación basada en señales del navegador y patrones conocidos.
-      </p>
+      {stats && (
+        <p style={{ margin: '12px 0 0', color: MUTED, fontSize: 11, lineHeight: 1.45 }}>
+          Actividad en los {stats.windowSeconds} segundos previos a la medición. La distinción entre personas y bots es una estimación.
+        </p>
+      )}
     </section>
   )
 }
