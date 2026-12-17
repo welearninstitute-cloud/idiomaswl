@@ -1,5 +1,74 @@
 # Estado del entrenador de ajedrez
 
+## Selección de actividades · 16 de diciembre de 2026
+
+La tarjeta de ajedrez en Herramientas y el enlace del tablero de Kids llevan a
+`/herramientas/ajedrez`. Cada tarjeta abre una página estática bajo
+`/kids/ingles-ajedrez/practica/actividad/[mode]`. El menú, los parámetros de
+generación estática y el mapa del sitio usan `src/data/herramientas/ajedrez.ts`.
+
+El tablero recibe la actividad en la URL del iframe. La selección explícita
+prevalece sobre el último modo guardado. **Cambiar actividad** vuelve a las
+seis opciones. En los ejercicios de posiciones, el progreso y la dificultad
+están en un desplegable. En aperturas y gambitos, el desplegable ofrece las
+variantes. Conceptos abre la última lección guardada del recorrido de 40
+ejercicios. Se mantienen el entrenador completo y el enlace `#principles`.
+
+Las pruebas de `tests/e2e/herramientas-ajedrez.spec.ts` cubren el selector,
+las seis actividades, el regreso y el progreso local a 320 px.
+
+## Principios y estudios · 16 de diciembre de 2026
+
+La rama `codex/ajedrez-estudio-20261216` continúa el trabajo de apertura de
+`355366e8` en el mismo modo **Principles**. En
+`/kids/ingles-ajedrez/practica#principles`, las ocho lecciones reúnen
+32 ejemplos y 40 ejercicios. Se conserva el progreso local de la versión
+anterior. Para abrir directamente una explicación, usa el número de la
+lección, por ejemplo `/kids/ingles-ajedrez/practica?lesson=5#principles`.
+El navegador retira ese parámetro al entrar para que recargar reanude el
+ejercicio en curso.
+
+- 1–20. Centro, desarrollo, enroque y conexión de torres.
+- 21–25. Elección de un plan desde la posición de la Italiana tras 8...h6.
+- 26–30. Ataques dobles, clavadas absolutas y relativas, y enfiladas.
+- 31–35. Valor de las piezas, peones avanzados y compensación en el Benko.
+- 36–40. Sacrificio de calidad y de dama en la partida de la Ópera. El
+  último ejercicio cambia una sola pieza y permite probar ambas defensas
+  tras comprobar la respuesta.
+
+El tablero usa la copia local de chess.js para validar la notación y
+deshacer capturas, enroques y variantes. Los ejercicios 39 y 40 ocultan
+los signos de jaque y mate hasta acertar. Las jugadas y respuestas se
+resuelven en el navegador.
+
+Validación local completada con catálogo, TypeScript, compilación, 20 pruebas
+de ajedrez en Node y las 13 pruebas de `tests/e2e/chess-practice.spec.ts`.
+El recorrido de 40 ejercicios se comprobó a 320, 390, 768 y 1440 px. El
+entrenador autónomo en `index.html` también permitió recargar y resolver
+el ejercicio 21 sin conexión después de llenar la caché. Pendiente de
+publicación.
+
+## Principios de apertura · 16 de diciembre de 2026
+
+En `/kids/ingles-ajedrez/practica#principles`, el modo **Principles** presenta
+control del centro, desarrollo, enroque y conexión de torres. Cada tema tiene
+cuatro ejemplos interactivos y cinco preguntas. Las opciones indican la jugada
+y su lectura en inglés, por ejemplo «Nc3 · Knight to c3». Cada cambio de
+opción deshace la jugada anterior, incluidas las dos piezas del enroque.
+
+El alumno puede abrir la ayuda en español y comprobar la respuesta tras
+explicarla en voz alta. El navegador guarda la posición del curso en
+`matecraft.opening-principles.v1` cuando admite almacenamiento local.
+Ninguna respuesta requiere una petición al servidor.
+
+La base es `43c33105`. La prueba `node --test tests/chess-principles.test.mjs`
+comprueba las opciones con la notación estricta de chess.js. Las pruebas
+locales de la página compilada recorrieron los 20 ejercicios a 320, 390, 768
+y 1440 px, el enlace directo, la detección de errores y la vuelta a mates.
+El despliegue y la verificación pública se registran por separado.
+
+## Historial
+
 Fecha: 25 de noviembre de 2026. Ruta: `/kids/ingles-ajedrez/practica`.
 
 ## Experiencia

@@ -55,7 +55,11 @@ export default function SoloQuestionsClient({ language, level, exercises }: { la
       </div> : null}
       <ol className={styles.grid}>
         {exercises.map((exercise, index) => <li key={`${index}-${exercise.question}`}>
-          <Link className={`${styles.card} ${completed.includes(index) ? styles.completed : ''}`} href={`${improvisaPath(language, level)}?ejercicio=${index + 1}`}>
+          <Link
+            className={`${styles.card} ${completed.includes(index) ? styles.completed : ''}`}
+            href={`${improvisaPath(language, level)}?ejercicio=${index + 1}`}
+            prefetch={false}
+          >
             <div className={styles.cardTop}><span>{copy.question} {String(index + 1).padStart(2, '0')}</span>{completed.includes(index) ? <Check size={18} /> : <ArrowUpRight size={19} />}</div>
             <h2 lang={useSpanish ? 'es' : target.code}>{useSpanish ? exercise.questionEs || exercise.question : exercise.question}</h2>
             <p lang={useSpanish ? target.code : undefined}>{useSpanish ? exercise.question : exercise.title.target}</p>

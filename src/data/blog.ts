@@ -3072,92 +3072,67 @@ Para Superior English (8.0 en cada sección): típicamente 12–24 meses desde B
     slug: 'cils-celi-certificacion-italiano-colombia',
     title: 'CILS y CELI: la guía completa para certificar tu italiano desde Colombia',
     description:
-      'Todo sobre el CILS y el CELI en Colombia: qué nivel necesitas, dónde presentarlo, cuánto cuesta y cómo prepararte para aprobar la certificación oficial de italiano.',
+      'Compara los niveles del CILS y el CELI, consulta las sedes de examen en Colombia y organiza tu preparación según la prueba que te pidan.',
     metaTitle: 'CILS y CELI: certificar tu italiano desde Colombia',
     metaDescription:
-      'Qué nivel de italiano necesitas, en qué se diferencian el CILS y el CELI, dónde presentarlos en Colombia, cuánto cuestan y cómo prepararte.',
+      'Consulta las equivalencias del CILS y el CELI de A1 a C2, dónde verificar sedes y precios en Colombia y cómo preparar el CILS UNO B1.',
     date: '2026-05-30',
-    readTime: 8,
+    updatedDate: '2026-12-17',
+    readTime: 5,
     category: 'Italiano',
     tags: ['CILS', 'CELI', 'italiano', 'certificado de italiano', 'Colombia', 'examen de italiano'],
     body: `
 <h2>¿Qué son el CILS y el CELI?</h2>
-<p>El <strong>CILS</strong> (Certificazione di Italiano come Lingua Straniera) y el <strong>CELI</strong> (Certificato di Conoscenza della Lingua Italiana) son las dos certificaciones oficiales de italiano más reconocidas internacionalmente. Aunque existen otras (PLIDA, IT), el CILS y el CELI son los preferidos para estudios en Italia, solicitudes de ciudadanía y perfiles profesionales en empresas italianas.</p>
-<ul>
-  <li>El <strong>CILS</strong> es emitido por la <strong>Universidad para Extranjeros de Siena</strong>, fundada en 1917. Es el más común en Colombia.</li>
-  <li>El <strong>CELI</strong> es emitido por la <strong>Universidad para Extranjeros de Perugia</strong>, con más de un siglo de tradición. Tiene alta validez para solicitudes de ciudadanía italiana.</li>
-</ul>
-
+<p>La Universidad para Extranjeros de Siena expide el <strong>CILS</strong> (Certificazione di Italiano come Lingua Straniera). La Universidad para Extranjeros de Perugia expide el <strong>CELI</strong> (Certificato di Conoscenza della Lingua Italiana).</p>
+<h2>¿Qué nivel corresponde a cada certificado?</h2>
+<p>Si te piden B1, en los exámenes generales ese nivel corresponde a CILS UNO o CELI 2. Para B2, busca CILS DUE o CELI 3. La numeración cambia según la universidad.</p>
 <table>
-  <thead><tr><th>Certificación</th><th>Nivel MCER</th><th>Uso principal</th></tr></thead>
+  <thead><tr><th scope="col">Nivel del MCER</th><th scope="col">CILS de Siena</th><th scope="col">CELI general de Perugia</th></tr></thead>
   <tbody>
-    <tr><td>CILS A1 / CELI Accesso</td><td>A1</td><td>Conocimiento básico; inicio de integración</td></tr>
-    <tr><td>CILS A2 / CELI 1</td><td>A2–B1</td><td>Visa de estudio; integración escolar</td></tr>
-    <tr><td>CILS UNO / CELI 2</td><td>B1–B2</td><td>Acceso universitario; ciudadanía italiana</td></tr>
-    <tr><td>CILS DUE / CELI 3</td><td>B2–C1</td><td>Posgrado en Italia; empresas italianas</td></tr>
-    <tr><td>CILS TRE / CELI 4</td><td>C1</td><td>Docencia del italiano; programas avanzados</td></tr>
-    <tr><td>CILS QUATTRO / CELI 5</td><td>C2</td><td>Dominio nativo; carreras académicas</td></tr>
+    <tr><th scope="row">A1</th><td>CILS A1</td><td>CELI Impatto</td></tr>
+    <tr><th scope="row">A2</th><td>CILS A2</td><td>CELI 1</td></tr>
+    <tr><th scope="row">B1</th><td>CILS UNO</td><td>CELI 2</td></tr>
+    <tr><th scope="row">B2</th><td>CILS DUE</td><td>CELI 3</td></tr>
+    <tr><th scope="row">C1</th><td>CILS TRE</td><td>CELI 4</td></tr>
+    <tr><th scope="row">C2</th><td>CILS QUATTRO</td><td>CELI 5</td></tr>
   </tbody>
 </table>
+<p>La tabla compara los niveles del Marco Común Europeo de Referencia para las Lenguas (MCER) según las escalas oficiales de <a href="https://cils.unistrasi.it/1/79/82/I_livelli_CILS.htm">CILS en Siena</a> y <a href="https://cvcl.unistrapg.it/pagine/esami-celi-generici">CELI general en Perugia</a>. Antes de pagar, confirma con la institución que recibirá tu certificado qué examen, versión y nivel acepta.</p>
 
-<h2>¿Dónde presentarlo en Colombia?</h2>
-<p>En Colombia, el CILS y el CELI se presentan principalmente a través del <strong>Instituto Italiano di Cultura</strong> en Bogotá. Algunos centros universitarios con alianzas con instituciones italianas también ofrecen sedes de examen.</p>
-<p>Los exámenes se aplican <strong>dos veces al año</strong>: generalmente en <strong>junio y diciembre</strong>. Las inscripciones cierran con 6–8 semanas de anticipación. El costo en Colombia oscila entre <strong>$200.000 y $450.000 COP</strong> según el nivel y el centro.</p>
-<p>Para confirmar fechas y costos actualizados, consulta directamente con el Instituto Italiano di Cultura en Bogotá o busca centros aliados en tu ciudad.</p>
+<h2>¿Dónde presentar el examen en Colombia?</h2>
+<p>Para el CILS, consulta el <a href="https://cils.unistrasi.it/1/180/140/COLOMBIA.htm">directorio de sedes en Colombia</a>. Para el CELI, revisa las <a href="https://cvcl.unistrapg.it/pagine/iscrizione-esami-celi-000">indicaciones de inscripción de Perugia</a> y comprueba si hay una sede habilitada para tu convocatoria. Pregunta al centro por las fechas, el cierre de inscripciones y la tarifa de tu nivel.</p>
 
 <h2>Estructura del examen CILS</h2>
-<p>El CILS evalúa cinco competencias separadas. La nota mínima para aprobar es diferente por competencia, y no se puede compensar una reprobada con una aprobada:</p>
+<p>La Universidad para Extranjeros de Siena describe <a href="https://cils.unistrasi.it/1/83/15/Le_prove.htm">cinco habilidades en las pruebas del CILS</a>. Consulta el modelo de tu nivel y versión para preparar las tareas que te correspondan.</p>
 <ul>
-  <li><strong>Ascolto (Listening):</strong> grabaciones de conversaciones cotidianas, entrevistas, noticias. El número de audios y preguntas aumenta según el nivel.</li>
-  <li><strong>Analisi delle strutture di comunicazione (Gramática):</strong> habilidad de reconocer estructuras correctas e incompletas. Es la competencia que más diferencia a los candidatos en niveles intermedios.</li>
-  <li><strong>Lettura (Reading):</strong> textos auténticos de periódicos, páginas web, folletos. Se evalúa comprensión global y detallada.</li>
-  <li><strong>Scrittura (Writing):</strong> producción escrita — cartas, correos, descripciones, textos argumentativos según el nivel.</li>
-  <li><strong>Parlato (Speaking):</strong> monólogo sobre imágenes o situaciones + interacción con el examinador.</li>
+  <li><strong>Ascolto (escucha).</strong> Escucha una conversación e identifica qué acuerdan las personas.</li>
+  <li><strong>Lettura (lectura).</strong> Lee un anuncio y localiza el horario y el lugar.</li>
+  <li><strong>Analisi delle strutture di comunicazione (análisis de la lengua).</strong> Completa un mensaje con las formas verbales adecuadas.</li>
+  <li><strong>Scrittura (escritura).</strong> Contesta un correo y explica por qué quieres cambiar una cita.</li>
+  <li><strong>Parlato (expresión oral).</strong> Describe una situación en voz alta y responde a una pregunta sobre ella.</li>
 </ul>
-<p>A partir del CILS UNO (B1–B2) y el CELI 2 (B2), el examen se vuelve notoriamente más exigente. La transición de A2 a B1 en italiano es el salto que más candidatos no logran en el primer intento.</p>
+<p>En el CILS general necesitas alcanzar el mínimo en cada habilidad. Consulta los <a href="https://cils.unistrasi.it/1/117/83/La_valutazione.htm">criterios de evaluación de Siena</a> para interpretar el resultado de tu nivel.</p>
+<h2>¿Cómo elegir entre CILS y CELI?</h2>
+<p>Si la institución admite ambos certificados, compara una tarea de muestra de cada examen en el nivel que necesitas. Fíjate en qué debes entregar, cuánto tiempo tienes y qué criterios se usan para evaluar tu respuesta. En WeLearn puedes empezar con los <a href="/examenes/cils-celi">simulacros de CILS</a>.</p>
 
-<h2>CILS para ciudadanía italiana: ¿qué nivel necesitas?</h2>
-<p>Colombia tiene una de las comunidades de descendientes italianos más grandes de América Latina. Miles de colombianos buscan cada año la ciudadanía italiana por descendencia (jus sanguinis). El requisito de idioma varía según la vía:</p>
-<ul>
-  <li><strong>Ciudadanía por residencia (10 años legales en Italia):</strong> se requiere el nivel <strong>B1</strong> — equivalente al CILS UNO o CELI 2.</li>
-  <li><strong>Ciudadanía por matrimonio:</strong> también B1 — CILS UNO o CELI 2.</li>
-  <li><strong>Ciudadanía por descendencia (jus sanguinis):</strong> en la mayoría de los casos no se exige examen de idioma, pero demostrarlo refuerza el expediente y puede acelerar trámites en el consulado.</li>
-</ul>
-<p>Si tu objetivo es la ciudadanía por residencia o matrimonio, el CILS UNO B1 es el examen objetivo. Es exigente pero alcanzable en 12–18 meses con un punto de partida de cero y 5+ horas semanales de estudio.</p>
-
-<h2>Diferencias clave entre CILS y CELI</h2>
-<p>Ambos son válidos e igualmente reconocidos. Las diferencias prácticas son:</p>
-<ul>
-  <li><strong>Estructura:</strong> el CILS tiene 5 módulos independientes (puedes presentar uno a la vez); el CELI es un examen integrado. Si solo necesitas certificar una habilidad específica, el CILS da más flexibilidad.</li>
-  <li><strong>Reconocimiento para ciudadanía:</strong> ambos son aceptados por el Ministerio del Interior italiano, pero el CELI de Perugia tiene larga tradición en trámites consulares en Colombia.</li>
-  <li><strong>Disponibilidad:</strong> el CILS suele tener más centros de aplicación y más fechas disponibles a nivel global.</li>
-</ul>
-
-<h2>Cuánto tiempo de preparación necesitas</h2>
-<p>La ventaja del italiano para hispanohablantes es enorme: el léxico comparte más del 80% de la raíz con el español. Esto acelera especialmente la comprensión lectora y el vocabulario pasivo. Sin embargo, la gramática (subjuntivo, congiuntivo, tiempos compuestos) y la pronunciación necesitan práctica deliberada.</p>
-<ul>
-  <li><strong>A2 desde cero:</strong> 3–5 meses con 4–5 horas semanales</li>
-  <li><strong>B1 desde A2:</strong> 5–8 meses con 5–6 horas semanales</li>
-  <li><strong>B2 desde B1:</strong> 8–12 meses con 5–7 horas semanales</li>
-  <li><strong>C1 desde B2:</strong> 12–18 meses con 6–8 horas semanales</li>
-</ul>
-<p>Los candidatos que ya hablan español y otro idioma románico (francés, portugués) pueden reducir estos tiempos en un 20–30% para los niveles A y B1.</p>
+<h2>¿Cuánto tiempo necesitas para prepararte?</h2>
+<p>Resuelve una prueba de tu nivel objetivo y anota qué pudiste terminar sin ayuda. Si entiendes un correo en italiano pero te cuesta responderlo, reserva tiempo para redactar una respuesta, revisarla con un tutor y repetir la tarea. Ajusta tu calendario según los resultados y las horas que puedas dedicar cada semana.</p>
 
 <h2>Errores frecuentes en el examen</h2>
 <h3>Confundir el congiuntivo con el indicativo</h3>
-<p>El italiano usa el congiuntivo (subjuntivo) en contextos donde el español lo usa y en algunos donde no lo esperamos. En CILS/CELI a partir de B1, el uso correcto del congiuntivo en escritura y Speaking separa los Band medios de los altos.</p>
+<p>Compara <em>So che è qui</em> («Sé que está aquí») con <em>Penso che sia qui</em> («Creo que está aquí»). Al pasar de una certeza a una opinión, en este ejemplo el indicativo <em>è</em> cambia al subjuntivo <em>sia</em>.</p>
 
 <h3>La pronunciación de la doble consonante</h3>
 <p>El italiano distingue entre "pala" (pala) y "palla" (pelota), entre "nono" (noveno) y "nonno" (abuelo). La doble consonante tiene un impacto fonológico real, y los evaluadores lo detectan. Practica en voz alta desde el principio.</p>
 
-<h3>No practicar el Parlato (Speaking) con tiempo</h3>
-<p>Muchos candidatos dedican el 90% del tiempo a lectura y gramática y descuidan el componente oral. El Parlato representa una fracción importante de la nota total y, a diferencia de la gramática, no puede "recuperarse" con memorizaciones de último minuto. Practica hablar en italiano desde la semana 1.</p>
+<h3>Dejar la expresión oral para el final</h3>
+<p>Grábate desde la primera semana. Explica un cambio de planes, escucha tu respuesta y vuelve a intentarlo sin leer. Comprueba si has dicho con claridad qué cambió y qué propones.</p>
 
-<h2>Plan de preparación para el CILS UNO (B1–B2)</h2>
-<p>El CILS UNO es el nivel más solicitado en Colombia. Este es un plan de 16 semanas:</p>
+<h2>Plan de preparación para el CILS UNO B1</h2>
+<p>Este ejemplo de 16 semanas sirve para organizar la práctica. Adapta el ritmo a tu punto de partida y a la fecha de tu examen.</p>
 <ul>
   <li><strong>Semanas 1–4:</strong> vocabulario temático (viaje, trabajo, hogar, salud, compras). 20 palabras diarias con frases completas. Practica los tiempos verbales más frecuentes: presente, passato prossimo, imperfetto.</li>
-  <li><strong>Semanas 5–8:</strong> lectura diaria de textos en italiano (Repubblica.it, Corriere della Sera edición simplificada). Identifica estructuras que no entiendes y agrégalas a tu diario de errores.</li>
+  <li><strong>Semanas 5–8.</strong> Lee cada día una noticia breve en italiano. Identifica estructuras que no entiendas y agrégalas a tu diario de errores.</li>
   <li><strong>Semanas 9–12:</strong> producción escrita 3 veces por semana. Una carta formal, un correo informal y una descripción. Busca retroalimentación de hablante nativo o tutor.</li>
   <li><strong>Semanas 13–16:</strong> simulacros completos del CILS UNO cronometrados. Identifica tu competencia más débil y dedica el 50% del tiempo restante a ella.</li>
 </ul>
@@ -3415,141 +3390,98 @@ Para Superior English (8.0 en cada sección): típicamente 12–24 meses desde B
   // ── Article 42 ─────────────────────────────────────────────────────────────
   {
     slug: 'clases-de-frances-online-colombia',
-    title: 'Clases de francés online en Colombia: guía para elegir bien y llegar al DELF',
+    title: 'Clases de francés desde cero en Colombia, en línea o en Bucaramanga',
     description:
-      'Cómo elegir clases de francés online en Colombia: qué diferencia un buen programa, qué exige el DELF B2 y cuánto tiempo necesitas para alcanzar el nivel que necesitas para estudiar o trabajar en países francófonos.',
-    metaTitle: 'Clases de francés online en Colombia: cómo elegir',
+      'Practica una primera conversación, elige cómo recibir correcciones y compara opciones para viajar, trabajar o preparar el DELF.',
+    metaTitle: 'Clases de francés desde cero | Cómo elegir en Colombia',
     metaDescription:
-      'Qué distingue a un buen programa de francés online, qué exige el DELF B2 y cuánto tiempo real necesitas para llegar a ese nivel.',
+      'Ensaya tu primera conversación en francés. Compara clases online y presenciales en Bucaramanga, horarios y formas de practicar con tu tutor.',
     date: '2026-05-30',
-    readTime: 7,
+    updatedDate: '2026-12-16',
+    readTime: 4,
     category: 'Francés',
-    tags: ['clases de francés online Colombia', 'academia de francés Colombia', 'aprender francés Colombia', 'DELF Colombia', 'francés para estudiar en Francia'],
+    tags: ['clases de francés online Colombia', 'aprender francés', 'DELF Colombia'],
     body: `
-<h2>El francés en Colombia: más demanda de la que se cree</h2>
-<p>El francés es el tercer idioma más estudiado en Colombia después del inglés y el coreano, según datos de institutos culturales. La demanda crece impulsada por tres razones: Colombia tiene frontera con países francófonos (la Guayana Francesa), el programa de becas Eiffel del gobierno francés atrae a muchos profesionales, y la alianza económica Colombia-UE ha aumentado la demanda de francés en sectores como petróleo, minería, telecomunicaciones y diplomacia. Además, el DELF B1 es requisito para muchos programas de ciudadanía francesa.</p>
-<p>El reto: la oferta de clases de francés en Colombia varía mucho en calidad, especialmente en preparación para el DELF.</p>
+<h2>¿Puedo empezar clases de francés desde cero?</h2>
+<p>Sí. Puedes empezar por escuchar una pregunta corta, reconocer dos respuestas posibles y decir la que corresponde. En Idiomas WeLearn puedes estudiar francés con tutor por videollamada desde Colombia o en la sede de Sotomayor, Bucaramanga. Para elegir, piensa en qué horario podrás practicar en voz alta y en qué situación quieres desenvolverte.</p>
+<p>Si ya sabes qué modalidad te conviene, revisa las <a href="/clases-de-frances">clases de francés y la disponibilidad de tutores</a>. Las clases y el diagnóstico con tutor tienen costo.</p>
 
-<h2>Primero: define qué necesitas lograr</h2>
+<h2>Tu primera conversación en una cafetería</h2>
+<p>Imagina que entras a pedir un cruasán. Puedes decir <strong>«Bonjour, je voudrais un croissant, s’il vous plaît»</strong>. Ahora escucha mentalmente la respuesta de quien te atiende.</p>
+<p><strong>«Sur place ou à emporter ?»</strong></p>
+<p>Te pregunta si vas a comer allí o si lo quieres para llevar. Si tienes prisa, responde <em>«À emporter, merci»</em>. Si te vas a sentar, elige <em>«Sur place, merci»</em>.</p>
+<p>Haz una segunda vuelta. Sustituye <em>un croissant</em> por <em>deux croissants</em> y pide dos. En la pronunciación habitual de <em>deux croissants</em>, la <em>x</em> y la <em>s</em> finales quedan en silencio. La cantidad la oyes en la palabra <em>deux</em>. Graba las dos versiones y pídele a alguien que identifique cuántos pediste en cada una.</p>
+
+<h2>¿Cómo sabes si la clase online te ayuda a conversar?</h2>
+<p>Antes de inscribirte, pregunta por una actividad que incluya una respuesta inesperada. Supón que ya no quedan cruasanes y escuchas <em>«Il reste des pains au chocolat»</em>. Puedes preguntar <em>«Combien ça coûte ?»</em> para conocer el precio. Preparar ese cambio te ayuda a decidir qué decir cuando la conversación toma otro rumbo.</p>
 <ul>
-  <li><strong>Estudiar en universidad francesa:</strong> la mayoría de programas en francés exigen <strong>DELF B2 o DALF C1</strong>. Las universidades de élite (Sciences Po, ENS) suelen pedir C1.</li>
-  <li><strong>Beca Eiffel del gobierno francés:</strong> exige B2 mínimo; la mayoría de perfiles aceptados tienen C1.</li>
-  <li><strong>Ciudadanía francesa por matrimonio o residencia:</strong> requiere B1 — equivalente al DELF B1.</li>
-  <li><strong>Trabajar en empresa francófona en Colombia:</strong> B1–B2 funcional, con o sin certificado según la empresa.</li>
-  <li><strong>Entender francés para viajes o cultura:</strong> A2–B1 conversacional sin necesidad de certificado.</li>
+<li><strong>Escucha.</strong> Pide que te repitan la frase primero despacio y después a velocidad natural. ¿Qué palabra logras reconocer ahora?</li>
+<li><strong>Corrección.</strong> Pregunta si podrás volver a decir la frase inmediatamente después de recibir una indicación del tutor.</li>
+<li><strong>Seguimiento.</strong> Guarda una respuesta breve y repite el ejercicio una semana más tarde, con otro producto o cantidad.</li>
 </ul>
 
-<h2>La ventaja de ser hispanohablante</h2>
-<p>El francés comparte el 80% del vocabulario con el español. "Importance", "nation", "organisation", "communication" — son idénticas o casi idénticas. Esta ventaja es real y acelera especialmente la comprensión lectora y el vocabulario pasivo. Sin embargo, hay trampas importantes:</p>
-<ul>
-  <li><strong>Falsos cognados:</strong> "actuellement" no significa "actualmente" sino "en este momento"; "sensible" en francés significa "sensible/delicado", no "razonable".</li>
-  <li><strong>Pronunciación:</strong> el francés tiene nasal (en, an, on, in, un), liaison (enlace entre palabras) y la "r" uvular. Nada de esto existe en español y se aprende lento sin práctica oral sistemática.</li>
-  <li><strong>El subjuntivo francés:</strong> el subjonctif se usa más que en español y en contextos diferentes. Ignorarlo genera errores que bajan el Band en el DELF.</li>
-</ul>
-
-<h2>Lo que diferencia un buen programa de francés</h2>
-
-<h3>Retroalimentación en producción oral desde el inicio</h3>
-<p>Muchos estudiantes de francés leen bien pero no pueden hablar con fluidez. La razón: pasaron meses aprendiendo vocabulario y gramática sin practicar producción oral con retroalimentación. En francés, la liaison (unión de sonidos entre palabras) y el ritmo del habla son hábitos que solo se desarrollan hablando, no leyendo.</p>
-
-<h3>Preparación específica para el DELF</h3>
-<p>El DELF evalúa cuatro competencias por separado y tiene criterios de calificación muy específicos. La Compréhension de l'oral (escucha) usa grabaciones auténticas de noticias, entrevistas y conversaciones cotidianas — muy diferentes del francés "escolar" que suena lento y claro. La Production écrite penaliza no respetar el género textual correcto (carta formal, artículo, post de foro). Un programa que no trabaja con material auténtico y con los criterios reales del DELF no prepara para el examen.</p>
-
-<h3>Vocabulario temático y no solo estructuras</h3>
-<p>A partir de B1, el DELF y el uso real del francés requieren vocabulario temático: medio ambiente, trabajo, tecnología, salud, cultura. Un programa que solo enseña estructuras gramaticales y vocabulario básico llega a un techo en el A2–B1 sin el léxico para avanzar.</p>
-
-<h2>Señales de alerta</h2>
-<ul>
-  <li><strong>Clases solo en español sobre el francés:</strong> para niveles A1–A2 hay algo de instrucción en español, pero a partir de B1 la mayor parte de la clase debería ser en francés. Un programa que nunca inmerge al estudiante en el idioma produce comprensión pero no fluidez.</li>
-  <li><strong>Sin práctica de producción oral grabada:</strong> para el DELF, parte de la evaluación es una presentación oral de 3–10 minutos. Practicar sin grabarse y analizar la propia pronunciación deja puntos ciegos que el examen saca a la luz.</li>
-  <li><strong>Promesa de "B2 en 6 meses desde cero":</strong> desde cero, alcanzar B2 toma entre 18 y 24 meses con 5+ horas semanales. Menos tiempo o menos horas es posible pero no probable.</li>
-</ul>
-
-<h2>¿Cuánto tiempo necesitas?</h2>
-
+<h2>¿Qué practicar según tu objetivo?</h2>
 <table>
-  <thead><tr><th>Nivel</th><th>Horas de estudio</th><th>Examen DELF</th><th>Alcance</th></tr></thead>
-  <tbody>
-    <tr><td>A1</td><td>80–100 h</td><td>DELF A1</td><td>Frases básicas, presentación, cortesías</td></tr>
-    <tr><td>A2</td><td>180–250 h</td><td>DELF A2</td><td>Comunicación cotidiana; integración escolar</td></tr>
-    <tr><td>B1</td><td>350–500 h</td><td>DELF B1</td><td>Ciudadanía francesa; comunicación laboral</td></tr>
-    <tr><td>B2</td><td>600–800 h</td><td>DELF B2</td><td>Universidad francesa; empleos en Francofonía</td></tr>
-    <tr><td>C1</td><td>900–1.200 h</td><td>DALF C1</td><td>Posgrado; beca Eiffel; profesiones reguladas</td></tr>
-  </tbody>
-</table>
+<thead><tr><th>Objetivo</th><th>Una tarea para probar en clase</th><th>Señal de avance</th></tr></thead>
+<tbody>
+<tr><td>Viajar</td><td>Cambiar una reserva para mañana.</td><td>Entiendes y confirmas la nueva hora.</td></tr>
+<tr><td>Trabajar</td><td>Resumir una reunión y proponer el próximo paso.</td><td>Tu interlocutor sabe quién hará cada tarea y cuándo.</td></tr>
+<tr><td>Preparar el DELF</td><td>Resolver una tarea de muestra del nivel que necesitas.</td><td>Puedes identificar el criterio que vas a trabajar y mejorar tu segunda respuesta.</td></tr>
+</tbody></table>
+<p>Si quieres hablar de tus planes, cambia <em>«Je vais étudier ce soir»</em> por <em>«Je vais travailler ce soir»</em>. Pasaste de «voy a estudiar» a «voy a trabajar». Prueba la <a href="/practica/frances/a1/gramatica/futur-proche">lección de futur proche con ejercicios</a> para cambiar también la persona.</p>
 
-<p>La ventaja de ser hispanohablante reduce estos tiempos en un 15–25% comparado con un anglohablante — principalmente en comprensión lectora y vocabulario. Sin embargo, la pronunciación y la producción oral toman el mismo tiempo de práctica que para cualquier otra lengua materna.</p>
-
-<h2>WeLearn y las clases de francés online</h2>
-<p>En WeLearn preparamos para todos los niveles del DELF/DALF con tutores especializados, material actualizado y práctica oral con retroalimentación en cada sesión. El proceso empieza con una sesión de diagnóstico de pago que evalúa tu nivel real y define el plan para alcanzar tu objetivo — ya sea el DELF B1 para ciudadanía, el B2 para la universidad o el C1 para la beca Eiffel. <a href="https://wa.me/573005004253?text=Hola%2C%20quiero%20empezar%20clases%20de%20franc%C3%A9s%20con%20WeLearn." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> o visita nuestra <a href="/clases-de-frances">página de clases de francés</a> para más información.</p>
-<p>Lee también: <a href="/blog/delf-dalf-guia-preparacion-colombianos">DELF y DALF: la guía completa para colombianos</a> y <a href="/blog/clases-de-coreano-online-colombia">Clases de coreano online en Colombia: guía para elegir bien</a>.</p>
+<h2>¿Cómo comparar precio, horario y acompañamiento?</h2>
+<p>Solicita el precio total, cuántas sesiones incluye, cuánto dura cada sesión y qué correcciones recibirás entre clases. Si te preparas para una certificación, pregunta si el plan cubre la revisión de escritos y la práctica oral. Confirma con la institución destinataria el título y nivel que acepta. Consulta la <a href="/blog/delf-dalf-guia-preparacion-colombianos">guía de DELF y DALF</a> si ese es tu objetivo.</p>
+<p>Al <a href="/clases-de-frances">consultar los horarios de francés con WeLearn</a>, indica qué sabes hacer, qué te cuesta y en qué franjas de la semana puedes practicar. Así el equipo podrá proponerte una ruta y explicarte su costo.</p>
     `,
   },
   // ── Article 43 ─────────────────────────────────────────────────────────────
   {
     slug: 'clases-de-italiano-online-colombia',
-    title: 'Clases de italiano online en Colombia: guía para elegir bien',
+    title: 'Cómo elegir clases de italiano online en Colombia',
     description:
-      'Cómo elegir clases de italiano online en Colombia: qué diferencia un programa serio de uno genérico, cuánto tiempo necesitas para el CILS y por qué el italiano es el idioma más accesible para hispanohablantes.',
-    metaTitle: 'Clases de italiano online en Colombia: cómo elegir',
+      'Prueba una conversación en una cafetería, compara el costo por hora y descubre qué pedirle a un tutor si vas a viajar o preparar el CILS o el CELI.',
+    metaTitle: 'Clases de italiano online en Colombia | Qué preguntar',
     metaDescription:
-      'Cómo distinguir un programa serio de uno genérico, cuánto tiempo necesitas para el CILS y qué debe incluir una clase de italiano online.',
+      'Compara clases de italiano online por precio, conversación y correcciones. Prueba un diálogo para viajar y revisa qué preguntar si preparas CILS o CELI.',
     date: '2026-05-30',
-    readTime: 6,
+    updatedDate: '2026-12-16',
+    readTime: 4,
     category: 'Italiano',
-    tags: ['clases de italiano online Colombia', 'academia de italiano Colombia', 'aprender italiano Colombia', 'CILS Colombia', 'italiano para ciudadanía italiana'],
+    tags: ['clases de italiano online Colombia', 'aprender italiano', 'CILS Colombia'],
     body: `
-<h2>Por qué el italiano es el idioma más accesible para colombianos</h2>
-<p>El italiano y el español comparten el 80–85% del vocabulario de uso cotidiano. A diferencia del francés (donde la pronunciación es radicalmente diferente) o el alemán (con casos gramaticales complejos), el italiano se escribe prácticamente como se pronuncia y su gramática tiene un punto de partida muy similar al español. Un hispanohablante promedio puede alcanzar conversación básica en italiano en 3–4 meses de estudio serio — la mitad del tiempo que toma el inglés.</p>
-<p>Dicho esto, "accesible" no significa "sin dificultad". El congiuntivo italiano (subjuntivo), la doble consonante, las preposiciones articuladas (del, della, dello, degli) y la distinción formal/informal del "lei" vs "tu" son puntos donde el hispanohablante comete errores persistentes. Un buen programa los trabaja desde el principio, no los ignora.</p>
+<h2>¿Cómo son las clases de italiano online con tutor?</h2>
+<p>En WeLearn estudias por videollamada desde Colombia. Le cuentas al tutor para qué necesitas el italiano y qué sabes hacer hoy. Si tu meta es viajar, una tarea útil es pedir algo, entender una pregunta inesperada y responderla. Si vas a presentar el CILS o el CELI, conviene practicar con tareas de la prueba que elegiste y revisar los errores según el nivel que te piden.</p>
+<p>Para conocer el precio de las clases, los horarios disponibles y la opción presencial en Sotomayor, Bucaramanga, consulta las <a href="/clases-de-italiano">modalidades de italiano con tutor</a>. Las clases y el diagnóstico con tutor tienen costo.</p>
 
-<h2>Define tu objetivo antes de elegir un programa</h2>
-<p>El plan ideal de italiano depende completamente de para qué lo quieres:</p>
+<h2>¿Puedes pedir un café si te cambian la pregunta?</h2>
+<p>Lee en voz alta <strong>«Buongiorno, vorrei un caffè, per favore»</strong>. Acabas de decir «Buenos días, quisiera un café, por favor». Cambia <em>un caffè</em> por <em>un tè</em> para pedir un té. Ahora imagina que quien te atiende te pregunta <em>«Con limone o senza?»</em>.</p>
 <ul>
-  <li><strong>Ciudadanía italiana por residencia:</strong> requieres demostrar nivel B1 — el CILS UNO B1 o el CELI 2 son los certificados aceptados.</li>
-  <li><strong>Estudiar en universidad italiana:</strong> la mayoría de programas en italiano exigen B2 o superior. Las universidades públicas italianas son de bajo costo y alta calidad — especialmente para diseño, arquitectura, gastronomía y arte.</li>
-  <li><strong>Trabajo en empresa italiana en Colombia o en Italia:</strong> el nivel mínimo funcional es B1. Para roles de gestión o comunicación directa con clientes italianos, B2 es más adecuado.</li>
-  <li><strong>Viajes y cultura:</strong> con un A2 sólido ya te desenvuelves en Italia. El italiano también es una ventaja en sectores como moda, gastronomía y restauración de arte.</li>
-  <li><strong>Certificación CILS/CELI como diferencial profesional:</strong> el italiano certificado es un diferencial en contextos de negocios internacionales, hostelería de lujo y turismo.</li>
+<li>Si quieres limón, responde <em>«Con limone, grazie»</em>.</li>
+<li>Si lo prefieres sin limón, di <em>«Senza, grazie»</em>.</li>
+<li>Si te perdiste, prueba <em>«Può ripetere più lentamente, per favore?»</em>. Le pides que repita más despacio.</li>
 </ul>
+<p>Tapa las respuestas, grábate con el celular y vuelve a intentarlo. Ahora pide dos cafés. ¿Dijiste <em>«due caffè»</em>? En este caso, la palabra <em>caffè</em> se mantiene igual. Esa pequeña variación permite comprobar si puedes adaptar la frase.</p>
 
-<h2>Lo que diferencia un buen programa de italiano</h2>
-
-<h3>1. Pronunciación y melodía desde el inicio</h3>
-<p>El italiano es un idioma musical — el acento, el ritmo y la entonación afectan directamente cómo te perciben los hablantes nativos. Un buen programa trabaja la fonética (las vocales abiertas y cerradas, la doble consonante, la prosodia) desde el primer mes. Si el programa no incluye práctica oral desde el inicio, vas a "leer bien" pero no "sonar" italiano.</p>
-
-<h3>2. Congiuntivo trabajado gradualmente</h3>
-<p>El congiuntivo en italiano es omnipresente. Aparece en el CILS B1, B2 y C1. Un programa que lo pospone "porque es avanzado" crea estudiantes que llegan al B1 con una brecha enorme. Debe presentarse con contexto y práctica desde el nivel A2–B1.</p>
-
-<h3>3. Preparación específica para CILS o CELI si ese es tu objetivo</h3>
-<p>El CILS y el CELI tienen estructuras de examen diferentes entre sí y diferentes del lenguaje conversacional. Si tu objetivo es la ciudadanía italiana (B1) o la universidad, necesitas un tutor que conozca los criterios de evaluación actuales — no solo que hable italiano bien. Los criterios de producción escrita del CILS, en particular, penalizan errores que no afectan la comunicación real.</p>
-
-<h3>4. Autenticidad del material</h3>
-<p>El italiano de los libros de texto y el italiano real tienen diferencias importantes en registro, expresiones idiomáticas y velocidad. Un buen programa incluye materiales auténticos desde el nivel A2: podcasts, artículos simplificados de periódicos italianos, series italianas. Los mejores tutores usan La Repubblica, VIVO italiano y series como "Suburra" o "Gomorra" (con subtítulos en italiano, no en español).</p>
-
-<h2>Señales de alerta al elegir un curso de italiano</h2>
-<ul>
-  <li><strong>"Aprende italiano conversacional sin gramática":</strong> el italiano sin gramática produce un nivel que se estanca en A2. La gramática italiana es el andamiaje — no el enemigo.</li>
-  <li><strong>No incluye práctica del Parlato desde el inicio:</strong> si el programa es solo lectura y escritura, no te prepara para el CILS o para hablar con italianos reales.</li>
-  <li><strong>Grupos de más de 6 personas para nivel inicial:</strong> los errores de pronunciación y congiuntivo necesitan corrección individual e inmediata.</li>
-  <li><strong>Tutor sin formación en CILS/CELI:</strong> conocer italiano y saber preparar un examen son competencias diferentes.</li>
-</ul>
-
-<h2>¿Cuánto tiempo necesitas para el CILS?</h2>
+<h2>Tres preguntas para comparar cursos de italiano por videollamada</h2>
 <table>
-  <thead><tr><th>Nivel CILS</th><th>Horas de estudio</th><th>Alcance</th></tr></thead>
-  <tbody>
-    <tr><td>A2</td><td>120–200 h</td><td>Conversación cotidiana básica, viajes</td></tr>
-    <tr><td>B1 (UNO)</td><td>300–450 h</td><td>Ciudadanía italiana; trabajo básico</td></tr>
-    <tr><td>B2 (DUE)</td><td>550–800 h</td><td>Universidad italiana; trabajo formal</td></tr>
-    <tr><td>C1 (TRE)</td><td>900–1.300 h</td><td>Posgrado; docentes; traducción profesional</td></tr>
-  </tbody>
-</table>
-<p>Para hispanohablantes, estos tiempos se reducen un 20–30% comparado con hablantes de inglés u otras lenguas no romances — especialmente en vocabulario y comprensión escrita.</p>
+<thead><tr><th>Pregunta</th><th>Qué buscar en la respuesta</th></tr></thead>
+<tbody>
+<tr><td>¿Cuánto voy a hablar en clase?</td><td>Pide un ejemplo de una actividad y averigua cuántas veces podrás intervenir y volver a probar.</td></tr>
+<tr><td>¿Cómo me corregirán?</td><td>Una explicación concreta, un modelo y una segunda oportunidad de decir la frase. Prueba con <em>pala</em> (pala) y <em>palla</em> (pelota) para escuchar la doble consonante.</td></tr>
+<tr><td>¿Qué haré entre sesiones?</td><td>Una tarea que puedas repetir. Por ejemplo, escuchar tres pedidos, identificar cantidades y grabar tu propio pedido.</td></tr>
+</tbody></table>
 
-<h2>WeLearn y las clases de italiano online</h2>
-<p>En WeLearn preparamos para el CILS y el CELI con tutores especializados. Empezamos con una sesión de diagnóstico de pago que evalúa tu nivel y diseña el plan exacto para tu objetivo — sea el B1 para ciudadanía, el B2 para la universidad o la fluidez conversacional para viajes y trabajo. <a href="https://wa.me/573005004253?text=Hola%2C%20quiero%20empezar%20clases%20de%20italiano%20con%20WeLearn." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> o visita nuestra <a href="/clases-de-italiano">página de clases de italiano</a> para más información.</p>
-<p>Lee también: <a href="/blog/cils-celi-certificacion-italiano-colombia">CILS y CELI: guía completa para certificar tu italiano desde Colombia</a> y <a href="/blog/clases-de-frances-online-colombia">Clases de francés online en Colombia: guía para elegir bien</a>.</p>
+<h2>¿Cuánto cuestan las clases de italiano online en Colombia?</h2>
+<p>Para comparar dos cotizaciones, lleva ambas a la misma duración. Multiplica el número de sesiones por los minutos de cada una y divide el total por 60. Luego divide el precio del plan por esas horas. Ocho sesiones de 45 minutos, por ejemplo, suman seis horas de clase. Pregunta qué materiales están incluidos, cuánto cuesta el diagnóstico y qué ocurre si necesitas cambiar una fecha.</p>
+
+<h2>¿Qué conviene practicar si tienes una fecha límite?</h2>
+<p>Elige una tarea que puedas repetir cada semana y guarda la primera grabación. Para un viaje, intenta resolver una reserva con un cambio de fecha. Para trabajar, presenta en italiano una decisión que tomaste y explica por qué. Al comparar grabaciones, anota cuántas veces recurriste al español y qué pregunta ya puedes responder sin leer.</p>
+<p>Si una institución te pide un certificado, confirma con ella el examen, la versión y el nivel que acepta antes de comprar un curso. Lleva la fecha límite a tu tutor y pídele una muestra de cómo corregiría tu producción escrita y oral. Puedes empezar con la <a href="/blog/cils-celi-certificacion-italiano-colombia">guía de preparación para CILS y CELI</a>.</p>
+
+<h2>¿Con qué información pedir una propuesta?</h2>
+<p>Un mensaje útil sería «Quiero conversar en italiano durante un viaje. Entiendo saludos, pero me cuesta responder. Puedo estudiar los martes y jueves después de las seis, hora de Colombia. ¿Qué horarios tienen y cuánto cuesta el plan con tutor?».</p>
+<p><a href="/clases-de-italiano">Consulta las clases de italiano online o en Bucaramanga</a> y adapta ese mensaje a tu objetivo.</p>
     `,
   },
   // ── Article 44 ─────────────────────────────────────────────────────────────

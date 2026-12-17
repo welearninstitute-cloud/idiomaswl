@@ -74,7 +74,7 @@ export default function ExamenesPage() {
                 <p className="wl-catalog-card__tagline">{exam.tagline}</p>
 
                 <div className="wl-catalog-card__stats">
-                  <span>{exam.sections.length} secciones</span>
+                  <span>{exam.slug === 'cils-celi' ? 'Práctica CILS' : `${exam.sections.length} secciones`}</span>
                   <span>·</span>
                   <span>{exam.totalTime}</span>
                   <span>·</span>

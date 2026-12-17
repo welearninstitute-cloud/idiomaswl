@@ -879,6 +879,9 @@ button {
   .wl-site-nav__toggle { display: flex; }
 }
 @media (min-width: 1021px) and (max-width: 1199px) {
+  body:has([data-reading-passage], #listening-player) .wl-site-nav__links,
+  body:has([data-reading-passage], #listening-player) .wl-site-nav__cta { display: none; }
+  body:has([data-reading-passage], #listening-player) .wl-site-nav__toggle { display: flex; }
   body:has([data-clock-page]) .wl-site-nav__links,
   body:has([data-clock-page]) .wl-site-nav__cta { display: none; }
   body:has([data-clock-page]) .wl-site-nav__toggle { display: flex; }
@@ -4143,58 +4146,6 @@ button {
   line-height: 1.6;
 }
 
-/* ── Escucha ──────────────────────────────────────────────────────────────────
-   Los colores salen de aquí y de ningún otro sitio. Antes había un azul #0369a1
-   repetido en veintitantos puntos del bloque, más un verde #0f766e y cuatro grises
-   de relleno: ni uno pertenecía a la paleta de WeLearn, así que la página de escucha
-   no se parecía al resto del sitio, y al estar escritos a pelo tampoco cambiaban en
-   modo oscuro —el fondo se volvía oscuro y las píldoras seguían celeste claro sobre
-   texto celeste—. Mismo patrón que reading.module.css: un bloque de variables locales
-   colgadas de los tokens del sitio y una sola línea que las corrige de noche.
-────────────────────────────────────────────────────────────────────────────── */
-.listen-shell {
-  /* El acento sale del contrato de destrezas: la tarjeta del hub y esta página tienen
-     que pintar el mismo color. Ver src/data/practica/skill-accents.ts. */
-  --listen-accent: var(--wlp-accent-escucha, #176b87);
-  --listen-accent-ink: #ffffff;
-  --listen-soft: color-mix(in srgb, var(--listen-accent) 10%, transparent);
-  --listen-edge: color-mix(in srgb, var(--listen-accent) 24%, transparent);
-  --listen-ok: #15803d;
-  --listen-no: #b91c1c;
-  display:grid; grid-template-columns:265px minmax(0,1fr); gap:2rem; align-items:start;
-}
-:root:not([data-theme="light"]) .listen-shell { --listen-accent:#5b9dff; --listen-accent-ink:#0d0f1a; --listen-ok:#4ade80; --listen-no:#fca5a5; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .listen-shell { --listen-accent:#0066cc; --listen-accent-ink:#ffffff; --listen-ok:#15803d; --listen-no:#b91c1c; } }
-.listen-catalog { position:sticky; top:1rem; border:1px solid var(--line-soft); border-radius:var(--wlp-r); padding:.85rem; background:var(--bg-2); max-height:calc(100vh - 2rem); overflow:auto; }
-.listen-catalog__head { display:flex; justify-content:space-between; padding:.25rem .35rem .75rem; color:var(--listen-accent); font:700 .72rem var(--mono); text-transform:uppercase; }
-.listen-block { margin:.75rem 0; }.listen-block h2 { margin:.4rem .35rem; font:700 .7rem var(--mono); color:var(--muted); text-transform:uppercase; }
-.listen-card { width:100%; display:flex; gap:.55rem; text-align:left; padding:.6rem; border:0; border-radius:var(--wlp-r); background:transparent; cursor:pointer; color:var(--ink); }.listen-card:hover,.listen-card.is-active { background:var(--listen-soft); }.listen-card>span { width:1.45rem; height:1.45rem; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--listen-soft); color:var(--listen-accent); font-size:.72rem; font-weight:800; }.listen-card b,.listen-card small { display:block; }.listen-card b { font-size:.8rem; }.listen-card small { margin-top:.12rem; color:var(--muted); font-size:.66rem; }
-.listen-work { min-width:0; }.listen-back { color:var(--muted); text-decoration:none; font-size:.82rem; }.listen-work h1 { margin:.45rem 0; font-size:2rem; letter-spacing:-.035em; }.listen-series { margin:.15rem 0 .35rem; color:var(--listen-accent); font:700 .82rem/1.45 var(--sans); }.listen-objective { max-width:660px; color:var(--muted); margin:.2rem 0 .8rem; }.listen-tags { display:flex; gap:.4rem; flex-wrap:wrap; }.listen-tags span { padding:.22rem .5rem; border-radius:var(--wlp-r-pill); background:var(--listen-soft); color:var(--listen-accent); font:700 .68rem var(--mono); }
-.listen-steps { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; list-style:none; margin:1.6rem 0; padding:0; }.listen-steps li { min-width:0; text-align:center; color:var(--muted); font-size:.63rem; }.listen-steps span { margin:auto auto .25rem; width:1.55rem; height:1.55rem; display:grid; place-items:center; border-radius:50%; background:var(--line-soft); font-weight:800; }.listen-steps em { display:block; font-style:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }.listen-steps .is-current,.listen-steps .is-done { color:var(--listen-accent); }.listen-steps .is-current span,.listen-steps .is-done span { background:var(--listen-accent); color:var(--listen-accent-ink); }
-.listen-panel { margin-top:1rem; padding:1.35rem; border:1px solid color-mix(in srgb,var(--listen-accent) 24%,transparent); border-radius:var(--wlp-r); background:var(--surface); }.listen-panel h2 { margin:.25rem 0 .5rem; font-size:1.2rem; }.listen-panel>p { color:var(--muted); line-height:1.6; }.listen-kicker { margin:0; color:var(--listen-accent) !important; font:800 .7rem var(--mono); text-transform:uppercase; letter-spacing:.05em; }.listen-keywords { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.65rem; margin:1rem 0; }.listen-keywords button { padding:.75rem; text-align:left; border:1px solid color-mix(in srgb,var(--listen-accent) 24%,transparent); border-radius:var(--wlp-r); background:var(--surface); color:var(--ink); cursor:pointer; }.listen-keywords b,.listen-keywords span { display:block; }.listen-keywords span { margin-top:.28rem; color:var(--muted); font-size:.82rem; }
-.listen-primary,.listen-secondary { margin-top:1rem; padding:.68rem 1rem; border-radius:var(--wlp-r); border:0; cursor:pointer; font-weight:800; }.listen-primary { background:var(--listen-accent); color:var(--listen-accent-ink); }.listen-primary:disabled { opacity:.45; cursor:not-allowed; }.listen-secondary { margin-left:.5rem; background:var(--listen-soft); color:var(--listen-accent); }
-.listen-player { display:flex; align-items:center; gap:.6rem; padding:.7rem .85rem; border:1px solid var(--listen-edge); border-radius:var(--wlp-r); background:var(--surface); box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 6%,transparent); }
-.listen-player audio { display:none; }
-.listen-play,.listen-rewind,.listen-rate { border:0; border-radius:var(--wlp-r); padding:.55rem .8rem; cursor:pointer; font:700 .85rem var(--sans); display:inline-flex; align-items:center; gap:.4rem; }
-.listen-play { background:var(--listen-accent); color:var(--listen-accent-ink); min-width:7.2rem; justify-content:center; }
-.listen-rewind,.listen-rate { background:var(--listen-soft); color:var(--listen-accent); }
-.listen-rate { min-width:3.2rem; justify-content:center; font-variant-numeric:tabular-nums; }
-.listen-rate.is-on { background:var(--listen-accent); color:var(--listen-accent-ink); }
-.listen-play:focus-visible,.listen-rewind:focus-visible,.listen-rate:focus-visible,.listen-timeline:focus-visible { outline:2px solid var(--listen-accent); outline-offset:2px; }
-.listen-time { color:var(--muted); white-space:nowrap; font:600 .78rem var(--mono); font-variant-numeric:tabular-nums; }
-/* Barra arrastrable. `--progreso` lo escribe el componente en cada tic; el degradado
-   la pinta sin crear un nodo aparte, así que mover la barra no toca el DOM. */
-.listen-timeline { flex:1; min-width:90px; height:1.5rem; margin:0; padding:0; appearance:none; background:transparent; cursor:pointer; }
-.listen-timeline::-webkit-slider-runnable-track { height:6px; border-radius:var(--wlp-r-pill); background:linear-gradient(to right, var(--listen-accent) var(--progreso,0%), var(--line-soft) var(--progreso,0%)); }
-.listen-timeline::-moz-range-track { height:6px; border-radius:var(--wlp-r-pill); background:linear-gradient(to right, var(--listen-accent) var(--progreso,0%), var(--line-soft) var(--progreso,0%)); }
-.listen-timeline::-webkit-slider-thumb { appearance:none; margin-top:-4px; width:14px; height:14px; border:0; border-radius:50%; background:var(--listen-accent); box-shadow:0 0 0 3px var(--surface); }
-.listen-timeline::-moz-range-thumb { width:14px; height:14px; border:0; border-radius:50%; background:var(--listen-accent); box-shadow:0 0 0 3px var(--surface); }
-.listen-player--error { color:var(--listen-no); border-color:color-mix(in srgb,var(--listen-no) 40%,transparent); }
-.listen-player--error p { margin:0; font-size:.88rem; }
-.listen-question__prompt { color:var(--ink)!important; font-weight:700; }.listen-options { display:grid; gap:.5rem; }.listen-options button { display:flex; gap:.65rem; align-items:center; padding:.65rem .75rem; text-align:left; border:1px solid var(--line-soft); border-radius:var(--wlp-r); background:var(--surface); color:var(--ink); cursor:pointer; }.listen-options button>span { width:1.25rem; height:1.25rem; display:grid; place-items:center; border-radius:50%; background:var(--bg-2); font-size:.7rem; font-weight:800; }.listen-options .is-selected { border-color:var(--listen-accent); }.listen-options .is-correct { background:color-mix(in srgb,var(--listen-ok) 12%,var(--surface)); border-color:var(--listen-ok); }.listen-options .is-wrong { background:color-mix(in srgb,var(--listen-no) 12%,var(--surface)); border-color:var(--listen-no); }.listen-feedback { margin:.8rem 0 0; color:var(--listen-no)!important; }.listen-feedback.is-correct { color:var(--listen-ok)!important; }.listen-question.is-compact { padding:1rem; background:var(--surface); }.listen-question.is-compact+.listen-question { margin-top:.6rem; }
-.listen-text-toggle { margin:.5rem 0; padding:.45rem .7rem; border:1px solid var(--listen-accent); border-radius:var(--wlp-r); background:transparent; color:var(--listen-accent); cursor:pointer; font-weight:700; }.listen-transcript { margin-top:.7rem; padding:.8rem; border-radius:var(--wlp-r); background:var(--surface); }.listen-transcript p { margin:0; padding:.65rem; border-radius:var(--wlp-r); transition:background .15s; }.listen-transcript p.is-speaking { background:color-mix(in srgb,var(--listen-accent) 18%,var(--surface)); }.listen-transcript b,.listen-transcript span { display:block; }.listen-transcript span { margin-top:.22rem; color:var(--muted); font-size:.85rem; }.listen-transcript .listen-speaker { display:block; margin:0 0 .18rem; font-style:normal; font-size:.72rem; font-weight:800; letter-spacing:.04em; color:var(--listen-accent); }.listen-transcript .listen-roman { margin-top:.16rem; font-style:italic; font-size:.82rem; color:color-mix(in srgb,var(--muted) 70%,var(--ink)); }.listen-empty { padding:1rem; border-radius:var(--wlp-r); background:var(--surface); color:var(--muted); }.listen-review { display:flex; flex-direction:column; gap:.3rem; padding:.8rem; border-radius:var(--wlp-r); background:var(--surface); }.listen-review span { color:var(--muted); font-size:.85rem; }
-@media (max-width:820px) { .listen-shell { grid-template-columns:1fr; }.listen-catalog { position:static; max-height:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }.listen-catalog__head { grid-column:1/-1; }.listen-block { margin:0; }.listen-steps { grid-template-columns:repeat(4,1fr); row-gap:.8rem; }.listen-player { flex-wrap:wrap; }.listen-timeline { min-width:120px; } }
-@media (max-width:520px) { .listen-catalog { grid-template-columns:1fr; }.listen-work h1 { font-size:1.6rem; }.listen-steps { grid-template-columns:repeat(3,1fr); }.listen-panel { padding:1rem; }.listen-secondary { margin-left:0; display:block; } }
 .ielts-audio {
   margin-bottom: 1rem;
 }

@@ -1,12 +1,16 @@
 'use client'
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
-import { ChevronDown } from 'lucide-react'
+import {
+  ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, CircleCheck, Clock3,
+  Headphones, ListChecks, ListMusic, Pause, Play, Target, Volume2,
+} from 'lucide-react'
 import type { ListeningExercise, ListeningQuestion } from '@/data/practica/ingles-a1-listening'
 import { balanceOptions } from '@/data/practica/listening-shuffle'
 import { listeningUi } from '@/data/practica/listening-ui'
 import type { ListeningPdfKind } from '@/lib/pdf/generateListeningPdf'
+import ListeningArt from './ListeningArt'
 import ListeningPlayer from './ListeningPlayer'
 import PdfDownloadButton from './PdfDownloadButton'
 import styles from './ListeningJourney.module.css'
@@ -15,7 +19,20 @@ type Stage = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
 function subscribeToEpisodeLocation(onChange: () => void) {
   window.addEventListener('popstate', onChange)
-  return () => window.removeEventListener('popstate', onChange)
+  window.addEventListener('listening-episode', onChange)
+  return () => {
+    window.removeEventListener('popstate', onChange)
+    window.removeEventListener('listening-episode', onChange)
+  }
+}
+
+function subscribeToProgress(onChange: () => void) {
+  window.addEventListener('storage', onChange)
+  return () => window.removeEventListener('storage', onChange)
+}
+
+function readProgress(key: string) {
+  try { return window.localStorage.getItem(key) } catch { return null }
 }
 
 function episodeFromLocation() {
@@ -76,8 +93,10 @@ export default function ListeningJourney({
   audioMode?: 'mp3' | 'navegador' | 'ninguno'
 }) {
   const linkedEpisode = useSyncExternalStore(subscribeToEpisodeLocation, episodeFromLocation, () => null)
-  const [selectedId, setSelectedId] = useState<string>()
-  const activeEpisodeId = selectedId ?? linkedEpisode
+  const practice = useRef<HTMLDivElement>(null)
+  const start = useRef<HTMLHeadingElement>(null)
+  const [detail, setDetail] = useState(0)
+  const [unlocked, setUnlocked] = useState(0)
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [stage, setStage] = useState<Stage>(0)
   const [played, setPlayed] = useState(false)
@@ -88,11 +107,20 @@ export default function ListeningJourney({
   const [detailChoices, setDetailChoices] = useState<Record<number, number>>({})
   const [consolidationChoice, setConsolidationChoice] = useState<number>()
   const [showTranslation, setShowTranslation] = useState(false)
-  const [completed, setCompleted] = useState<string[]>([])
+  const [sessionProgress, setSessionProgress] = useState<string[]>([])
   // Modo navegador: la línea que se está leyendo ahora, y si el sistema tiene voz del idioma.
   const [ttsLine, setTtsLine] = useState(-1)
   const [voiceMissing, setVoiceMissing] = useState(false)
   const storageKey = progressKey ?? `wl-listening-${level.toLowerCase()}-progress`
+  const saved = useSyncExternalStore(subscribeToProgress, () => readProgress(storageKey), () => null)
+  const completed = useMemo(() => {
+    let ids: string[] = []
+    try {
+      const progress = saved && JSON.parse(saved)
+      if (Array.isArray(progress)) ids = progress
+    } catch { /* Se puede completar la práctica aunque el dato anterior esté dañado. */ }
+    return [...new Set([...ids, ...sessionProgress])]
+  }, [saved, sessionProgress])
   const ui = listeningUi(speechLang)
   const targetLanguageName = ({ en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', pt: 'Português', ru: 'Русский', ko: '한국어', ja: '日本語' } as Record<string, string>)[speechLang.split('-')[0]] ?? languageLabel
 
@@ -101,23 +129,18 @@ export default function ListeningJourney({
   // equilibrio solo se puede garantizar viendo todas las preguntas a la vez.
   // Ver src/data/practica/listening-shuffle.ts.
   const balanced = useMemo(() => balanceOptions(exercises), [exercises])
-  const exercise = useMemo(() => balanced.find(item => item.id === activeEpisodeId) ?? balanced[0], [balanced, activeEpisodeId])
+  const exercise = useMemo(() => balanced.find(item => item.id === linkedEpisode) ?? balanced[0], [balanced, linkedEpisode])
   const detailScore = exercise.details.filter((question, index) => answer(question, detailChoices[index])).length
   const totalQuestions = 1 + exercise.details.length + 1
   const score = (answer(exercise.gist, gistChoice) ? 1 : 0) + detailScore + (answer(exercise.consolidation, consolidationChoice) ? 1 : 0)
-  const readyForNext = stage === 0 || played
-  const audioAvailable = exercise.audioAvailable !== false
+  const audioAvailable = audioMode === 'mp3' && exercise.audioAvailable !== false
   const audioSrc = `${audioBasePath}/${exercise.audioFile ?? `listening-${String(exercise.order).padStart(2, '0')}`}.mp3`
   // Si hay algo que escuchar —mp3 o voz del sistema— el recorrido puede avanzar.
   const canListen = audioMode === 'navegador' ? !voiceMissing : audioAvailable
+  const done = completed.includes(exercise.id)
+  const question = stage === 1 ? exercise.gist : stage === 2 ? exercise.details[detail] : exercise.consolidation
+  const choice = stage === 1 ? gistChoice : stage === 2 ? detailChoices[detail] : consolidationChoice
   const hasTranslations = exercise.transcript.some(line => Boolean(line.es.trim()))
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? '[]')
-      if (Array.isArray(saved)) setCompleted(saved)
-    } catch { /* Empty progress is safe. */ }
-  }, [storageKey])
 
   // Si el sistema no tiene voz del idioma, speechSynthesis lee el texto con la voz por
   // defecto: el hangul o el cirílico salen como ruido. Más vale avisar que reproducir eso.
@@ -153,14 +176,29 @@ export default function ListeningJourney({
   }
 
   function selectExercise(id: string) {
+    if (id === exercise.id) {
+      setCatalogOpen(false)
+      start.current?.focus()
+      return
+    }
     // La voz del navegador sigue hablando aunque se cambie de ejercicio: se corta a mano.
     window.speechSynthesis?.cancel()
     const episodeUrl = new URL(window.location.href)
     episodeUrl.searchParams.set('episodio', id)
     window.history.replaceState(window.history.state, '', episodeUrl)
+    window.dispatchEvent(new Event('listening-episode'))
     setCatalogOpen(false)
-    setSelectedId(id); setStage(0); setPlayed(false); setActiveLine(-1); setGistChoice(undefined); setDetailChoices({}); setConsolidationChoice(undefined); setShowTranslation(false)
-    window.setTimeout(() => document.getElementById('listening-player')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+    setStage(0)
+    setUnlocked(0)
+    setPlayed(false)
+    setActiveLine(-1)
+    setTtsLine(-1)
+    setGistChoice(undefined)
+    setDetail(0)
+    setDetailChoices({})
+    setConsolidationChoice(undefined)
+    setShowTranslation(false)
+    requestAnimationFrame(() => start.current?.focus())
   }
 
   async function downloadPdf(kind: ListeningPdfKind) {
@@ -175,15 +213,41 @@ export default function ListeningJourney({
     })
   }
 
+  function visit(next: Stage, index = 0) {
+    window.speechSynthesis?.cancel()
+    setTtsLine(-1)
+    setStage(next)
+    setDetail(index)
+    setUnlocked(previous => Math.max(previous, next))
+    requestAnimationFrame(() => {
+      const panel = practice.current
+      panel?.querySelector('h2')?.focus({ preventScroll: true })
+      if (panel && panel.getBoundingClientRect().top < 75) panel.scrollIntoView({ block: 'start' })
+    })
+  }
+
+  function choose(index: number) {
+    if (stage === 1) setGistChoice(index)
+    if (stage === 2) setDetailChoices(current => ({ ...current, [detail]: index }))
+    if (stage === 5) setConsolidationChoice(index)
+  }
+
   function nextStage() {
-    if (stage < 6 && readyForNext) setStage((stage + 1) as Stage)
+    if (stage === 2 && detail + 1 < exercise.details.length) visit(2, detail + 1)
+    else if (stage === 1 && !exercise.details.length) visit(3)
+    else if (stage < 6) visit((stage + 1) as Stage)
+  }
+
+  function playWord(word: string) {
+    practice.current?.querySelector('audio')?.pause()
+    speak(word, speechLang)
   }
 
   function finish() {
     if (!completed.includes(exercise.id)) {
       const next = [...completed, exercise.id]
-      setCompleted(next)
-      window.localStorage.setItem(storageKey, JSON.stringify(next))
+      setSessionProgress(next)
+      try { window.localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* Sigue disponible en esta sesión. */ }
     }
   }
 
@@ -191,78 +255,227 @@ export default function ListeningJourney({
   // y avisa al empezar. Con mp3 la deduce el reproductor y la comunica al cambiar.
   const activeSentence = audioMode === 'navegador' ? ttsLine : activeLine
 
-  return (
-    <div className={`listen-shell ${styles.shell}`}>
-      <aside className={`listen-catalog ${styles.catalog}`} aria-label={`${ui.exercises} ${level}`}>
-        <button
-          type="button"
-          className={styles.catalogToggle}
-          aria-expanded={catalogOpen}
-          aria-controls="listening-episode-list"
-          onClick={() => setCatalogOpen(open => !open)}
-        >
-          <span><small>{ui.exercises} {level} · {exercise.order}/{exercises.length}</small><strong>{exercise.title}</strong></span>
-          <ChevronDown size={20} aria-hidden="true" />
-        </button>
-        <div id="listening-episode-list" className={catalogOpen ? styles.catalogOpen : styles.catalogClosed}>
-          <div className="listen-catalog__head"><span>{seriesTitle ?? `${skillLabel} ${level}`}</span><strong>{completed.length}/{exercises.length} {ui.completed}</strong></div>
-          {Array.from({ length: Math.ceil(exercises.length / 5) }, (_, block) => {
-            const set = exercises.slice(block * 5, block * 5 + 5)
-            return <section key={block} className="listen-block"><h2>{ui.block} {block + 1}</h2>{set.map(item => <button type="button" key={item.id} className={`listen-card${item.id === exercise.id ? ' is-active' : ''}`} onClick={() => selectExercise(item.id)}><span>{completed.includes(item.id) ? '✓' : item.order}</span><div><b>{item.title}</b><small>{item.audioAvailable === false ? ui.audioPreparing : `${duracion(item.duration)} · ${item.title}`}</small></div></button>)}</section>
-          })}
-        </div>
-      </aside>
+  const titles = [ui.keywords, ui.firstListen, ui.secondListen, ui.discover, ui.guided, ui.consolidate, ui.close]
+  const hints = [ui.keywordHelp, ui.firstHelp, ui.detailHelp, ui.discoverHelp, ui.guidedHelp, ui.consolidateHelp]
+  const prev = stage === 2 && detail > 0 ? stage : stage - 1
+  const stages = ui.stages
+  const isQuestion = stage === 1 || stage === 2 || stage === 5
+  const nextLabel = stage === 0 ? (played ? stages[1] : ui.ready)
+    : stage === 3 ? ui.guided : stage === 4 ? ui.checkLearning : ui.continue
 
-      <section className="listen-work" id="listening-player">
-        <Link href={backHref} className="listen-back">← {targetLanguageName} {level}</Link>
-        <p className="eyebrow"><span className="ink-line" />{skillLabel} · {targetLanguageName} {level} · {ui.episode} {exercise.order} {ui.of} {exercises.length}</p>
-        <h1>🎧 {exercise.title}</h1>
-        <div className="listen-tags">{exercise.grammar.map(tag => <span key={tag}>{tag}</span>)}<span>{duracion(exercise.duration)}</span></div>
-        <div className="topic-download no-print">
-          <PdfDownloadButton label={`${ui.pdf.questions} · PDF`} generate={() => downloadPdf('questions')} />
+  return (
+    <section id="listening-player" className={styles.shell} lang={speechLang}>
+      <div className={styles.top}>
+        <Link href={backHref} prefetch={false}><ArrowLeft size={16} />{targetLanguageName} {level}</Link>
+        <button type="button" className={styles.directory} aria-expanded={catalogOpen}
+          aria-controls="listening-episode-list" onClick={() => setCatalogOpen(open => !open)}>
+          <ListMusic size={17} />{ui.exercises}<ChevronDown size={15} />
+        </button>
+        <div className={styles.downloads}>
+          <PdfDownloadButton compact label={ui.pdf.questions + ' · PDF'} generate={() => downloadPdf('questions')} />
           {exercise.transcript.length > 0 && (
-            <PdfDownloadButton label={`${ui.pdf.transcript} · PDF`} generate={() => downloadPdf('transcript')} />
+            <PdfDownloadButton compact label={ui.pdf.transcript + ' · PDF'} generate={() => downloadPdf('transcript')} />
           )}
         </div>
+      </div>
 
-        <ol className="listen-steps" aria-label={`${ui.episode} ${exercise.order}`}>{ui.stages.map((label, index) => <li key={label} className={index === stage ? 'is-current' : index < stage ? 'is-done' : ''}><span>{index < stage ? '✓' : index + 1}</span><em>{label}</em></li>)}</ol>
+      <div id="listening-episode-list" hidden={!catalogOpen} className={styles.catalog}>
+        <div className={styles.series}><strong>{seriesTitle ?? skillLabel}</strong>
+          <span>{completed.length}/{exercises.length} {ui.completed}</span>
+        </div>
+        {seriesDescription && <p lang="es">{seriesDescription}</p>}
+        <div className={styles.episodes}>
+          {exercises.map(item => (
+            <button type="button" key={item.id} aria-current={item.id === exercise.id ? 'true' : undefined}
+              onClick={() => selectExercise(item.id)}>
+              <b>{completed.includes(item.id) ? <Check size={16} aria-label={ui.completed} /> : String(item.order).padStart(2, '0')}</b>
+              {item.title}
+              <small>{item.audioAvailable === false ? ui.audioPreparing : duracion(item.duration)}</small>
+            </button>
+          ))}
+        </div>
+      </div>
 
-        {stage === 0 && <section className="listen-panel"><p className="listen-kicker">1. {ui.prepare}</p><h2>{ui.keywords}</h2><p>{ui.keywordHelp}</p><div className="listen-keywords">{exercise.keywords.map(item => <button type="button" key={item.en} onClick={() => speak(item.en, speechLang)}><b>🔊 {item.en}</b>{showTranslation && <span>{item.es}</span>}</button>)}</div><button className="listen-primary" onClick={nextStage}>{ui.ready}</button></section>}
+      <header className={styles.hero}>
+        <div>
+          <p className={styles.eyebrow}>{skillLabel} {level} · {ui.episode} {String(exercise.order).padStart(2, '0')}/{exercises.length}</p>
+          <h1 ref={start} tabIndex={-1}>{exercise.title}</h1>
+          <div className={styles.meta}>
+            {seriesTitle && <span><Headphones size={16} />{seriesTitle.split(' · ')[0]}</span>}
+            <span><Clock3 size={15} />{duracion(exercise.duration)}</span>
+            <span><ListChecks size={17} />{totalQuestions} {ui.pdf.questions}</span>
+          </div>
+        </div>
+        <div className={styles.art}><ListeningArt /></div>
+      </header>
 
-        {stage >= 1 && stage <= 5 && (
-          audioMode === 'navegador' ? (
-            voiceMissing
-              ? <div className="listen-empty">🔇 {ui.audioPreparing}</div>
-              : <div className="listen-player">
-                  <button className="listen-play" type="button" onClick={speakTranscript}>▶ {ui.play}</button>
-                  <button className="listen-rewind" type="button" onClick={() => { window.speechSynthesis?.cancel(); setTtsLine(-1) }}>■ {ui.pause}</button>
-                  <div className="listen-timeline"><span style={{ width: `${ttsLine < 0 ? 0 : Math.min(100, ((ttsLine + 1) / Math.max(exercise.transcript.length, 1)) * 100)}%` }} /></div>
-                  <small>{ui.episode} {ttsLine < 0 ? '—' : ttsLine + 1} {ui.of} {exercise.transcript.length}</small>
-                </div>
+      <div className={styles.layout}>
+        <div ref={practice} className={styles.practice}>
+          {audioMode === 'navegador' && !voiceMissing ? (
+            <div className={styles.player}>
+              <button className="listen-play" type="button" onClick={speakTranscript}><Play size={18} />{ui.play}</button>
+              <button type="button" onClick={() => { window.speechSynthesis?.cancel(); setTtsLine(-1) }}>
+                <Pause size={18} />{ui.pause}
+              </button>
+              <progress max={exercise.transcript.length} value={ttsLine + 1} aria-label={ui.audioPosition} />
+            </div>
           ) : audioAvailable ? (
-            <ListeningPlayer
-              src={audioSrc}
-              fallbackDuration={exercise.duration}
+            <ListeningPlayer key={exercise.id} src={audioSrc} fallbackDuration={exercise.duration}
               lines={exercise.transcript.map(line => ({ chars: line.en.length }))}
-              onFirstPlay={() => setPlayed(true)}
-              onLineChange={setActiveLine}
-              label={exercise.title}
-              ui={ui}
-            />
-          ) : <div className="listen-empty">🎙️ {ui.audioPreparing}</div>
-        )}
+              onFirstPlay={() => { window.speechSynthesis?.cancel(); setPlayed(true) }}
+              onLineChange={setActiveLine} label={exercise.title} ui={ui} />
+          ) : <p role="status">{ui.audioPreparing}</p>}
 
-        {stage === 1 && <QuestionCard question={exercise.gist} choice={gistChoice} onChoose={setGistChoice} title={`2. ${ui.firstListen}`} help={ui.firstHelp} onContinue={nextStage} continueLabel={ui.continue} ui={ui} disabled={!canListen || !played || gistChoice === undefined} />}
-        {stage === 2 && <section className="listen-panel"><p className="listen-kicker">3. {ui.secondListen}</p><h2>{ui.detailHelp}</h2>{exercise.details.map((question, index) => <QuestionCard key={question.prompt} question={question} choice={detailChoices[index]} onChoose={choice => setDetailChoices(current => ({ ...current, [index]: choice }))} compact ui={ui} />)}<button className="listen-primary" onClick={nextStage} disabled={!played || Object.keys(detailChoices).length < exercise.details.length}>{ui.continue}</button></section>}
-        {stage === 3 && <section className="listen-panel"><p className="listen-kicker">4. {ui.discover}</p><h2>{ui.discoverHelp}</h2>{exercise.transcript.length ? <>{hasTranslations && <button type="button" className="listen-text-toggle" onClick={() => setShowTranslation(value => !value)}>{showTranslation ? ui.hideTranslation : ui.showTranslation}</button>}<div className="listen-transcript">{exercise.transcript.map((line, index) => <p key={index} className={index === activeSentence ? 'is-speaking' : ''}>{line.speaker && <em className="listen-speaker">{line.speaker}</em>}<b>{line.en}</b>{line.romanization && <span className="listen-roman">{line.romanization}</span>}{showTranslation && line.es && <span>{line.es}</span>}</p>)}</div></> : null}<button className="listen-primary" onClick={nextStage}>{ui.guided}</button></section>}
-        {stage === 4 && <section className="listen-panel"><p className="listen-kicker">5. {ui.guided}</p><h2>{ui.guidedHelp}</h2>{exercise.transcript.length && <div className="listen-transcript listen-transcript--guided">{exercise.transcript.map((line, index) => <p key={index} className={index === activeSentence ? 'is-speaking' : ''}>{line.speaker && <em className="listen-speaker">{line.speaker}</em>}{line.en}{line.romanization && <span className="listen-roman">{line.romanization}</span>}</p>)}</div>}<button className="listen-primary" onClick={nextStage}>{ui.checkLearning}</button></section>}
-        {stage === 5 && <QuestionCard question={exercise.consolidation} choice={consolidationChoice} onChoose={setConsolidationChoice} title={`6. ${ui.consolidate}`} help={ui.consolidateHelp} onContinue={nextStage} continueLabel={ui.continue} ui={ui} disabled={consolidationChoice === undefined} />}
-        {stage === 6 && <section className="listen-panel listen-close"><p className="listen-kicker">7. {ui.close}</p><h2>{score / totalQuestions >= 0.7 ? ui.readyToMove : ui.listenAgain}</h2><p>{score} {ui.of} {totalQuestions}</p><div className="listen-review"><b>{ui.remember}</b>{exercise.keywords.slice(0, 3).map(item => <span key={item.en}>{item.en}{showTranslation ? ` · ${item.es}` : ''}</span>)}</div><button className="listen-primary" onClick={finish}>{ui.markComplete}</button>{exercise.order < exercises.length && <button className="listen-secondary" onClick={() => selectExercise(exercises[exercise.order].id)}>{ui.nextAudio}</button>}</section>}
-      </section>
+          <section data-stage={stage} className={styles.panel} key={stage + '-' + detail}>
+            <p className={styles.counter}>
+              {ui.block} {stage + 1} / {stages.length}
+              {stage === 2 && <span> · {stages[2]} {detail + 1} / {exercise.details.length}</span>}
+            </p>
+            <h2 tabIndex={-1}>{titles[stage]}</h2>
+            {hints[stage] && <p className={styles.hint}>{hints[stage]}</p>}
+
+            {stage === 0 && <Words words={exercise.keywords} onPlay={playWord} />}
+
+            {isQuestion && <QuestionCard question={question} choice={choice} onChoose={choose} ui={ui} />}
+
+            {(stage === 3 || stage === 4) && (
+              <>
+                {stage === 3 && hasTranslations && (
+                  <button type="button" className={`listen-text-toggle ${styles.translate}`}
+                    aria-pressed={showTranslation} onClick={() => setShowTranslation(value => !value)}>
+                    <BookOpen size={16} />{showTranslation ? ui.hideTranslation : ui.showTranslation}
+                  </button>
+                )}
+                <Transcript lines={exercise.transcript} active={activeSentence} translated={stage === 3 && showTranslation} />
+              </>
+            )}
+
+            {stage === 6 && (
+              <div className={styles.results}>
+                <p role="status"><CircleCheck size={23} /><strong>{score} / {totalQuestions}</strong>
+                  {score / totalQuestions >= 0.7 ? ui.readyToMove : ui.listenAgain}
+                </p>
+                <strong>{ui.remember}</strong>
+                <Words words={exercise.keywords.slice(0, 3)} onPlay={playWord} />
+              </div>
+            )}
+
+            <div className={styles.controls}>
+              {stage > 0 && (
+                <button className={styles.previous} type="button"
+                  aria-label={prev === stage ? stages[stage] + ' ' + detail : stages[prev]}
+                  onClick={() => visit(prev as Stage, prev === 2 ? (stage === 2 ? detail - 1 : exercise.details.length - 1) : 0)}>
+                  <ArrowLeft size={18} />
+                </button>
+              )}
+              {stage < 6 ? (
+                <button type="button" className="listen-primary" onClick={nextStage}
+                  disabled={isQuestion && (!canListen || !played || choice === undefined)}>
+                  {nextLabel}<ArrowRight size={17} />
+                </button>
+              ) : (
+                <>
+                  <button type="button" className="listen-primary" onClick={finish} disabled={done}>
+                    <CircleCheck size={17} />{done ? ui.completed : ui.markComplete}
+                  </button>
+                  {exercise.order < exercises.length && (
+                    <button type="button" className="listen-secondary" onClick={() => selectExercise(exercises[exercise.order].id)}>
+                      {ui.nextAudio}
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
+        </div>
+
+        <aside className={styles.rail}>
+          <section className={styles.mission} lang="es">
+            <h2><Target size={19} />Al escuchar</h2>
+            <p>{exercise.objective}</p>
+            {exercise.grammar.length > 0 && <small>{exercise.grammar.join(' · ')}</small>}
+          </section>
+          <ol aria-label={ui.episode + ' ' + exercise.order} className={styles.steps}>
+            {stages.map((label, index) => (
+              <li key={label}>
+                <button type="button" aria-current={stage === index ? 'step' : undefined}
+                  disabled={index > unlocked} onClick={() => visit(index as Stage)} title={label}>
+                  <b>{index < stage || (done && stage === 6) ? <Check size={14} /> : index + 1}</b>
+                  <span>{label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+function Words({ words, onPlay }: { words: ListeningExercise['keywords']; onPlay: (word: string) => void }) {
+  return (
+    <div className={styles.words}>
+      {words.map(word => (
+        <button type="button" key={word.en} onClick={() => onPlay(word.en)}>
+          <Volume2 size={17} /><strong>{word.en}</strong><span lang="es">{word.es}</span>
+        </button>
+      ))}
     </div>
   )
 }
 
-function QuestionCard({ question, choice, onChoose, title, help, onContinue, continueLabel, ui, disabled, compact = false }: { question: ListeningQuestion; choice?: number; onChoose: (choice: number) => void; title?: string; help?: string; onContinue?: () => void; continueLabel?: string; ui: ReturnType<typeof listeningUi>; disabled?: boolean; compact?: boolean }) {
-  return <section className={`listen-panel listen-question${compact ? ' is-compact' : ''}`}>{title && <p className="listen-kicker">{title}</p>}{title && <h2>{help}</h2>}<p className="listen-question__prompt">{question.prompt}</p><div className="listen-options">{question.options.map((option, index) => <button type="button" key={option.label} className={choice === index ? `is-selected${option.correct ? ' is-correct' : ' is-wrong'}` : ''} onClick={() => onChoose(index)}><span>{String.fromCharCode(65 + index)}</span>{option.label}</button>)}</div>{choice !== undefined && <p className={`listen-feedback${question.options[choice].correct ? ' is-correct' : ''}`}>{question.options[choice].correct ? `✓ ${ui.correct} ` : `↺ ${ui.tryAgain} `}{question.options[choice].feedback}</p>}{onContinue && <button className="listen-primary" onClick={onContinue} disabled={disabled}>{continueLabel ?? ui.continue}</button>}</section>
+function Transcript({ lines, active, translated }: {
+  lines: ListeningExercise['transcript']
+  active: number
+  translated: boolean
+}) {
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = list.current
+    const line = box?.children.item(active)
+    if (!box || !line) return
+    const bounds = box.getBoundingClientRect()
+    const row = line.getBoundingClientRect()
+    if (row.top < bounds.top || row.bottom > bounds.bottom) {
+      box.scrollTop += row.top - bounds.top - 12
+    }
+  }, [active, translated])
+
+  return (
+    <div ref={list} className={`listen-transcript ${styles.transcript}`} tabIndex={0}>
+      {lines.map((line, index) => (
+        <p key={index} aria-current={index === active ? 'true' : undefined}>
+          {line.speaker && <strong>{line.speaker}</strong>}
+          {line.en}
+          {line.romanization && <small>{line.romanization}</small>}
+          {translated && line.es && <span lang="es">{line.es}</span>}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function QuestionCard({ question, choice, onChoose, ui }: {
+  question: ListeningQuestion
+  choice?: number
+  onChoose: (choice: number) => void
+  ui: ReturnType<typeof listeningUi>
+}) {
+  const selected = choice === undefined ? null : question.options[choice]
+  return (
+    <div className={styles.question}>
+      <h3>{question.prompt}</h3>
+      <div className={`listen-options ${styles.options}`}>
+        {question.options.map((option, index) => (
+          <button type="button" key={option.label} aria-pressed={choice === index}
+            data-correct={choice === index ? option.correct : undefined} onClick={() => onChoose(index)}>
+            <b>{String.fromCharCode(65 + index)}</b>{option.label}
+          </button>
+        ))}
+      </div>
+      {selected && <p role="status" data-correct={selected.correct}>
+        <strong>{selected.correct ? ui.correct : ui.tryAgain}</strong> {selected.feedback}
+      </p>}
+    </div>
+  )
 }

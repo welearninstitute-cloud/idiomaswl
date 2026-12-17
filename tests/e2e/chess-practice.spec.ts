@@ -2,6 +2,110 @@ import { expect, test, type Page } from '@playwright/test';
 
 const route = '/kids/ingles-ajedrez/practica/index.html';
 
+test('principles teach before practice, rewind previews and keep the original trainer reachable', async ({ page }) => {
+  const practice = '/kids/ingles-ajedrez/practica';
+  await page.goto(practice + '#principles');
+  const frame = page.frameLocator('iframe#principles');
+  const lesson = frame.locator('#openings-play-16');
+  const board = lesson.locator('.op-board');
+  await expect(lesson.locator('.op-title')).toHaveText('Control the center');
+  await expect(lesson.locator('.op-cellname')).toHaveCount(4);
+  await expect(lesson.locator('.op-unit')).toHaveCount(8);
+  await lesson.getByRole('button', { name: /Pawn to e4/ }).click();
+  await expect(board).toHaveAttribute('aria-label', /plays Pawn to e4/);
+  await lesson.getByRole('button', { name: /Knight to f3/ }).click();
+  await expect(board).toHaveAttribute('aria-label', /plays Knight to f3/);
+  await expect(lesson.locator('.op-piece')).toHaveCount(32);
+  await lesson.getByRole('button', { name: 'Start practice' }).click();
+  await expect(lesson.locator('.op-counter')).toHaveText('Practice 1 / 5');
+  await lesson.getByRole('button', { name: /Knight to c3/ }).click();
+  await expect(lesson.locator('.op-note')).not.toHaveAttribute('data-kind', 'wrong');
+  await lesson.getByRole('button', { name: 'Check answer' }).click();
+  await expect(lesson.locator('.op-note')).toHaveAttribute('data-kind', 'wrong');
+  await lesson.getByRole('button', { name: /Pawn to d4/ }).click();
+  await lesson.getByRole('button', { name: 'Check answer' }).click();
+  await expect(lesson.locator('.op-note')).toHaveAttribute('data-kind', 'correct');
+  await lesson.getByRole('button', { name: 'Next question' }).click();
+  await page.reload();
+  await expect(lesson.locator('.op-counter')).toHaveText('Practice 2 / 5');
+  await frame.locator('[data-mode="mate"]').click();
+  await expect(frame.locator('#puzzleTitle')).toContainText('Find mate');
+  await expect(lesson).toBeHidden();
+  await expect(page).toHaveURL(new RegExp(practice + '$'));
+});
+
+test('a saved opening continues into plans and the new exercises resume on reload', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const url = '/kids/ingles-ajedrez/practica#principles';
+  await page.goto(url);
+  const lesson = page.frameLocator('#principles').locator('#openings-play-16');
+  await expect(lesson.locator('.op-title')).toHaveText('Control the center');
+  await page.evaluate(() => localStorage.setItem('matecraft.opening-principles.v1', JSON.stringify({
+    unit: 3, step: 5, chosen: 'Qd1', checked: true, spanish: true,
+  })));
+  await page.reload();
+  await expect(lesson.locator('.op-count')).toHaveText('Exercise 20 / 40');
+  await lesson.getByRole('button', { name: 'Next lesson' }).click();
+  await expect(lesson.locator('.op-title')).toHaveText('Improve your least active piece');
+  await expect(lesson.locator('.op-trans')).toBeVisible();
+  await lesson.getByRole('button', { name: /Rook from f1 to d1/ }).click();
+  await expect(lesson.locator('.op-board')).toHaveAttribute('aria-label', /Rook from f1 to d1/);
+  await lesson.getByRole('button', { name: 'Start practice' }).click();
+  await expect(lesson.locator('.op-count')).toHaveText('Exercise 21 / 40');
+  await lesson.getByRole('button', { name: /Rook from a1 to c1/ }).click();
+  await page.reload();
+  await expect(lesson.locator('.op-opt[aria-pressed="true"]')).toContainText('Rac1');
+  await lesson.getByRole('button', { name: 'Check answer' }).click();
+  await expect(lesson.locator('.op-note')).toHaveAttribute('data-kind', 'correct');
+});
+
+test('animated captures rewind and the Opera Game reveals both defenses only after the answer', async ({ page }) => {
+  await page.goto('/kids/ingles-ajedrez/practica?lesson=8#principles');
+  const lesson = page.frameLocator('#principles').locator('#openings-play-16');
+  const board = lesson.locator('.op-board');
+  const pieces = board.locator('.op-piece:visible');
+  const play = (key: string) => lesson.locator(`[data-key="${key}"]`).click();
+  const next = lesson.locator('.op-primary');
+  await expect(lesson.locator('.op-count')).toHaveText('Exercises 36–40 / 40');
+  await play('O-O-O');
+  await expect(board).toHaveAttribute('aria-label', /Castle queenside/);
+  await play('Bxd7+');
+  await expect(board).toHaveAttribute('aria-label', /Bishop takes d7, check/);
+  const afterCapture = await pieces.count();
+  await play('Rd1');
+  await play('O-O-O');
+  await play('O-O');
+  await expect(board).toHaveAttribute('aria-label', /Castle kingside/);
+  await expect(pieces).toHaveCount(afterCapture + 1);
+  await next.click();
+  for (const san of ['Rxd7', 'Bxd7+', 'Qb8+', 'Rd8#']) {
+    await play(san);
+    if (san === 'Rd8#') {
+      await expect(lesson.locator('.op-options')).not.toContainText('#');
+      await expect(lesson.locator('.op-options')).not.toContainText('checkmate');
+    }
+    await next.click();
+    await expect(lesson.locator('.op-note')).toHaveAttribute('data-kind', 'correct');
+    if (san === 'Rd8#') await expect(board).toHaveAttribute('aria-label', /Rook to d8, checkmate/);
+    await next.click();
+  }
+  await expect(lesson.locator('.op-count')).toHaveText('Exercise 40 / 40');
+  await expect(lesson.locator('.op-demo')).toHaveText('Rd8 · Rook to d8');
+  await expect(lesson.locator('.op-replies')).toBeHidden();
+  await play('No');
+  await next.click();
+  await expect(lesson.locator('.op-demo')).toHaveText('Rd8+ · Rook to d8, check');
+  await lesson.getByRole('button', { name: /King takes d8/ }).click();
+  await expect(board).toHaveAttribute('aria-label', /Black plays King takes d8/);
+  const withoutRook = await pieces.count();
+  await lesson.getByRole('button', { name: /King to e7/ }).click();
+  await expect(board).toHaveAttribute('aria-label', /Black plays King to e7/);
+  await expect(pieces).toHaveCount(withoutRook + 1);
+  await lesson.getByRole('button', { name: /Replay Rook to d8/ }).click();
+  await expect(board).not.toHaveAttribute('aria-label', /Black plays/);
+  await expect(pieces).toHaveCount(withoutRook + 1);
+});
+
 test('the Kids chess board responds to wrong and correct moves', async ({ page }) => {
   await page.goto('/kids/ingles-ajedrez');
   const harness = page.getByTestId('chess-move-harness');

@@ -34,6 +34,7 @@ function examVocabulary(exam: Exam) {
 export default function ExamInfoGraphic({ exam, hasPodcast = false }: { exam: Exam; hasPodcast?: boolean }) {
   const vocabulary = examVocabulary(exam);
   const isIcfes = exam.slug === 'icfes';
+  const isCilsCeli = exam.slug === 'cils-celi';
   const totalMins = exam.sections.reduce((total, section) => {
     const minutes = Number.parseInt(String(section.time), 10);
     return total + (Number.isNaN(minutes) ? 0 : minutes);
@@ -48,7 +49,12 @@ export default function ExamInfoGraphic({ exam, hasPodcast = false }: { exam: Ex
         { label: 'Preguntas estándar', value: String(exam.totalQuestions) },
         { label: 'Nivel máximo', value: 'B1' },
       ]
-    : [
+    : isCilsCeli ? [
+        { label: 'Niveles MCER', value: exam.scoreRange },
+        { label: 'Simulacros CILS', value: String(exam.mocks.length) },
+        { label: 'Duración', value: 'Variable' },
+        { label: 'Puntaje', value: 'Según la versión' },
+      ] : [
         { label: vocabulary.sectionLabel, value: String(exam.sections.length) },
         { label: vocabulary.questionLabel, value: exam.slug === 'toefl' ? String(exam.totalQuestions).replace(/\s*ítems base$/i, '') : String(exam.totalQuestions) },
         { label: vocabulary.durationLabel, value: exam.totalTime },
@@ -102,8 +108,10 @@ export default function ExamInfoGraphic({ exam, hasPodcast = false }: { exam: Ex
       <section id="estructura" className="wl-section wl-exam-structure" aria-labelledby="exam-structure-title">
         <div className="wrap wl-hub-panel">
           <header className="wl-hub-heading">
-            <p className="eyebrow wl-exam-readable-accent"><span className="ink-line" aria-hidden="true" />Mapa del examen</p>
-            <h2 id="exam-structure-title">{exam.sections.length} {vocabulary.sectionLabel.toLocaleLowerCase('es')} · {exam.totalTime} · {exam.scoreRange} {exam.scoreName}</h2>
+            <p className="eyebrow wl-exam-readable-accent"><span className="ink-line" aria-hidden="true" />{isCilsCeli ? 'Práctica de italiano' : 'Mapa del examen'}</p>
+            <h2 id="exam-structure-title">{isCilsCeli
+              ? 'Cinco habilidades del CILS general'
+              : `${exam.sections.length} ${vocabulary.sectionLabel.toLocaleLowerCase('es')} · ${exam.totalTime} · ${exam.scoreRange} ${exam.scoreName}`}</h2>
           </header>
 
           <div className="wl-section-grid">
@@ -119,10 +127,10 @@ export default function ExamInfoGraphic({ exam, hasPodcast = false }: { exam: Ex
                     </div>
                     <div className="wl-section-card__copy">
                       <h3 className="wl-section-card__name">{section.name}</h3>
-                      <div className="wl-section-card__meta">
+                      {!isCilsCeli && <div className="wl-section-card__meta">
                         <span>{section.time}</span><span aria-hidden="true">·</span>
                         <span>{section.questions} {exam.slug === 'toefl' ? 'ítems base' : typeof section.questions === 'number' && section.questions > 2 ? 'preguntas' : 'tareas'}</span>
-                      </div>
+                      </div>}
                     </div>
                   </div>
                   <ul className="wl-section-card__types">
@@ -138,7 +146,7 @@ export default function ExamInfoGraphic({ exam, hasPodcast = false }: { exam: Ex
       <section id="puntaje" className="wl-section wl-exam-score" aria-labelledby="exam-score-title">
         <div className="wrap wl-hub-panel">
           <header className="wl-hub-heading">
-            <p className="eyebrow"><span className="ink-line" aria-hidden="true" />Escala de puntuación</p>
+            <p className="eyebrow"><span className="ink-line" aria-hidden="true" />{isCilsCeli ? 'Niveles de certificación' : 'Escala de puntuación'}</p>
             <h2 id="exam-score-title">{exam.scoreName}: {exam.scoreRange}</h2>
           </header>
           <div className="wl-score-bar-wrap">

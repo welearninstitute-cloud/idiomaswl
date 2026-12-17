@@ -47,7 +47,7 @@ test('admin stats endpoint enforces the central admin authorization', () => {
   assert.match(route, /Cache-Control['"]?:?\s*['"]no-store/)
 })
 
-test('production layout mounts the tracker and admin dashboard shows live presence', () => {
+test('production layout mounts the tracker and the admin overview includes the presence card', () => {
   const layout = readFileSync(new URL('../src/app/layout.tsx', import.meta.url), 'utf8')
   const dashboard = readFileSync(
     new URL('../src/app/(site)/dashboard/admin/JoseDashboard.tsx', import.meta.url),
@@ -55,5 +55,21 @@ test('production layout mounts the tracker and admin dashboard shows live presen
   )
   assert.match(layout, /PresenceTracker enabled=\{MEDIR_PRESENCIA\}/)
   assert.match(layout, /VERCEL_ENV/)
-  assert.match(dashboard, /<LivePresenceCard \/>/)
+  const overview = readFileSync(
+    new URL('../src/app/(site)/dashboard/admin/AdminOverview.tsx', import.meta.url),
+    'utf8',
+  )
+  assert.match(dashboard, /<AdminOverview\b/)
+  assert.match(overview, /<LivePresenceCard \/>/)
+})
+
+test('admin presence is only requested by the manual refresh button', () => {
+  const card = readFileSync(
+    new URL('../src/app/(site)/dashboard/admin/LivePresenceCard.tsx', import.meta.url),
+    'utf8',
+  )
+  assert.match(card, /async function refresh\(\)[^{]*\{[^}]*fetch\('\/api\/admin\/presence'/)
+  assert.match(card, /<button\b[^>]*onClick=\{refresh\}[^>]*disabled=\{refreshing\}/)
+  assert.doesNotMatch(card, /\b(?:useEffect|setTimeout|setInterval|addEventListener)\s*\(/)
+  assert.match(card, /<time dateTime=\{stats.updatedAt\}/)
 })

@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Pause, Play, RotateCcw } from 'lucide-react'
+import styles from './ListeningJourney.module.css'
 import type { ListeningUi } from '@/data/practica/listening-ui'
 
 /**
@@ -81,15 +83,6 @@ export default function ListeningPlayer({
     [cortes, duration],
   )
 
-  // Al cambiar de ejercicio el audio vuelve al principio y el resaltado se apaga.
-  useEffect(() => {
-    setPlaying(false)
-    setCurrent(0)
-    setFailed(false)
-    setDuration(fallbackDuration)
-    lastLine.current = -1
-  }, [src, fallbackDuration])
-
   useEffect(() => {
     if (audioRef.current) audioRef.current.playbackRate = rate
   }, [rate])
@@ -108,7 +101,7 @@ export default function ListeningPlayer({
     const audio = audioRef.current
     if (!audio || failed) return
     if (audio.paused) {
-      void audio.play().catch(() => setFailed(true))
+      void audio.play().catch(error => { if (error.name !== 'AbortError') setFailed(true) })
     } else {
       audio.pause()
     }
@@ -126,19 +119,19 @@ export default function ListeningPlayer({
 
   if (failed) {
     return (
-      <div className="listen-player listen-player--error" role="alert">
-        <span aria-hidden="true">⚠️</span>
+      <div className={styles.error} role="alert">
+        <button type="button" aria-label={ui.play} onClick={() => setFailed(false)}><RotateCcw size={18} /></button>
         <p>{ui.audioError}</p>
       </div>
     )
   }
 
   return (
-    <div className="listen-player">
+    <div className={styles.player}>
       <audio
         ref={audioRef}
         src={src}
-        preload="metadata"
+        preload="none"
         onLoadedMetadata={(event) => {
           const real = event.currentTarget.duration
           if (Number.isFinite(real) && real > 0) setDuration(real)
@@ -155,10 +148,9 @@ export default function ListeningPlayer({
         className="listen-play"
         type="button"
         onClick={toggle}
-        aria-label={playing ? `${ui.pause} ${label}` : `${ui.play} ${label}`}
+        aria-label={`${playing ? ui.pause : current > 0 ? ui.resume : ui.play} ${label}`}
       >
-        <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
-        {playing ? ui.pause : current > 0 ? ui.resume : ui.play}
+        {playing ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
       </button>
 
       <button
@@ -167,7 +159,7 @@ export default function ListeningPlayer({
         onClick={() => seek((current - 5) / (duration || 1))}
         aria-label={ui.rewind}
       >
-        ↺ 5 s
+        <RotateCcw size={16} />5 s
       </button>
 
       {/*
@@ -184,7 +176,7 @@ export default function ListeningPlayer({
         onChange={(event) => seek(Number(event.currentTarget.value) / 1000)}
         style={{ ['--progreso' as string]: `${progreso}%` }}
         aria-label={ui.audioPosition}
-        aria-valuetext={`${formatTime(current)} de ${formatTime(duration)}`}
+        aria-valuetext={`${formatTime(current)} ${ui.of} ${formatTime(duration)}`}
       />
 
       <small className="listen-time">{formatTime(current)} / {formatTime(duration)}</small>
@@ -199,6 +191,7 @@ export default function ListeningPlayer({
         onClick={() => setRate((value) => (value === 1 ? 0.75 : 1))}
         aria-pressed={rate !== 1}
         title={ui.speed}
+        aria-label={ui.speed + ' ' + rate + '×'}
       >
         {rate === 1 ? '1×' : '0,75×'}
       </button>

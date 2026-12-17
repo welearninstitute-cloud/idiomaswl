@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 
 import { SKILL_ACCENT } from '@/data/practica/skill-accents'
-import { conjugatorPath, LANGUAGES } from '@/lib/conjugador/shared'
-import type { Language } from '@/lib/conjugador/shared'
+import { LANGUAGES } from '@/lib/conjugador/shared'
 import styles from './herramientas.module.css'
 
 const URL = 'https://www.idiomaswl.com/herramientas'
@@ -51,12 +49,21 @@ interface Tool {
 
 const TOOLS: Tool[] = [
   {
+    slug: 'conjugador',
+    href: '/herramientas/conjugador',
+    flag: '💻',
+    name: 'Conjugador de verbos',
+    tagline: 'Busca un verbo o una forma conjugada y consulta sus tiempos y modos en el idioma que elijas.',
+    detail: `${Object.keys(LANGUAGES).length} idiomas`,
+    color: SKILL_ACCENT.lectura.var,
+  },
+  {
     slug: 'practica-ajedrez',
-    href: '/kids/ingles-ajedrez/practica',
+    href: '/herramientas/ajedrez',
     flag: '♞',
     name: 'Práctica de ajedrez',
-    tagline: 'Resuelve mates, tácticas y finales con pistas. Tu progreso se guarda en este dispositivo.',
-    detail: 'En inglés · dificultad adaptativa',
+    tagline: 'Elige entre mates, tácticas, conceptos, aperturas, gambitos y finales. Tu progreso se guarda en este dispositivo.',
+    detail: '6 actividades · En inglés',
     color: SKILL_ACCENT.escritura.light,
   },
   {
@@ -119,27 +126,6 @@ export default function HerramientasPage() {
           ni cuenta.
         </p>
 
-        <section className={styles.conjugators} aria-labelledby="conjugadores-titulo">
-          <div className={styles.sectionHeading}>
-            <h2 id="conjugadores-titulo">Conjugadores de verbos</h2>
-            <Link href={conjugatorPath()} prefetch={false}>Abrir el conjugador general <ArrowRight size={16} aria-hidden="true" /></Link>
-          </div>
-          <ul className={styles.languageGrid}>
-            {(Object.keys(LANGUAGES) as Language[]).map((language) => {
-              const { name, description } = LANGUAGES[language]
-              return (
-                <li key={language}>
-                  <Link href={conjugatorPath(language)} prefetch={false} className={styles.languageCard}>
-                    <h3>Conjugador de verbos en {name}</h3>
-                    <p>{description}</p>
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-
         <section className={styles.moreTools} aria-labelledby="mas-herramientas-titulo">
           <h2 className={styles.moreHeading} id="mas-herramientas-titulo">Más herramientas</h2>
           <div className="wl-exams-catalog">
@@ -147,6 +133,7 @@ export default function HerramientasPage() {
               <Link
                 key={tool.slug}
                 href={tool.href}
+                prefetch={false}
                 className="wl-catalog-card"
                 style={{
                   '--exam-color': tool.color,

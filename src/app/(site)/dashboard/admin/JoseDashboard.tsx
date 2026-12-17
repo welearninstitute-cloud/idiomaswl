@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Users, FileText, DollarSign,
   MessageCircle, Globe, BookOpen, GraduationCap,
-  Calendar, Download,
+  Calendar, Download, Store,
   KeyRound,
   ClipboardCheck, LibraryBig,
 } from 'lucide-react'
@@ -133,6 +133,7 @@ const SIDEBAR_ITEMS: { Icon: React.ElementType; tab: Tab | null; href?: string; 
   { Icon: Calendar,        tab: null, href: '/dashboard/admin/agenda', label: 'Agenda de clases', documentNavigation: true },
   { Icon: DollarSign,      tab: null, href: '/dashboard/admin/pagos', label: 'Pagos y finanzas', documentNavigation: true },
   { Icon: Globe,           tab: null, href: '/dashboard/admin/contactos', label: 'Origen de contactos' },
+  { Icon: Store,           tab: null, href: '/dashboard/admin/google-business', label: 'Perfil de Google', documentNavigation: true },
   { Icon: BookOpen,        tab: null, href: '/dashboard/admin/live/create', label: 'Live Quiz' },
 ]
 

@@ -5,6 +5,139 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Lote de práctica, guías y Perfil de Google · 17 de diciembre de 2026
+
+- Rama local `codex/lote-welearn-20261216`, base `publish/main@43c33105`.
+  Estado `LISTO_PARA_INTEGRAR`. Decisión `MERGE` en una sola entrega cuando
+  se autorice. La rama `archive/lote-welearn-antes-de-integrar-20261217`
+  conserva los commits `63bf7a7f` y `3a5b695b` de la preparación anterior.
+- Se conservan Improvisación, ajedrez, los selectores, presencia manual,
+  lecturas y PDF del día 16. En Escucha, el índice se pliega y el reproductor
+  carga el MP3 bajo demanda. Se puede volver a las etapas recorridas y
+  responder una pregunta a la vez. Se mantienen las claves de progreso,
+  los enlaces de episodio y la comprobación de acceso a los dos PDF.
+- Se integraron el administrador de Google de `aabe4667` y `f0714e89`,
+  las guías de italiano y francés, y las equivalencias de CILS y CELI.
+  Se mantienen los simulacros. La duración y la puntuación dependen de la
+  versión del examen. Se conservan las 134 direcciones del blog.
+- Las dos migraciones de Google están en el repositorio y se probaron en
+  una base efímera. Hay 21 registros manuales distintos. No reenviarlos.
+  Mantener `GBP_PUBLISH_ENABLED=false`. La consulta del catálogo y la copia
+  de propuestas funcionan sin instalar la cola. Para habilitar el guardado,
+  quedan pendientes las migraciones del 16 y del 17, en ese orden. La API
+  requiere además autorización de Google, OAuth y verificación de la sede.
+  Ver [la guía de operación](google-business-profile.md).
+- Pasaron el catálogo y la comparación con la base, TypeScript, ESLint de
+  los cambios del 17, 103 pruebas automatizadas, 33 pruebas de navegador
+  y 3 pruebas aisladas de presencia. La compilación local generó 6.443
+  páginas estáticas. Se verificaron los 480 MP3 y se reprodujo un ejemplo
+  de cada una de las 24 series. Se comprobaron 720 lecturas, 30 variantes
+  de interfaz en inglés y 48 recorridos móviles. El acceso anónimo al panel
+  redirige a inicio de sesión en la prueba con configuración local.
+- No se aplicaron migraciones reales ni se activaron envíos. Quedan pendientes
+  la autorización de publicación, la revisión de consumo previa a la salida,
+  el SHA en `main`, el identificador del despliegue y la prueba de producción.
+
+## Publicaciones del Perfil de Empresa — 16 de diciembre de 2026
+
+- Rama `codex/welearn-google-20261216`, base `publish/main@43c331057bc2`. Estado
+  `EN_VALIDACION`. Reserva del enlace en JoseDashboard, sección privada
+  `/dashboard/admin/google-business`, migración de la cola editorial, configuración
+  de ejemplo y pruebas. Sin despliegue de la web ni envíos por API.
+- Pasaron 15 pruebas del módulo, catálogo, TypeScript, ESLint del módulo,
+  prebuild y compilación local de 6.435 páginas. Se probó el acceso anónimo
+  con redirección a `/login`, la cola con PostgreSQL local y el editor en Chrome
+  con datos en memoria. Pendientes Supabase real, OAuth y validación con la ficha.
+- Segunda etapa sobre `aabe4667` en la misma rama. Reservados el módulo
+  privado, la migración local y sus pruebas para importar consultas de
+  Search Console y registrar envíos manuales con credenciales de administrador.
+- La segunda etapa valida 26 pruebas, PostgreSQL local, ESLint del módulo,
+  TypeScript, catálogo y compilación de 6.435 páginas. El importador se probó
+  con una exportación de 1.000 consultas fuera del repositorio. Pendientes el
+  despliegue, la migración real, la aprobación de Google y el consentimiento OAuth.
+- La migración inicial reserva las tres piezas enviadas manualmente desde la
+  ficha antes de desplegar la cola. Se validaron los enlaces con el código de
+  atribución de WhatsApp sobre el catálogo completo. Los tres registros externos
+  no activan nuevos envíos.
+- [Activación, permisos, pruebas y reversión](google-business-profile.md).
+
+## Lectura y fichas imprimibles · 16 de diciembre de 2026
+
+- Codex incorporó el rediseño en `codex/lote-welearn-20261216` a partir de
+  `63bf7a7f`, con base `publish/main@43c33105`. Estado `LISTO_PARA_INTEGRAR`.
+  Decisión `MERGE` mediante el mismo PR del lote. La autorización, el SHA en
+  `main`, el despliegue y la comprobación del sitio público siguen pendientes.
+- Los 720 textos de A1 a C2 en ocho idiomas se abren con la lectura, la
+  consigna y el vocabulario. El índice queda plegado. Se puede elegir solo
+  texto, cambiar el tamaño y responder una pregunta a la vez. Se preservan
+  el audio disponible, la grabación local, la escritura y el acceso a los PDF.
+- La pantalla y la ficha usan los mismos párrafos y 15 ilustraciones por tema.
+  Las 80 continuaciones A1 se integran en el relato y en su recuento. Las
+  grabaciones parciales se identifican como tales. El evaluador acepta tanto
+  las claves booleanas como los identificadores de verdadero y falso.
+  Véase [la composición de las fichas](pdf-descargables-estado.md).
+- Se ajustó el menú de tableta solo en las páginas de lectura. Las rutas de
+  Práctica y la autorización de descargas no cambian. El lote no requiere
+  migraciones, servicios externos nuevos ni variables adicionales.
+- Verificación local del 16 de diciembre. Pasaron TypeScript, ESLint de los
+  módulos, el catálogo, la línea base, 24 pruebas de lectura y la compilación
+  de 6.443 páginas. Se cotejaron las 720 rutas principales y 30 adicionales,
+  48 recorridos móviles a 320 px y 48 PDF generados. Pasaron cinco pruebas
+  de navegador de lectura, con el acceso al PDF simulado en la prueba local.
+
+## Lote local de Improvisación y Herramientas · 16 de diciembre de 2026
+
+- Codex preparó `codex/lote-welearn-20261216` sobre `publish/main@43c33105`.
+  Estado `LISTO_PARA_INTEGRAR`. El respaldo local de la base es
+  `archive/antes-de-lote-welearn-20261216`.
+- Se tomaron los 21 archivos de Improvisación de `56d0fea8`. Las 960 consignas
+  abarcan ocho idiomas y seis niveles. Cada reto conserva sus seis palabras y
+  su posición en el progreso guardado. Quedan fuera los cambios de registro,
+  la migración de Supabase y las correcciones con IA de IELTS y TOEFL.
+- El lote incorpora también los selectores de Herramientas y el entrenador
+  de ajedrez de `51327cd3`, junto con la consulta manual de presencia de
+  `74bcafc4`. Las ramas originales se conservan para consulta.
+- La integración local de los tres trabajos comparte el registro de ramas.
+  Se actualizaron el mapa del sitio y las rutas de Herramientas y ajedrez.
+  No se requieren otras ramas, variables nuevas ni cambios de base de datos.
+- El 16 de diciembre pasaron el catálogo, la comparación con la base, TypeScript,
+  41 pruebas unitarias y la compilación local de 6.443 páginas. Se verificaron
+  los 48 listados y los 960 enlaces de Improvisación. Pasaron 23 pruebas de
+  navegador y tres pruebas aisladas de presencia con respuestas simuladas.
+  Se comprobaron los enlaces canónicos y el mapa del sitio en 17 rutas.
+- Decisión `MERGE` del lote completo. El SHA de producción, el identificador
+  de despliegue y las pruebas en el sitio público quedan pendientes.
+- La publicación está pendiente de autorización. Antes de integrar, comprobar
+  la base de `main`, el consumo y las alertas de Vercel. Tramitar solo este
+  lote en un PR y dejar que Git publique una vez al integrar en `main`.
+
+## Consulta manual de actividad en el panel administrativo · 16 de diciembre de 2026
+
+La rama `codex/presencia-manual-20261216` parte de `43c33105`. La tarjeta
+«Actividad en el sitio» consulta `/api/admin/presence` al pulsar «Actualizar».
+La hora de Bogotá identifica la última medición correcta. La recogida de
+actividad de visitantes y la autorización del administrador siguen intactas.
+Se verificaron la carga sin consultas, la actualización manual y el reintento
+tras un error en móvil y escritorio con respuestas simuladas.
+
+## Herramientas de conjugación y ajedrez · 16 de diciembre de 2026
+
+La rama `codex/herramientas-conjugador-20261216` incorpora los cambios de
+Matecraft hasta `7ac5f7c4`. Las tarjetas de Herramientas abren dos selectores
+con el diseño de Quizes. Los ocho enlaces por idioma y el acceso al
+conjugador general están en el HTML de `/herramientas/conjugador`. Las URL
+de las fichas se mantienen. En `/herramientas/ajedrez` cada actividad abre
+su propio tablero y se conserva el acceso al entrenador completo.
+[Detalle del entrenador](ajedrez-estado.md). Publicación pendiente.
+
+## Principios y estudios en Matecraft · 16 de diciembre de 2026
+
+La rama `codex/ajedrez-estudio-20261216` incorpora el trabajo de
+`codex/apertura-interactiva-20261216` sobre la base canónica `43c33105`.
+Incluye el bloque de apertura y su continuación en un único recorrido
+de 32 ejemplos y 40 ejercicios bilingües. Pasaron las validaciones locales.
+La publicación sigue pendiente. Véase [el estado de ajedrez](ajedrez-estado.md).
+
 ## Lectura y escucha imprimibles — 10 de diciembre de 2026
 
 - Trabajo `codex/practica-lectura-escucha-unificadas-20261210` sobre `e1e350e`.

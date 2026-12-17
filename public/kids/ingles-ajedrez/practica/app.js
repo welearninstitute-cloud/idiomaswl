@@ -4,6 +4,7 @@ import { OPENING_FAMILIES, OPENING_LINES } from './openings.js?v=20261203';
 import { followsOpeningPrefix, normalizeOpeningSample, openingGuide, openingReplySteps, replyCount } from './opening-replies.js';
 import { PUBLIC_OPENING_SAMPLE } from './opening-stats.js';
 import { GAMBIT_FAMILIES, GAMBIT_LEVELS, GAMBIT_LINES } from './gambits.js';
+import { initPrinciples } from './principles.js?v=20261216b';
 import { acceptsPuzzleMove, choosePuzzle, puzzleMotif, RECENT_MOTIF_LIMIT, RECENT_PUZZLE_LIMIT } from './puzzle-logic.js';
 
 const configs = {
@@ -60,7 +61,12 @@ function readOpeningSample() {
   } catch { return null; }
 }
 let progress = readProgress();
-let mode = ['mate', 'tactic', 'opening', 'gambit', 'endgame'].includes(progress.lastMode) ? progress.lastMode : 'mate';
+const practiceModes = ['mate', 'tactic', 'principles', 'opening', 'gambit', 'endgame'];
+const directMode = document.documentElement.dataset.activity;
+// In the embedded trainer, the shareable URL belongs to the enclosing Next page.
+const practiceWindow = window.frameElement ? window.parent : window;
+const savedMode = () => practiceModes.includes(progress.lastMode) ? progress.lastMode : 'mate';
+let mode = directMode || (practiceWindow.location.hash === '#principles' ? 'principles' : savedMode());
 let family = OPENING_FAMILIES[progress.lastFamily] ? progress.lastFamily : 'italian';
 let gambitLevel = GAMBIT_LEVELS.some(level => level.id === progress.lastGambitLevel) ? progress.lastGambitLevel : 'starter';
 let activePool = configs[progress.lastRoute] ? progress.lastRoute : 'mateIn1';
@@ -976,7 +982,7 @@ function renderRouteList() {
   }
 }
 function setMode(nextMode) {
-  if (!['mate', 'tactic', 'opening', 'gambit', 'endgame'].includes(nextMode)) return;
+  if (!practiceModes.includes(nextMode) || (directMode && nextMode !== directMode)) return;
   clearTimer();
   clearMoveGuides();
   clearOpeningArrows();
@@ -989,17 +995,34 @@ function setMode(nextMode) {
       ? progress.lastGambitFamily
       : Object.keys(GAMBIT_FAMILIES).find(key => GAMBIT_FAMILIES[key].level === gambitLevel);
   }
-  progress.lastMode = mode;
-  saveProgress();
   document.querySelectorAll('[data-mode]').forEach(button => {
     const selected = button.dataset.mode === mode;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
+  const principles = mode === 'principles';
+  $('openings-play-16').hidden = !principles;
+  document.querySelector('.layout').hidden = principles;
+  document.querySelector('.hero').hidden = principles;
+  document.querySelector('.top-actions').hidden = principles;
   const repertoire = isRepertoireMode();
-  $('puzzleStats').hidden = repertoire;
-  $('eloPanel').hidden = repertoire;
+  $('puzzleStats').hidden = repertoire || principles;
+  $('eloPanel').hidden = repertoire || principles;
   $('openingIntro').hidden = !repertoire;
+  if (principles) {
+    busy = true;
+    board.disableMoveInput();
+    const url = new URL(practiceWindow.location.href);
+    initPrinciples(url.searchParams.get('lesson'));
+    if (url.searchParams.has('lesson')) {
+      url.searchParams.delete('lesson');
+      practiceWindow.history.replaceState(practiceWindow.history.state, '', url);
+    }
+    return;
+  }
+  progress.lastMode = mode;
+  saveProgress();
+  if (!poolLoad && (!directMode || !repertoire)) poolLoad = loadPuzzlePools();
   $('openingExplorer').hidden = mode !== 'opening';
   $('openingBoardLink').hidden = mode !== 'opening';
   $('openingPickerLabel').textContent = mode === 'opening' ? 'Your plan' : 'Variation';
@@ -1050,11 +1073,12 @@ function playTone() {
     oscillator.onended = () => audio.close();
   } catch { /* Sound is optional. */ }
 }
-async function boot() {
-  setMode(mode);
-  const keys = Object.keys(configs);
+// The classic trainer can switch activities, while a direct link only uses its own pools.
+let poolLoad;
+async function loadPuzzlePools() {
+  const keys = Object.keys(configs).filter(key => !directMode || configs[key].kind === directMode);
   const counts = await Promise.all(keys.map(fetchPool));
-  if (!isRepertoireMode() && !current) loadPuzzle(activePool, 0, true);
+  if (routeStarts[mode] && !current) loadPuzzle(activePool, 0, true);
   renderRouteList();
   if (counts.every(count => count === 0)) {
     $('poolSummary').textContent = 'The puzzles could not load. Check your connection and reload the page.';
@@ -1089,7 +1113,19 @@ $('soundBtn').addEventListener('click', () => {
   toast(soundOn ? 'Sound on' : 'Sound off');
 });
 $('profileBtn').addEventListener('click', () => toast(progress.solved + ' puzzles, ' + progress.openingCompleted.length + ' opening and ' + progress.gambitCompleted.length + ' gambit variations saved on this device'));
-document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+if (!directMode) document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+  const selected = button.dataset.mode;
+  const url = new URL(practiceWindow.location.href);
+  if (selected === 'principles' || url.hash === '#principles') {
+    url.hash = selected === 'principles' ? 'principles' : '';
+    practiceWindow.history.replaceState(practiceWindow.history.state, '', url);
+  }
+  setMode(selected);
+}));
+if (!directMode) practiceWindow.addEventListener('hashchange', () => {
+  if (practiceWindow.location.hash === '#principles') setMode('principles');
+  else if (mode === 'principles') setMode(savedMode());
+});
 $('openingPicker').addEventListener('change', event => startOpening(event.currentTarget.value));
 $('openingGuideToggle').addEventListener('click', () => {
   progress.openingGuided = progress.openingGuided === false;
@@ -1098,6 +1134,7 @@ $('openingGuideToggle').addEventListener('click', () => {
 });
 $('openingStart').addEventListener('click', () => startOpening(currentOpening.id, {fromStart: !openingFromStart}));
 $('openingBoardLink').addEventListener('click', () => {
+  if (directMode) $('activityOptions').open = false;
   $('puzzleTitle').focus({preventScroll: true});
   $('practiceBoard').scrollIntoView({block: 'start'});
 });
@@ -1129,7 +1166,20 @@ $('openingSampleClear').addEventListener('click', () => {
 document.querySelectorAll('.elo-choice').forEach(button => button.addEventListener('click', () => {
   progress.elo = Number(button.dataset.elo);
   saveProgress();
-  if (!isRepertoireMode()) loadPuzzle(activePool, 0, true);
+  if (routeStarts[mode]) loadPuzzle(activePool, 0, true);
 }));
 window.addEventListener('unhandledrejection', () => setFeedback('This session could not finish. Reload the page to try again.', 'bad'));
-boot();
+if (directMode && directMode !== 'principles') {
+  const panel = $('activityOptions');
+  const actions = document.querySelector('.top-actions');
+  actions.prepend($('sessionBtn'));
+  panel.append(actions);
+  if (isRepertoireMode()) {
+    $('activitySummary').textContent = directMode === 'opening' ? 'Choose an opening and replies' : 'Choose a gambit and level';
+    panel.append($('openingIntro'));
+  } else {
+    panel.append($('puzzleStats'), $('eloPanel'));
+  }
+  panel.hidden = false;
+}
+setMode(mode);

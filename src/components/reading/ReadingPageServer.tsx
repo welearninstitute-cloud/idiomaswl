@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { readingParagraphs, readingWordCount } from '@/lib/reading/layout'
 import { ReadingHub } from './ReadingHub'
 import { ReadingLesson } from './ReadingLesson'
 import type { ReadingPilotLink } from './ReadingPilotDirectory'
@@ -108,15 +109,24 @@ export function resolveHubForRoute(locale: TutorLocale, languageParam: string, l
 }
 
 export function ExercisePage({ exercise, locale }: { exercise: ReadingExercise; locale: TutorLocale }) {
-  const siblings = findReadingHubExercises(locale, exercise.language, exercise.level.cefr)
+  // Only the title and route are needed for the switcher. Do not serialize other lessons' questions.
+  const siblings = findReadingHubExercises(locale, exercise.language, exercise.level.cefr).map(item => ({
+    id: item.id,
+    title: localized(item.content.title, locale),
+    href: readingExercisePath(locale, item.language, item.level.cefr, item.slug),
+  }))
   const advanced = ['B2', 'C1', 'C2'].includes(exercise.level.cefr)
   const pilotLinks = advanced ? readingPilotLinks() : []
   const continuation = exercise.status === 'published' ? getReadingExtension(exercise.language, exercise.id) : undefined
   return (
-    <section className="wl-section">
-      <div className={`wrap ${styles.readingRoot}`}>
+    <section className={styles.lessonPage}>
+      <div className={styles.readingRoot}>
         <ReadingStructuredData exercise={exercise} locale={locale} />
-        <ReadingLesson exercise={exercise} locale={locale} siblings={siblings} pilotLinks={pilotLinks} continuation={continuation} />
+        <ReadingLesson
+          key={exercise.id} exercise={exercise} locale={locale} siblings={siblings} pilotLinks={pilotLinks}
+          continuation={continuation} paragraphs={readingParagraphs(exercise, continuation)}
+          length={readingWordCount(exercise, continuation)}
+        />
       </div>
     </section>
   )
