@@ -1,77 +1,88 @@
 # Estado del entrenador de ajedrez
 
-## Test de Elo multilingüe · 18 de diciembre de 2026 · Revisión local sobre 40ded57e
+## Misión Elo adaptativa · 18 de diciembre de 2026 · Local sobre 900af083
 
-La página del test es `/herramientas/ajedrez/test-elo`. Está enlazada
-desde Práctica, el menú de ajedrez y el tablero de Kids. Conserva las seis actividades
-del entrenador con sus rutas actuales. El mapa del sitio incluye la página
-del test una vez. La explicación, las preguntas frecuentes y los enlaces de
-práctica se entregan en HTML fuera del tablero.
+La página `/herramientas/ajedrez/test-elo` se abre desde Práctica, el menú de
+ajedrez y el tablero de Kids. El juego está en
+`public/kids/ingles-ajedrez/practica/test-elo/`. La página entrega en HTML
+la explicación, las preguntas frecuentes y los enlaces a las seis actividades
+del entrenador. El iframe y la página se comunican solo entre ventanas del
+mismo origen y validan la fuente de los mensajes.
 
-El juego vive en `/kids/ingles-ajedrez/practica/test-elo/index.html`. La
-página pide su altura al hidratarse y solo acepta mensajes de su propio
-iframe con el mismo origen. Al avanzar, vuelve al principio del juego si lo
-tapa la navegación o si queda fuera de la pantalla.
+### Un intento, cuatro posibles finales
 
-La estimación de 15 retos orienta la práctica. Sigue sin calibrarse con
-resultados reales de jugadores. Al cambiar la puntuación o el banco, revisar
-también la metodología visible, los metadatos y las preguntas frecuentes de
-`src/app/(site)/herramientas/ajedrez/test-elo/page.tsx`.
+`adaptive.js` reconstruye la selección con la semilla, las respuestas y la
+lista de posiciones anteriores. Los aciertos sin ayuda suben la dificultad.
+Se mantiene tras un fallo mientras haya posiciones disponibles del nivel.
+Los repasos, los nombres y la práctica del repertorio no suman al Elo.
+La prueba continúa automáticamente al cumplir los criterios.
 
-El banco de 100 posiciones se reparte en 30 tácticas, 25 planes y 45
-ejercicios de visión. La opción de índice cero es la solución antes de
-barajar. Cada intento guarda una semilla y las decisiones en
-`wl.misionElo.v3`. Al cambiar el orden o contenido del banco se debe
-versionar la clave para evitar que una partida guardada cambie de posición.
+| Retos resueltos o intentados | Posiciones que pueden aportar al cálculo | Para continuar |
+| --- | --- | --- |
+| 14 | 9 | 5 aciertos, incluidos 3 fuera del bloque a ciegas |
+| 20 | 13 | 8 aciertos, 2 del tramo nuevo, 2 planes y una variante completa |
+| 30 | 19 | 12 aciertos, 3 del tramo nuevo, 3 planes y 3 variantes completas |
+| 40 | 26 | Fin del recorrido |
 
-La escala interna combina tres perfiles separados. La táctica pesa el 50 %,
-la posición el 40 % y la memoria el 10 %. Estos pesos son provisionales.
-Las ayudas y las posiciones repetidas de la ronda anterior solo sirven para
-practicar. Se requieren al menos nueve respuestas independientes, tres de
-táctica, tres de posición y dos de memoria. El juego omite el rango si las
-medias de táctica y posición distan más de 800 puntos o si la probabilidad
-de igualar o superar los aciertos de decisión eligiendo al azar en las
-oportunidades observadas es al menos 0,10. Este último control es heurístico.
+Solo cuentan para avanzar las posiciones nuevas de táctica, cálculo,
+posición y visualización sin ayuda. El perfil completo de 40 incluye cinco
+tácticas con opciones, siete planes, cuatro retos a ciegas, cinco mates de
+profundidad adaptativa, cinco combinaciones sin opciones, un motivo táctico,
+un juicio de jugada, cuatro preguntas de aperturas y ocho de gambitos.
+En los gambitos se distingue reconocer una posición, plantear la oferta y
+evaluar sus consecuencias. La partida de la Ópera y los otros diagramas de
+reconocimiento se puntúan en el perfil, al margen del estimador.
 
-Tras los 15 retos se pueden añadir seis problemas libres de un banco de 96.
-Alternan colores y exigen la línea completa. Solo se incorporan al terminar
-los seis. Una posición equivale a una observación táctica. La dificultad de
-Lichess ordena los problemas por franjas y no equivale al rating de partidas.
-El centro de la media ponderada se redondea a centenas. Para estimar el
-margen del modelo se combinan varianzas con pesos al cuadrado, bajo
-independencia condicional. Se suma el error de redondeo del centro y se
-redondea hacia arriba a pasos de 50 con un mínimo de 200. El margen
-no está calibrado con jugadores ni tiene cobertura empírica conocida.
+### Cómo interpretar la estimación
 
-El selector empieza en inglés. Permite cambiar entre en, es, it, fr, pt,
-de, ru, ja y ko sin alterar la partida. La preferencia y el progreso quedan
-en el navegador. Se puede recuperar la ronda de v2. El iframe usa
-`languages.js` con las cadenas por idioma y los textos de los ejercicios
-en el mismo orden que `bank.json`. Al modificar problemas hay que revisar
-ambos archivos. La página exterior toma sus textos de `copy.ts` y valida
-el mensaje del iframe por ventana, origen e idioma.
+`assessment.js` combina tres perfiles. Táctica y cálculo pesan el 50 %, los
+planes el 40 % y la visualización el 10 %. El modelo usa la dificultad y una
+probabilidad de adivinar. Cada variante completa o fallada aporta una única
+observación. El último mate admite soluciones equivalentes verificadas.
+Las respuestas con pistas o repetidas en el intento anterior se excluyen.
+La dificultad de los problemas de Lichess sirve para ordenar el banco.
 
-Skills contiene tres diagramas de reconocimiento, dos juicios sobre
-jugadas y tres mates. Los cinco primeros eligen la profundidad de inicio
-de los mates y solo cuentan como práctica. Tras ocho retos, el bloque
-completo de tres mates nuevos aporta evidencia táctica. El repertorio
-de cuatro aperturas se practica por separado, con tres jugadas del alumno.
-El Dragón empieza tras 3.d4. Las líneas se reconstruyen con
-`node scripts/build-elo-skills.mjs --write` y se validan sin `--write`.
-Se cotejan las réplicas únicas y los mates finales con chess.js. Las
-alternativas intermedias se comparan con la línea de referencia.
-Ejecutar `node --test scripts/test-elo-skills.mjs scripts/test-elo-pilot.mjs`
-para comprobar traducciones, reglas de inclusión y evaluación local.
+Se requieren al menos nueve observaciones, tres de táctica, tres de posición
+y dos a ciegas. El juego omite el rango si las medias de táctica y posición
+distan más de 800 puntos o si la probabilidad de igualar o superar los aciertos
+de decisión al azar en las oportunidades observadas alcanza 0,10. Esta
+comprobación es heurística. El centro se redondea a centenas y el margen a
+pasos de 50, con un mínimo de 200. La dispersión del modelo se calcula bajo
+independencia condicional. Se desconoce la cobertura empírica de ese margen.
 
-Validar el banco adicional con `node scripts/build-elo-control.mjs`.
-El piloto local compara los dos resultados con una misma referencia
-independiente. Ver `node scripts/evaluate-elo-pilot.mjs --help`. Los datos de
-voluntarios deben quedar fuera del repositorio. El juego no transmite jugadas.
+Las cifras altas tienen requisitos acumulativos. Para 1500 hacen falta al
+menos 20 retos y una variante resuelta. Para 1800 se requieren 30 retos,
+tres variantes y un plan de nivel 4 o 5. Para 2000 hacen falta 40 retos,
+dos variantes difíciles y dos planes de nivel 4 o 5. Los cortes y los pesos
+son provisionales. Si falta evidencia se muestra el perfil y el motivo.
+El rango de práctica sigue pendiente de validación con ratings de partidas.
 
-Para comprobar las posiciones, ejecutar `node scripts/check-test-elo.mjs`.
-Los recorridos de navegador son `tests/e2e/ajedrez-elo.spec.ts` y
-`tests/e2e/herramientas-ajedrez.spec.ts`. Ejecutarlos con Playwright contra
-el servidor de desarrollo local, configurando `BASE_URL`.
+### Datos, idiomas y pruebas
+
+El selector empieza en inglés. Se puede cambiar entre en, es, it, fr, pt,
+de, ru, ja y ko sin perder el turno. La clave local `wl.misionElo.v4`
+conserva semilla, decisiones, selección y variante en curso. No mezcla
+intentos anteriores de 15 retos y conserva el guardado v3 por separado.
+Cuando cambien las posiciones o el protocolo, versionar la clave de nuevo.
+El orden de las traducciones de `languages.js` debe coincidir con el de
+`bank.json`. La página exterior emplea `copy.ts` y el mensaje de idioma.
+
+- `node scripts/check-test-elo.mjs` verifica las 105 posiciones guiadas.
+- `node scripts/extend-elo-plans.mjs` revisa los cinco planes avanzados.
+- `node scripts/build-elo-control.mjs` valida 96 combinaciones.
+- `node scripts/build-elo-skills.mjs` comprueba los cinco diagramas de
+  práctica, los 25 mates de uno a cinco y las líneas de referencia.
+- `node scripts/build-elo-repertoire.mjs` comprueba los 25 gambitos y
+  15 aperturas. `gambit-ideas.js` contiene 12 posiciones de compensación.
+- `node --test scripts/test-elo-*.mjs` cubre modelo, recorrido, idiomas,
+  gambitos y piloto. Las pruebas de navegador son
+  `tests/e2e/ajedrez-elo.spec.ts` y `tests/e2e/herramientas-ajedrez.spec.ts`.
+  Ejecutar Playwright con `BASE_URL` en el servidor local.
+- `node scripts/evaluate-elo-pilot.mjs --help` documenta el piloto de rápidas
+  de Lichess y mantiene el formato anterior para la comparación histórica.
+  Para v4 se informa el error del centro mostrado y la abstención total y
+  por longitud. Conservar los CSV anónimos fuera del repositorio. El juego
+  no registra datos de cuentas ni transmite las jugadas a un servidor.
 
 ## Selección de actividades · 16 de diciembre de 2026
 

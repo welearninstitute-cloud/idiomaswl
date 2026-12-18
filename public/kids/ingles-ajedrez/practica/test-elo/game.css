@@ -264,3 +264,44 @@
   #wl-elo .choice .ico {display:none}
   #wl-elo .option-name {min-width:0;overflow-wrap:anywhere}
 }
+
+/* The goal grows in place, so the board stays put at each checkpoint. */
+#wl-elo #elo-modes {flex-wrap:wrap;min-width:0}
+#wl-elo .meter {min-width:0;gap:clamp(1px,.28cqw,4px)}
+#wl-elo .meter i {min-width:0}
+#wl-elo .unlocked {display:flex;align-items:center;gap:9px;padding:11px 14px;color:var(--main);background:var(--mint);border-radius:12px;font-weight:800}
+#wl-elo .unlocked .star {width:25px;height:25px}
+#wl-elo .san-line {font:700 clamp(14px,1.8cqw,17px)/1.5 ui-monospace,monospace;color:var(--sea);background:var(--water);border-radius:12px;padding:9px 12px}
+#wl-elo .results {align-items:start}
+#wl-elo .next-plan {border-top:1px solid var(--edge);padding-top:12px;margin-top:8px}
+#wl-elo .book-report {border-top:1px solid var(--edge);padding-top:10px}
+#wl-elo .book-report summary {cursor:pointer;font-weight:800}
+#wl-elo .book-report button {display:flex;justify-content:space-between;text-align:left;width:100%;padding:9px 0;gap:6px}
+#wl-elo .book-report small {display:block;color:var(--sub);font-size:13px;font-weight:500}
+#wl-elo .skillrow .dots {flex-wrap:wrap;gap:3px;min-width:0}
+#wl-elo .skillrow .dots i {width:clamp(11px,1.95cqw,19px);height:auto;aspect-ratio:1;font-size:clamp(10px,1.6cqw,14px)}
+#wl-elo .book {max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#wl-elo .book :is(h3,p) {grid-column:1/-1}
+#wl-elo .book p {margin-bottom:10px}
+#wl-elo .book button {min-width:0;overflow-wrap:anywhere;gap:8px}
+@container (max-width:780px) {
+  #wl-elo .toolbar {gap:4px}
+  #wl-elo #elo-modes {gap:2px}
+  #wl-elo .mode {padding:6px 8px}
+  #wl-elo .mode .ico,#wl-elo .mode small {display:none}
+}
+@container (max-width:610px) {
+  #wl-elo .meter {gap:1px}
+  #wl-elo .book {grid-template-columns:1fr}
+  #wl-elo .mode {padding-inline:6px}
+  #wl-elo .toolbar #elo-modes {width:100%}
+  #wl-elo .skillrow .dots i {width:clamp(10px,3.2cqw,17px)}
+  #wl-elo .skillrow .dots {gap:2px}
+}
+@container (max-width:390px) {
+  #wl-elo .mode {padding-inline:3px;font-size:12px}
+  #wl-elo .mode {flex:1 0 auto}
+  #wl-elo .skillrow .dots {gap:1px}
+}
+#wl-elo .study-switch {grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+#wl-elo .study-switch .mode {padding:8px 12px;flex:1 0 auto;justify-content:center}

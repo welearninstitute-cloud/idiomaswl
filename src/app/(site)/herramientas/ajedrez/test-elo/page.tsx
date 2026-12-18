@@ -6,12 +6,12 @@ import { eloTitle, guides } from './copy'
 const base = 'https://www.idiomaswl.com'
 const url = `${base}${chessEloPath}`
 const title = eloTitle('en')
-const description = 'Estimate your chess Elo for free with 15 adaptive challenges. Try tactics, positional play and visualization in nine languages. No clock or sign-up.'
+const description = 'Estimate your chess Elo for free in 14 to 40 adaptive challenges. Solve tactics, choose plans and play openings and gambits in nine languages.'
 const image = {
-  url: `${base}/images/test-elo-ajedrez.png`,
-  width: 1200,
-  height: 630,
-  alt: 'Elo Quest, the WeLearn chess rating test',
+  url: `${base}/images/kids/kids-ajedrez-docente.jpg`,
+  width: 1536,
+  height: 1024,
+  alt: 'Two students and a tutor analyzing a position on a chessboard',
 }
 
 export const metadata: Metadata = {

@@ -4,32 +4,47 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const HEADER = 'code,pool,reference,games,provisional,baseLow,baseHigh,extraLow,extraHigh'
+const ADAPTIVE_HEADER = 'code,pool,reference,games,provisional,challenges,middle,low,high'
+const LENGTHS = ['14', '20', '30', '40']
 const POOL = 'lichess-rapid'
 const help = `Uso
   node scripts/evaluate-elo-pilot.mjs /ruta/local/piloto.csv
   node scripts/evaluate-elo-pilot.mjs - < /ruta/local/piloto.csv
 
-Usa una muestra independiente, con un intento por persona. Incluye solo sesiones
-que completaron los 15 retos y los 6 controles de la misma versión del juego.
-Para aislar el cambio, no añadas los mates opcionales durante este piloto.
-Guarda el CSV fuera del repositorio. Encabezado exacto, sin comillas
+Usa una muestra independiente, con un intento completo por persona y una sola
+versión por archivo. Guarda el CSV fuera del repositorio. Encabezados exactos,
+sin comillas. No incluyas nombres ni usuarios. Usa un código aleatorio único.
+
+Prueba adaptativa (v4)
+${ADAPTIVE_HEADER}
+
+challenges es la cantidad final de retos (14, 20, 30 o 40). Cada variante
+completa cuenta como un reto. Copia en middle la estimación mostrada,
+en centenas, y en low y high los extremos. Si solo se mostró un perfil, deja
+los tres campos vacíos. Un intento abandonado no es una abstención.
+overall resume la muestra. byChallenges desglosa según la duración final.
+Cada grupo puede reunir niveles distintos. Los resultados por duración son
+descriptivos y no miden el efecto de alargar el mismo intento.
+
+Prueba anterior con controles
 ${HEADER}
 
-Usa un código aleatorio distinto por participante, sin nombres ni usuarios.
+Incluye solo sesiones que completaron los 15 retos y los 6 controles sin los
+mates opcionales. Copia los dos extremos de cada fase. Déjalos en blanco solo
+si el juego se abstuvo en esa fase. base y extra describen cada fase. paired
+compara solo personas con ambos rangos. extraMinusBase resta la base a los
+resultados con controles. Los cambios de porcentajes se dan en puntos porcentuales.
+
+En ambos formatos
 pool debe ser lichess-rapid. reference es la puntuación vigente de rápidas.
 games indica el número de partidas puntuadas de ese ritmo, al menos 30.
 provisional vale 0 o 1. Las filas provisionales se cuentan y se excluyen.
-Copia ambos extremos de cada fase en múltiplos de 50 de 100 a 2600. Deja ambos en blanco solo
-si el juego se abstuvo de mostrar un rango. Si faltó completar una fase,
-no incluyas el intento en este piloto pareado.
-
-base y extra describen cada fase. La abstención usa todas las personas elegibles.
-Los demás cálculos usan las que recibieron un intervalo en la fase correspondiente.
-El error firmado es el centro del intervalo menos la referencia. MAE y mediana
-usan su valor absoluto. La cobertura incluye ambos extremos. En paired se comparan
-solo personas con ambos rangos. extraMinusBase resta la base a los resultados
-con controles. Un MAE menor mejora la precisión. Los cambios de porcentajes
-se expresan en puntos porcentuales. Las métricas sin observaciones valen null.`
+Los extremos son múltiplos de 50 de 100 a 2600. La cobertura incluye ambos.
+La abstención usa todas las personas elegibles de cada grupo. Las demás métricas
+usan solo las que recibieron una estimación. El error es la cifra mostrada en v4
+(o el centro del intervalo en la versión anterior) menos la referencia.
+bias es la media de ese error. mae y medianAbsoluteError usan su valor absoluto.
+Las métricas sin observaciones valen null.`
 
 function check(ok, line, message) {
   if (!ok) throw new Error(`Fila ${line}. ${message}`)
@@ -64,22 +79,45 @@ function metrics(observations) {
   }
 }
 
-function observation({ lo, hi }, reference) {
-  return { error: (lo + hi) / 2 - reference, covered: lo <= reference && reference <= hi, width: hi - lo }
+// El recorte del intervalo a 100–2600 puede desplazar su punto medio.
+// Solo la versión anterior necesita reconstruirlo a partir de los extremos.
+function observation({ lo, hi }, reference, middle = (lo + hi) / 2) {
+  return { error: middle - reference, covered: lo <= reference && reference <= hi, width: hi - lo }
+}
+
+function phase(sample, eligible) {
+  const abstentions = eligible - sample.length
+  return {
+    estimates: sample.length,
+    abstentions,
+    abstentionPct: eligible ? 100 * abstentions / eligible : null,
+    ...metrics(sample),
+  }
+}
+
+function adaptiveObservation(middle, low, high, reference, line) {
+  const range = interval(low, high, line, 'la prueba adaptativa')
+  if (!range && !middle) return null
+  const estimate = Number(middle)
+  check(range && positiveInt(middle) && estimate % 100 === 0 && range.lo <= estimate && estimate <= range.hi,
+    line, 'La estimación debe estar en centenas dentro del rango. Para una abstención deja vacíos los tres campos.')
+  return observation(range, reference, estimate)
 }
 
 export function evaluatePilot(csv) {
   const lines = csv.replace(/^\uFEFF/, '').replace(/\r?\n$/, '').split(/\r?\n/)
-  check(lines[0] === HEADER, 1, 'Encabezado incorrecto. Consulta --help.')
+  const adaptive = lines[0] === ADAPTIVE_HEADER
+  check(adaptive || lines[0] === HEADER, 1, 'Encabezado incorrecto. Consulta --help.')
   check(lines.length > 1, 2, 'Se requiere al menos una observación.')
   const codes = new Set()
+  const byLength = new Map(LENGTHS.map(length => [length, []]))
   const base = [], extra = [], pairedBase = [], pairedExtra = []
   let provisionalCount = 0
   for (let i = 1; i < lines.length; i++) {
     const line = i + 1
     const fields = lines[i].split(',')
     check(fields.length === 9, line, 'Se esperaban nueve campos.')
-    const [code, pool, reference, games, provisional, baseLow, baseHigh, extraLow, extraHigh] = fields
+    const [code, pool, reference, games, provisional, ...result] = fields
     check(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(code), line, 'Código inválido.')
     const key = code.toUpperCase()
     check(!codes.has(key), line, 'Código duplicado.')
@@ -88,12 +126,18 @@ export function evaluatePilot(csv) {
     check(positiveInt(reference) && Number(reference) < 10000, line, 'Referencia inválida.')
     check(positiveInt(games) && Number(games) >= 30, line, 'Se requieren al menos 30 partidas de rápidas.')
     check(provisional === '0' || provisional === '1', line, 'El indicador provisional debe ser 0 o 1.')
-    const b = interval(baseLow, baseHigh, line, 'base')
-    const e = interval(extraLow, extraHigh, line, 'extra')
-    if (provisional === '1') {
-      provisionalCount++
+    if (provisional === '1') provisionalCount++
+    if (adaptive) {
+      const [challenges, middle, low, high] = result
+      check(byLength.has(challenges), line, 'Se esperaban 14, 20, 30 o 40 retos.')
+      const attempt = adaptiveObservation(middle, low, high, Number(reference), line)
+      if (provisional === '0') byLength.get(challenges).push(attempt)
       continue
     }
+    const [baseLow, baseHigh, extraLow, extraHigh] = result
+    const b = interval(baseLow, baseHigh, line, 'base')
+    const e = interval(extraLow, extraHigh, line, 'extra')
+    if (provisional === '1') continue
     const first = b && observation(b, Number(reference))
     const second = e && observation(e, Number(reference))
     if (first) base.push(first)
@@ -105,22 +149,22 @@ export function evaluatePilot(csv) {
   }
 
   const eligible = codes.size - provisionalCount
-  function phase(sample) {
-    const abstentions = eligible - sample.length
-    return {
-      estimates: sample.length,
-      abstentions,
-      abstentionPct: eligible ? 100 * abstentions / eligible : null,
-      ...metrics(sample),
-    }
+  const totals = { pool: POOL, participants: codes.size, excludedProvisional: provisionalCount, eligible }
+  if (adaptive) {
+    const attempts = [...byLength.values()].flat()
+    const byChallenges = Object.fromEntries([...byLength].map(([length, group]) => [
+      length, { eligible: group.length, ...phase(group.filter(Boolean), group.length) },
+    ]))
+    return { ...totals, overall: phase(attempts.filter(Boolean), eligible), byChallenges }
   }
+
   const n = pairedBase.length
   const before = metrics(pairedBase)
   const after = metrics(pairedExtra)
   const delta = Object.fromEntries(Object.keys(before).map(k => [k, n ? after[k] - before[k] : null]))
   return {
-    pool: POOL, participants: codes.size, excludedProvisional: provisionalCount, eligible,
-    base: phase(base), extra: phase(extra),
+    ...totals,
+    base: phase(base, eligible), extra: phase(extra, eligible),
     paired: { n, base: before, extra: after, extraMinusBase: delta },
   }
 }

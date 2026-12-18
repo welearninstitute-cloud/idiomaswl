@@ -7,7 +7,7 @@ const base = new URL('../public/kids/ingles-ajedrez/practica/', import.meta.url)
 const read = path => JSON.parse(readFileSync(new URL(path, base), 'utf8'))
 const bank = read('test-elo/bank.json')
 const names = ['Táctica', 'Planes', 'Visión']
-const minimum = [30, 25, 45]
+const minimum = [30, 30, 45]
 const levels = [1, 2, 3, 4, 5]
 const positions = new Set()
 const ids = new Set()
@@ -91,7 +91,7 @@ assert.equal(bank.length, names.length)
 for (const [area, rows] of bank.entries()) {
   assert(rows.length >= minimum[area], 'Banco incompleto en ' + names[area])
   const counts = levels.map(level => rows.filter(row => row.level === level).length)
-  // Una partida de 15 turnos puede quedarse cinco veces en un nivel por área.
+  // Se reserva variedad por nivel para las rutas adaptativas y los reintentos.
   assert(counts.every(count => count >= 5), 'Faltan retos por nivel en ' + names[area])
   for (const [index, row] of rows.entries()) {
     try {

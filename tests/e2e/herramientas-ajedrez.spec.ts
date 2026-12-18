@@ -24,7 +24,9 @@ test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ pa
   await expect(card).toHaveAttribute('href', hub)
   await card.click()
   await expect(page).toHaveURL(hub)
-  await expect(page.getByRole('link', { name: /test de Elo/i })).toHaveAttribute('href', testElo)
+  const elo = page.getByRole('link', { name: /test de Elo/i })
+  await expect(elo).toHaveAttribute('href', testElo)
+  await expect(elo).toContainText('14 a 40 retos')
   await expect(page.locator(`a[href^="${base}"]`)).toHaveCount(activities.length)
   for (const [mode, spanish, english] of activities) {
     const link = page.locator(`a[href="${base}${mode}"]`)
@@ -45,13 +47,14 @@ test('El test de Elo se encuentra desde Kids y abre en inglés', async ({ page }
   await expect(page).toHaveTitle('Chess Elo test | Elo Quest · WeLearn')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.idiomaswl.com${testElo}`)
   await expect(page.locator('h1')).toHaveText('Chess Elo test')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /14 to 40.*gambits/)
   await expect(page.locator(eloFrame)).toHaveAttribute('title', /Elo Quest/)
   await expect(page.getByRole('heading', { name: 'How do I find my chess Elo rating?' })).toBeVisible()
   await expect(page.getByText(/haven’t been calibrated against real game results/)).toBeVisible()
   const faq = page.locator('main #preguntas details').first()
   await faq.locator('summary').click()
   await expect(faq.locator('p')).toBeVisible()
-  for (const mode of ['principles', 'mate', 'tactic']) {
+  for (const [mode] of activities) {
     await expect(page.locator(`a[href="${base}${mode}"]`)).toBeVisible()
   }
   for (const url of ['https://ratings.fide.com/', 'https://lichess.org/page/rating-systems', 'https://database.lichess.org/#puzzles']) {
@@ -79,6 +82,8 @@ test('El selector del tablero traduce la página en nueve idiomas sin recargarla
   ]) {
     await language.selectOption(code)
     await expect(page.locator('[data-active-practice]')).toHaveAttribute('lang', code === 'pt' ? 'pt-BR' : code)
+    await expect(page.locator('[data-active-practice] header p')).toContainText(/14.*40/)
+    await expect(page.locator('#preguntas')).toContainText(/14.*20.*30.*40/)
     await expect(page.locator('#preguntas h2')).toHaveText(faqHeading)
     await expect(faq.locator('p')).toBeVisible()
     await expect(page.locator(eloFrame)).toHaveAttribute('title', new RegExp(app))

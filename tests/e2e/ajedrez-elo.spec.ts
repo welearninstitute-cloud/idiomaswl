@@ -1,114 +1,158 @@
-import { expect, test, type FrameLocator, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
 
 const route = '/herramientas/ajedrez/test-elo'
-const skills = ['Táctica', 'Posición', 'A ciegas']
-
-test.use({ contextOptions: { reducedMotion: 'reduce' } })
+const folder = 'public/kids/ingles-ajedrez/practica/test-elo/'
+const read = (file: string) => readFileSync(folder + file, 'utf8')
+const bank = JSON.parse(read('bank.json'))
+const control = JSON.parse(read('control.json'))
+const journey = runInNewContext(['assessment','skills','repertoire','gambit-ideas','adaptive']
+  .map(file=>read(file+'.js')).join('\n')+';eloJourney')
+type Answer = {pick?: number, moves?: string[], help: boolean}
+type Move = {from:string, to:string}
 
 async function playRound(page: Page, perfect: boolean) {
   await page.goto(route)
   const game = page.frameLocator('#test iframe')
   await game.locator('#elo-language').selectOption('es')
-  const progress = game.getByRole('progressbar', { name: 'Reto' })
-  const board = game.getByRole('group', { name: 'Tablero · Blancas' })
-  const hidden = game.getByRole('group', { name: 'Piezas ocultas' })
-  const check = game.getByRole('button', { name: 'Comprobar' })
+  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('wl.misionElo.v4')!))
+  const history: Answer[] = state.history
+  const progress = game.getByRole('progressbar')
+  const doAction = (key: string) => game.locator('[data-do="'+key+'"]').first().click()
   const positions = new Set<string>()
-
-  for (let i = 0; i < 15; i++) {
-    const skill = i % 3
-    // En la segunda ronda solo se acierta el primer reto de memoria, con ayuda.
+  let reloaded = false
+  const total = perfect ? 40 : 14
+  for (let i=0; i<total; i++) {
+    const {rows,goal}=journey(state,bank,control)
+    const {kind,skill,p,key,options,fen}=rows[i]
+    expect(goal).toBe(i<14?14:i<20?20:i<30?30:40)
+    await expect(progress).toHaveAttribute('aria-valuemax',String(goal))
+    await expect(progress).toHaveAttribute('aria-valuenow',String(i))
+    await expect(game.locator('.arena')).toHaveAttribute('data-kind',kind)
+    await expect(game.locator('.squares .piece').first()).toBeVisible()
     const peek = !perfect && i === 2
-    const hit = perfect || peek
-    const level = perfect ? 1 + Math.floor(i / 3) : skill === 2 && i > 2 ? 2 : 1
-    await expect(progress).toHaveAttribute('aria-valuenow', String(i))
-    await expect(game.locator('.badges .tag')).toHaveText(skills[skill])
-    await expect(game.locator('.difficulty')).toHaveText(`Nivel ${level}`)
-    await expect(board).toBeVisible()
-    const pieces = await board.locator('.tile[aria-label]').evaluateAll(tiles => tiles.map(tile => tile.ariaLabel))
-    expect(pieces.length).toBeGreaterThanOrEqual(2)
-    const position = `${skill}-${pieces.join('|')}`
-    expect(positions.has(position), `Posición repetida en el reto ${i + 1}`).toBe(false)
-    positions.add(position)
-
-    if (skill === 2) {
-      const hide = game.getByRole('button', { name: 'Ya memoricé' })
-      await hide.click()
-      await expect(hidden).toBeVisible()
+    if (skill!==undefined) {
+      expect(positions.has(fen)).toBe(false)
+      positions.add(fen)
+    }
+    if (kind==='blind'){
+      await doAction('hide')
+      const hidden=game.getByRole('group',{name:'Piezas ocultas'})
       await expect(hidden.locator('.piece')).toHaveCount(0)
-      if (peek) {
+      if(peek){
         await hidden.getByRole('button').first().click()
-        await expect(check).toBeEnabled()
-        await game.getByRole('button', { name: /Volver a mirar/ }).click()
-        await expect(board).toBeVisible()
-        await hide.click()
-        await expect(hidden).toBeVisible()
+        await doAction('peek')
+        await expect(game.locator('.squares .piece').first()).toBeVisible()
+        await doAction('hide')
       }
     }
-
-    // El orden visual A–D se mezcla. El índice del banco se conserva en data-do.
-    const choices = game.locator('.choices')
-    await expect(choices.getByRole('button')).toHaveCount(4)
-    await expect(check).toBeDisabled()
-    if (i === 0) {
-      await choices.locator('[data-do="choose-2"]').click()
-      await expect(check).toBeEnabled()
-      await game.getByRole('button', { name: 'Deshacer' }).click()
-      await expect(check).toBeDisabled()
+    if(options){
+      const pick=perfect||peek?key:(key+1)%options.length
+      await expect(game.locator('.choices button')).toHaveCount(options.length)
+      await expect(game.locator('[data-do="check"]')).toBeDisabled()
+      if(i===0){
+        await doAction('choose-2')
+        await doAction('undo')
+        await expect(game.locator('[data-do="check"]')).toBeDisabled()
+      }
+      if(kind==='pattern'||kind==='judge')await doAction('play-1')
+      await game.locator('.choices [data-do="'+(skill===undefined?'tag-':'choose-')+pick+'"]').click()
+      await doAction('check')
+      history.push({pick,help:peek})
+      if(peek){
+        await expect(game.locator('.level-note')).toContainText('Con ayuda')
+        await page.reload()
+        await expect(game.locator('.level-note')).toContainText('Con ayuda')
+      }
+    }else if(perfect){
+      const moves: string[]=[]
+      for(let j=0;j<p.line.length;j+=2){
+        const {from,to}:Move=p.line[j]
+        await doAction('origin-'+from)
+        await game.locator('[data-do^="choose-"][aria-label$=" '+to+'"]').click()
+        await doAction('confirmLine')
+        moves.push(from+to)
+        if(!reloaded && j===0 && p.legal.length>1){
+          await page.reload()
+          await expect(progress).toHaveAttribute('aria-valuenow',String(i))
+          reloaded=true
+        }
+      }
+      history.push({moves,help:false})
+    }else{
+      await doAction('skip')
+      history.push({moves:[],help:false})
     }
-    await choices.locator(`[data-do="choose-${hit ? 0 : 1}"]`).click()
-    await expect(progress).toHaveAttribute('aria-valuenow', String(i))
-    await check.click()
-    await expect(progress).toHaveAttribute('aria-valuenow', String(i + 1))
-    await expect(check).toHaveCount(0)
-    await expect(game.locator('[data-do="mine"]')).toHaveCount(hit ? 0 : 1)
-    if (peek) {
-      await expect(game.locator('.level-note')).toContainText('Con ayuda')
-      await page.reload()
-      await expect(progress).toHaveAttribute('aria-valuenow', '3')
-      await expect(game.locator('.level-note')).toContainText('Con ayuda')
-    }
-    await game.getByRole('button', { name: i === 14 ? 'Ver resultado' : 'Siguiente reto' }).click()
+    await expect(progress).toHaveAttribute('aria-valuenow',String(i+1))
+    if(perfect && [14,20,30].includes(i+1))await expect(game.locator('.unlocked')).toBeVisible()
+    await doAction('next')
   }
-  await expect(game.getByRole('heading', { name: '¡Misión cumplida!' })).toBeVisible()
-  if (perfect) {
+  await expect(game.getByRole('heading',{name:'¡Misión cumplida!'})).toBeVisible()
+  if(perfect){
+    expect(reloaded).toBe(true)
     await expect(game.locator('.score strong')).toHaveText(/^≈ \d+$/)
     await expect(game.locator('.score')).toContainText(/Rango del modelo · \d+–\d+/)
+    await expect(game.locator('.skillrow b')).toHaveText(['5/5','7/7','4/4','10/10','1/1','1/1','4/4','8/8'])
+    await expect(game.locator('.book-report').first().locator('button')).toHaveCount(8)
+  } else {
+    await expect(game.locator('.no-number')).toHaveText('Faltan datos')
+    await expect(game.locator('.skillrow b')).toHaveText(['0/2','0/3','1/2','0/2','0/1','0/1','0/1','0/2'])
   }
-  else await expect(game.locator('.no-number')).toHaveText('Faltan datos')
-  await expect(game.locator('.skillrow b')).toHaveText(perfect ? ['5/5', '5/5', '5/5'] : ['0/5', '0/5', '1/5'])
+  await doAction('review-7')
+  await expect(game.locator('.arena')).toHaveAttribute('data-kind','gambitName')
+  await doAction('result')
+  await expect(progress).toHaveAttribute('aria-valuenow',String(total))
   return game
 }
 
-async function review(game: FrameLocator) {
-  const score = await game.locator('.score').innerText()
-  await game.getByRole('button', { name: 'Repasar' }).click()
-  await expect(game.getByRole('heading', { name: 'Reto 1', exact: true })).toBeVisible()
-  await expect(game.getByRole('button', { name: 'Reto anterior' })).toBeDisabled()
-  await game.getByRole('button', { name: /Tu respuesta/ }).click()
-  await expect(game.locator('[data-do="mine"]')).toHaveAttribute('aria-pressed', 'true')
-  await game.locator('[data-do="solution"]').click()
-  await game.getByRole('button', { name: 'Siguiente reto' }).click()
-  await expect(game.getByRole('heading', { name: 'Reto 2', exact: true })).toBeVisible()
-  await game.getByRole('button', { name: 'Ver resultado' }).click()
-  expect(await game.locator('.score').innerText()).toBe(score)
-  await expect(game.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '15')
-}
-
-test('Misión Elo · quince aciertos llevan cada habilidad del nivel 1 al 5', async ({ page }) => {
-  const game = await playRound(page, true)
-  await expect(game.locator('.report')).toContainText('Jugaste sin pistas')
-  await game.getByRole('button', { name: 'Otra ronda' }).click()
-  await expect(game.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+test('Misión Elo · amplía la misma prueba de 14 a 20, 30 y 40 con partidas y variantes', async ({ page }) => {
+  test.setTimeout(90000)
+  const game=await playRound(page,true)
+  await expect(game.locator('.score')).toContainText('Jugaste sin pistas')
+  await game.getByRole('button',{name:'Otra ronda'}).click()
+  await expect(game.getByRole('progressbar')).toHaveAttribute('aria-valuenow','0')
   await expect(game.locator('.difficulty')).toHaveText('Nivel 1')
-  await expect(game.getByRole('button', { name: 'Comprobar' })).toBeDisabled()
 })
 
-test('Misión Elo móvil · los fallos mantienen el nivel, el vistazo cuenta y el repaso conserva el resultado', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  const game = await playRound(page, false)
-  await expect(game.locator('.report')).toContainText('Retos con ayuda · 1')
-  await review(game)
+test('Misión Elo móvil · 14 retos, ayudas, repaso y resultado estable', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844})
+  const game=await playRound(page,false)
+  const score=await game.locator('.score').innerText()
+  await expect(game.locator('.score')).toContainText('Retos con ayuda · 1')
+  await game.locator('[data-do="review-0"]').click()
+  await expect(game.locator('[data-do="prevReview"]')).toBeDisabled()
+  await game.locator('[data-do="mine"]').click()
+  await expect(game.locator('[data-do="mine"]')).toHaveAttribute('aria-pressed','true')
+  await game.locator('[data-do="solution"]').click()
+  await game.locator('[data-do="nextReview"]').click()
+  await expect(game.locator('.question h3')).toHaveText('Reto 2')
+  await game.locator('[data-do="result"]').click()
+  expect(await game.locator('.score').innerText()).toBe(score)
+})
+
+test('Gambits · oferta del Benko y vuelta al test sin perder la elección', async ({ page }) => {
+  await page.goto(route)
+  const game=page.frameLocator('#test iframe')
+  const act=(id:string)=>game.locator('[data-do="'+id+'"]').first().click()
+  await act('choose-1')
+  await act('mode-gambits')
+  await expect(game.locator('.book [data-do^="opening-"]')).toHaveCount(25)
+  await act('studyIdeas')
+  await expect(game.locator('.book [data-do^="idea-"]')).toHaveCount(12)
+  await game.getByRole('button',{name:/Benko/}).click()
+  await act('tag-0')
+  await act('check')
+  await expect(game.locator('.right-answer')).toContainText('White')
+  await act('listOpen')
+  await act('studyLines')
+  await game.getByRole('button',{name:/Benko/}).click()
+  await act('origin-b7')
+  await game.getByRole('button',{name:'Pick a square b5',exact:true}).click()
+  await act('confirmLine')
+  await expect(game.locator('.question h3')).toHaveText('Full line solved!')
+  await act('mode-test')
+  await expect(game.locator('.choices [data-do="choose-1"]')).toHaveAttribute('aria-pressed','true')
 })
 
 test('Skills · diez motivos, juicio y primer mate sin perder una partida en curso', async ({ page }) => {

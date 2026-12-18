@@ -5,6 +5,11 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { evaluatePilot } from './evaluate-elo-pilot.mjs'
 
+function run(input) {
+  const file = fileURLToPath(new URL('./evaluate-elo-pilot.mjs', import.meta.url))
+  return spawnSync(process.execPath, [file, '-'], { input, encoding: 'utf8' })
+}
+
 const header = 'code,pool,reference,games,provisional,baseLow,baseHigh,extraLow,extraHigh'
 const complete = 'P1,lichess-rapid,1200,30,0,1000,1400,1300,1500'
 const abstains = 'P5,lichess-rapid,1680,30,0,,,,'
@@ -62,8 +67,6 @@ test('Rechaza escalas mezcladas, códigos duplicados, errores de formato y rango
 })
 
 test('La CLI admite entrada estándar y nunca imprime códigos individuales', () => {
-  const file = fileURLToPath(new URL('./evaluate-elo-pilot.mjs', import.meta.url))
-  const run = input => spawnSync(process.execPath, [file, '-'], { input, encoding: 'utf8' })
   const ok = run(sample)
   assert.equal(ok.status, 0)
   assert.equal(JSON.parse(ok.stdout).base.mae, 166.67)
@@ -80,4 +83,79 @@ test('Los rangos de la versión multilingüe admiten pasos de 50 con los mismos 
   assert.equal(r.base.meanWidth, 500)
   assert.equal(r.paired.base.mae, 0)
   assert.throws(() => evaluatePilot([header, 'X,lichess-rapid,1800,30,0,50,2050,,'].join('\n')), /Fila/)
+})
+
+const adaptiveHeader = 'code,pool,reference,games,provisional,challenges,middle,low,high'
+const adaptiveAbstention = 'Q5,lichess-rapid,935,30,0,14,,,'
+const adaptiveProvisional = 'Q6,lichess-rapid,1500,84,1,20,1400,1200,1600'
+const adaptiveSample = [
+  adaptiveHeader,
+  'Q1,lichess-rapid,400,30,0,14,200,100,400',
+  'Q2,lichess-rapid,1300,51,0,20,1600,1400,1800',
+  'Q3,lichess-rapid,1800,84,0,30,1800,1550,2050',
+  'Q4,lichess-rapid,2300,80,0,40,2500,2300,2600',
+  adaptiveAbstention, adaptiveProvisional,
+].join('\n')
+
+test('La prueba adaptativa usa el centro mostrado aunque el rango esté recortado y desglosa por duración', () => {
+  const r = evaluatePilot(adaptiveSample)
+  assert.equal(r.pool, 'lichess-rapid')
+  assert.equal(r.participants, 6)
+  assert.equal(r.excludedProvisional, 1)
+  assert.equal(r.eligible, 5)
+  assert.deepEqual(r.overall, {
+    estimates: 4, abstentions: 1, abstentionPct: 20, mae: 175, bias: 75,
+    medianAbsoluteError: 200, within200Pct: 75, coveragePct: 75, meanWidth: 375,
+  })
+  assert.deepEqual(r.byChallenges[14], {
+    eligible: 2, estimates: 1, abstentions: 1, abstentionPct: 50, mae: 200, bias: -200,
+    medianAbsoluteError: 200, within200Pct: 100, coveragePct: 100, meanWidth: 300,
+  })
+  assert.equal(r.byChallenges[20].eligible, 1)
+  assert.equal(r.byChallenges[20].coveragePct, 0)
+  assert.equal(r.byChallenges[30].mae, 0)
+  assert.equal(r.byChallenges[40].bias, 200)
+  assert.equal(r.byChallenges[40].coveragePct, 100)
+  assert.deepEqual(evaluatePilot('\uFEFF' + adaptiveSample.replaceAll('\n', '\r\n') + '\r\n'), r)
+})
+
+test('Distingue un grupo adaptativo vacío de uno sin estimaciones', () => {
+  const r = evaluatePilot([adaptiveHeader, adaptiveAbstention, adaptiveProvisional].join('\n'))
+  assert.equal(r.overall.abstentionPct, 100)
+  assert.equal(r.overall.bias, null)
+  assert.equal(r.byChallenges[14].eligible, 1)
+  assert.equal(r.byChallenges[14].abstentionPct, 100)
+  assert.equal(r.byChallenges[14].mae, null)
+  assert.equal(r.byChallenges[20].eligible, 0)
+  assert.equal(r.byChallenges[20].abstentionPct, null)
+  assert.equal(r.byChallenges[40].coveragePct, null)
+  const empty = evaluatePilot([adaptiveHeader, adaptiveProvisional].join('\n'))
+  assert.equal(empty.eligible, 0)
+  assert.equal(empty.overall.abstentionPct, null)
+  assert.equal(empty.overall.mae, null)
+})
+
+test('Rechaza duraciones no válidas, cifras incompletas y mezclas de versiones o escalas', () => {
+  for (const row of [
+    complete, adaptiveProvisional.replace('20,1400', '15,1400'),
+    adaptiveAbstention.replace('lichess-rapid', 'lichess-blitz'),
+    adaptiveAbstention.replace('30,0', '29,0'),
+    ...['10,,,', '020,,,', '40,1200,,', '40,,1000,1400', '40,1200,,1400', '40,1200,1000,',
+      '14,1250,1000,1400', '20,1e3,750,1250', '20,1400,900,1300', '30,1000,1100,1500',
+      '40,2500,2300,2700', '30,1700,1490,1900', '30,1700,1900,1500',
+    ].map(result => 'QZ,lichess-rapid,1440,48,0,' + result),
+  ]) assert.throws(() => evaluatePilot(adaptiveHeader + '\n' + row), /Fila 2/)
+  assert.throws(() => evaluatePilot(adaptiveSample + '\n' + adaptiveAbstention.replace('Q5', 'q5')), /duplicado/)
+})
+
+test('La CLI adaptativa imprime solo agregados y oculta códigos incluso al fallar', () => {
+  const ok = run(adaptiveSample)
+  assert.equal(ok.status, 0)
+  assert.deepEqual(JSON.parse(ok.stdout), evaluatePilot(adaptiveSample))
+  assert.doesNotMatch(ok.stdout, /Q[1-6]/)
+  const bad = run(adaptiveSample + '\n' + adaptiveProvisional)
+  assert.equal(bad.status, 1)
+  assert.equal(bad.stdout, '')
+  assert.match(bad.stderr, /Fila 8/)
+  assert.doesNotMatch(bad.stderr, /Q6/)
 })

@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/herramientas`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/herramientas/conjugador`, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE}/herramientas/ajedrez`, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}${chessEloPath}`, changeFrequency: 'monthly', priority: 0.75, images: [`${BASE}/images/test-elo-ajedrez.png`] },
+    { url: `${BASE}${chessEloPath}`, changeFrequency: 'monthly', priority: 0.75, images: [`${BASE}/images/kids/kids-ajedrez-docente.jpg`] },
     ...chessActivities.map(({ mode }) => ({
       url: `${BASE}${chessActivityPath(mode)}`, changeFrequency: 'monthly' as const, priority: 0.7,
     })),

@@ -1101,15 +1101,15 @@ const eloLanguages = {
       "네 가지 선택지를 살펴보고 답을 확인하세요. 맞히면 별을 받고 틀려도 레벨은 유지돼요. 힌트를 쓰거나 이전과 같은 문제면 연습으로만 인정해요."
     ],
     "labNote": [
-      "Spot three tactics and judge two moves. Only the three new mating lines affect the estimate, once all eight are done.",
-      "Detecta tres patrones y evalúa dos jugadas. Solo los tres mates nuevos afectan la estimación al terminar los ocho retos.",
-      "Trova tre tattiche e valuta due mosse. Solo i tre nuovi matti contano per la stima dopo tutte e otto le sfide.",
-      "Repère trois tactiques et évalue deux coups. Seuls les trois nouveaux mats comptent dans l’estimation à la fin des huit défis.",
-      "Identifique três táticas e avalie dois lances. Só os três mates novos entram na estimativa após os oito desafios.",
-      "Erkenne drei Motive und beurteile zwei Züge. Nur die drei neuen Mattaufgaben zählen für die Schätzung nach allen acht Aufgaben.",
-      "Найди три приёма и оцени два хода. Только три новые задачи на мат повлияют на оценку после всех восьми заданий.",
-      "戦術を3問、指し手の評価を2問解こう。全8問の終了後、新しいメイト問題3問だけが推定値に反映されます。",
-      "전술 세 가지를 찾고 두 수를 평가해요. 여덟 문제를 마치면 새로운 메이트 문제 세 개만 추정치에 반영돼요."
+      "This practice doesn’t change your estimate.",
+      "Esta práctica no cambia tu estimación.",
+      "Questa pratica non modifica la stima.",
+      "Cet entraînement ne modifie pas ton estimation.",
+      "Esta prática não altera sua estimativa.",
+      "Diese Übung ändert deine Schätzung nicht.",
+      "Эта тренировка не влияет на оценку.",
+      "練習は推定値に影響しません。",
+      "연습은 추정치에 영향을 주지 않아요."
     ],
     "reset": [
       "Restart",
@@ -1264,6 +1264,149 @@ const eloLanguages = {
       "Ход g6 ведёт к варианту дракона. С g7 слон будет смотреть вдоль большой диагонали.",
       "g6でドラゴンになります。ビショップはg7から長い斜線を狙います。",
       "g6로 드래곤 형태가 돼요. 비숍은 g7에서 긴 대각선을 겨누게 돼요."
+    ],
+    "gambits": [
+      "Gambits",
+      "Gambitos",
+      "Gambetti",
+      "Gambits",
+      "Gambitos",
+      "Gambits",
+      "Гамбиты",
+      "ギャンビット",
+      "갬빗"
+    ],
+    "whichOpening": [
+      "Which opening is this?",
+      "¿Qué apertura es esta?",
+      "Che apertura è?",
+      "Quelle est cette ouverture ?",
+      "Que abertura é esta?",
+      "Welche Eröffnung ist das?",
+      "Что это за дебют?",
+      "このオープニングは？",
+      "어떤 오프닝인가요?"
+    ],
+    "whichGambit": [
+      "Which gambit do you see?",
+      "¿Qué gambito ves?",
+      "Quale gambetto riconosci?",
+      "Quel gambit reconnais-tu ?",
+      "Que gambito você reconhece?",
+      "Welches Gambit erkennst du?",
+      "Какой это гамбит?",
+      "どのギャンビットですか？",
+      "어떤 갬빗인가요?"
+    ],
+    "offerPawn": [
+      "Play the gambit move",
+      "Juega el movimiento del gambito",
+      "Gioca la mossa del gambetto",
+      "Joue le coup du gambit",
+      "Jogue o lance do gambito",
+      "Spiele den Gambitzug",
+      "Сыграй ход гамбита",
+      "ギャンビットの一手を指そう",
+      "갬빗 수를 두세요"
+    ],
+    "bookLine": [
+      "Play this line. Other moves may also be good.",
+      "Juega esta variante. Otras jugadas también pueden ser buenas.",
+      "Gioca questa variante. Anche altre mosse possono essere buone.",
+      "Joue cette variante. D’autres coups peuvent être bons aussi.",
+      "Jogue esta variante. Outros lances também podem ser bons.",
+      "Spiele diese Variante. Andere Züge können auch gut sein.",
+      "Сыграй этот вариант. Другие ходы тоже могут быть хорошими.",
+      "この変化を指そう。他にも良い手はあります。",
+      "이 수순을 두세요. 다른 좋은 수도 있을 수 있어요."
+    ],
+    "bookGuide": [
+      "Pick a line to play on the board. Practice stays separate from your estimate.",
+      "Elige una variante para jugarla en el tablero. La práctica va aparte de tu estimación.",
+      "Scegli una variante da giocare. La pratica non incide sulla stima.",
+      "Choisis une variante à jouer. L’entraînement ne modifie pas ton estimation.",
+      "Escolha uma variante para jogar. A prática não altera a estimativa.",
+      "Wähle eine Variante zum Nachspielen. Das Training zählt nicht für die Schätzung.",
+      "Выбери вариант и разыграй его на доске. Тренировка не влияет на оценку.",
+      "盤上で指す変化を選ぼう。練習は推定値に影響しません。",
+      "연습할 수순을 고르세요. 연습은 추정치에 영향을 주지 않아요."
+    ],
+    "recognition": [
+      "Recognition",
+      "Reconocimiento",
+      "Riconoscimento",
+      "Reconnaissance",
+      "Reconhecimento",
+      "Erkennen",
+      "Узнавание",
+      "見分ける",
+      "알아보기"
+    ],
+    "idea": [
+      "Compensation",
+      "Compensación",
+      "Compenso",
+      "Compensation",
+      "Compensação",
+      "Kompensation",
+      "Компенсация",
+      "代償",
+      "보상"
+    ],
+    "advance": [
+      "You unlocked @ challenges!",
+      "¡Desbloqueaste @ retos!",
+      "Hai sbloccato @ sfide!",
+      "Tu as débloqué @ défis !",
+      "Você desbloqueou @ desafios!",
+      "Du hast @ Aufgaben freigeschaltet!",
+      "Теперь доступно @ заданий!",
+      "全@問にレベルアップ！",
+      "총 @문제에 도전할 수 있어요!"
+    ],
+    "journey": [
+      "Start with 14 challenges. Solve positions without help to reach 20, 30 or 40. A full line counts once.",
+      "Empieza con 14 retos. Resuelve posiciones sin ayuda para llegar a 20, 30 o 40. Una variante completa cuenta una vez.",
+      "Inizia con 14 sfide. Risolvi senza aiuti per arrivare a 20, 30 o 40. Una variante completa vale una prova.",
+      "Commence par 14 défis. Résous les positions sans aide pour atteindre 20, 30 ou 40. Chaque variante compte une fois.",
+      "Comece com 14 desafios. Resolva sem ajuda para chegar a 20, 30 ou 40. Cada variante conta uma vez.",
+      "Starte mit 14 Aufgaben. Löse Stellungen ohne Hilfe, um 20, 30 oder 40 zu erreichen. Jede Variante zählt einmal.",
+      "Начни с 14 заданий. Решай без подсказок, чтобы дойти до 20, 30 или 40. Весь вариант считается одной задачей.",
+      "まずは14問。ヒントなしで解くと20問、30問、40問に進めます。手順全体で1問です。",
+      "14문제로 시작해요. 도움 없이 풀면 20, 30, 40문제까지 늘어나요. 한 수순은 한 문제로 계산해요."
+    ],
+    "theory": [
+      "Recognition, move judgments, openings and gambits have their own scores. Only fresh board challenges solved or attempted without help enter the estimate.",
+      "Reconocer motivos, evaluar jugadas, aperturas y gambitos tiene puntuación aparte. Para estimar tu nivel cuentan tus aciertos y errores en posiciones nuevas sin ayuda.",
+      "Motivi, giudizi, aperture e gambetti hanno punteggi separati. La stima considera successi ed errori nelle nuove posizioni senza aiuti.",
+      "Motifs, jugements, ouvertures et gambits ont leurs propres scores. L’estimation tient compte des réussites et des erreurs sur les positions inédites sans aide.",
+      "Padrões, avaliação de lances, aberturas e gambitos têm pontuações próprias. A estimativa considera acertos e erros em posições novas sem dicas.",
+      "Motive, Zugbewertungen, Eröffnungen und Gambits zählen separat. Für die Schätzung zählen richtige und falsche Antworten in neuen Stellungen ohne Hilfe.",
+      "Мотивы, оценка ходов, дебюты и гамбиты идут в отдельный зачёт. Учитываются успехи и ошибки в новых позициях без подсказок.",
+      "手筋の識別、指し手の評価、序盤定跡、ギャンビットは別採点です。推定には、初見でヒントなしの局面の正解と不正解を使います。",
+      "전술 파악, 수 평가, 오프닝, 갬빗은 따로 채점해요. 처음 보는 국면에서 도움 없이 시도한 정답과 오답을 추정에 반영해요."
+    ],
+    "proofNeeded": [
+      "We need more complete lines and harder plans before showing a high estimate.",
+      "Faltan variantes completas y planes difíciles para justificar una estimación alta.",
+      "Servono più varianti complete e piani difficili per una stima alta.",
+      "Il faut plus de variantes complètes et de plans difficiles pour une estimation élevée.",
+      "Faltam variantes completas e planos difíceis para justificar uma estimativa alta.",
+      "Für eine hohe Schätzung brauchen wir mehr vollständige Varianten und schwierige Pläne.",
+      "Для высокой оценки нужно решить больше полных вариантов и сложных позиционных задач.",
+      "高い推定値を出すには、さらに手順を最後まで読み、難しいプランを見つける必要があります。",
+      "높은 추정치를 내려면 더 많은 수순을 완성하고 어려운 계획을 찾아야 해요."
+    ],
+    "skip": [
+      "I don’t know yet",
+      "Todavía no sé",
+      "Non lo so ancora",
+      "Je ne sais pas encore",
+      "Ainda não sei",
+      "Weiß ich noch nicht",
+      "Пока не знаю",
+      "まだわからない",
+      "아직 모르겠어요"
     ]
   },
   "content": {
@@ -1545,6 +1688,31 @@ const eloLanguages = {
           "Which push lets you sacrifice two pawns so the third can race to promotion?",
           "Draw one of the outside pawns off its file, then lure the middle pawn away.",
           "Play b6. If the a7-pawn takes, offer c6. If Black takes again, your a-pawn runs free. If the c7-pawn takes first, mirror the plan."
+        ],
+        [
+          "How can you prepare a lasting outpost on d5 for the knight on c3?",
+          "Your pawns already support d5. Which black piece could trade itself for your knight?",
+          "After Bxf6 Bxf6, play Nd5. The bishop runs on the opposite color and the pawns on c5 and e5 can no longer challenge d5."
+        ],
+        [
+          "Your knight needs two jumps to attack the rook on c8. Which push secures its landing square with a pawn?",
+          "Plan a route through c4. Look for a square behind the black pawns on a6 and c5.",
+          "After a5 the knight can travel via c4 to b6. There the a5-pawn protects it and the knight attacks the rook."
+        ],
+        [
+          "Which move offers a series of equal trades that can bring your rook to the fifth rank?",
+          "Count how many white pieces can recapture on the square just ahead of the isolated pawn.",
+          "After d5 exd5, take with the bishop first. If Black keeps trading, your queen and finally your rook can recapture on d5."
+        ],
+        [
+          "Black wants to bring the king closer before pushing the pawn. How can your rook block every way forward?",
+          "Cut off the king from the side. Once the pawn advances, the king has less shelter from checks from behind.",
+          "Ra3 seals the third rank. After ...e3, the rook can switch to a7 and answer ...Kf3 with Rf7+."
+        ],
+        [
+          "How can White take the opposition and deny Black a waiting move on the wing?",
+          "Keep your king on e5. If Black can still push a pawn, the black king can stay put too.",
+          "The two-square push h4 locks both pawns. Black must move the king. After ...Kd7, White slips in on f6."
         ]
       ],
       [
@@ -2098,6 +2266,31 @@ const eloLanguages = {
           "Quale spinta permette di sacrificare due pedoni per far correre il terzo a promozione?",
           "Attira uno dei pedoni laterali fuori dalla sua colonna. Poi devia il pedone centrale.",
           "Gioca b6. Se prende il pedone di a7, offri c6. Se il Nero prende ancora, il pedone sulla colonna a è libero. Se prende prima da c7, inverti i lati."
+        ],
+        [
+          "Come puoi far sì che il cavallo di c3 resti in d5 dopo il salto?",
+          "I tuoi pedoni sostengono già d5. Quale pezzo nero potrebbe cambiarsi per il tuo cavallo?",
+          "Dopo Bxf6 Bxf6 gioca Nd5. L’alfiere nero corre sull’altro colore e i pedoni c5 ed e5 non possono più attaccare d5."
+        ],
+        [
+          "Al cavallo servono due salti per attaccare la torre in c8. Quale spinta protegge con un pedone la casa di arrivo?",
+          "Passa per c4. Cerca una casa dietro i pedoni neri a6 e c5.",
+          "Dopo a5 il cavallo può passare per c4 e arrivare in b6. Lì il pedone a5 lo protegge e il cavallo attacca la torre."
+        ],
+        [
+          "Quale mossa propone una serie di cambi alla pari che può portare la tua torre sulla quinta traversa?",
+          "Conta quanti pezzi bianchi possono riprendere sulla casa davanti al pedone isolato.",
+          "Dopo d5 exd5 riprendi prima con l’alfiere. Se il Nero continua i cambi, la donna e infine la torre possono riprendere in d5."
+        ],
+        [
+          "Il Nero vuole avvicinare il re prima di spingere il pedone. Come può la tua torre chiudere ogni via in avanti?",
+          "Taglia la strada di lato. Dopo la spinta il re avrà meno riparo dagli scacchi da dietro.",
+          "Ra3 chiude la terza traversa. Dopo ...e3 la torre può andare in a7 e rispondere a ...Kf3 con Rf7+."
+        ],
+        [
+          "Come prendere l’opposizione senza lasciare al Nero una mossa di attesa sull’ala?",
+          "Tieni il re in e5. Se il Nero può ancora spingere un pedone, anche il suo re può restare fermo.",
+          "La spinta di due case h4 blocca entrambi i pedoni. Il Nero deve muovere il re. Dopo ...Kd7 il Bianco entra in f6."
         ]
       ],
       [
@@ -2651,6 +2844,31 @@ const eloLanguages = {
           "Quelle poussée permet de sacrifier deux pions pour que le troisième file à la promotion ?",
           "Attire un des pions des côtés hors de sa colonne. Puis détourne le pion du milieu.",
           "Joue b6. Si le pion a7 prend, offre c6. Si les Noirs prennent encore, la voie est libre sur la colonne a. Si le pion c7 prend en premier, inverse les côtés."
+        ],
+        [
+          "Comment installer durablement le cavalier de c3 en d5 ?",
+          "Tes pions soutiennent déjà d5. Quelle pièce noire pourrait s’échanger contre ton cavalier ?",
+          "Après Bxf6 Bxf6, joue Nd5. Le fou noir circule sur l’autre couleur et les pions c5 et e5 ne peuvent plus attaquer d5."
+        ],
+        [
+          "Ton cavalier peut attaquer la tour c8 en deux sauts. Quelle poussée fait protéger sa case d’arrivée par un pion ?",
+          "Passe par c4. Cherche une case derrière les pions noirs a6 et c5.",
+          "Après a5, le cavalier peut rejoindre b6 en passant par c4. Le pion a5 le protège et le cavalier attaque la tour."
+        ],
+        [
+          "Quel coup propose une série d’échanges à valeur égale qui peut amener ta tour sur la cinquième rangée ?",
+          "Compte les pièces blanches qui peuvent reprendre sur la case juste devant le pion isolé.",
+          "Après d5 exd5, reprends d’abord avec le fou. Si les noirs poursuivent les échanges, ta dame puis ta tour peuvent reprendre en d5."
+        ],
+        [
+          "Les noirs veulent avancer le roi avant de pousser le pion. Comment ta tour peut-elle lui barrer toutes les voies vers l’avant ?",
+          "Barre le passage de côté. Après la poussée, le roi aura moins d’abris contre les échecs par derrière.",
+          "Ra3 ferme la troisième rangée. Après ...e3, la tour peut passer en a7 et répondre à ...Kf3 par Rf7+."
+        ],
+        [
+          "Comment prendre l’opposition sans laisser aux noirs de coup d’attente sur l’aile ?",
+          "Garde ton roi en e5. Si les noirs peuvent encore pousser un pion, leur roi peut aussi rester en place.",
+          "La poussée de deux cases h4 bloque les deux pions. Les noirs doivent bouger le roi. Après ...Kd7, les blancs entrent en f6."
         ]
       ],
       [
@@ -3204,6 +3422,31 @@ const eloLanguages = {
           "Que avanço permite sacrificar dois peões para que o terceiro corra até a promoção?",
           "Atraia um dos peões laterais para fora da coluna dele. Depois desvie o peão do meio.",
           "Jogue b6. Se o peão de a7 capturar, ofereça c6. Se as pretas capturarem de novo, a coluna a fica livre. Se capturarem de c7 primeiro, inverta os lados."
+        ],
+        [
+          "Como fazer o cavalo de c3 se firmar em d5 depois do salto?",
+          "Seus peões já apoiam d5. Qual peça preta poderia ser trocada pelo seu cavalo?",
+          "Após Bxf6 Bxf6, jogue Nd5. O bispo preto anda pela outra cor e os peões de c5 e e5 já não podem atacar d5."
+        ],
+        [
+          "Seu cavalo precisa de dois saltos para atacar a torre de c8. Qual avanço protege a casa de chegada com um peão?",
+          "Passe por c4. Procure uma casa atrás dos peões pretos de a6 e c5.",
+          "Após a5, o cavalo pode passar por c4 e chegar a b6. Ali o peão de a5 o protege e o cavalo ataca a torre."
+        ],
+        [
+          "Qual lance propõe uma série de trocas de peças de mesmo valor que pode levar sua torre à quinta fileira?",
+          "Conte quantas peças brancas podem recapturar na casa à frente do peão isolado.",
+          "Após d5 exd5, recapture primeiro com o bispo. Se as pretas continuarem as trocas, sua dama e por fim sua torre podem recapturar em d5."
+        ],
+        [
+          "As pretas querem aproximar o rei antes de avançar o peão. Como sua torre pode fechar todos os caminhos para a frente?",
+          "Corte o caminho pela lateral. Após o avanço, o rei terá menos abrigo contra xeques por trás.",
+          "Ra3 fecha a terceira fileira. Após ...e3, a torre pode ir a a7 e responder a ...Kf3 com Rf7+."
+        ],
+        [
+          "Como ganhar a oposição sem deixar um lance de espera para as pretas na ala?",
+          "Mantenha o rei em e5. Se as pretas ainda puderem avançar um peão, o rei preto também pode ficar parado.",
+          "O avanço de duas casas h4 bloqueia os dois peões. As pretas têm de mover o rei. Após ...Kd7, as brancas entram por f6."
         ]
       ],
       [
@@ -3757,6 +4000,31 @@ const eloLanguages = {
           "Mit welchem Zug kannst du zwei Bauern opfern, damit der dritte zur Umwandlung durchläuft?",
           "Locke einen der beiden äußeren Bauern von seiner Linie weg. Lenke dann den mittleren ab.",
           "Spiele b6. Schlägt der Bauer von a7, biete c6 an. Schlägt Schwarz wieder, ist dein a-Bauer frei. Schlägt zuerst der Bauer von c7, tausche die Seiten."
+        ],
+        [
+          "Wie verschaffst du dem Springer c3 einen dauerhaften Stützpunkt auf d5?",
+          "Deine Bauern decken d5 schon. Welche schwarze Figur könnte sich gegen deinen Springer tauschen?",
+          "Nach Bxf6 Bxf6 folgt Nd5. Der schwarze Läufer zieht auf der anderen Farbe. Die Bauern c5 und e5 können d5 nicht mehr angreifen."
+        ],
+        [
+          "Dein Springer kann in zwei Sprüngen den Turm c8 angreifen. Welcher Bauernzug sichert das Zielfeld?",
+          "Plane den Weg über c4. Suche ein Feld hinter den schwarzen Bauern a6 und c5.",
+          "Nach a5 kann der Springer über c4 nach b6 gelangen. Dort ist er vom Bauern a5 gedeckt und greift den Turm an."
+        ],
+        [
+          "Welcher Zug bietet eine Reihe gleichwertiger Abtäusche an, die deinen Turm auf die fünfte Reihe bringen kann?",
+          "Zähle die weißen Figuren, die direkt vor dem isolierten Bauern zurückschlagen können.",
+          "Nach d5 exd5 nimm zuerst mit dem Läufer. Tauscht Schwarz weiter, können die Dame und zuletzt der Turm auf d5 zurückschlagen."
+        ],
+        [
+          "Schwarz will zuerst den König vorziehen, dann den Bauern. Wie versperrt dein Turm dem König jeden Weg nach vorn?",
+          "Sperre den Weg von der Seite. Nach dem Vorstoß findet der König weniger Schutz vor Schachs von hinten.",
+          "Ra3 sperrt die dritte Reihe. Nach ...e3 kann der Turm nach a7 wechseln und ...Kf3 mit Rf7+ beantworten."
+        ],
+        [
+          "Wie gewinnst du die Opposition, ohne Schwarz einen Wartezug am Flügel zu lassen?",
+          "Lass den König auf e5. Kann Schwarz noch einen Bauern ziehen, darf auch der schwarze König stehen bleiben.",
+          "Der Doppelschritt h4 blockiert beide Randbauern. Schwarz muss den König ziehen. Nach ...Kd7 dringt Weiß über f6 ein."
         ]
       ],
       [
@@ -4310,6 +4578,31 @@ const eloLanguages = {
           "Каким ходом можно пожертвовать две пешки, чтобы третья прорвалась к полю превращения?",
           "Отвлеки одну из крайних пешек с её вертикали, а потом уведи в сторону среднюю пешку.",
           "Сыграй b6. Если берёт пешка с a7, предложи c6. После второго взятия пешка по линии a свободна. Если первой берёт пешка с c7, действуй зеркально."
+        ],
+        [
+          "Как закрепить коня с c3 на поле d5?",
+          "Твои пешки уже защищают d5. Какая чёрная фигура может разменяться на твоего коня?",
+          "После Bxf6 Bxf6 играй Nd5. Чёрный слон ходит по полям другого цвета, а пешки c5 и e5 уже не могут атаковать d5."
+        ],
+        [
+          "Коню нужны два прыжка, чтобы напасть на ладью c8. Какой ход пешкой защитит конечное поле?",
+          "Ищи путь через c4. Цель за спиной чёрных пешек a6 и c5.",
+          "После a5 конь может через c4 попасть на b6. Там его защищает пешка a5, а сам он нападает на ладью."
+        ],
+        [
+          "Как предложить серию равноценных разменов, после которых твоя ладья сможет выйти на пятую горизонталь?",
+          "Сосчитай белые фигуры, которые смогут взять в ответ на поле перед изолированной пешкой.",
+          "После d5 exd5 сначала бери слоном. Если чёрные продолжат размены, на d5 смогут взять ферзь и затем ладья."
+        ],
+        [
+          "Чёрные хотят сначала приблизить короля и только потом двинуть пешку. Как ладьёй перекрыть королю все пути вперёд?",
+          "Перекрой путь сбоку. После хода пешки королю будет труднее укрыться от шахов с тыла.",
+          "Ra3 перекрывает третью горизонталь. После ...e3 ладья может перейти на a7 и ответить на ...Kf3 ходом Rf7+."
+        ],
+        [
+          "Как занять оппозицию и лишить чёрных запасного хода на фланге?",
+          "Оставь короля на e5. Если у чёрных есть ход пешкой, их король тоже может остаться на месте.",
+          "Ход сразу на два поля h4 блокирует обе крайние пешки. Чёрные обязаны пойти королём. После ...Kd7 белые проникают на f6."
         ]
       ],
       [
@@ -4863,6 +5156,31 @@ const eloLanguages = {
           "どの手ならポーンを二つ犠牲にして、残りの一つを昇格まで走らせられるかな？",
           "まず両端のどちらかのポーンを隣の列に誘い出し、次に真ん中のポーンをそらそう。",
           "b6に進めよう。a7のポーンが取ったら、次はc6に進めて取らせよう。これでa列を走れるよ。先にc7のポーンが取ったら左右を逆に考えてね。"
+        ],
+        [
+          "c3のナイトをd5に長く居座らせるには、まずどうする？",
+          "d5は白のポーンが守っているね。ナイトと交換できる黒の駒はどれ？",
+          "Bxf6 Bxf6の後にNd5。黒のビショップはd5とは違う色のマスを進み、c5とe5のポーンはもうd5を攻撃できないよ。"
+        ],
+        [
+          "ナイトが2回跳ねてc8のルークを攻めるよ。着地点をポーンで守る手は？",
+          "c4を経由しよう。黒のa6とc5のポーンの後ろにあるマスを探してね。",
+          "a5の後、ナイトはc4を経由してb6に行けるよ。そこでa5のポーンに守られながらルークを攻められるね。"
+        ],
+        [
+          "同じ価値の駒を次々に交換してルークを5段目に出すには、どの手から始める？",
+          "孤立ポーンの一つ前のマスで取り返せる白の駒を数えよう。",
+          "d5 exd5の後はまずビショップで取り返そう。黒が交換を続けたら、次はクイーン、最後はルークがd5で取り返せるよ。"
+        ],
+        [
+          "黒はポーンを進める前にキングを近づけたいよ。ルークでキングの前進をすべて防ぐには？",
+          "横から道を塞ごう。ポーンが進むとキングは後ろからのチェックを避けにくくなるよ。",
+          "Ra3で3段目を封鎖。...e3の後はルークをa7に移し、...Kf3にRf7+で応じられるよ。"
+        ],
+        [
+          "黒に端での待ち手を残さず、オポジションを取るには？",
+          "キングはe5に置いたままにしよう。黒がポーンを動かせるなら、黒キングもその場にいられるよ。",
+          "2マス進むh4で端のポーン同士が動けなくなるよ。黒はキングを動かすしかないね。...Kd7なら白はf6から入れるよ。"
         ]
       ],
       [
@@ -5416,6 +5734,31 @@ const eloLanguages = {
           "폰 두 개를 희생해서 나머지 한 개가 승격까지 달릴 수 있게 하는 수는 무엇일까요?",
           "양쪽 끝에 있는 폰 중 하나를 옆 세로줄로 유인한 뒤 가운데 폰도 다른 곳으로 유인하세요.",
           "b6으로 미세요. a7의 폰이 잡으면 c6을 내주세요. 흑이 또 잡으면 a 세로줄의 폰이 달려갈 수 있어요. c7의 폰이 먼저 잡으면 좌우를 바꿔서 생각하세요."
+        ],
+        [
+          "c3 나이트가 d5에 오래 자리 잡으려면 먼저 어떤 수를 둘까요?",
+          "백 폰들이 이미 d5를 지켜요. 어떤 흑 기물이 나이트와 교환될 수 있을까요?",
+          "Bxf6 Bxf6 뒤에 Nd5를 두세요. 흑 비숍은 d5와 다른 색 칸으로만 다니고, c5와 e5 폰은 더 이상 d5를 공격할 수 없어요."
+        ],
+        [
+          "나이트가 두 번 뛰어 c8 룩을 노려요. 도착할 칸을 폰으로 지키는 수는?",
+          "c4를 거치는 길을 그려 보세요. 흑의 a6 폰과 c5 폰 뒤에 있는 칸을 찾아보세요.",
+          "a5 뒤에 나이트는 c4를 거쳐 b6로 갈 수 있어요. 그곳에서 a5 폰의 보호를 받으며 룩을 공격해요."
+        ],
+        [
+          "같은 가치의 기물을 차례로 교환하면서 룩을 5행까지 올리려면 어떤 수로 시작할까요?",
+          "고립 폰 바로 앞 칸에서 되잡을 수 있는 백 기물이 몇 개인지 세어 보세요.",
+          "d5 exd5 뒤에 먼저 비숍으로 되잡아요. 흑이 계속 교환하면 퀸, 마지막으로 룩이 d5에서 되잡을 수 있어요."
+        ],
+        [
+          "흑은 폰을 밀기 전에 킹을 가까이 두려 해요. 룩으로 킹의 모든 전진 경로를 막는 수는?",
+          "옆에서 길을 막아 보세요. 폰이 전진하면 킹이 뒤에서 오는 체크를 피하기 어려워져요.",
+          "Ra3로 3행을 막아요. ...e3 뒤에 룩을 a7로 옮기면 ...Kf3에 Rf7+로 응수할 수 있어요."
+        ],
+        [
+          "흑에게 가장자리에서 대기할 수를 주지 않고 오포지션을 잡으려면?",
+          "킹은 e5에 두세요. 흑이 폰을 움직일 수 있다면 흑 킹도 그대로 있을 수 있어요.",
+          "두 칸 전진하는 h4로 양쪽 h폰이 막혀요. 흑은 킹을 움직여야 해요. ...Kd7 뒤에 백은 f6로 진입해요."
         ]
       ],
       [

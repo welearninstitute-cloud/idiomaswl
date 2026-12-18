@@ -7,9 +7,9 @@ export function EloCard() {
     <Link className={styles.featured} href={chessEloPath} prefetch={false}>
       <span className={styles.fox} aria-hidden="true" />
       <div>
-        <span className={styles.kicker}>15 retos · Sin reloj</span>
+        <span className={styles.kicker}>14 a 40 retos · Sin reloj</span>
         <h2>Misión Elo</h2>
-        <p>Estima tu nivel de ajedrez con retos de táctica, posición y visión a ciegas.</p>
+        <p>Estima tu nivel en nueve idiomas. Resuelve tácticas, elige planes y pon a prueba tus aperturas y gambitos.</p>
         <strong>Hacer el test de Elo gratis <span aria-hidden="true">→</span></strong>
       </div>
     </Link>

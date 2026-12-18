@@ -9,9 +9,13 @@ function measureElo(rounds, extra = [], mates = []) {
   const openBands = [550, 800, 1050, 1300, 1550, 1800, 2050, 2300]
   const weights = [0.5, 0.4, 0.1]
   const groups = [[], [], []]
-  for (const {p, skill, answer, hit, repeated} of rounds) {
+  for (const {p, skill, answer, hit, repeated, difficulty} of rounds) {
     if (!answer || answer.help || repeated) continue
-    groups[skill].push({difficulty: bands[p.level - 1], hit, guess: 0.25})
+    // One independent observation for the entire variation, including a miss
+    // on its last move. Count alternative final mates as valid guesses.
+    const guess = difficulty == null ? 0.25 :
+      p.legal.reduce((prob, moves) => prob / moves.length, Math.max(1, p.mates.length))
+    groups[skill].push({difficulty: difficulty ?? bands[p.level - 1], hit, guess})
   }
   // No recalcular a mitad de la prueba libre. Retirarse tras una racha buena
   // no debe mejorar el resultado. Cada variante completa vale un único intento.

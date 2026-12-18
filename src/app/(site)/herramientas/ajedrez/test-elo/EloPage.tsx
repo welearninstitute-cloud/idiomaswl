@@ -8,7 +8,7 @@ import { eloTitle, guides, type EloLanguage } from './copy'
 import EloFrame from './EloFrame'
 import styles from './test-elo.module.css'
 
-const activities = ['principles', 'mate', 'tactic'] as const
+const activities = ['principles', 'mate', 'tactic', 'opening', 'gambit', 'endgame'] as const
 const paths = ['/herramientas', '/herramientas/ajedrez', chessEloPath]
 const weights = [50, 40, 10]
 

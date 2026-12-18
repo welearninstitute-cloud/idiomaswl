@@ -5,6 +5,17 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Misión Elo adaptativa · 18 de diciembre de 2026 · Solo local
+
+- La rama `codex/elo-poliglota-20261218` incorporó `publish/main@900af083`
+  y conservó las dos entradas anteriores de ChatLab y Misión Elo.
+- El test multilingüe se amplía a 14, 20, 30 o 40 retos. Se integraron
+  cálculo, aperturas, gambitos y compensación. El resultado separa la
+  práctica de la estimación. Se actualizó el evaluador del piloto local.
+- [Reglas, bancos y pruebas del entrenador](ajedrez-estado.md).
+  La precisión en jugadores reales sigue pendiente de medición.
+- Sin despliegues, cambios de servicios ni migraciones.
+
 ## Misión Elo multilingüe · 18 de diciembre de 2026 · Solo local
 
 - `codex/elo-poliglota-20261218` nace de `publish/main@40ded57e`.
