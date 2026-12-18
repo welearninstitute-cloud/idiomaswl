@@ -22,6 +22,10 @@ El propietario confirmó que WeLearn no es una academia. Al describir la marca e
 
 El propietario también pidió retirar la promesa de clases «1:1» o «uno a uno» de la oferta comercial. Describir el acompañamiento del tutor sin afirmar una modalidad individual. Ninguna clase, asesoría o diagnóstico con tutor es gratis; las pruebas automáticas de la web sí pueden ser gratuitas, siempre identificadas claramente como herramientas automáticas.
 
+## PDF educativos de WeLearn
+
+Todo PDF educativo original de WeLearn, sea público, privado, local o generado en el navegador, debe usar la [plantilla transversal](docs/welearn-pdf-standard.md). Antes de crear o cambiar una descarga, lee también [el estado de PDF](docs/pdf-descargables-estado.md). Utiliza el membrete de cápsulas horizontales, el sello oficial, los márgenes, el pie completo y la paleta del idioma de `src/lib/pdf/brandedDoc.ts`. Para portugués brasileño, usa verde y amarillo. Comprueba páginas renderizadas antes de entregar. Conserva las restricciones de acceso y respeta las excepciones para documentos externos del estándar.
+
 ## Antes de integrar tu rama en `main` — léelo
 
 Si tu rama nació antes del **7 de agosto de 2026**, `main` lleva por delante trabajo que no

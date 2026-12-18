@@ -9,6 +9,7 @@ import { SUBJECT_LABELS, type StudentSubject } from '@/lib/actions/studentSubjec
 import { createManagedStudent } from '@/lib/actions/studentOperations'
 import type { StudentPlan } from '@/lib/actions/assignPlan'
 import { WELEARN_LANGUAGE_OPTIONS, XPRESS_EXAM_OPTIONS, type WelearnLanguage, type XpressExamSlug } from '@/lib/student-onboarding/catalog'
+import { CHATLAB_LANGUAGES, type ChatLabLanguage } from '@/lib/student-dashboard/chatlab-languages'
 import type { ExamSubmission } from './JoseDashboardServer'
 
 export interface StudentRow {
@@ -23,6 +24,7 @@ export interface StudentRow {
   enrolled_at: string | null
   simulacro_count: number
   completed_steps: number
+  chatLabLanguages?: ChatLabLanguage['id'][]
   active_days: number
   last_active: string | null
   progress: StudentProgressRow[]
@@ -480,12 +482,6 @@ export default function StudentList({
             {list.filter(s => activityStatus(s.last_active).label === 'En riesgo').length} riesgo
           </span>
         </span>
-        <a
-          href="/chatlab/v4/profe.html" target="_blank" rel="noopener noreferrer"
-          style={{ fontSize: 12, fontWeight: 700, color: A, padding: '7px 10px', whiteSpace: 'nowrap' }}
-        >
-          Panel de ChatLab ↗
-        </a>
         <button
           onClick={() => setShowInvite(true)}
           style={{
@@ -498,6 +494,17 @@ export default function StudentList({
           + Nuevo estudiante
         </button>
       </div>
+
+      <nav aria-label="Paneles de ChatLab" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 16, fontSize: 12 }}>
+        <strong style={{ color: TEXT, marginRight: 4 }}>Panel de ChatLab</strong>
+        {CHATLAB_LANGUAGES.map(language => (
+          <a key={language.id} href={language.viewer} target="_blank" rel="noopener noreferrer"
+            aria-label={`Panel de ChatLab · ${language.label} (nueva pestaña)`}
+            style={{ fontWeight: 700, color: A, padding: '6px 10px', borderRadius: 8, border: `1px solid ${BORDER}` }}>
+            {language.label} ↗
+          </a>
+        ))}
+      </nav>
 
       {/* Table */}
       {filtered.length === 0 ? (
@@ -557,6 +564,18 @@ export default function StudentList({
                             {student.full_name ?? <span style={{ color: MUTED }}>Sin nombre</span>}
                           </p>
                           <p style={{ margin: 0, color: MUTED, fontSize: 11 }}>{student.email}</p>
+                          {!!student.chatLabLanguages?.length && (
+                            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 11 }}>
+                              <span style={{ color: MUTED }}>ChatLab</span>
+                              {CHATLAB_LANGUAGES.map(language => student.chatLabLanguages?.includes(language.id) && (
+                                <Link key={language.id} href={`/dashboard/admin/estudiantes/${student.id}#chatlab-${language.id}`} prefetch={false}
+                                  aria-label={`Progreso en ChatLab · ${language.label}`}
+                                  onClick={event => event.stopPropagation()} style={{ color: A, fontWeight: 750 }}>
+                                  {language.label} →
+                                </Link>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </td>

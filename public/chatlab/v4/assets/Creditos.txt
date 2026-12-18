@@ -3,7 +3,8 @@ Identidad de Idiomas WeLearn y recursos originales de su repositorio
 https://github.com/welearninstitute-cloud/idiomaswl
 public/images/welearn-wordmark-transparent-v2.png, src/app/icon.png y src/components/practica/ListeningArt.tsx
 Estilo adaptado de src/components/practica/ListeningJourney.module.css, src/styles/practica-ui.css y src/app/globals.css
-Voces sintetizadas en local con Kokoro-82M v1.0. https://huggingface.co/hexgrad/Kokoro-82M
+Inglés (salvo Dan) y portugués de Brasil sintetizados en local con Kokoro-82M v1.0. https://huggingface.co/hexgrad/Kokoro-82M
+Francés y Dan en inglés sintetizados en local con Supertonic 3. https://huggingface.co/Supertone/supertonic-3
 Perfiles de demostración de Random User Generator, https://randomuser.me/photos
 https://randomuser.me/api/portraits/women/79.jpg
 https://randomuser.me/api/portraits/men/32.jpg

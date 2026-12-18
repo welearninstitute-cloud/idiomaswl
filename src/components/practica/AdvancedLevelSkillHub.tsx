@@ -1,4 +1,5 @@
 import SkillHub from './SkillHub'
+import { getChatLabCard } from '@/data/practica/chatlab'
 import type { Metadata } from 'next'
 import { getTopicsByLevel } from '@/data/grammar/registry'
 import { readingHubPath } from '@/lib/reading/routes'
@@ -147,6 +148,7 @@ export default function AdvancedLevelSkillHub({ language, level }: { language: L
   const copy = COPY[language]
   const base = `/practica/${language}/${level}`
   const levelLabel = level.toUpperCase() as Uppercase<Level>
+  const chatLab = level === 'b2' ? getChatLabCard(language) : undefined
   const grammarCount = getTopicsByLevel(language, level).length
   const separator = language === 'japones' || language === 'coreano' ? '' : ' '
   return <SkillHub
@@ -164,6 +166,7 @@ export default function AdvancedLevelSkillHub({ language, level }: { language: L
       { id: 'gramatica', name: copy.skills.grammar[0], eng: copy.skills.grammar[1], desc: copy.skills.grammar[2], count: `${grammarCount}${separator}${copy.units[0]} · ${grammarCount * 3} PDF`, href: `${base}/gramatica` },
       { id: 'escritura', name: copy.skills.writing[0], eng: copy.skills.writing[1], desc: copy.skills.writing[2], count: `20${separator}${copy.units[2]}`, href: `${base}/escritura` },
       { id: 'habla', name: copy.skills.speaking[0], eng: copy.skills.speaking[1], desc: copy.skills.speaking[2], count: `20${separator}${copy.units[3]} · 20${separator}${copy.units[4]}`, href: `${base}/habla` },
+      ...(chatLab ? [chatLab] : []),
     ]}
   />
 }

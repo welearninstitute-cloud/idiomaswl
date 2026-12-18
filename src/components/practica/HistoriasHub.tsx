@@ -9,7 +9,7 @@
 // que hacía que esta página pareciera de otro sitio.
 
 import Link from 'next/link';
-import { chatLabCard } from '@/data/practica/chatlab';
+import { getChatLabCard } from '@/data/practica/chatlab';
 import type { HistoriaLang } from '@/data/practica/historias/types';
 import { hasAudio, totalQuestions } from '@/data/practica/historias/types';
 import { HISTORIA_LANGS, getHistorias } from '@/data/practica/historias';
@@ -23,6 +23,7 @@ const CRUCES = [
 
 export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
   const meta = HISTORIA_LANGS[lang];
+  const chatLabCard = getChatLabCard(lang);
   const historias = getHistorias(lang);
   const base = `/practica/${lang}`;
 
@@ -55,7 +56,7 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
         </ul>
 
         <ul className={lh.list}>
-          {lang === 'ingles' && (
+          {chatLabCard && (
             <li>
               <Link
                 href={chatLabCard.href}

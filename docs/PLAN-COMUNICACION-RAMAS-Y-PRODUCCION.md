@@ -5,6 +5,21 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## ChatLab en tres idiomas · 18 de diciembre de 2026
+
+- Rama local `codex/chatlab-pausa` sobre `publish/main@900af083`. Una publicación autorizada por Git
+  tras revisar el crédito de Vercel. Conservar solo el despliegue de producción verificado.
+  Los nueve estados previos de producción siguen en el historial de Git.
+- Inglés, portugués de Brasil y francés se abren en Práctica → Historias y en B1/B2.
+  Cada idioma incluye 11 chats, 2 grupos, 6 misiones, 6 historias cruzadas, 244 notas de voz
+  y guías de repaso con la plantilla de WeLearn y traducciones al español.
+- Las visitas sin sesión guardan en el dispositivo. Al guardar con sesión se valida el recorrido
+  en `/api/chatlab/progress` y se actualiza una partida por idioma en `user_progress`.
+  La ficha del estudiante muestra el avance y el acceso al informe. Siguen disponibles el
+  intercambio manual y las entregas de asignaciones. Sin migración ni síntesis de voz en servidor.
+- Pruebas locales con datos ficticios de los tres idiomas, recuperación y conflictos de sesión,
+  rutas alternativas, decisiones sin nota, correcciones y descarga de las 18 guías de ejemplo.
+
 ## ChatLab de inglés · 18 de diciembre de 2026
 
 - Rama local `codex/chatlab-profe` sobre `publish/main@40ded57e`. Lote autorizado para

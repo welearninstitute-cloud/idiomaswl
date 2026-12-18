@@ -1,5 +1,7 @@
 import { requireAdmin } from '@/lib/auth/require-admin.server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { CHATLAB_STEPS, type ChatLabLanguage } from '@/lib/student-dashboard/chatlab-languages'
+import { CHATLAB_COURSE } from '@/lib/student-dashboard/chatlab-progress.server'
 import JoseDashboard from './JoseDashboard'
 import AdminBookCatalog from './AdminBookCatalog'
 import type { StudentProgressRow, StudentRow } from './StudentList'
@@ -279,6 +281,7 @@ export default async function JoseDashboardServer() {
   const [
     { data: profileRows },
     { data: progressRows },
+    { data: chatLabRows },
     { data: activityRows },
     { data: accessGrantRows },
     { data: membershipRows },
@@ -291,8 +294,13 @@ export default async function JoseDashboardServer() {
     supabase
       .from('user_progress')
       .select('user_id, course_slug, step_id, last_stage, completed_at')
+      .neq('course_slug', CHATLAB_COURSE)
       .order('completed_at', { ascending: false })
       .limit(5000),
+    // Do not pull private ChatLab answers into the general roster.
+    supabase.from('user_progress').select('user_id,step_id')
+      .eq('course_slug', CHATLAB_COURSE).in('step_id', CHATLAB_STEPS)
+      .order('completed_at', { ascending: false }).limit(5000),
     supabase
       .from('daily_activity')
       .select('user_id, activity_date')
@@ -323,6 +331,11 @@ export default async function JoseDashboardServer() {
   }
 
   const progressMap = new Map<string, StudentProgressRow[]>()
+  const chatLabStudents = new Map<string, ChatLabLanguage['id'][]>()
+  for (const row of chatLabRows ?? []) {
+    const id = CHATLAB_STEPS.find(step => step === row.step_id)
+    if (id) chatLabStudents.set(row.user_id, [...(chatLabStudents.get(row.user_id) ?? []), id])
+  }
   for (const row of progressRows ?? []) {
     const progress: StudentProgressRow = {
       course_slug: String(row.course_slug),
@@ -380,6 +393,7 @@ export default async function JoseDashboardServer() {
       enrolled_at:     p.enrolled_at ?? p.created_at ?? null,
       simulacro_count: simCountMap.get(p.id) ?? 0,
       completed_steps: progressMap.get(p.id)?.length ?? 0,
+      chatLabLanguages: chatLabStudents.get(p.id),
       active_days:     activeDaysMap.get(p.id) ?? 0,
       last_active:     lastActiveMap.get(p.id) ?? null,
       progress:        progressMap.get(p.id) ?? [],
