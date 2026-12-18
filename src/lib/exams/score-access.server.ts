@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { requireSigningKey } from '../signing.server.ts';
 import { hasOpenExamResult, openExamPracticeEnabled } from './open-practice.server';
 import { createClient } from '@/lib/supabase/server';
 import { examCan, type ExamAccessDecision } from '@/lib/xpress-commerce/access';
@@ -7,8 +8,7 @@ import { parseXpressExamSlug, resolveExamAccessForUser } from '@/lib/xpress-comm
 const cookieName = (examSlug: string) => `wl_exam_score_${examSlug}`;
 
 function signature(id: string, examSlug: string): string {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) throw new Error('Exam score access key missing');
+  const key = requireSigningKey('exam-score');
   return createHmac('sha256', key).update(`exam-score-v1:${id}:${examSlug}`).digest('hex');
 }
 

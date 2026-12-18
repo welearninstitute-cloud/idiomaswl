@@ -1,19 +1,12 @@
 import 'server-only';
 
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin';
 
 import type { WompiCheckoutDetails } from './catalog';
 import type { WompiEnvironment } from './validation';
 import type { VerifiedWompiTransaction } from './transactions';
 
 export type WompiPersistenceResult = 'saved' | 'skipped' | 'failed';
-
-function isSupabaseAdminConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
-  );
-}
 
 function reportPersistenceError(operation: string, message: string): void {
   console.error(`[wompi] ${operation} no se pudo persistir: ${message}`);

@@ -21,6 +21,6 @@ Los sets IELTS 21–40 están pendientes de aprobación de release. Goethe A2–
 
 ## Captura y verificación
 
-El servidor envía el código a través de la integración existente con Resend. Usa `RESEND_API_KEY`, `COURSE_FROM_EMAIL` y `SUPABASE_SERVICE_ROLE_KEY` o un `EXAM_VERIFICATION_SECRET` dedicado para las comprobaciones firmadas. El código vence en diez minutos y el servidor limita los envíos y la comprobación. Un correo confirmado puede desbloquear el resultado de ese set después de persistir el lead. Las APIs siguen comprobando el acceso en el servidor.
+El servidor envía el código a través de la integración existente con Resend. Usa `RESEND_API_KEY` y `COURSE_FROM_EMAIL` para el envío. Las comprobaciones firmadas usan `EXAM_VERIFICATION_SECRET` si está configurado o una clave derivada de `WELEARN_SIGNING_SECRET`. Consulta la [guía de rotación](rotacion-supabase.md). El código vence en diez minutos y el servidor limita los envíos y la comprobación. Un correo confirmado puede desbloquear el resultado de ese set después de persistir el lead. Las APIs siguen comprobando el acceso en el servidor.
 
 Los registros entran a la tabla `leads` por la función existente `capture_public_lead`. El panel administrativo filtra por `exam_slug`. Las fuentes `<examen>-practica` y `<examen>-guided-practica` mantienen registros de ambos modos para un mismo contacto. Los metadatos guardan la confirmación del correo, el modo y el set. El flujo no requiere una migración.

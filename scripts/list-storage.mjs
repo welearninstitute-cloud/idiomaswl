@@ -1,24 +1,18 @@
 #!/usr/bin/env node
 // Inventario de Supabase Storage + conteo de filas en tablas conocidas.
-// Lee credenciales desde .env.local (NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY).
 // Uso: node --env-file=.env.local scripts/list-storage.mjs
 
-import { createClient } from '@supabase/supabase-js';
+import { createScriptAdmin } from './lib/supabase-admin.mjs';
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-if (!url || !key) {
-  console.error('Faltan NEXT_PUBLIC_SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY.');
-  console.error('Corre con: node --env-file=.env.local scripts/list-storage.mjs');
-  process.exit(1);
-}
-
-const sb = createClient(url, key);
+const { client: sb } = createScriptAdmin();
 
 async function walk(bucket, prefix = '', depth = 0, maxDepth = 3) {
   const { data, error } = await sb.storage.from(bucket).list(prefix, { limit: 500 });
-  if (error) { console.error(error); return; }
+  if (error) {
+    console.error('No se pudo listar el contenido de Storage.');
+    process.exitCode = 1;
+    return;
+  }
   for (const f of data) {
     const path = prefix ? `${prefix}/${f.name}` : f.name;
     const isFolder = !f.id;
@@ -28,7 +22,7 @@ async function walk(bucket, prefix = '', depth = 0, maxDepth = 3) {
 }
 
 const { data: buckets, error: be } = await sb.storage.listBuckets();
-if (be) { console.error(be); process.exit(1); }
+if (be) throw new Error('No se pudieron listar los buckets de Supabase.');
 
 console.log('=== BUCKETS ===');
 for (const b of buckets) {
@@ -44,5 +38,5 @@ const tables = [
 ];
 for (const t of tables) {
   const { count, error } = await sb.from(t).select('*', { count: 'exact', head: true });
-  console.log(`${t.padEnd(16)} ${error ? 'ERR ' + error.message : count + ' rows'}`);
+  console.log(`${t.padEnd(16)} ${error ? 'ERR' : count + ' rows'}`);
 }

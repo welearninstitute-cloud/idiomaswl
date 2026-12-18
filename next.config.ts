@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { assertCredentialPolicy } from './config/credential-policy.ts';
+
+assertCredentialPolicy(process.env);
 
 // ── Security headers applied to every response ────────────────────────────
 // See: https://owasp.org/www-project-secure-headers/

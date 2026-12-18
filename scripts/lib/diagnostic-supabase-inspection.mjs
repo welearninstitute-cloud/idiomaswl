@@ -1,3 +1,5 @@
+import { supabaseApiKeyHeaders as apiKeyHeaders, supabaseFetch, supabaseOrigin } from './supabase-admin.mjs';
+
 const TABLE_PROBES = [
   { table: 'diagnostic_attempts', columns: 'id,consent_version,delivery_policy_version,access_mode,exposure_lookback_days,result_validity_days,external_writing_processing_consent' },
   { table: 'diagnostic_stages', columns: 'id,submission_digest' },
@@ -54,32 +56,11 @@ const IMMUTABILITY_PROBES = [
 
 const IMPOSSIBLE_UUID = '00000000-0000-4000-8000-000000000000';
 
-function apiKeyHeaders(apiKey, userAccessToken = null) {
-  const headers = { apikey: apiKey };
-  if (userAccessToken) headers.Authorization = `Bearer ${userAccessToken}`;
-  else if (!apiKey.startsWith('sb_')) headers.Authorization = `Bearer ${apiKey}`;
-  return headers;
-}
-
-function safeEndpoint(endpoint) {
-  let parsed;
-  try {
-    parsed = new URL(endpoint);
-  } catch {
-    throw new Error('NEXT_PUBLIC_SUPABASE_URL is not a valid URL.');
-  }
-  const local = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
-  if (parsed.protocol !== 'https:' && !local) {
-    throw new Error('Remote Supabase inspection requires HTTPS.');
-  }
-  return parsed.origin;
-}
-
 async function readError(response) {
   const payload = await response.json().catch(() => null);
   return {
     status: response.status,
-    code: typeof payload?.code === 'string' ? payload.code : null,
+    code: typeof payload?.code === 'string' && /^(?:[A-Z0-9]{5}|PGRST\d{3})$/.test(payload.code) ? payload.code : null,
     message: typeof payload?.message === 'string' ? payload.message : '',
   };
 }
@@ -112,7 +93,8 @@ export async function inspectDiagnosticSupabase({
   fetchImpl = fetch,
   generatedAt = new Date().toISOString(),
 }) {
-  const origin = safeEndpoint(endpoint);
+  const origin = supabaseOrigin(endpoint);
+  const request = supabaseFetch(fetchImpl);
   if (!adminKey || !publicKey || adminKey === publicKey) {
     throw new Error('Distinct server and public Supabase keys are required.');
   }
@@ -122,7 +104,7 @@ export async function inspectDiagnosticSupabase({
   const publicIsolation = [];
   for (const probe of TABLE_PROBES) {
     const url = `${origin}/rest/v1/${probe.table}?select=${encodeURIComponent(probe.columns)}&limit=0`;
-    const adminResponse = await fetchImpl(url, {
+    const adminResponse = await request(url, {
       method: 'HEAD',
       headers: apiKeyHeaders(adminKey),
     });
@@ -134,7 +116,7 @@ export async function inspectDiagnosticSupabase({
       code: adminError?.code ?? null,
     });
 
-    const publicResponse = await fetchImpl(url, {
+    const publicResponse = await request(url, {
       method: 'HEAD',
       headers: apiKeyHeaders(publicKey),
     });
@@ -148,7 +130,7 @@ export async function inspectDiagnosticSupabase({
   const publicFunctionIsolation = [];
   for (const probe of RPC_PROBES) {
     const url = `${origin}/rest/v1/rpc/${probe.name}`;
-    const adminResponse = await fetchImpl(url, {
+    const adminResponse = await request(url, {
       method: 'POST',
       headers: { ...apiKeyHeaders(adminKey), 'content-type': 'application/json' },
       body: JSON.stringify(probe.body),
@@ -161,7 +143,7 @@ export async function inspectDiagnosticSupabase({
       code: adminError.code,
     });
 
-    const publicResponse = await fetchImpl(url, {
+    const publicResponse = await request(url, {
       method: 'POST',
       headers: { ...apiKeyHeaders(publicKey), 'content-type': 'application/json' },
       body: JSON.stringify(probe.body),
@@ -172,7 +154,7 @@ export async function inspectDiagnosticSupabase({
 
   const immutableEvidence = [];
   for (const probe of IMMUTABILITY_PROBES) {
-    const response = await fetchImpl(
+    const response = await request(
       `${origin}/rest/v1/${probe.table}?id=eq.${IMPOSSIBLE_UUID}`,
       {
         method: probe.method,
@@ -191,7 +173,7 @@ export async function inspectDiagnosticSupabase({
   }
 
   const bucketUrl = `${origin}/storage/v1/bucket/diagnostic-audio`;
-  const bucketResponse = await fetchImpl(bucketUrl, { headers: apiKeyHeaders(adminKey) });
+  const bucketResponse = await request(bucketUrl, { headers: apiKeyHeaders(adminKey) });
   const bucketPayload = bucketResponse.ok ? await bucketResponse.json().catch(() => null) : null;
   const bucket = {
     id: 'diagnostic-audio',
@@ -202,9 +184,9 @@ export async function inspectDiagnosticSupabase({
       && Array.isArray(bucketPayload?.allowed_mime_types)
       && bucketPayload.allowed_mime_types.includes('audio/mpeg'),
     status: bucketResponse.status,
-    public: bucketPayload?.public ?? null,
+    public: typeof bucketPayload?.public === 'boolean' ? bucketPayload.public : null,
   };
-  const publicBucketResponse = await fetchImpl(bucketUrl, { headers: apiKeyHeaders(publicKey) });
+  const publicBucketResponse = await request(bucketUrl, { headers: apiKeyHeaders(publicKey) });
   const publicBucketError = publicBucketResponse.ok
     ? { status: publicBucketResponse.status, code: null, message: '' }
     : await readError(publicBucketResponse);
@@ -217,13 +199,13 @@ export async function inspectDiagnosticSupabase({
     checks: [],
   };
   if (userAccessToken) {
-    const identityResponse = await fetchImpl(`${origin}/auth/v1/user`, {
+    const identityResponse = await request(`${origin}/auth/v1/user`, {
       headers: apiKeyHeaders(publicKey, userAccessToken),
     });
     const identity = identityResponse.ok ? await identityResponse.json().catch(() => null) : null;
     const checks = [];
     for (const probe of TABLE_PROBES) {
-      const response = await fetchImpl(
+      const response = await request(
         `${origin}/rest/v1/${probe.table}?select=${encodeURIComponent(probe.columns)}&limit=0`,
         { method: 'HEAD', headers: apiKeyHeaders(publicKey, userAccessToken) },
       );

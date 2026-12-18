@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { signingKey } from '@/lib/signing.server';
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin';
 import { parseIntent } from '@/lib/whatsapp/attribution';
 
 export const runtime = 'nodejs';
@@ -38,8 +39,8 @@ export async function POST(request: Request) {
   try { value = JSON.parse(body); } catch { return reply(400); }
   const intent = parseIntent(value);
   if (!intent) return reply(400);
-  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!secret || !process.env.NEXT_PUBLIC_SUPABASE_URL) return reply(503);
+  const secret = signingKey('whatsapp-rate');
+  if (!secret || !isSupabaseAdminConfigured()) return reply(503);
   // Vercel overwrites this header. Never use caller-supplied X-Forwarded-For.
   const ip = process.env.VERCEL === '1' ? request.headers.get('x-vercel-forwarded-for') : 'local';
   const rateKey = createHmac('sha256', secret).update(`wa-attribution:${new Date().toISOString().slice(0, 10)}:${ip ?? 'unknown'}`).digest('hex');

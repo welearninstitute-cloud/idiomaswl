@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { publicSupabaseConfig } from '@/lib/supabase/public-config';
+import { isSupabaseAdminConfigured } from '@/lib/supabase/admin';
 import { getWompiServerConfig } from '@/lib/wompi/server';
 
 export const ICFES_PASS_PRICE_COP = 12_900;
@@ -23,9 +25,8 @@ export interface IcfesProductConfig {
 
 export function isIcfesPersistenceEnabled(): boolean {
   return process.env.ICFES_PERSISTENCE_ENABLED === 'true'
-    && Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim())
-    && Boolean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim())
-    && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
+    && Boolean(publicSupabaseConfig())
+    && isSupabaseAdminConfigured();
 }
 
 export function getIcfesProductConfig(): IcfesProductConfig {

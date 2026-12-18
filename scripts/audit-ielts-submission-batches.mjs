@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { createClient } from '@supabase/supabase-js'
+import { createScriptAdmin } from './lib/supabase-admin.mjs'
 import { scoreIeltsObjectiveAnswers } from '../src/lib/ielts/mock-scoring.ts'
 
 const args = Object.fromEntries(process.argv.slice(2).map(argument => {
@@ -12,19 +12,11 @@ const baselineCount = Number(args['baseline-count'] ?? 25)
 const outputPath = args.output ? path.resolve(args.output) : null
 const inputPaths = args.input ? args.input.split(',').map(value => path.resolve(value)) : []
 const audioInputPath = args['audio-input'] ? path.resolve(args['audio-input']) : null
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-if (!inputPaths.length && (!url || !serviceRoleKey)) {
-  throw new Error('Faltan NEXT_PUBLIC_SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY.')
-}
 if (!Number.isInteger(baselineCount) || baselineCount < 0) {
   throw new Error('--baseline-count debe ser un entero no negativo.')
 }
 
-const supabase = inputPaths.length ? null : createClient(url, serviceRoleKey, {
-  auth: { persistSession: false, autoRefreshToken: false },
-})
+const supabase = inputPaths.length ? null : createScriptAdmin().client
 
 let attempts
 if (inputPaths.length) {
@@ -41,7 +33,7 @@ if (inputPaths.length) {
     .select('id,user_email,user_name,exam_slug,mock_id,mock_title,content_version,created_at,submission_status,reviewed_at,reviewed_by,reading_band,listening_band,writing_band,speaking_band,total_score,total_label,objective_answers,writing_task1_answer,writing_task2_answer,speaking_audio_paths,speaking_audio_metadata')
     .eq('exam_slug', 'ielts')
     .order('created_at', { ascending: true })
-  if (error) throw error
+  if (error) throw new Error('No se pudieron consultar los intentos IELTS en Supabase.')
   attempts = data ?? []
 }
 if (attempts.length < baselineCount) {
@@ -85,7 +77,7 @@ async function inspectAudio(row) {
 
   const folder = `${row.mock_id}/${row.id}`
   const { data: files, error: listError } = await supabase.storage.from('ielts-speaking-audio').list(folder, { limit: 20 })
-  if (listError) return { expected: entries.length, verified: 0, issues: [`No se pudo listar el almacenamiento: ${listError.message}`] }
+  if (listError) return { expected: entries.length, verified: 0, issues: ['No se pudo listar el almacenamiento.'] }
 
   const byName = new Map((files ?? []).map(file => [file.name, file]))
   const issues = []

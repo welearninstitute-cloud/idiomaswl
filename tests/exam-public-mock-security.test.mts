@@ -56,8 +56,8 @@ test('Goethe A1 client visuals carry only example answers', () => {
 });
 
 test('lead receipts bind a persisted id to the exact exam and set', () => {
-  const previous = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-signing-key';
+  const previous = process.env.WELEARN_SIGNING_SECRET;
+  process.env.WELEARN_SIGNING_SECRET = 'local-fixture-only-for-exam-receipts';
   try {
     const receipt = createExamLeadReceipt('12345678-1234-1234-1234-123456789abc', 'cambridge-b2', 'set-3');
     assert.equal(verifyExamLeadReceipt(receipt, 'cambridge-b2', 'set-3'), true);
@@ -65,8 +65,8 @@ test('lead receipts bind a persisted id to the exact exam and set', () => {
     assert.equal(verifyExamLeadReceipt(receipt, 'toefl', 'set-3'), false);
     assert.equal(verifyExamLeadReceipt(`${receipt.slice(0, -1)}${receipt.endsWith('0') ? '1' : '0'}`, 'cambridge-b2', 'set-3'), false);
   } finally {
-    if (previous === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
-    else process.env.SUPABASE_SERVICE_ROLE_KEY = previous;
+    if (previous === undefined) delete process.env.WELEARN_SIGNING_SECRET;
+    else process.env.WELEARN_SIGNING_SECRET = previous;
   }
 });
 

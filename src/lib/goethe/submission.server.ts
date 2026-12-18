@@ -2,7 +2,8 @@ import { hasOpenExamResult, openExamPracticeEnabled } from '@/lib/exams/open-pra
 import 'server-only'
 
 import { randomUUID } from 'node:crypto'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { signingKey } from '../signing.server.ts'
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { recordXpressSubmissionAccess } from '@/lib/xpress-commerce/submission-access.server'
 import goetheA1Set1 from '@/data/mocks/goethe-a1-set-1'
@@ -170,6 +171,9 @@ function objectiveSnapshot(mock: MockExam) {
 }
 
 async function prepareSubmission(request: Request, mockId: string, rawPayload: unknown, _leadReceipt: unknown): Promise<Response> {
+  if (!signingKey('goethe-submission') || !isSupabaseAdminConfigured()) {
+    return jsonError('No pudimos iniciar la entrega. Conserva tus respuestas e inténtalo más tarde.', 503)
+  }
   const openPractice = openExamPracticeEnabled();
   if (!openPractice && !await hasExamScoreAccess('goethe', request)) return jsonError('Inicia sesión y activa Goethe antes de enviar el examen.', 403)
   const resolved = resolveMock(mockId)
@@ -186,6 +190,7 @@ async function prepareSubmission(request: Request, mockId: string, rawPayload: u
   if (!ipAllowed || !emailAllowed) return jsonError('Alcanzaste el límite de entregas por ahora. Espera antes de intentarlo otra vez.', 429, { 'retry-after': '3600' })
 
   const submissionId = randomUUID()
+  const completionToken = createGoetheSubmissionToken(submissionId)
   const admin = createAdminClient()
   const audioPaths = Object.fromEntries(payload.audio.map(audio => [audio.questionId, `${mockId}/${submissionId}/${audio.questionId}.${extensionForMime(audio.mimeType)}`]))
   const uploads = await Promise.all(payload.audio.map(async audio => {
@@ -235,7 +240,6 @@ async function prepareSubmission(request: Request, mockId: string, rawPayload: u
     return jsonError('No pudimos guardar las respuestas. Siguen en esta pantalla; inténtalo otra vez.', 500)
   }
 
-  const completionToken = createGoetheSubmissionToken(submissionId)
   return Response.json({ ok: true, submissionId, completionToken, uploads: uploads.map(upload => ({ questionId: upload.questionId, path: upload.path, token: upload.data!.token })) })
 }
 

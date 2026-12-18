@@ -4,6 +4,8 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import { sendCourseEmail } from '@/lib/course-pricing/email.server';
 import { consumeExamReviewRateLimit } from '@/lib/exam-review/rate-limit.server';
+import { examVerificationKey } from '../signing.server.ts';
+import { isSupabaseAdminConfigured } from '@/lib/supabase/admin';
 import { normalizeEmail } from '@/lib/leads/contact';
 import {
   examCookieOptions,
@@ -14,6 +16,7 @@ import {
 } from '@/lib/exams/open-practice.server';
 
 const CHALLENGE_SECONDS = 10 * 60;
+const VERIFICATION_UNAVAILABLE = 'No pudimos verificar tu correo. Inténtalo más tarde.';
 type VerificationInput = { exam: string; mockId: string; email: string };
 
 function challengeCookie(exam: string) {
@@ -24,6 +27,10 @@ export async function sendExamEmailCode(input: VerificationInput): Promise<{ ok:
   const email = normalizeEmail(input.email);
   if (!email || !openPracticeSet(input.exam, input.mockId)) {
     return { ok: false, error: 'Escribe un correo válido para esta práctica.' };
+  }
+
+  if (!examVerificationKey() || !isSupabaseAdminConfigured()) {
+    return { ok: false, error: VERIFICATION_UNAVAILABLE };
   }
 
   try {
@@ -59,6 +66,10 @@ export async function confirmExamEmailCode(input: VerificationInput & { code: st
   const email = normalizeEmail(input.email);
   if (!email || !openPracticeSet(input.exam, input.mockId) || !/^\d{6}$/.test(input.code)) {
     return { ok: false, error: 'Ingresa los seis dígitos que enviamos a tu correo.' };
+  }
+
+  if (!examVerificationKey() || !isSupabaseAdminConfigured()) {
+    return { ok: false, error: VERIFICATION_UNAVAILABLE };
   }
 
   const jar = await cookies();

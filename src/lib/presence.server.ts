@@ -2,7 +2,8 @@ import 'server-only'
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { NextRequest } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { signingKey } from './signing.server.ts'
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin'
 import {
   classifyPresence,
   normalizePresencePath,
@@ -12,15 +13,8 @@ import {
 
 export const PRESENCE_COOKIE = 'wl-presence'
 
-function presenceSecret(): string | null {
-  return process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || null
-}
-
 export function isPresenceStorageConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
-      && presenceSecret(),
-  )
+  return isSupabaseAdminConfigured() && signingKey('presence-cookie') !== null
 }
 
 export function hashPresenceIdentity(value: string): string {
@@ -28,12 +22,12 @@ export function hashPresenceIdentity(value: string): string {
 }
 
 function keyedPresenceIdentity(value: string): string | null {
-  const secret = presenceSecret()
+  const secret = signingKey('presence-identity')
   return secret ? createHmac('sha256', secret).update(value).digest('hex') : null
 }
 
 function signatureFor(id: string): string | null {
-  const secret = presenceSecret()
+  const secret = signingKey('presence-cookie')
   if (!secret) return null
   return createHmac('sha256', secret).update(id).digest('hex')
 }
@@ -52,7 +46,7 @@ export function readPresenceCookieValue(value: string | null | undefined): strin
   const id = value.slice(0, separator)
   const received = value.slice(separator + 1)
   const expected = signatureFor(id)
-  if (!expected || received.length !== expected.length) return null
+  if (!expected || !/^[a-f0-9]{64}$/.test(received)) return null
 
   const matches = timingSafeEqual(Buffer.from(received), Buffer.from(expected))
   return matches ? id : null

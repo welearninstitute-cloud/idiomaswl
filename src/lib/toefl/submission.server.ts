@@ -3,7 +3,8 @@ import 'server-only';
 import { hasExamScoreAccess } from '@/lib/exams/score-access.server';
 
 import { randomUUID } from 'node:crypto';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { signingKey } from '../signing.server.ts';
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { recordXpressSubmissionAccess } from '@/lib/xpress-commerce/submission-access.server';
 import { consumeExamReviewRateLimit } from '@/lib/exam-review/rate-limit.server';
@@ -303,6 +304,9 @@ function scoreObjective(mock: MockExam, answers: ToeflObjectiveAnswers, attemptI
 }
 
 async function prepareSubmission(request: Request, mockId: string, rawPayload: unknown): Promise<Response> {
+  if (!signingKey('toefl-submission') || !isSupabaseAdminConfigured()) {
+    return jsonError('No pudimos iniciar la entrega. Conserva tus respuestas e inténtalo más tarde.', 503);
+  }
   const openPractice = openExamPracticeEnabled();
   if (!openPractice && !await hasExamScoreAccess('toefl', request)) return Response.json({ ok: false, error: 'Registra tus datos antes de enviar el examen.' }, { status: 403 });
   const blueprint = getToeflReviewBlueprint(mockId);
@@ -337,6 +341,7 @@ async function prepareSubmission(request: Request, mockId: string, rawPayload: u
   }
 
   const submissionId = randomUUID();
+  const completionToken = createToeflSubmissionToken(submissionId);
   const admin = createAdminClient();
   const audioPaths = Object.fromEntries(payload.audio.map(audio => [
     audio.questionId,
@@ -394,7 +399,7 @@ async function prepareSubmission(request: Request, mockId: string, rawPayload: u
   return Response.json({
     ok: true,
     submissionId,
-    completionToken: createToeflSubmissionToken(submissionId),
+    completionToken,
     uploads: uploadResults.map(result => ({ questionId: result.questionId, path: result.path, token: result.data!.token })),
   });
 }

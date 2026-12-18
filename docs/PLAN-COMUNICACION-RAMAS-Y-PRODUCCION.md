@@ -5,6 +5,29 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Rotación de Supabase · 17 de diciembre de 2026
+
+- Rama local `codex/welearn-claves-20261217`, base `publish/main@8287d2dd`.
+  Estado `BLOQUEADO` para producción hasta disponer de las credenciales nuevas,
+  comprobar los permisos reales y recibir autorización. Sin cambios en servicios
+  externos ni en `main`. Mantener los envíos de Google desactivados.
+- La web y los scripts prefieren credenciales modernas. Se separan las firmas de
+  la web y se comprueba la configuración antes de compilar. Sin migraciones SQL ni
+  cambios de RLS. La [guía de rotación](rotacion-supabase.md) detalla variables,
+  compatibilidad, caducidad de comprobantes y recuperación.
+- En local pasaron las 37 pruebas específicas. De 1.264 pruebas de Node pasaron
+  1.257. Los mismos siete fallos se reprodujeron con el código de la base en
+  acceso a exámenes, ICFES, IELTS y SEO. Los seis fallos de registro y panel
+  en las pruebas originales de navegador también se reprodujeron en la base.
+  En la copia temporal con las expectativas de interfaz actualizadas pasaron
+  25 de 25 recorridos con credenciales ficticias y servicios simulados.
+- Pasaron la comparación con la base, el catálogo, TypeScript y la compilación
+  de 6.443 páginas. ESLint no encontró errores y mantuvo tres advertencias.
+  Entre 36.710 archivos generados para el cliente se identificó la clave pública
+  de prueba y ninguna de las tres credenciales privadas de prueba. Se verificaron
+  ocho respuestas HTTP en la compilación local, entre ellas la redirección de
+  administración sin sesión y las tres respuestas 404 de ICFES previstas.
+
 ## Lote de práctica, guías y Perfil de Google · 17 de diciembre de 2026
 
 - Rama local `codex/lote-welearn-20261216`, base `publish/main@43c33105`.

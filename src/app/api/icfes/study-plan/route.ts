@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { ICFES_PARTS } from '@/data/icfes/parts';
+import { publicSupabaseConfig } from '@/lib/supabase/public-config';
 import { createClient } from '@/lib/supabase/server';
 
 const VALID_WEEKS = new Set([2, 4, 8, 12]);
 const VALID_MINUTES = new Set([20, 40, 60]);
-const SUPABASE_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 export async function POST(request: Request) {
   let body: { weeks?: unknown; minutes?: unknown };
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ code: 'invalid_plan' }, { status: 400 });
   }
 
-  if (!SUPABASE_CONFIGURED) return NextResponse.json({ saved: false, anonymous: true }, { status: 202 });
+  if (!publicSupabaseConfig()) return NextResponse.json({ saved: false, anonymous: true }, { status: 202 });
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ saved: false, anonymous: true }, { status: 202 });

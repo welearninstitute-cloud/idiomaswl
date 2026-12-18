@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { availableExercises } from '@/lib/reading/catalog'
 import { createClient } from '@/lib/supabase/server'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { publicSupabaseConfig } from '@/lib/supabase/public-config'
+import { createAdminClient, isSupabaseAdminConfigured } from '@/lib/supabase/admin'
 import { readUtf8StreamLimited } from '@/lib/writing-feedback'
 
 export const runtime = 'nodejs'
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
     return reply({ code: 'invalid_length', min: exercise.production.minWords, max: exercise.production.maxWords }, 400)
   }
 
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return reply({ code: 'save_unavailable' }, 503)
+  if (!publicSupabaseConfig() || !isSupabaseAdminConfigured()) return reply({ code: 'save_unavailable' }, 503)
   const db = await createClient()
   const { data: { user } } = await db.auth.getUser()
   if (!user || user.is_anonymous) return reply({ code: 'sign_in_required' }, 401)

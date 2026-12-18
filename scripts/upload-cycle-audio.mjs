@@ -1,12 +1,12 @@
-import { createClient } from '@supabase/supabase-js';
-import { readFileSync } from 'fs';
+// Uso: node --env-file=.env.local scripts/upload-cycle-audio.mjs
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
-const SUPABASE_URL = 'https://ivqeokuxgxemhydvopdd.supabase.co';
-const SERVICE_ROLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cWVva3V4Z3hlbWh5ZHZvcGRkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODc3Mjk3OSwiZXhwIjoyMDk0MzQ4OTc5fQ.eL9nHnTCLd7BXseuXKIcOoOuhqDTqFrj7vG6EljMPA4';
+import { createScriptAdmin } from './lib/supabase-admin.mjs';
 
-const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
-  auth: { autoRefreshToken: false, persistSession: false }
-});
+const { client: supabase } = createScriptAdmin();
+const audioDir = process.env.WELEARN_CYCLE_AUDIO_DIR?.trim() || join(homedir(), 'Downloads');
 
 const FILES = [
   'a1-1', 'a1-2', 'a1-3',
@@ -16,7 +16,7 @@ const FILES = [
 
 async function upload() {
   for (const id of FILES) {
-    const localPath = `/Users/josedavidduartesilva/Downloads/${id}.mp3`;
+    const localPath = join(audioDir, `${id}.mp3`);
     const storagePath = `textos/${id}.mp3`;
 
     console.log(`Uploading ${id}.mp3...`);
@@ -30,13 +30,13 @@ async function upload() {
       });
 
     if (error) {
-      console.error(`  ERROR ${id}:`, error.message);
+      console.error(`  ERROR ${id}`);
+      process.exitCode = 1;
     } else {
-      const { data } = supabase.storage.from('cycle-audio').getPublicUrl(storagePath);
-      console.log(`  OK → ${data.publicUrl}`);
+      console.log(`  OK → ${storagePath}`);
     }
   }
   console.log('\nDone.');
 }
 
-upload();
+await upload();

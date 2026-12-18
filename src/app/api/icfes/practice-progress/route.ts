@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
+import { publicSupabaseConfig } from '@/lib/supabase/public-config';
 import { createClient } from '@/lib/supabase/server';
 
 const CONTEXTS = new Set(['part-practice', 'guided-simulator', 'daily-question', 'error-review']);
-const SUPABASE_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 interface AttemptInput {
   clientAttemptId: string;
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ code: 'empty_payload' }, { status: 400 });
   }
 
-  if (!SUPABASE_CONFIGURED) return NextResponse.json({ synced: 0, anonymous: true }, { status: 202 });
+  if (!publicSupabaseConfig()) return NextResponse.json({ synced: 0, anonymous: true }, { status: 202 });
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ synced: 0, anonymous: true }, { status: 202 });
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  if (!SUPABASE_CONFIGURED) return NextResponse.json({ anonymous: true, mastery: [], errors: [], attempts: [], sessions: [] });
+  if (!publicSupabaseConfig()) return NextResponse.json({ anonymous: true, mastery: [], errors: [], attempts: [], sessions: [] });
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ anonymous: true, mastery: [], errors: [], attempts: [], sessions: [] });

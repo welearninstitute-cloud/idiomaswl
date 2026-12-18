@@ -22,15 +22,6 @@ interface ConversationRow {
   level: string | null;
 }
 
-function assertSupabaseConfiguration(): void {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()) {
-    throw new Error('Missing server environment variable: NEXT_PUBLIC_SUPABASE_URL');
-  }
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
-    throw new Error('Missing server environment variable: SUPABASE_SERVICE_ROLE_KEY');
-  }
-}
-
 function toStoredConversation(row: ConversationRow): StoredConversation {
   return {
     waId: row.wa_id,
@@ -46,7 +37,6 @@ function toStoredConversation(row: ConversationRow): StoredConversation {
 export async function getOrCreateConversation(
   message: InboundWhatsAppMessage,
 ): Promise<StoredConversation> {
-  assertSupabaseConfiguration();
   const supabase = createAdminClient();
   const now = new Date().toISOString();
   const values: Record<string, string> = {
@@ -70,7 +60,6 @@ export async function getOrCreateConversation(
 }
 
 export async function claimInboundMessage(message: InboundWhatsAppMessage): Promise<boolean> {
-  assertSupabaseConfiguration();
   const supabase = createAdminClient();
   const { error } = await supabase.from('whatsapp_messages').insert({
     id: message.id,
@@ -87,7 +76,6 @@ export async function claimInboundMessage(message: InboundWhatsAppMessage): Prom
 }
 
 export async function releaseInboundMessage(messageId: string): Promise<void> {
-  assertSupabaseConfiguration();
   const supabase = createAdminClient();
   const { error } = await supabase
     .from('whatsapp_messages')
@@ -102,7 +90,6 @@ export async function applyConversationUpdates(
   waId: string,
   updates: ConversationUpdates,
 ): Promise<void> {
-  assertSupabaseConfiguration();
   const supabase = createAdminClient();
   const values = {
     ...updates,
@@ -123,7 +110,6 @@ export async function recordOutboundMessage(
   waId: string,
   body: string,
 ): Promise<void> {
-  assertSupabaseConfiguration();
   const supabase = createAdminClient();
   const { error } = await supabase.from('whatsapp_messages').insert({
     id,

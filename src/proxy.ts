@@ -1,4 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
+import { requirePublicSupabaseConfig } from '@/lib/supabase/public-config';
+import { supabaseTransport } from '@/lib/supabase/transport';
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { isBotUserAgent, shouldTrackPresencePath } from '@/lib/presence';
 import { recordBotPresence } from '@/lib/presence.server';
@@ -24,10 +26,12 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 
   let supabaseResponse = NextResponse.next({ request });
 
+  const { url, key } = requirePublicSupabaseConfig();
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    url,
+    key,
     {
+      ...supabaseTransport(key),
       cookies: {
         getAll() { return request.cookies.getAll(); },
         setAll(cookiesToSet) {

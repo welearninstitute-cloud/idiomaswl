@@ -28,8 +28,7 @@ Configurar estas variables en Vercel. Ninguna debe llevar el prefijo
 | `WHATSAPP_PHONE_NUMBER_ID` | ID numerico del numero registrado en WhatsApp Cloud API. |
 | `WHATSAPP_API_VERSION` | Version activa de Graph API en formato `vNN.N`; usar la que indique Meta al configurar la app. |
 
-El servidor tambien necesita las variables ya usadas por el proyecto:
-`NEXT_PUBLIC_SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`.
+El servidor usa `NEXT_PUBLIC_SUPABASE_URL` y `SUPABASE_SECRET_KEY` para persistir las conversaciones. La atribución de clics usa `WELEARN_SIGNING_SECRET` para limitar solicitudes. Consulta la [guía de rotación](rotacion-supabase.md).
 
 ## Activacion
 

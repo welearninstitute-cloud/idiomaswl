@@ -28,8 +28,7 @@ estudiante en el nombre del objeto.
    poder reproducir y descargar la grabación; un usuario no administrador no.
 5. Registrar el SHA de `main`, deployment de Vercel y resultados de humo.
 
-No se requieren nuevas variables de entorno. El servidor ya usa
-`SUPABASE_SERVICE_ROLE_KEY`.
+La ruta de audio usa el cliente de servidor compartido. Para la configuración vigente de `SUPABASE_SECRET_KEY`, consultar la [guía de rotación](rotacion-supabase.md).
 
 ## Reversión
 

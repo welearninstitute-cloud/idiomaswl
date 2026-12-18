@@ -3,25 +3,20 @@
  * Sube todos los assets del día 1 de coreano a Supabase Storage
  * y siembra la base de datos con el contenido completo.
  *
- * Uso: node scripts/seed-korean-day1.mjs
+ * Uso: node --env-file=.env.local scripts/seed-korean-day1.mjs
  */
 
-import { createClient } from '@supabase/supabase-js';
-import { readFileSync, readdirSync, statSync } from 'fs';
-import { join, extname, basename } from 'path';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-// ── Config ────────────────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://ivqeokuxgxemhydvopdd.supabase.co';
-const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
-  ?? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cWVva3V4Z3hlbWh5ZHZvcGRkIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODc3Mjk3OSwiZXhwIjoyMDk0MzQ4OTc5fQ.eL9nHnTCLd7BXseuXKIcOoOuhqDTqFrj7vG6EljMPA4';
+import { createScriptAdmin } from './lib/supabase-admin.mjs';
 
-const ASSETS_ROOT = '/Users/josedavidduartesilva/Documents/New project/welearn-platform/apps/web/public/assets/korean/step001';
+const { endpoint: SUPABASE_URL, client: supabase } = createScriptAdmin();
+const ASSETS_ROOT = process.env.WELEARN_KOREAN_DAY1_DIR?.trim()
+  || fileURLToPath(new URL('../public/assets/korean/step001/', import.meta.url));
 const BUCKET = 'assets';
 const STORAGE_PREFIX = 'korean/step001';
-
-const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
-  auth: { autoRefreshToken: false, persistSession: false },
-});
 
 // ── Mapa de nombres coreanos → ASCII (Supabase no acepta unicode en paths) ────
 const FILENAME_MAP = {
@@ -59,6 +54,8 @@ function storageUrl(storagePath) {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${storagePath}`;
 }
 
+class SeedError extends Error {}
+
 function log(emoji, msg) {
   console.log(`${emoji}  ${msg}`);
 }
@@ -66,11 +63,12 @@ function log(emoji, msg) {
 // ── 1. Crear bucket si no existe ──────────────────────────────────────────────
 async function ensureBucket() {
   log('🪣', `Verificando bucket "${BUCKET}"...`);
-  const { data: buckets } = await supabase.storage.listBuckets();
+  const { data: buckets, error: listError } = await supabase.storage.listBuckets();
+  if (listError) throw new SeedError('No se pudo consultar la lista de buckets.');
   const exists = buckets?.some((b) => b.name === BUCKET);
   if (!exists) {
     const { error } = await supabase.storage.createBucket(BUCKET, { public: true });
-    if (error) throw new Error(`No se pudo crear el bucket: ${error.message}`);
+    if (error) throw new SeedError('No se pudo crear el bucket.');
     log('✅', `Bucket "${BUCKET}" creado (público)`);
   } else {
     log('✅', `Bucket "${BUCKET}" ya existe`);
@@ -104,12 +102,9 @@ async function uploadDir(localDir, storageDir) {
           contentType: mimeType(localPath),
           upsert: true,
         });
-      if (error) {
-        log('❌', `Error subiendo ${storagePath}: ${error.message}`);
-      } else {
-        log('⬆️ ', storagePath);
-        results.push(storagePath);
-      }
+      if (error) throw new SeedError(`Error subiendo ${storagePath}.`);
+      log('⬆️ ', storagePath);
+      results.push(storagePath);
     }
   }
   return results;
@@ -199,7 +194,7 @@ async function seed() {
       lesson_count: 120,
       level_range: 'A1 – B2',
     }, { onConflict: 'code' });
-  if (langErr) throw new Error(`languages: ${langErr.message}`);
+  if (langErr) throw new SeedError('No se pudo actualizar languages.');
   log('✅', 'Idioma coreano OK');
 
   // ── Upsert lección día 1 ───────────────────────────────────────────────────
@@ -213,7 +208,7 @@ async function seed() {
     }, { onConflict: 'language_code,day_number' })
     .select('id')
     .single();
-  if (lessonErr) throw new Error(`lessons: ${lessonErr.message}`);
+  if (lessonErr) throw new SeedError('No se pudo actualizar lessons.');
   log('✅', `Lección creada (id: ${lesson.id})`);
 
   // ── Upsert step 01 — Activación ───────────────────────────────────────────
@@ -347,7 +342,7 @@ async function seed() {
     }, { onConflict: 'lesson_id,step_number' })
     .select('id')
     .single();
-  if (stepErr) throw new Error(`steps: ${stepErr.message}`);
+  if (stepErr) throw new SeedError('No se pudo actualizar steps.');
   log('✅', `Paso 01 creado (id: ${step.id})`);
 
   // ── Upsert vocab words ─────────────────────────────────────────────────────
@@ -365,11 +360,8 @@ async function seed() {
         image_url: storageUrl(`${STORAGE_PREFIX}/${word.image_file}`),
         sort_order: word.sort_order,
       }, { onConflict: 'step_id,glyph' });
-    if (wErr) {
-      log('❌', `vocab ${word.glyph}: ${wErr.message}`);
-    } else {
-      log('✅', `  ${word.glyph} (${word.meaning})`);
-    }
+    if (wErr) throw new SeedError(`No se pudo guardar la palabra ${word.glyph}.`);
+    log('✅', `  ${word.glyph} (${word.meaning})`);
   }
 }
 
@@ -378,6 +370,7 @@ async function main() {
   console.log('\n🇰🇷  WeLearn — Seed Coreano Día 1\n');
 
   try {
+    if (!statSync(ASSETS_ROOT).isDirectory()) throw new SeedError('Faltan los archivos del día 1.');
     await ensureBucket();
 
     console.log('\n📁  Subiendo assets a Storage...');
@@ -388,10 +381,10 @@ async function main() {
     await seed();
 
     console.log('\n🎉  ¡Listo! El día 1 de coreano está en Supabase.\n');
-  } catch (err) {
-    console.error('\n💥  Error:', err.message);
+  } catch (error) {
+    console.error('\n💥 ', error instanceof SeedError ? error.message : 'Revisa WELEARN_KOREAN_DAY1_DIR y los permisos de Supabase.');
     process.exit(1);
   }
 }
 
-main();
+await main();

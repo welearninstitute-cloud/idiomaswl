@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { supabaseAdminConfig, supabaseDiagnosticPublicKey } from './lib/supabase-admin.mjs';
 import { inspectDiagnosticSupabase } from './lib/diagnostic-supabase-inspection.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -20,12 +21,8 @@ if (!execute) {
   process.exit(0);
 }
 
-const endpoint = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '';
-const adminKey = (process.env.SUPABASE_SECRET_KEY
-  ?? process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim() ?? '';
-const publicKey = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-  ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ?? process.env.SUPABASE_PUBLISHABLE_KEY)?.trim() ?? '';
+const { endpoint, adminKey } = supabaseAdminConfig();
+const publicKey = supabaseDiagnosticPublicKey();
 const userAccessToken = process.env.DIAGNOSTIC_VERIFY_USER_ACCESS_TOKEN?.trim() || null;
 
 const receipt = await inspectDiagnosticSupabase({

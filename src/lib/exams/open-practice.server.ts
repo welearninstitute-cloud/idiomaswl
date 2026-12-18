@@ -1,14 +1,15 @@
 import 'server-only';
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { examVerificationKey } from '../signing.server.ts';
 import { cookies } from 'next/headers';
 import { isOpenPracticeSet } from './open-practice';
 
 const PROOF_SECONDS = 15 * 60;
 const RESULT_SECONDS = 2 * 60 * 60;
 
-function key(): string {
-  const secret = process.env.EXAM_VERIFICATION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+function key(): string | Buffer {
+  const secret = examVerificationKey();
   if (!secret) throw new Error('Missing exam verification secret');
   return secret;
 }
@@ -49,7 +50,7 @@ export async function grantVerifiedExamEmail(exam: string, mockId: string, email
 }
 
 export async function hasVerifiedExamEmail(exam: string, mockId: string, email: string): Promise<boolean> {
-  if (!openPracticeSet(exam, mockId)) return false;
+  if (!openPracticeSet(exam, mockId) || !examVerificationKey()) return false;
   const proof = (await cookies()).get(emailProofName(exam))?.value;
   const match = proof?.match(/^(\d+)\.([a-f0-9]{64})$/);
   if (!match || Number(match[1]) <= Date.now()) return false;
@@ -69,7 +70,7 @@ export async function grantOpenExamResult(exam: string, mockId: string, email: s
 }
 
 export async function hasOpenExamResult(exam: string, mockId: string, email?: string): Promise<boolean> {
-  if (!openPracticeSet(exam, mockId)) return false;
+  if (!openPracticeSet(exam, mockId) || !examVerificationKey()) return false;
   const cookie = (await cookies()).get(resultCookieName(exam))?.value;
   const match = cookie?.match(/^([a-z0-9-]+)\.([a-f0-9-]{36})\.([a-f0-9]{64})\.(\d+)\.([a-f0-9]{64})$/);
   if (!match || match[1] !== mockId || Number(match[4]) <= Date.now()) return false;
