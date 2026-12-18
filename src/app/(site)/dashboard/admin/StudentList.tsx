@@ -480,6 +480,12 @@ export default function StudentList({
             {list.filter(s => activityStatus(s.last_active).label === 'En riesgo').length} riesgo
           </span>
         </span>
+        <a
+          href="/chatlab/v4/profe.html" target="_blank" rel="noopener noreferrer"
+          style={{ fontSize: 12, fontWeight: 700, color: A, padding: '7px 10px', whiteSpace: 'nowrap' }}
+        >
+          Panel de ChatLab ↗
+        </a>
         <button
           onClick={() => setShowInvite(true)}
           style={{
