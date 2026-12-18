@@ -1,0 +1,30 @@
+ChatLab, prototipo local. Reparto y situaciones ficticios.
+Identidad de Idiomas WeLearn y recursos originales de su repositorio
+https://github.com/welearninstitute-cloud/idiomaswl
+public/images/welearn-wordmark-transparent-v2.png, src/app/icon.png y src/components/practica/ListeningArt.tsx
+Estilo adaptado de src/components/practica/ListeningJourney.module.css, src/styles/practica-ui.css y src/app/globals.css
+Voces sintetizadas en local con Kokoro-82M v1.0. https://huggingface.co/hexgrad/Kokoro-82M
+Perfiles de demostración de Random User Generator, https://randomuser.me/photos
+https://randomuser.me/api/portraits/women/79.jpg
+https://randomuser.me/api/portraits/men/32.jpg
+https://randomuser.me/api/portraits/women/44.jpg
+https://randomuser.me/api/portraits/men/86.jpg
+https://randomuser.me/api/portraits/men/46.jpg
+https://randomuser.me/api/portraits/men/15.jpg
+https://randomuser.me/api/portraits/men/51.jpg
+https://randomuser.me/api/portraits/women/85.jpg
+https://randomuser.me/api/portraits/men/75.jpg
+https://randomuser.me/api/portraits/men/11.jpg
+https://randomuser.me/api/portraits/men/33.jpg
+Iconos de Lucide, https://lucide.dev
+Tipografías Geist y Geist Mono, https://github.com/vercel/geist-font
+
+Referencia para la distribución de los paneles de chat y los filtros
+https://wabetainfo.com/whatsapp-announces-a-freshly-redesigned-interface-for-the-web-client/
+https://blog.whatsapp.com/find-messages-faster-with-chat-filters
+
+El adjunto milo.mp3 usa «Barking of a dog» de Amada44 (2011)
+https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg
+Se añadió un timbre sintetizado y se ajustaron el nivel, la frecuencia de muestreo y el formato.
+El adjunto resultante se distribuye bajo la misma licencia CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/

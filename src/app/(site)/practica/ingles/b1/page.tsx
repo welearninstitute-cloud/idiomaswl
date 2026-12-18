@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCard } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -41,6 +42,7 @@ const HABILIDADES = [
     ...listeningCard('ingles', 'b1', '«The Door Stays Open»: el edificio del café sale a la venta y Maya tiene una semana para reunir una oferta imposible.'),
     href: '/practica/ingles/b1/escucha', available: true,
   },
+  chatLabCard,
   {
     id: 'conjunciones', emoji: '🎯', name: 'Quest: Conjunciones', eng: 'Conjunctions Quest',
     desc: 'Domina and/but/although/when/if/however con 6 niveles progresivos: selección, escritura libre y sprint.',

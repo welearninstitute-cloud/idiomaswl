@@ -9,6 +9,7 @@
 // que hacía que esta página pareciera de otro sitio.
 
 import Link from 'next/link';
+import { chatLabCard } from '@/data/practica/chatlab';
 import type { HistoriaLang } from '@/data/practica/historias/types';
 import { hasAudio, totalQuestions } from '@/data/practica/historias/types';
 import { HISTORIA_LANGS, getHistorias } from '@/data/practica/historias';
@@ -54,6 +55,27 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
         </ul>
 
         <ul className={lh.list}>
+          {lang === 'ingles' && (
+            <li>
+              <Link
+                href={chatLabCard.href}
+                className="wlp-card wlp-card--path"
+                style={{ '--wlp-accent': 'var(--wlp-accent-escucha, #176b87)' } as React.CSSProperties}
+              >
+                <div className={lh.row}>
+                  <span className={lh.badge} style={{ minWidth: '4em' }} aria-hidden="true">B1–B2</span>
+                  <div className={lh.body}>
+                    <div className={lh.titleRow}>
+                      <span className={lh.name}>{chatLabCard.name}</span>
+                    </div>
+                    <p className={lh.desc}>{chatLabCard.desc}</p>
+                    <p className={lh.count}>{chatLabCard.count}</p>
+                  </div>
+                  <span className={lh.arrow} aria-hidden="true">→</span>
+                </div>
+              </Link>
+            </li>
+          )}
           {historias.map((h) => {
             const ready = hasAudio(h);
             return (

@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCard } from '@/data/practica/chatlab';
 export const metadata: Metadata = {
   title: 'Inglés B2 — Elige una habilidad',
   description: 'Inglés B2: Use of English, Reading, Writing y más para Cambridge B2 First. Saber 11 puede aprovechar estas destrezas, pero el ICFES reporta como máximo B1.',
@@ -32,6 +33,7 @@ const HABILIDADES = [
     desc: 'Multiple matching, sentence completion y multiple choice al estilo FCE. Próximamente.',
     count: 'Próximamente', href: '#', available: false,
   },
+  chatLabCard,
   {
     id: 'conectores', emoji: '🎯', name: 'Quest: Conectores', eng: 'Advanced Connectors',
     desc: 'Domina moreover, nevertheless, consequently, provided that, despite y más con 6 niveles progresivos.',
