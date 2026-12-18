@@ -3,12 +3,14 @@ import { notFound } from 'next/navigation';
 import { cancelStudentAssignment, createStudentAssignment, giveStudentAssignmentFeedback } from '@/lib/actions/studentAssignments';
 import { addStudentNote, grantStudentExamAccess, resendStudentAccess, revokeStudentExamAccess, sendStudentMessage, updateStudentAcademicProfile } from '@/lib/actions/studentOperations';
 import { requireAdmin } from '@/lib/auth/require-admin.server';
+import { isChatLabCode } from '@/lib/student-dashboard/chatlab-code';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getStudentExamWorkspace } from '@/lib/student-dashboard/catalog';
 import { buildStudentProgress, parseSkillScores } from '@/lib/student-dashboard/progress';
 import { WELEARN_LANGUAGE_OPTIONS, XPRESS_EXAM_OPTIONS } from '@/lib/student-onboarding/catalog';
 import type { StudentAttempt } from '@/lib/student-dashboard/types';
 import styles from './student-detail.module.css';
+import { ChatLabPreset } from './ChatLabPreset';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const SUBJECT_OPTIONS = [
@@ -29,7 +31,7 @@ function scoreFor(row: { total_score: number | null; total_max: number | null })
 }
 
 export default async function AdminStudentDetailPage({ params }: { params: Promise<{ studentId: string }> }) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const { studentId } = await params;
   if (!UUID.test(studentId)) notFound();
   const db = createAdminClient();
@@ -41,7 +43,7 @@ export default async function AdminStudentDetailPage({ params }: { params: Promi
     db.from('exam_submissions').select('id,exam_slug,exam_name,mock_id,mock_title,total_score,total_max,total_label,skills,created_at')
       .eq('user_id', studentId).order('created_at', { ascending: false }).limit(200),
     db.from('daily_activity').select('activity_date').eq('user_id', studentId).order('activity_date', { ascending: false }).limit(365),
-    db.from('student_assignments').select('id,title,instructions,resource_url,due_at,status,assigned_at,completed_at,submission_text,submission_url,submitted_at,teacher_feedback,feedback_at')
+    db.from('student_assignments').select('id,created_by,title,instructions,resource_url,due_at,status,assigned_at,completed_at,submission_text,submission_url,submitted_at,teacher_feedback,feedback_at')
       .eq('student_id', studentId).order('assigned_at', { ascending: false }).limit(200),
     db.from('exam_access_grants').select('id,exam_slug,source,plan_id,status,starts_at,ends_at,source_reference,created_at,updated_at')
       .eq('user_id', studentId).order('created_at', { ascending: false }).limit(100),
@@ -135,7 +137,7 @@ export default async function AdminStudentDetailPage({ params }: { params: Promi
         <div className={styles.noteList}>{notes.map((note) => <article key={note.id} data-pinned={note.pinned}><span>{note.pinned ? 'Fijada · ' : ''}{dateLabel(note.created_at)}</span><p>{note.note}</p></article>)}{!notes.length ? <p className={styles.empty}>Aún no hay notas internas.</p> : null}</div>
       </article>
     </section>
-    <section className={styles.card}>
+    <section id="asignaciones" className={styles.card}>
       <div className={styles.cardHeader}><div><p>Acompañamiento</p><h2>Asignaciones</h2></div><span>{assignments.filter((item) => item.status === 'assigned').length} pendientes</span></div>
       {guided ? <form action={createStudentAssignment} className={styles.assignmentForm}>
         <input type="hidden" name="studentId" value={studentId} />
@@ -143,9 +145,14 @@ export default async function AdminStudentDetailPage({ params }: { params: Promi
         <label><span>Fecha de entrega</span><input name="dueAt" type="datetime-local" /></label>
         <label className={styles.formWide}><span>Instrucciones</span><textarea name="instructions" maxLength={4000} rows={4} placeholder="Qué debe hacer y cómo entregarlo" /></label>
         <label className={styles.formWide}><span>Enlace o material</span><input name="resourceUrl" placeholder="/practica/... o https://..." /></label>
+        <ChatLabPreset />
         <button type="submit">Asignar tarea</button>
       </form> : <p className={styles.notice}>Este perfil figura como autodidacta. Cambia su plan desde la lista de estudiantes para habilitar asignaciones.</p>}
-      {assignments.length ? <div className={styles.assignmentList}>{assignments.map((assignment) => <article key={assignment.id}><div><span>{assignment.status === 'completed' ? `Entregada ${dateLabel(assignment.submitted_at ?? assignment.completed_at)}` : assignment.status === 'canceled' ? 'Cancelada' : assignment.due_at ? `Entrega ${dateLabel(assignment.due_at)}` : 'Pendiente'}</span><h3>{assignment.title}</h3><p>{assignment.instructions}</p>{assignment.submission_text || assignment.submission_url ? <div className={styles.delivery}><strong>Entrega del estudiante</strong>{assignment.submission_text ? <p>{assignment.submission_text}</p> : null}{assignment.submission_url ? <a href={assignment.submission_url} target="_blank" rel="noreferrer">Abrir enlace entregado →</a> : null}</div> : null}{assignment.teacher_feedback ? <div className={styles.delivery}><strong>Retroalimentación enviada</strong><p>{assignment.teacher_feedback}</p></div> : null}{assignment.status === 'completed' ? <form action={giveStudentAssignmentFeedback} className={styles.feedbackForm}><input type="hidden" name="studentId" value={studentId} /><input type="hidden" name="assignmentId" value={assignment.id} /><textarea aria-label={`Retroalimentación para ${assignment.title}`} name="feedback" required maxLength={6000} rows={3} defaultValue={assignment.teacher_feedback ?? ''} placeholder="Retroalimentación para el estudiante" /><button type="submit">Guardar y notificar</button></form> : null}</div>{assignment.status === 'assigned' ? <form action={cancelStudentAssignment}><input type="hidden" name="studentId" value={studentId} /><input type="hidden" name="assignmentId" value={assignment.id} /><button type="submit">Cancelar</button></form> : null}</article>)}</div> : <p className={styles.empty}>Todavía no hay asignaciones.</p>}
+      {assignments.length ? <div className={styles.assignmentList}>{assignments.map((assignment) => <article key={assignment.id}><div><span>{assignment.status === 'completed' ? `Entregada ${dateLabel(assignment.submitted_at ?? assignment.completed_at)}` : assignment.status === 'canceled' ? 'Cancelada' : assignment.due_at ? `Entrega ${dateLabel(assignment.due_at)}` : 'Pendiente'}</span><h3>{assignment.title}</h3><p>{assignment.instructions}</p>{assignment.submission_text || assignment.submission_url ? <div className={styles.delivery}><strong>Entrega del estudiante</strong>{isChatLabCode(assignment.submission_text)
+        ? assignment.created_by === admin.id && assignment.status === 'completed' && assignment.submitted_at
+          ? <p><a href={`/dashboard/admin/estudiantes/${studentId}/chatlab/${assignment.id}`} referrerPolicy="no-referrer">Ver informe de ChatLab</a></p>
+          : <p>Entrega de ChatLab. Solo quien creó la tarea puede abrir el informe de una entrega vigente.</p>
+        : assignment.submission_text ? <p>{assignment.submission_text}</p> : null}{assignment.submission_url ? <a href={assignment.submission_url} target="_blank" rel="noreferrer">Abrir enlace entregado →</a> : null}</div> : null}{assignment.teacher_feedback ? <div className={styles.delivery}><strong>Retroalimentación enviada</strong><p>{assignment.teacher_feedback}</p></div> : null}{assignment.status === 'completed' ? <form action={giveStudentAssignmentFeedback} className={styles.feedbackForm}><input type="hidden" name="studentId" value={studentId} /><input type="hidden" name="assignmentId" value={assignment.id} /><textarea aria-label={`Retroalimentación para ${assignment.title}`} name="feedback" required maxLength={6000} rows={3} defaultValue={assignment.teacher_feedback ?? ''} placeholder="Retroalimentación para el estudiante" /><button type="submit">Guardar y notificar</button></form> : null}</div>{assignment.status === 'assigned' ? <form action={cancelStudentAssignment}><input type="hidden" name="studentId" value={studentId} /><input type="hidden" name="assignmentId" value={assignment.id} /><button type="submit">Cancelar</button></form> : null}</article>)}</div> : <p className={styles.empty}>Todavía no hay asignaciones.</p>}
     </section>
   </main>;
 }

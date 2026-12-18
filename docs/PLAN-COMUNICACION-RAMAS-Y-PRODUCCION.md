@@ -5,6 +5,22 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## ChatLab de inglés · 18 de diciembre de 2026
+
+- Rama local `codex/chatlab-profe` sobre `publish/main@40ded57e`. Lote autorizado para
+  una publicación por Git dentro del crédito del equipo. Sin migraciones ni cambios de plan.
+- `/practica/ingles/historias/chatlab` conserva las partidas y el audio de la versión
+  anterior, presenta los controles en inglés y permite descargar la guía bilingüe de
+  cada misión. Las fotos y el generador de PDF se cargan a demanda.
+- `/chatlab/v4/profe.html` abre un ejemplo ficticio y procesa entregas de forma local.
+  El estudiante comparte su archivo o un código `CL1.` desde «Report for your teacher».
+  En asignaciones, el administrador que creó la tarea puede ver su entrega. Solo las
+  preguntas de comprensión se califican. No se registran escuchas ni actividad en vivo.
+- Verificación local de catálogo, prebuild, TypeScript, compilación, rutas y reproductor.
+  Se probaron las seis guías, las 18 ramas privadas, el visor con datos ficticios,
+  el intercambio por código y archivo y los permisos con respuestas simuladas.
+  La demo brasileña se mantiene fuera del sitio.
+
 ## Misión Elo · 18 de diciembre de 2026
 
 - Rama local `codex/welearn-test-elo-20261218` sobre `845c7577`. Lote autorizado para una

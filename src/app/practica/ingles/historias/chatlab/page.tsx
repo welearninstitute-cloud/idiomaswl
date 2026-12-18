@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { chatLabCard } from '@/data/practica/chatlab';
 
 export const metadata: Metadata = {
-  title: 'ChatLab · Escucha y lectura en inglés B1 y B2 | WeLearn',
+  title: 'ChatLab · English listening and reading B1–B2 | WeLearn',
   description: chatLabCard.desc,
   alternates: { canonical: chatLabCard.href },
 };
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ChatLabPage() {
   return (
     <main
-      id="main"
+      id="main" lang="en-US"
       style={{
         position: 'fixed', inset: 0, height: '100dvh',
         display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr)',
@@ -28,14 +28,14 @@ export default function ChatLabPage() {
           href="/practica/ingles/historias"
           style={{ color: 'inherit', paddingBlock: 10, textDecoration: 'underline' }}
         >
-          <span aria-hidden="true">← </span>Volver a Historias
+          <span aria-hidden="true">← </span>Back to Stories
         </Link>
         <h1 style={{ fontSize: 14, lineHeight: 1.4, margin: 0, color: 'inherit' }}>
-          ChatLab · B1 y B2
+          ChatLab · B1–B2
         </h1>
       </div>
       <iframe
-        title="ChatLab · Práctica de escucha y lectura en inglés"
+        title="ChatLab · English listening and reading"
         src="/chatlab/v4/index.html"
         style={{ width: '100%', height: '100%', display: 'block', border: 0 }}
       />
