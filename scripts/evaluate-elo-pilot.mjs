@@ -11,6 +11,7 @@ const help = `Uso
 
 Usa una muestra independiente, con un intento por persona. Incluye solo sesiones
 que completaron los 15 retos y los 6 controles de la misma versión del juego.
+Para aislar el cambio, no añadas los mates opcionales durante este piloto.
 Guarda el CSV fuera del repositorio. Encabezado exacto, sin comillas
 ${HEADER}
 
@@ -18,7 +19,7 @@ Usa un código aleatorio distinto por participante, sin nombres ni usuarios.
 pool debe ser lichess-rapid. reference es la puntuación vigente de rápidas.
 games indica el número de partidas puntuadas de ese ritmo, al menos 30.
 provisional vale 0 o 1. Las filas provisionales se cuentan y se excluyen.
-Copia ambos extremos de cada fase en centenas de 100 a 2600. Deja ambos en blanco solo
+Copia ambos extremos de cada fase en múltiplos de 50 de 100 a 2600. Deja ambos en blanco solo
 si el juego se abstuvo de mostrar un rango. Si faltó completar una fase,
 no incluyas el intento en este piloto pareado.
 
@@ -43,8 +44,8 @@ function interval(low, high, line, phase) {
   check(positiveInt(low) && positiveInt(high), line, `Revisa los dos extremos de ${phase}.`)
   const lo = Number(low)
   const hi = Number(high)
-  check(lo < hi && lo % 100 === 0 && hi % 100 === 0 && hi <= 2600,
-    line, `El rango de ${phase} debe estar en centenas de 100 a 2600, de menor a mayor.`)
+  check(lo >= 100 && lo < hi && lo % 50 === 0 && hi % 50 === 0 && hi <= 2600,
+    line, `El rango de ${phase} debe estar en múltiplos de 50 de 100 a 2600, de menor a mayor.`)
   return { lo, hi }
 }
 

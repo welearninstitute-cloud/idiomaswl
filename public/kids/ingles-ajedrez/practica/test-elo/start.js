@@ -10,10 +10,15 @@ fetch('./bank.json')
   }))
   .catch(() => {
     const section = document.getElementById('elo-content')
-    section.textContent = 'No pudimos cargar los retos. '
+    let language = 0
+    try {
+      const saved = JSON.parse(localStorage.getItem('wl.misionElo.v3'))
+      language = Math.max(0, eloLanguages.languages.indexOf(saved?.language))
+    } catch {}
+    section.textContent = eloLanguages.terms.error[language] + ' '
     const retry = document.createElement('button')
     retry.type = 'button'
-    retry.textContent = 'Volver a intentar'
+    retry.textContent = eloLanguages.terms.retry[language]
     retry.onclick = () => location.reload()
     section.append(retry)
   })

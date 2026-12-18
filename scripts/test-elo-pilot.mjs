@@ -74,3 +74,10 @@ test('La CLI admite entrada estándar y nunca imprime códigos individuales', ()
   assert.match(bad.stderr, /Fila 8/)
   assert.doesNotMatch(bad.stderr, /P1/)
 })
+
+test('Los rangos de la versión multilingüe admiten pasos de 50 con los mismos límites', () => {
+  const r = evaluatePilot([header, 'X,lichess-rapid,1800,30,0,1550,2050,1600,2000'].join('\n'))
+  assert.equal(r.base.meanWidth, 500)
+  assert.equal(r.paired.base.mae, 0)
+  assert.throws(() => evaluatePilot([header, 'X,lichess-rapid,1800,30,0,50,2050,,'].join('\n')), /Fila/)
+})

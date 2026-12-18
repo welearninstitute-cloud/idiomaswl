@@ -1,8 +1,8 @@
 # Estado del entrenador de ajedrez
 
-## Test de Elo · 18 de diciembre de 2026 · Probado en local
+## Test de Elo multilingüe · 18 de diciembre de 2026 · Revisión local sobre 40ded57e
 
-La página pública prevista es `/herramientas/ajedrez/test-elo`. Está enlazada
+La página del test es `/herramientas/ajedrez/test-elo`. Está enlazada
 desde Práctica, el menú de ajedrez y el tablero de Kids. Conserva las seis actividades
 del entrenador con sus rutas actuales. El mapa del sitio incluye la página
 del test una vez. La explicación, las preguntas frecuentes y los enlaces de
@@ -21,7 +21,7 @@ también la metodología visible, los metadatos y las preguntas frecuentes de
 El banco de 100 posiciones se reparte en 30 tácticas, 25 planes y 45
 ejercicios de visión. La opción de índice cero es la solución antes de
 barajar. Cada intento guarda una semilla y las decisiones en
-`wl.misionElo.v2`. Al cambiar el orden o contenido del banco se debe
+`wl.misionElo.v3`. Al cambiar el orden o contenido del banco se debe
 versionar la clave para evitar que una partida guardada cambie de posición.
 
 La escala interna combina tres perfiles separados. La táctica pesa el 50 %,
@@ -37,8 +37,31 @@ Tras los 15 retos se pueden añadir seis problemas libres de un banco de 96.
 Alternan colores y exigen la línea completa. Solo se incorporan al terminar
 los seis. Una posición equivale a una observación táctica. La dificultad de
 Lichess ordena los problemas por franjas y no equivale al rating de partidas.
-Los extremos del rango se redondean a centenas y describen la dispersión
-del modelo. Esta estimación carece de calibración externa.
+El centro de la media ponderada se redondea a centenas. Para estimar el
+margen del modelo se combinan varianzas con pesos al cuadrado, bajo
+independencia condicional. Se suma el error de redondeo del centro y se
+redondea hacia arriba a pasos de 50 con un mínimo de 200. El margen
+no está calibrado con jugadores ni tiene cobertura empírica conocida.
+
+El selector empieza en inglés. Permite cambiar entre en, es, it, fr, pt,
+de, ru, ja y ko sin alterar la partida. La preferencia y el progreso quedan
+en el navegador. Se puede recuperar la ronda de v2. El iframe usa
+`languages.js` con las cadenas por idioma y los textos de los ejercicios
+en el mismo orden que `bank.json`. Al modificar problemas hay que revisar
+ambos archivos. La página exterior toma sus textos de `copy.ts` y valida
+el mensaje del iframe por ventana, origen e idioma.
+
+Skills contiene tres diagramas de reconocimiento, dos juicios sobre
+jugadas y tres mates. Los cinco primeros eligen la profundidad de inicio
+de los mates y solo cuentan como práctica. Tras ocho retos, el bloque
+completo de tres mates nuevos aporta evidencia táctica. El repertorio
+de cuatro aperturas se practica por separado, con tres jugadas del alumno.
+El Dragón empieza tras 3.d4. Las líneas se reconstruyen con
+`node scripts/build-elo-skills.mjs --write` y se validan sin `--write`.
+Se cotejan las réplicas únicas y los mates finales con chess.js. Las
+alternativas intermedias se comparan con la línea de referencia.
+Ejecutar `node --test scripts/test-elo-skills.mjs scripts/test-elo-pilot.mjs`
+para comprobar traducciones, reglas de inclusión y evaluación local.
 
 Validar el banco adicional con `node scripts/build-elo-control.mjs`.
 El piloto local compara los dos resultados con una misma referencia

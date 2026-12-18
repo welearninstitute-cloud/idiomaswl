@@ -214,3 +214,53 @@
 #wl-elo .results .report .tasks {flex-wrap:wrap}
 #wl-elo .results .report .tasks button {flex:1 1 auto}
 #wl-elo button.tile:focus-visible {outline:3px solid #176aff;outline-offset:-3px}
+#wl-elo .toolbar,#wl-elo #elo-modes,#wl-elo .lang-picker,#wl-elo .diagram-actions{display:flex;align-items:center;gap:6px}
+#wl-elo .toolbar{padding:10px 3.7cqw;justify-content:space-between;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#wl-elo .mode,#wl-elo .lang-picker{min-height:40px;font-size:15px;padding:7px 13px;border-radius:12px;color:var(--sub)}
+#wl-elo .mode small{font-size:12px;background:var(--base);padding:2px 6px;border-radius:9px}
+#wl-elo .mode[aria-pressed=true]{color:var(--main);background:var(--mint)}
+#wl-elo .mode[aria-pressed=true] small{background:var(--paper)}
+#wl-elo .lang-picker{border:1px solid var(--edge);padding:0 9px;gap:3px;color:var(--sea)}
+#wl-elo select{appearance:auto;font:inherit;font-weight:700;color:inherit;background:var(--paper);min-height:38px;border:0;cursor:pointer}
+#wl-elo .mode:hover,#wl-elo .book button:hover{background:var(--water);color:var(--sea)}
+#wl-elo .lesson{gap:11px}
+#wl-elo .pattern-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#wl-elo .lesson .choice{font-size:15px;min-height:45px;line-height:1.18;padding:8px 12px;overflow-wrap:anywhere}
+#wl-elo .right-answer{font-size:18px;color:var(--main)}
+#wl-elo .book button{justify-content:space-between;text-align:left;padding:16px 20px}
+#wl-elo .book small{display:block;color:var(--sub);margin-top:4px;font-weight:550}
+#wl-elo .lesson .notation{flex:auto;min-height:38px}
+#wl-elo .lesson .variation .notation{flex:0 1 auto}
+#wl-elo .brand{max-width:60%}
+#wl-elo .report,#wl-elo .score,#wl-elo .response,#wl-elo .question,#wl-elo .badges,#wl-elo .skill-name{min-width:0;overflow-wrap:anywhere}
+#wl-elo .skillrow .skill-name{flex-basis:35%}
+#wl-elo .score strong{font-size:clamp(36px,5cqw,54px)}
+#wl-elo .board-tools,#wl-elo .badges,#wl-elo .tasks{flex-wrap:wrap}
+#wl-elo .diagram-actions button{flex:1}
+#wl-elo .mode:focus-visible,#wl-elo select:focus-visible{outline:3px solid var(--sea);outline-offset:1px}
+@container (max-width:735px) {
+  #wl-elo .mode .ico,#wl-elo .mode small{display:none}
+  #wl-elo .mode{font-size:14px;padding:6px 10px}
+}
+@container (max-width:565px) {
+  #wl-elo .sky{padding-right:98px}
+  #wl-elo .brand{max-width:100%;overflow-wrap:anywhere}
+  #wl-elo .brand h2{font-size:clamp(17px,5.7cqw,26px)}
+  #wl-elo .brand span,#wl-elo .lang-picker .ico,#wl-elo .scenery{display:none}
+  #wl-elo .lang-picker{position:absolute;top:clamp(14px,calc(8.5cqw - 18px),28px);right:3cqw;padding:0 4px;font-size:13px;background:var(--paper);min-height:36px;z-index:1}
+  #wl-elo select{max-width:25cqw;min-height:34px}
+  #wl-elo .toolbar{padding-block:6px}
+  #wl-elo #elo-modes{width:100%;gap:1px}
+  #wl-elo .mode{flex:auto;padding:5px 4px;font-size:clamp(12px,3.8cqw,15px)}
+  #wl-elo .lesson .choice{font-size:14px;justify-content:center;text-align:center;min-height:43px;padding:6px}
+  #wl-elo .lesson .choices:not(.pattern-grid){grid-template-columns:1fr}
+  #wl-elo .skillrow .skill-name{font-size:13px;flex-basis:30%}
+  #wl-elo .skillrow .skill-name .ico{display:none}
+  #wl-elo .results .report .skillrow{font-size:14px}
+  #wl-elo .tag,#wl-elo .difficulty,#wl-elo .board-tools{font-size:13px}
+}
+/* The filled letter and green border already indicate selection on phones. */
+@container (max-width:680px) {
+  #wl-elo .choice .ico {display:none}
+  #wl-elo .option-name {min-width:0;overflow-wrap:anywhere}
+}

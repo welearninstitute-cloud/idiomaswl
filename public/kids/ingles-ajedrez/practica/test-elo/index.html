@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.idiomaswl.com/herramientas/ajedrez/test-elo">
-<title>Misión Elo · WeLearn</title>
+<title>Elo Quest · WeLearn</title>
 <style>body{margin:0}button{cursor:pointer}</style>
 </head>
 <body>
-<noscript>Activa JavaScript para mover las piezas y hacer el test de Elo.</noscript>
+<noscript>Enable JavaScript to move the pieces and take the test.</noscript>
 <link rel="stylesheet" href="./game.css">
-<div id="wl-elo" lang="es">
+<div id="wl-elo" lang="en">
   <svg width="0" height="0" class="elo-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <!--
@@ -283,7 +283,11 @@ https://github.com/shaack/cm-chessboard
     <div class="sky">
       <svg class="scenery" aria-hidden="true" viewBox="0 0 540 146"><use href="#wl-paisaje"/></svg>
       <svg class="fox" aria-hidden="true" viewBox="0 0 138 126"><use href="#wl-zorro"/></svg>
-      <div class="brand"><h2>Misión Elo</h2><span>Descubre tu nivel de ajedrez</span></div>
+      <div class="brand"><h2>Elo Quest</h2><span>Discover your chess level</span></div>
+    </div>
+    <div class="toolbar">
+      <div id="elo-modes" role="group" aria-label="Mode"></div>
+      <label class="lang-picker"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="elo-language" aria-label="Language"></select></label>
     </div>
     <div id="elo-top"></div>
     <div id="elo-live" class="screen-reader" aria-live="polite"></div>
@@ -293,6 +297,8 @@ https://github.com/shaack/cm-chessboard
   </div>
 </div>
 <script src="./assessment.js"></script>
+<script src="./skills.js"></script>
+<script src="./languages.js"></script>
 <script src="./game.js"></script>
 <script src="./start.js"></script>
 </body></html>

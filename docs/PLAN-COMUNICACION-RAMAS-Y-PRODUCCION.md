@@ -5,7 +5,22 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Misión Elo multilingüe · 18 de diciembre de 2026 · Solo local
+
+- `codex/elo-poliglota-20261218` nace de `publish/main@40ded57e`.
+- Interfaz y textos en nueve idiomas. Inglés al iniciar, cambio sin
+  reiniciar, ocho retos opcionales y cuatro líneas de apertura.
+- El modelo muestra el centro y un margen orientativo. Su error real sigue
+  pendiente de medición. Véase [estado de ajedrez](ajedrez-estado.md).
+- Pasaron el catálogo de práctica, TypeScript, compilación y pruebas locales
+  del banco, modelo, selector, navegación y tablero.
+- Sin publicación, cambios en servicios ni migraciones.
+
 ## Misión Elo · 18 de diciembre de 2026
+
+- Versión anterior publicada en `main@40ded57e` sobre `ebb3834d`. Se verificaron
+  [el despliegue](https://vercel.com/idiomaswl/idiomaswl/EksEPyWpRkd8ghxTD7kYaeM9c8SS),
+  `/practica`, `/herramientas/ajedrez` y `/herramientas/ajedrez/test-elo` en el dominio público.
 
 - Rama local `codex/welearn-test-elo-20261218` sobre `845c7577`. Lote autorizado para una
   única publicación por Git si la compilación queda cubierta por el crédito

@@ -4,7 +4,7 @@ function eloBand(rating) {
   return Math.max(0, Math.min(7, Math.floor((rating - 450) / 250)))
 }
 
-function measureElo(rounds, extra = []) {
+function measureElo(rounds, extra = [], mates = []) {
   const bands = [550, 900, 1200, 1500, 1850]
   const openBands = [550, 800, 1050, 1300, 1550, 1800, 2050, 2300]
   const weights = [0.5, 0.4, 0.1]
@@ -19,6 +19,13 @@ function measureElo(rounds, extra = []) {
     for (const {p, hit} of extra) {
       const guess = p.legal.reduce((probability, moves) => probability / moves.length, 1)
       groups[0].push({difficulty: openBands[eloBand(p.rating)], hit, guess})
+    }
+  }
+  // Se puntúa la secuencia entera, nunca su etiqueta ni las aperturas.
+  if (mates.length === 3 && mates.every(r => r.answer)) {
+    for (const {p, hit} of mates) {
+      const guess = p.legal.reduce((prob, moves) => prob / moves.length, Math.max(1, p.mates.length))
+      groups[0].push({difficulty: [650, 1000, 1350, 1700, 2050][p.depth - 1], hit, guess})
     }
   }
   const counts = groups.map(items => items.length)
@@ -57,15 +64,16 @@ function measureElo(rounds, extra = []) {
   }
   if (chance.slice(decisionHits).reduce((sum, p) => sum + p, 0) >= 0.10) return skip('chance')
   const center = parts.reduce((sum, item, i) => sum + weights[i] * item.mean, 0)
-  // Dispersión de la mezcla: incorpora tanto la incertidumbre dentro de cada
-  // área como las diferencias entre ellas. No es un intervalo de confianza.
+  // El objetivo es la media ponderada de las tres áreas, no una habilidad
+  // elegida al azar. Aproximación condicional con perfiles independientes.
+  // Su dispersión interna no mide el error frente a ratings de partidas.
   const dispersion = Math.sqrt(parts.reduce((sum, item, i) =>
-    sum + weights[i] * (item.variance + (item.mean - center) ** 2), 0))
+    sum + weights[i] ** 2 * item.variance, 0))
   const middle = Math.round(center / 100) * 100
-  const margin = Math.max(200, Math.ceil(dispersion / 100) * 100)
+  const margin = Math.max(200, Math.ceil((dispersion + Math.abs(center - middle)) / 50) * 50)
   const low = Math.max(100, middle - margin)
   const high = Math.min(2600, middle + margin)
-  return {n, counts, range: low + '–' + high, reason: null}
+  return {n, counts, middle, margin, range: low + '–' + high, reason: null}
 }
 
 // La misma semilla y las mismas respuestas reconstruyen exactamente la ronda.

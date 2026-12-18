@@ -35,23 +35,57 @@ test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ pa
   await expectNoOverflow(page.locator('html'))
 })
 
-test('El test de Elo se encuentra desde Kids y explica el resultado fuera del tablero', async ({ page }) => {
+const gameSrc = '/kids/ingles-ajedrez/practica/test-elo/index.html'
+const eloFrame = `#test iframe[src="${gameSrc}"]`
+
+test('El test de Elo se encuentra desde Kids y abre en inglés', async ({ page }) => {
   await page.goto('/kids/ingles-ajedrez')
   await page.getByRole('link', { name: /test de Elo/i }).click()
   await expect(page).toHaveURL(testElo)
-  await expect(page).toHaveTitle('Test de Elo de ajedrez gratis | ¿Qué nivel tengo?')
+  await expect(page).toHaveTitle('Chess Elo test | Elo Quest · WeLearn')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.idiomaswl.com${testElo}`)
-  await expect(page.locator('h1')).toHaveText('Test de Elo de ajedrez')
-  await expect(page.locator('iframe[title*="Misión Elo"]')).toHaveAttribute('src', '/kids/ingles-ajedrez/practica/test-elo/index.html')
-  await expect(page.getByRole('heading', { name: '¿Cómo saber cuánto Elo tengo en ajedrez?' })).toBeVisible()
-  await expect(page.getByText(/no predice tu Elo oficial/)).toBeVisible()
+  await expect(page.locator('h1')).toHaveText('Chess Elo test')
+  await expect(page.locator(eloFrame)).toHaveAttribute('title', /Elo Quest/)
+  await expect(page.getByRole('heading', { name: 'How do I find my chess Elo rating?' })).toBeVisible()
+  await expect(page.getByText(/haven’t been calibrated against real game results/)).toBeVisible()
   const faq = page.locator('main #preguntas details').first()
   await faq.locator('summary').click()
   await expect(faq.locator('p')).toBeVisible()
   for (const mode of ['principles', 'mate', 'tactic']) {
     await expect(page.locator(`a[href="${base}${mode}"]`)).toBeVisible()
   }
+  for (const url of ['https://ratings.fide.com/', 'https://lichess.org/page/rating-systems', 'https://database.lichess.org/#puzzles']) {
+    await expect(page.locator(`[data-active-practice] a[href="${url}"]`)).toBeVisible()
+  }
   await expectNoOverflow(page.locator('html'))
+})
+
+test('El selector del tablero traduce la página en nueve idiomas sin recargarla', async ({ page }) => {
+  await page.goto(testElo)
+  const language = page.frameLocator(eloFrame).locator('select#elo-language')
+  await expect(language).toHaveValue('en')
+  const faq = page.locator('#preguntas details').first()
+  await faq.locator('summary').click()
+  for (const [code, app, faqHeading] of [
+    ['it', 'Missione Elo', 'Domande frequenti'],
+    ['fr', 'Mission Elo', 'Questions fréquentes'],
+    ['ru', 'Миссия Эло', 'Частые вопросы'],
+    ['de', 'Elo-Mission', 'Häufige Fragen'],
+    ['pt', 'Missão Elo', 'Perguntas frequentes'],
+    ['ja', 'Eloクエスト', 'よくある質問'],
+    ['ko', 'Elo 미션', '자주 묻는 질문'],
+    ['es', 'Misión Elo', 'Preguntas frecuentes'],
+    ['en', 'Elo Quest', 'Frequently asked questions'],
+  ]) {
+    await language.selectOption(code)
+    await expect(page.locator('[data-active-practice]')).toHaveAttribute('lang', code === 'pt' ? 'pt-BR' : code)
+    await expect(page.locator('#preguntas h2')).toHaveText(faqHeading)
+    await expect(faq.locator('p')).toBeVisible()
+    await expect(page.locator(eloFrame)).toHaveAttribute('title', new RegExp(app))
+    await expect(page).toHaveTitle(new RegExp(app))
+    await expect(language).toHaveValue(code)
+    await expectNoOverflow(page.locator('html'))
+  }
 })
 
 for (const [mode] of activities) {

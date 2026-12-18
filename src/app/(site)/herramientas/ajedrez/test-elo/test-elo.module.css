@@ -94,3 +94,18 @@
   .header,
   .guide { margin-inline: 0.375rem; }
 }
+
+.page .header h1,
+.page :global(.wlp-next) a,
+.guide {
+  overflow-wrap: anywhere;
+}
+
+.skills dt {
+  flex-wrap: wrap;
+}
+
+.page:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
