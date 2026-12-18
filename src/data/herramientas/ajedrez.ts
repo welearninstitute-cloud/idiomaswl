@@ -1,3 +1,5 @@
+export const chessEloPath = '/herramientas/ajedrez/test-elo'
+
 export const chessActivities = [
   {
     mode: 'mate',

@@ -5,6 +5,19 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Misión Elo · 18 de diciembre de 2026
+
+- Rama local `codex/welearn-test-elo-20261218` sobre `845c7577`. Lote autorizado para una
+  única publicación por Git si la compilación queda cubierta por el crédito
+  del equipo. Sin migraciones, nuevas credenciales ni cambios de plan.
+- `/herramientas/ajedrez/test-elo` enlaza un test gratuito desde Práctica, el menú de ajedrez y Kids.
+  Incluye la metodología visible, preguntas frecuentes, metadatos de búsqueda y
+  una única URL en el mapa. El juego guarda el progreso en el navegador.
+- Pasaron TypeScript, ESLint de los archivos cambiados, el control SEO, el
+  validador de 100 posiciones y los 10 recorridos de navegador de ajedrez.
+  El rango de práctica queda pendiente de calibración frente a partidas reales.
+  Véase la [ficha del entrenador](ajedrez-estado.md).
+
 ## Rotación de Supabase · 17 de diciembre de 2026
 
 - Rama local `codex/welearn-claves-20261217`, base `publish/main@8287d2dd`.

@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test'
 
 const hub = '/herramientas/ajedrez'
+const testElo = `${hub}/test-elo`
 const base = '/kids/ingles-ajedrez/practica/actividad/'
 const activities = [
   ['mate', /\bmates?\b/i, /checkmates?/i],
@@ -23,12 +24,32 @@ test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ pa
   await expect(card).toHaveAttribute('href', hub)
   await card.click()
   await expect(page).toHaveURL(hub)
+  await expect(page.getByRole('link', { name: /test de Elo/i })).toHaveAttribute('href', testElo)
   await expect(page.locator(`a[href^="${base}"]`)).toHaveCount(activities.length)
   for (const [mode, spanish, english] of activities) {
     const link = page.locator(`a[href="${base}${mode}"]`)
     await expect(link).toBeVisible()
     await expect(link.locator('h2')).toHaveText(spanish)
     await expect(link.locator('[lang="en"]')).toHaveText(english)
+  }
+  await expectNoOverflow(page.locator('html'))
+})
+
+test('El test de Elo se encuentra desde Kids y explica el resultado fuera del tablero', async ({ page }) => {
+  await page.goto('/kids/ingles-ajedrez')
+  await page.getByRole('link', { name: /test de Elo/i }).click()
+  await expect(page).toHaveURL(testElo)
+  await expect(page).toHaveTitle('Test de Elo de ajedrez gratis | ¿Qué nivel tengo?')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.idiomaswl.com${testElo}`)
+  await expect(page.locator('h1')).toHaveText('Test de Elo de ajedrez')
+  await expect(page.locator('iframe[title*="Misión Elo"]')).toHaveAttribute('src', '/kids/ingles-ajedrez/practica/test-elo/index.html')
+  await expect(page.getByRole('heading', { name: '¿Cómo saber cuánto Elo tengo en ajedrez?' })).toBeVisible()
+  await expect(page.getByText(/no predice tu Elo oficial/)).toBeVisible()
+  const faq = page.locator('main #preguntas details').first()
+  await faq.locator('summary').click()
+  await expect(faq.locator('p')).toBeVisible()
+  for (const mode of ['principles', 'mate', 'tactic']) {
+    await expect(page.locator(`a[href="${base}${mode}"]`)).toBeVisible()
   }
   await expectNoOverflow(page.locator('html'))
 })

@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
+import { chessEloPath } from '@/data/herramientas/ajedrez';
 import styles from './ChessMoveHarness.module.css';
 
 const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
@@ -199,6 +200,9 @@ export default function ChessMoveHarness() {
           ))}</ol>
         </details>
       </noscript>
+      <p className={styles.afterBoard}>
+        <Link href={chessEloPath} prefetch={false}>Descubrir mi nivel con el test de Elo gratis</Link>
+      </p>
       <p className={styles.afterBoard}>
         <Link href="/herramientas/ajedrez" prefetch={false}>Practicar mates, tácticas y aperturas en inglés</Link>
       </p>

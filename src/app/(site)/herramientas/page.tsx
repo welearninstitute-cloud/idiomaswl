@@ -62,8 +62,8 @@ const TOOLS: Tool[] = [
     href: '/herramientas/ajedrez',
     flag: '♞',
     name: 'Práctica de ajedrez',
-    tagline: 'Elige entre mates, tácticas, conceptos, aperturas, gambitos y finales. Tu progreso se guarda en este dispositivo.',
-    detail: '6 actividades · En inglés',
+    tagline: 'Estima tu nivel con el test de Elo o practica mates, tácticas, conceptos, aperturas, gambitos y finales en inglés.',
+    detail: 'Test de Elo · 6 actividades',
     color: SKILL_ACCENT.escritura.light,
   },
   {

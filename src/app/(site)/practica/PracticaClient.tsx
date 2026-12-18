@@ -5,6 +5,9 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { getStreakInfo, getTotalXP, getTotalCompletedSkills } from '@/lib/progress';
 import AdvancedIdeasEntry from './AdvancedIdeasEntry';
+import { ChessCards } from '../herramientas/ajedrez/ChessCards';
+
+const gridTemplateColumns = 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Exam catalogue
@@ -111,16 +114,17 @@ export default function PracticaClient() {
           )}
 
           <p style={{ color: 'var(--muted)', fontSize: '1.05rem', maxWidth: 560, margin: `${globalStats ? '0' : '0'} 0 2rem` }}>
-            Practica para tu examen o elige un idioma para desarrollar tus habilidades.
+            Practica para tu examen, elige un idioma o entrena en el tablero de ajedrez.
           </p>
 
           <AdvancedIdeasEntry />
+          <ChessCards />
 
           {/* Exam cards — same grid as language cards */}
           <p style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'var(--mono)', marginBottom: '0.85rem' }}>
             Práctica de exámenes
           </p>
-          <div className="wl-exams-catalog" style={{ marginBottom: '2.5rem' }}>
+          <div className="wl-exams-catalog" style={{ gridTemplateColumns, marginBottom: '2.5rem' }}>
             {EXAMS.map(ex => (
               <Link
                 key={ex.slug}
@@ -149,7 +153,7 @@ export default function PracticaClient() {
           <p style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'var(--mono)', marginBottom: '0.85rem' }}>
             Herramientas de idiomas
           </p>
-          <div className="wl-exams-catalog">
+          <div className="wl-exams-catalog" style={{ gridTemplateColumns }}>
             {LANGUAGES.map(lang => {
               const cardStyle = {
                 '--exam-color': lang.color,

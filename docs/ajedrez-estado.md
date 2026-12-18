@@ -1,5 +1,55 @@
 # Estado del entrenador de ajedrez
 
+## Test de Elo · 18 de diciembre de 2026 · Probado en local
+
+La página pública prevista es `/herramientas/ajedrez/test-elo`. Está enlazada
+desde Práctica, el menú de ajedrez y el tablero de Kids. Conserva las seis actividades
+del entrenador con sus rutas actuales. El mapa del sitio incluye la página
+del test una vez. La explicación, las preguntas frecuentes y los enlaces de
+práctica se entregan en HTML fuera del tablero.
+
+El juego vive en `/kids/ingles-ajedrez/practica/test-elo/index.html`. La
+página pide su altura al hidratarse y solo acepta mensajes de su propio
+iframe con el mismo origen. Al avanzar, vuelve al principio del juego si lo
+tapa la navegación o si queda fuera de la pantalla.
+
+La estimación de 15 retos orienta la práctica. Sigue sin calibrarse con
+resultados reales de jugadores. Al cambiar la puntuación o el banco, revisar
+también la metodología visible, los metadatos y las preguntas frecuentes de
+`src/app/(site)/herramientas/ajedrez/test-elo/page.tsx`.
+
+El banco de 100 posiciones se reparte en 30 tácticas, 25 planes y 45
+ejercicios de visión. La opción de índice cero es la solución antes de
+barajar. Cada intento guarda una semilla y las decisiones en
+`wl.misionElo.v2`. Al cambiar el orden o contenido del banco se debe
+versionar la clave para evitar que una partida guardada cambie de posición.
+
+La escala interna combina tres perfiles separados. La táctica pesa el 50 %,
+la posición el 40 % y la memoria el 10 %. Estos pesos son provisionales.
+Las ayudas y las posiciones repetidas de la ronda anterior solo sirven para
+practicar. Se requieren al menos nueve respuestas independientes, tres de
+táctica, tres de posición y dos de memoria. El juego omite el rango si las
+medias de táctica y posición distan más de 800 puntos o si la probabilidad
+de igualar o superar los aciertos de decisión eligiendo al azar en las
+oportunidades observadas es al menos 0,10. Este último control es heurístico.
+
+Tras los 15 retos se pueden añadir seis problemas libres de un banco de 96.
+Alternan colores y exigen la línea completa. Solo se incorporan al terminar
+los seis. Una posición equivale a una observación táctica. La dificultad de
+Lichess ordena los problemas por franjas y no equivale al rating de partidas.
+Los extremos del rango se redondean a centenas y describen la dispersión
+del modelo. Esta estimación carece de calibración externa.
+
+Validar el banco adicional con `node scripts/build-elo-control.mjs`.
+El piloto local compara los dos resultados con una misma referencia
+independiente. Ver `node scripts/evaluate-elo-pilot.mjs --help`. Los datos de
+voluntarios deben quedar fuera del repositorio. El juego no transmite jugadas.
+
+Para comprobar las posiciones, ejecutar `node scripts/check-test-elo.mjs`.
+Los recorridos de navegador son `tests/e2e/ajedrez-elo.spec.ts` y
+`tests/e2e/herramientas-ajedrez.spec.ts`. Ejecutarlos con Playwright contra
+el servidor de desarrollo local, configurando `BASE_URL`.
+
 ## Selección de actividades · 16 de diciembre de 2026
 
 La tarjeta de ajedrez en Herramientas y el enlace del tablero de Kids llevan a

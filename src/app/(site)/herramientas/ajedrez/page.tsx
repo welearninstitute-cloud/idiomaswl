@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 
 import { chessActivities, chessActivityPath } from '@/data/herramientas/ajedrez'
+import { EloCard } from './ChessCards'
 import ToolMenu from '../ToolMenu'
 
 const url = 'https://www.idiomaswl.com/herramientas/ajedrez'
 const title = 'Práctica de ajedrez'
-const description = 'Practica ajedrez en inglés con un tablero interactivo. Elige mates, tácticas, conceptos, aperturas, gambitos o finales.'
+const description = 'Estima tu nivel con el test de Elo gratis o practica ajedrez en inglés. Elige mates, tácticas, conceptos, aperturas, gambitos o finales.'
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +21,8 @@ export default function ChessMenu() {
       breadcrumb="Ajedrez"
       eyebrow="Inglés · ajedrez interactivo"
       title={title}
-      intro="Elige qué quieres practicar. El tablero y las pistas están en inglés. Si estás empezando, en Conceptos puedes explorar cada jugada con ayuda en español."
+      intro="Descubre tu nivel o elige una actividad para practicar en inglés. En Conceptos también tienes ayuda en español."
+      featured={<EloCard />}
       columns={3}
       extra={{ href: '/kids/ingles-ajedrez/practica', label: 'Abrir el entrenador completo' }}
       choices={chessActivities.map(({ mode, ...activity }) => ({
