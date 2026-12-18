@@ -18,13 +18,27 @@ async function expectNoOverflow(root: Locator) {
 
 test.use({ viewport: { width: 320, height: 640 }, contextOptions: { reducedMotion: 'reduce' } })
 
-test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ page }) => {
+test('Práctica conserva idiomas y exámenes sin entradas de ajedrez', async ({ page }) => {
+  await page.goto('/practica')
+  await expect(page.locator('a[href="/practica/ielts"]').first()).toBeVisible()
+  await expect(page.locator('a[href="/practica/ingles"]').first()).toBeVisible()
+  await expect(page.locator(`a[href^="${hub}"], a[href^="/kids/ingles-ajedrez/practica"]`)).toHaveCount(0)
+  await expect(page.getByText(/Misión Elo|tablero de ajedrez|Práctica de ajedrez/i)).toHaveCount(0)
+})
+
+test('Herramientas muestra una entrada de Ajedrez y el menú reúne las siete tarjetas', async ({ page }) => {
   await page.goto('/herramientas')
-  const card = page.getByRole('link', { name: /Práctica de ajedrez/i })
-  await expect(card).toHaveAttribute('href', hub)
+  const card = page.locator(`a[href="${hub}"]`)
+  await expect(card).toHaveCount(1)
+  await expect(card.locator('h3')).toHaveText('Ajedrez')
+  await expect(page.locator(`a[href="${testElo}"], a[href^="${base}"]`)).toHaveCount(0)
   await card.click()
   await expect(page).toHaveURL(hub)
-  const elo = page.getByRole('link', { name: /test de Elo/i })
+  await expect(page.getByRole('heading', { name: 'Ajedrez', level: 1 })).toBeVisible()
+  const cards = page.locator('.wlp-shell ul > li > a.wlp-card')
+  await expect(cards).toHaveCount(activities.length + 1)
+  const elo = cards.filter({ hasText: /test de Elo/i })
+  await expect(elo.locator('h2')).toHaveText('Misión Elo')
   await expect(elo).toHaveAttribute('href', testElo)
   await expect(elo).toContainText('14 a 40 retos')
   await expect(page.locator(`a[href^="${base}"]`)).toHaveCount(activities.length)
@@ -35,6 +49,8 @@ test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ pa
     await expect(link.locator('[lang="en"]')).toHaveText(english)
   }
   await expectNoOverflow(page.locator('html'))
+  await elo.click()
+  await expect(page).toHaveURL(testElo)
 })
 
 const gameSrc = '/kids/ingles-ajedrez/practica/test-elo/index.html'

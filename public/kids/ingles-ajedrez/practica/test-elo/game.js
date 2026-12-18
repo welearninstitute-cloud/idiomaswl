@@ -3,7 +3,7 @@ function startElo(originalBank, controls) {
   'use strict'
   const root = document.getElementById('wl-elo')
   const el = id => root.querySelector('#elo-' + id)
-  const storageKey = 'wl.misionElo.v4'
+  const storageKey = 'wl.misionElo.v5'
   const {languages,terms,content} = eloLanguages
   const files = 'abcdefgh'
   const t = (key,a='',b='') => terms[key][languages.indexOf(state.language)].replace('@',a).replace('#',b)
@@ -41,7 +41,7 @@ function startElo(originalBank, controls) {
   const choiceLabel = (m, masked=false) => typeof m==='string' ? m : (masked?m.san.replace(/[+#]$/,''):m.san)
   const describe = m => typeof m==='string'?'':t(m.captured?'capture':'to',pieceName(m.piece),m.to)
   const fresh = first => ({
-    version:4, mode:'test', avoid:[], seed:Math.floor(Math.random()*2147483646)+1, first, language:'en', sound:false,
+    version:5, mode:'test', avoid:[], seed:Math.floor(Math.random()*2147483646)+1, first, language:'en', sound:false,
     history:[], choice:null, partial:[], hint:false, seen:false, peek:false, peeked:false, judged:false, review:null, step:0
   })
   const book = mode => mode==='gambits'||mode==='openings'
@@ -54,7 +54,7 @@ function startElo(originalBank, controls) {
     const move=x=>typeof x==='string' && /^[a-h][1-8][a-h][1-8]$/.test(x)
     const moves=xs=>Array.isArray(xs) && xs.length<=5 && xs.every(move)
     const inRange=(x,n)=>Number.isInteger(x)&&x>=0&&x<n
-    if(!s || s.version!==4 || !languages.includes(s.language) || !Number.isSafeInteger(s.seed) || s.seed<1 ||
+    if(!s || s.version!==5 || !languages.includes(s.language) || !Number.isSafeInteger(s.seed) || s.seed<1 ||
        !Array.isArray(s.avoid) || s.avoid.length>40 || !Array.isArray(s.history) || s.history.length>40 ||
        !['test','lab','openings','gambits'].includes(s.mode) || !moves(s.partial) ||
        ![s.step,...Object.values(s.views||{})].every(x=>Number.isInteger(x)&&x>=-1&&x<=12))return false
@@ -87,7 +87,11 @@ function startElo(originalBank, controls) {
   }
   let state=fresh(true)
   try {
-    const saved=window.openai?window.openai.widgetState?.privateContent:JSON.parse(localStorage.getItem(storageKey))
+    // v4 used the same bank and route. Recover decisions, never import a
+    // precomputed score, and leave the old snapshot untouched.
+    let saved=window.openai?window.openai.widgetState?.privateContent:
+      JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem('wl.misionElo.v4'))
+    if(saved?.version===4) saved={...saved,version:5}
     if(valid(saved)) state=JSON.parse(JSON.stringify(saved))
     else if(!window.openai){
       // An old fifteen-question attempt has a different scoring protocol.
@@ -636,7 +640,7 @@ function startElo(originalBank, controls) {
       '<p class="small">'+t('theory')+'</p><div class="tasks">'+btn('review-'+(firstMiss?.i??0),t('review'),'secondary')+btn('new',icon('again')+t('again'),'primary')+'</div>'+report+'</div></div>'
   }
   function guide() {
-    return '<div class="guide"><h3>'+t('how')+'</h3><p>'+t('journey')+'</p><p>'+t('instructions')+'</p><p>'+t('memory')+'</p><p>'+t('pickHelp')+'</p><p>'+t('theory')+'</p><p>'+
+    return '<div class="guide"><h3>'+t('how')+'</h3><p>'+t('journey')+'</p><p>'+t('instructions')+'</p><p>'+t('memory')+'</p><p>'+t('pickHelp')+'</p><p>'+t('theory')+'</p><p>'+t('boardEvidence')+'</p><p>'+
       skills.map((x,i)=>x+' '+[50,40,10][i]+'%').join(' · ')+'. '+t('limit')+'</p>'+
       '<p class="small">'+t('credits')+' · Lichess (CC0). ♞ Cburnett, Rfc1394, shaack, WeLearn (CC BY-SA 3.0).</p>'+
       btn('info',t('back')+icon('arrow'),'primary')+'</div>'

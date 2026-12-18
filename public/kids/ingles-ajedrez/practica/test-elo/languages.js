@@ -1386,6 +1386,17 @@ const eloLanguages = {
       "手筋の識別、指し手の評価、序盤定跡、ギャンビットは別採点です。推定には、初見でヒントなしの局面の正解と不正解を使います。",
       "전술 파악, 수 평가, 오프닝, 갬빗은 따로 채점해요. 처음 보는 국면에서 도움 없이 시도한 정답과 오답을 추정에 반영해요."
     ],
+    "boardEvidence": [
+      "To estimate your level, we need at least one complete line and one correct plan without help.",
+      "Para estimar tu nivel hace falta resolver al menos una variante completa y acertar un plan sin ayuda.",
+      "Per stimare il tuo livello devi completare almeno una variante e scegliere un piano corretto senza aiuti.",
+      "Pour estimer ton niveau, il faut réussir au moins une variante complète et choisir un bon plan sans aide.",
+      "Para estimar seu nível, você precisa completar pelo menos uma variante e acertar um plano sem ajuda.",
+      "Für die Schätzung brauchst du mindestens eine vollständige Variante und einen richtigen Plan ohne Hilfe.",
+      "Для оценки уровня нужно без подсказок решить хотя бы один вариант до конца и выбрать правильный план.",
+      "レベルを推定するには、ヒントなしで少なくとも一つの手順を最後まで解き、正しいプランを一つ選ぶ必要があります。",
+      "실력을 추정하려면 도움 없이 한 수순을 끝까지 풀고 올바른 계획을 하나 이상 골라야 해요."
+    ],
     "proofNeeded": [
       "We need more complete lines and harder plans before showing a high estimate.",
       "Faltan variantes completas y planes difíciles para justificar una estimación alta.",

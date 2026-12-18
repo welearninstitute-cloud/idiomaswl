@@ -31,11 +31,16 @@ function eloEstimate(rows) {
   if (!result.range) return result
   const solved = rows.filter(r=>eloSolo(r) && r.hit)
   const lines = solved.filter(eloProof)
+  // Require an independent on-board variation and a positional decision.
+  // Guided choices alone can produce a plausible score by chance.
+  if (!lines.length || !solved.some(r=>r.kind==='plan')) {
+    return {n:result.n, counts:result.counts, range:null, reason:'boardEvidence'}
+  }
   const hard = lines.filter(r=>r.p.depth>=4 || (r.kind==='free' && eloBand(r.p.rating)>=5))
   const plans = solved.filter(r=>r.skill===1 && r.p.level>=4)
   // Withhold unsupported high estimates instead of clipping the score or
   // narrowing the interval. These gates still require calibration with players.
-  if (eloAdvance(rows) || (result.middle>=1500 && (rows.length<20 || lines.length<1)) ||
+  if (eloAdvance(rows) || (result.middle>=1500 && rows.length<20) ||
       (result.middle>=1800 && (rows.length<30 || lines.length<3 || !plans.length)) ||
       (result.middle>=2000 && (rows.length<40 || hard.length<2 || plans.length<2))) {
     return {n:result.n, counts:result.counts, range:null, reason:'proofNeeded'}

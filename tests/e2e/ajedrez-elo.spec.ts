@@ -16,7 +16,7 @@ async function playRound(page: Page, perfect: boolean) {
   await page.goto(route)
   const game = page.frameLocator('#test iframe')
   await game.locator('#elo-language').selectOption('es')
-  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('wl.misionElo.v4')!))
+  const state = await page.evaluate(() => JSON.parse(localStorage.getItem('wl.misionElo.v5')!))
   const history: Answer[] = state.history
   const progress = game.getByRole('progressbar')
   const doAction = (key: string) => game.locator('[data-do="'+key+'"]').first().click()
@@ -193,4 +193,25 @@ test('Openings · las negras llegan a la variante Dragón con tres decisiones', 
   await expect(game.locator('.variation button')).toHaveText(['cxd4', 'Nxd4', 'Nf6', 'Nc3', 'g6'])
   await act('mode-test')
   await expect(game.getByRole('progressbar')).toHaveAttribute('aria-valuenow','0')
+})
+
+test('Un intento v4 se recupera en v5 sin sobrescribir su guardado', async ({ page }) => {
+  await page.goto(route)
+  const game = page.frameLocator('#test iframe')
+  await game.locator('#elo-language').selectOption('it')
+  await game.locator('.choices [data-do="choose-2"]').click()
+  await game.locator('[data-do="check"]').click()
+  const previous = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('wl.misionElo.v5')!)
+    const snapshot = JSON.stringify({...s,version:4})
+    localStorage.setItem('wl.misionElo.v4',snapshot)
+    localStorage.removeItem('wl.misionElo.v5')
+    return snapshot
+  })
+  await page.reload()
+  await expect(game.locator('#elo-language')).toHaveValue('it')
+  await expect(game.getByRole('progressbar')).toHaveAttribute('aria-valuenow','1')
+  await game.locator('[data-do="next"]').click()
+  expect(await page.evaluate(()=>localStorage.getItem('wl.misionElo.v4'))).toBe(previous)
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('wl.misionElo.v5')!).version)).toBe(5)
 })

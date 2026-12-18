@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
 import styles from './herramientas.module.css'
@@ -12,6 +12,7 @@ interface Choice {
   description: string
   detail: string
   accent: string
+  illustration?: 'fox'
 }
 
 interface ToolMenuProps {
@@ -21,11 +22,10 @@ interface ToolMenuProps {
   intro: string
   choices: readonly Choice[]
   columns: 3 | 4
-  featured?: ReactNode
   extra?: { href: string; label: string }
 }
 
-export default function ToolMenu({ breadcrumb, eyebrow, title, intro, choices, columns, featured, extra }: ToolMenuProps) {
+export default function ToolMenu({ breadcrumb, eyebrow, title, intro, choices, columns, extra }: ToolMenuProps) {
   return (
     <div className="wlp-page">
       <div className="wlp-shell">
@@ -39,11 +39,10 @@ export default function ToolMenu({ breadcrumb, eyebrow, title, intro, choices, c
           <h1>{title}</h1>
           <p className="wlp-hero-lead">{intro}</p>
         </header>
-        {featured}
 
         <ul className={`${s.grid} ${styles.choices} ${columns === 3 ? styles.chess : ''}`}>
-          {choices.map(({ href, label, code, accent, name, description, detail }) => (
-            <li key={href}>
+          {choices.map(({ href, label, code, accent, name, description, detail, illustration }) => (
+            <li key={href} className={illustration ? styles[illustration] : undefined}>
               <Link
                 href={href}
                 prefetch={false}

@@ -2,8 +2,10 @@
 
 ## Misión Elo adaptativa · 18 de diciembre de 2026 · Local sobre 900af083
 
-La página `/herramientas/ajedrez/test-elo` se abre desde Práctica, el menú de
-ajedrez y el tablero de Kids. El juego está en
+Herramientas tiene una sola entrada de Ajedrez. En `/herramientas/ajedrez`
+se elige entre Misión Elo, Mates, Tácticas, Conceptos, Aperturas, Gambitos
+y Finales. Práctica ya no muestra ajedrez. Misión Elo conserva la ruta
+`/herramientas/ajedrez/test-elo` y los enlaces existentes de Kids. El juego está en
 `public/kids/ingles-ajedrez/practica/test-elo/`. La página entrega en HTML
 la explicación, las preguntas frecuentes y los enlaces a las seis actividades
 del entrenador. El iframe y la página se comunican solo entre ventanas del
@@ -43,7 +45,10 @@ Las respuestas con pistas o repetidas en el intento anterior se excluyen.
 La dificultad de los problemas de Lichess sirve para ordenar el banco.
 
 Se requieren al menos nueve observaciones, tres de táctica, tres de posición
-y dos a ciegas. El juego omite el rango si las medias de táctica y posición
+y dos a ciegas. Desde v5 también hay que resolver una variante completa en
+el tablero y acertar un plan posicional, ambos nuevos y sin ayuda. Si falta
+alguno, se conserva el perfil con una explicación en el idioma elegido.
+El juego omite el rango si las medias de táctica y posición
 distan más de 800 puntos o si la probabilidad de igualar o superar los aciertos
 de decisión al azar en las oportunidades observadas alcanza 0,10. Esta
 comprobación es heurística. El centro se redondea a centenas y el margen a
@@ -60,9 +65,10 @@ El rango de práctica sigue pendiente de validación con ratings de partidas.
 ### Datos, idiomas y pruebas
 
 El selector empieza en inglés. Se puede cambiar entre en, es, it, fr, pt,
-de, ru, ja y ko sin perder el turno. La clave local `wl.misionElo.v4`
-conserva semilla, decisiones, selección y variante en curso. No mezcla
-intentos anteriores de 15 retos y conserva el guardado v3 por separado.
+de, ru, ja y ko sin perder el turno. La clave local `wl.misionElo.v5`
+conserva semilla, decisiones, selección y variante en curso. Si solo existe la partida v4,
+recupera sus decisiones y recalcula el resultado con la regla nueva.
+La copia v4 se conserva. Los intentos v3 de 15 retos permanecen separados.
 Cuando cambien las posiciones o el protocolo, versionar la clave de nuevo.
 El orden de las traducciones de `languages.js` debe coincidir con el de
 `bank.json`. La página exterior emplea `copy.ts` y el mensaje de idioma.
@@ -80,9 +86,19 @@ El orden de las traducciones de `languages.js` debe coincidir con el de
   Ejecutar Playwright con `BASE_URL` en el servidor local.
 - `node scripts/evaluate-elo-pilot.mjs --help` documenta el piloto de rápidas
   de Lichess y mantiene el formato anterior para la comparación histórica.
-  Para v4 se informa el error del centro mostrado y la abstención total y
-  por longitud. Conservar los CSV anónimos fuera del repositorio. El juego
+  Para v4 y v5 se informa el error del centro mostrado y la abstención total y
+  por longitud. Evaluar cada versión por separado y excluir las simulaciones. Conservar los CSV anónimos fuera del repositorio. El juego
   no registra datos de cuentas ni transmite las jugadas a un servidor.
+
+### Ensayo local de la regla v5
+
+En 10.000 recorridos al azar con las mismas semillas se emitieron 173 cifras
+con v4 y 60 con v5. En el escenario central de 8.812 intentos simulados
+a partir de 2.203 cuentas, se emitieron 6.952 y 6.816 respectivamente.
+Se mantuvieron los centros de las estimaciones conservadas. El ensayo mide
+cuándo se omite una cifra. Para estimar el error del examen hacen falta
+respuestas de jugadores con una referencia independiente de rápidas.
+Los datos del ensayo y el laboratorio quedan fuera del sitio.
 
 ## Selección de actividades · 16 de diciembre de 2026
 

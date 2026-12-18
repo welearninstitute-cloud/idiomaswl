@@ -15,7 +15,7 @@ Usa una muestra independiente, con un intento completo por persona y una sola
 versión por archivo. Guarda el CSV fuera del repositorio. Encabezados exactos,
 sin comillas. No incluyas nombres ni usuarios. Usa un código aleatorio único.
 
-Prueba adaptativa (v4)
+Prueba adaptativa (v4 o v5, en archivos separados)
 ${ADAPTIVE_HEADER}
 
 challenges es la cantidad final de retos (14, 20, 30 o 40). Cada variante
@@ -41,7 +41,7 @@ games indica el número de partidas puntuadas de ese ritmo, al menos 30.
 provisional vale 0 o 1. Las filas provisionales se cuentan y se excluyen.
 Los extremos son múltiplos de 50 de 100 a 2600. La cobertura incluye ambos.
 La abstención usa todas las personas elegibles de cada grupo. Las demás métricas
-usan solo las que recibieron una estimación. El error es la cifra mostrada en v4
+usan solo las que recibieron una estimación. El error es la cifra mostrada en v4 o v5
 (o el centro del intervalo en la versión anterior) menos la referencia.
 bias es la media de ese error. mae y medianAbsoluteError usan su valor absoluto.
 Las métricas sin observaciones valen null.`

@@ -58,12 +58,12 @@ const TOOLS: Tool[] = [
     color: SKILL_ACCENT.lectura.var,
   },
   {
-    slug: 'practica-ajedrez',
+    slug: 'ajedrez',
     href: '/herramientas/ajedrez',
     flag: '♞',
-    name: 'Práctica de ajedrez',
-    tagline: 'Estima tu nivel con el test de Elo o practica mates, tácticas, conceptos, aperturas, gambitos y finales en inglés.',
-    detail: 'Test de Elo · 6 actividades',
+    name: 'Ajedrez',
+    tagline: 'Estima tu nivel con Misión Elo o elige entre mates, tácticas, conceptos, aperturas, gambitos y finales.',
+    detail: 'Test de Elo · 6 actividades en inglés',
     color: SKILL_ACCENT.escritura.light,
   },
   {

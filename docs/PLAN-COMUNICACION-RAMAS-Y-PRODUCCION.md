@@ -5,6 +5,15 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Ajedrez en Herramientas y Misión Elo v5 · 18 de diciembre de 2026 · Solo local
+
+- En `codex/elo-poliglota-20261218` se retiran las tarjetas de Práctica.
+  Herramientas reúne los siete accesos en Ajedrez y conserva las rutas.
+- Para mostrar un rango se requiere resolver una variante y acertar un plan,
+  ambos nuevos y sin pistas. Se recuperan las decisiones de v4.
+- [Pruebas y límites de la simulación](ajedrez-estado.md). Los datos de
+  partidas y el laboratorio se mantienen fuera del repositorio. Sin despliegue.
+
 ## Misión Elo adaptativa · 18 de diciembre de 2026 · Solo local
 
 - La rama `codex/elo-poliglota-20261218` incorporó `publish/main@900af083`

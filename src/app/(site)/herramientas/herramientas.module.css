@@ -6,72 +6,28 @@
 }
 .moreTools :global(.wl-exams-catalog) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 
-.chessCards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+.fox { grid-column: 1 / -1; }
+.fox a {
+  --portrait: clamp(5rem, 10vw, 8rem);
+  min-height: 0;
+  position: relative;
+  padding-right: calc(var(--portrait) + 3rem);
 }
-
-.featured {
-  --tone: var(--wlp-accent-lectura);
-  --portrait: clamp(6rem, 10vw, 8rem);
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 2vw, 1.65rem);
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--wl-border));
-  border-left: 5px solid var(--tone);
-  border-radius: var(--wlp-r-lg);
-  background: color-mix(in srgb, var(--tone) 6%, var(--wl-surface));
-  color: var(--wl-text);
-  text-decoration: none;
-}
-
-.training { --tone: var(--wlp-accent-escritura); }
-.featured:hover { border-color: var(--tone); }
-.featured:focus-visible { outline: 3px solid var(--tone); outline-offset: 3px; }
-.featured h2 {
-  font-size: clamp(1.35rem, 2.35vw, 1.85rem);
-  font-weight: 750;
-  letter-spacing: -.035em;
-  line-height: 1.12;
-  margin: .35rem 0;
-}
-.featured p { font-size: .94rem; line-height: 1.5; margin: 0; color: var(--wl-text-soft); }
-.featured strong { color: var(--tone); display: block; margin-top: .7rem; font-size: .92rem; }
-.kicker {
-  font: 800 .69rem/1.45 var(--mono);
-  color: var(--tone);
-  text-transform: uppercase;
-  letter-spacing: .045em;
-}
-.fox, .knight {
-  flex: none;
+.fox a::after {
+  content: '';
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
   width: var(--portrait);
   height: var(--portrait);
   border-radius: 50%;
+  background: url('/images/test-elo-ajedrez.png') right center / 205% auto no-repeat;
 }
-.fox { background: url('/images/test-elo-ajedrez.png') right center / 205% auto no-repeat; }
-.knight {
-  display: grid;
-  place-items: center;
-  color: var(--tone);
-  font-size: calc(var(--portrait) * .73);
-  line-height: 1;
-  background: repeating-conic-gradient(color-mix(in srgb, var(--tone) 16%, transparent) 0 25%, transparent 0 50%) center / 50% 50%;
-}
-:global(.wlp-shell) > .featured { margin-top: 1.5rem; }
-.featured + .choices.chess { margin-top: 1rem; }
-
-@media (max-width: 930px) {
-  .chessCards { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 520px) {
-  .featured { --portrait: 4.5rem; position: relative; }
-  .fox, .knight { position: absolute; top: .8rem; right: .8rem; }
-  .featured h2, .kicker { display: block; padding-right: 4.6rem; }
-  .featured h2 { min-height: 2.7rem; }
+@media (max-width: 560px) {
+  .fox a { --portrait: 4rem; padding-right: 1.2rem; }
+  .fox a::after { top: 1rem; transform: none; }
+  .fox h2, .fox [lang] { padding-right: calc(var(--portrait) + 1rem); }
 }
 
 /* Seis actividades en dos filas. La cuadrícula de idiomas usa cuatro columnas. */

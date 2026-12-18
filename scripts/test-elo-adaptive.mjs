@@ -116,3 +116,29 @@ test('Every compensation diagram is reachable in SAN with a single translated pr
     }
   }
 })
+
+test('A number requires a completed line and a plan, both new and unaided',()=>{
+  // Exhaust the 512 answer patterns of the nine scored tasks in stage one.
+  let withheld=0, reported=0
+  for(let flags=0;flags<512;flags++){
+    let cursor=0
+    const {rows,result}=run(r=>r.skill!==undefined && !!(flags & (1<<cursor++)),123456789)
+    const wins=rows.filter(r=>r.hit)
+    if(result.range){
+      assert.ok(wins.some(eloProof))
+      assert.ok(wins.some(r=>r.kind==='plan'))
+      reported++
+    }
+    if(result.reason==='boardEvidence'){
+      assert.equal(result.range,null)
+      assert.ok(!wins.some(eloProof) || !wins.some(r=>r.kind==='plan'))
+      withheld++
+    }
+  }
+  assert.ok(reported>0 && withheld>0)
+  const full=run(()=>true)
+  for(const blocked of [eloProof,r=>r.kind==='plan']){
+    const assisted=full.rows.map(r=>blocked(r)?{...r,answer:{...r.answer,help:true}}:r)
+    assert.equal(eloEstimate(assisted).range,null)
+  }
+})

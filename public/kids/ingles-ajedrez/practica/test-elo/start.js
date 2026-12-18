@@ -7,7 +7,7 @@ Promise.all(['bank','control'].map(async file=>{
     const section = document.getElementById('elo-content')
     let language = 0
     try {
-      const saved = JSON.parse(localStorage.getItem('wl.misionElo.v4'))
+      const saved = JSON.parse(localStorage.getItem('wl.misionElo.v5') || localStorage.getItem('wl.misionElo.v4'))
       language = Math.max(0, eloLanguages.languages.indexOf(saved?.language))
     } catch {}
     section.textContent = eloLanguages.terms.error[language] + ' '
