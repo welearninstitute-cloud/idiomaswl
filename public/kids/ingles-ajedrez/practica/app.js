@@ -209,8 +209,17 @@ function clearTimer() {
   pendingTimer = null;
   clearVisualFeedback();
 }
+// The board redraws its SVG groups on resize. A slow sprite can also replace
+// the temporary Unicode piece after the player has already selected it.
+const selectedPieceObserver = new MutationObserver(() => {
+  const square = $('boardOverlay').querySelector('.selected-square')?.dataset.square;
+  if (!square) return;
+  const piece = displayedPiece(square);
+  if (piece && !piece.hasAttribute('data-lifted')) motion?.lift($('board'), piece, true);
+});
 function clearMoveGuides() {
-  if ($('board').querySelector('[data-lifted]')) motion?.clear($('board'));
+  selectedPieceObserver.disconnect();
+  if ($('boardFrame').classList.contains('hinting')) motion?.clear($('board'));
   $('boardOverlay').replaceChildren();
   $('boardFrame').classList.remove('hinting');
 }
@@ -225,6 +234,7 @@ function showMoveGuides(square) {
   const selectedFile = square.charCodeAt(0) - 97;
   const selectedRank = Number(square[1]);
   selected.className = 'selected-square';
+  selected.dataset.square = square;
   selected.style.left = (orientation === COLOR.white ? selectedFile : 7 - selectedFile) * 12.5 + '%';
   selected.style.top = (orientation === COLOR.white ? 8 - selectedRank : selectedRank - 1) * 12.5 + '%';
   $('boardOverlay').appendChild(selected);
@@ -241,6 +251,8 @@ function showMoveGuides(square) {
   }
   $('boardFrame').classList.add('hinting');
   motion?.lift($('board'), displayedPiece(square));
+  selectedPieceObserver.observe($('board').querySelector('svg .pieces'), { childList: true });
+  selectedPieceObserver.observe($('boardPiecesFallback'), { childList: true });
 }
 const fallbackGlyphs = { K:'♔', Q:'♕', R:'♖', B:'♗', N:'♘', P:'♙', k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
 function spriteReady() {

@@ -1,5 +1,26 @@
 # Estado del entrenador de ajedrez
 
+## Integración con ChatLab en ocho idiomas · 19 de diciembre de 2026 · Solo local
+
+Se integró `publish/main@6bf02f82` con `a5221fac`. La portada de Práctica,
+el código de ChatLab y sus archivos públicos coinciden con la base de main.
+Se comprobaron los enlaces de Historias, B1 y B2 en los ocho idiomas y se
+abrió cada versión de ChatLab en el navegador. Kids enlaza al test y al menú
+de Ajedrez. Herramientas → Ajedrez ofrece las siete opciones.
+
+Al sustituir las piezas temporales por los gráficos definitivos o cambiar el
+ancho, el entrenador mantiene elevada la pieza seleccionada. Deja de observar
+el tablero al cancelar la selección o jugar. La prueba de regresión retrasa
+la descarga del gráfico y cambia el ancho antes de completar el mate.
+Los scripts modificados usan `20261219b` y la caché `matecraft-shell-v17`.
+
+## Ubicación de los accesos · 19 de diciembre de 2026
+
+Por decisión del propietario, `/practica` se dedica a idiomas y exámenes.
+Mantener Misión Elo y las actividades de ajedrez en Herramientas y Kids.
+Al integrar cambios de ajedrez, comprobar que no se reintroduzcan las tarjetas
+ni la mención al tablero en `practica/PracticaClient.tsx`.
+
 ## Selección y mate · 19 de diciembre de 2026 · Solo local
 
 En Herramientas → Ajedrez, Misión Elo y las seis actividades comparten colores,

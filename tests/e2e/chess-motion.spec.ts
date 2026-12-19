@@ -15,7 +15,7 @@ async function loadMate(page: Page) {
       Moves: 'f6f8 a8f8', Rating: 471, Themes: 'endgame mate mateIn1 oneMove',
     }],
   }))
-  await page.goto(mate)
+  await page.goto(mate, { waitUntil: 'domcontentloaded' })
   await page.locator('#moveSelect option[value="f1f8"]').waitFor({state:'attached'})
 }
 
@@ -105,6 +105,31 @@ test('Entrenador · clic, cambiar la selección, golpe y reinicio sin residuos',
   await expect(page.locator(clean)).toHaveCount(0)
   await expect(page.locator('#board .king-fall')).toHaveCount(0)
   await expect(page.locator('#board svg.cm-chessboard')).toHaveAttribute('aria-label', /rook f1/)
+})
+
+test('Entrenador · conserva la selección al cargar las piezas y al cambiar el ancho', async ({page}) => {
+  let release!: () => void
+  const spriteReady = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/pieces/standard.svg*', async route => {
+    await spriteReady
+    await route.continue()
+  })
+  try {
+    await loadMate(page)
+    await page.locator('rect.square[data-square=f1]').click()
+    await expect(page.locator('#boardPiecesFallback [data-lifted]')).toHaveAttribute('data-square', 'f1')
+  } finally {
+    release()
+  }
+  const rook = page.locator('#board svg .pieces [data-lifted]')
+  await expect(rook).toHaveAttribute('data-square','f1')
+  const previous = await rook.elementHandle()
+  await page.setViewportSize({width:390, height:844})
+  await page.waitForFunction(el => !el.isConnected, previous)
+  await expect(rook).toHaveAttribute('data-square','f1')
+  await page.locator('rect.square[data-square=f8]').click()
+  await expect(page.locator(wave)).toHaveCount(1)
+  await expect(page.locator('#solvedValue')).toHaveText('1')
 })
 
 test('Entrenador · arrastrar y soltar da un solo mate', async ({page}) => {

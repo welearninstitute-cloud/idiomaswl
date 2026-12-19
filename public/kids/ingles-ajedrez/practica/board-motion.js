@@ -36,7 +36,7 @@
     return {animate,finish,cleanups}
   }
 
-  function lift(board, target) {
+  function lift(board, target, alreadyRaised=false) {
     const run = start(board)
     if (!run || !target) { clear(board); return }
     const h = Math.max(3, board.clientWidth/74)
@@ -48,6 +48,7 @@
       {translate:translate(0,-h),filter:shadow}
     ],165)
     up.effect.updateTiming({fill:'forwards'})
+    if (alreadyRaised) up.finish()
   }
 
   function impact({board, frame=board, target, pieces}) {

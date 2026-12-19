@@ -1,10 +1,10 @@
-const CACHE_NAME = 'matecraft-shell-v16';
+const CACHE_NAME = 'matecraft-shell-v17';
 const BASE = '/kids/ingles-ajedrez/practica/';
 const PRECACHE = [
   "index.html",
   "trainer.css?v=20261219a",
-  "board-motion.js?v=20261219a",
-  "app.js?v=20261219a",
+  "board-motion.js?v=20261219b",
+  "app.js?v=20261219b",
   "principles.js?v=20261219a",
   "principles-study.js?v=20261216b",
   "principles.css?v=20261219a",

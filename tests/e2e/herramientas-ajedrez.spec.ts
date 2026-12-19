@@ -20,9 +20,12 @@ test.use({ viewport: { width: 320, height: 640 }, contextOptions: { reducedMotio
 
 test('Práctica conserva idiomas y exámenes sin entradas de ajedrez', async ({ page }) => {
   await page.goto('/practica')
+  const catalog = page.locator('section.wl-section').filter({ has: page.locator('.wl-exams-catalog') })
+  await expect(catalog.getByRole('heading', { name: 'IELTS Academic' })).toBeVisible()
+  await expect(catalog).not.toContainText(/ajedrez|Misión Elo/i)
   await expect(page.locator('a[href="/practica/ielts"]').first()).toBeVisible()
   await expect(page.locator('a[href="/practica/ingles"]').first()).toBeVisible()
-  await expect(page.locator(`a[href^="${hub}"], a[href^="/kids/ingles-ajedrez/practica"]`)).toHaveCount(0)
+  await expect(page.locator(`a[href^="${hub}"], a[href^="/kids/ingles-ajedrez"]`)).toHaveCount(0)
   await expect(page.getByText(/Misión Elo|tablero de ajedrez|Práctica de ajedrez/i)).toHaveCount(0)
 })
 
@@ -57,8 +60,12 @@ const gameSrc = '/kids/ingles-ajedrez/practica/test-elo/index.html'
 const eloFrame = `#test iframe[src="${gameSrc}"]`
 
 test('El test de Elo se encuentra desde Kids y abre en inglés', async ({ page }) => {
-  await page.goto('/kids/ingles-ajedrez')
-  await page.getByRole('link', { name: /test de Elo/i }).click()
+  await page.goto('/kids')
+  await page.getByRole('link', { name: /Ver clases de ajedrez para niños/i }).click()
+  await expect(page).toHaveURL('/kids/ingles-ajedrez')
+  const moreChess = page.getByRole('navigation', { name: 'Más ajedrez' })
+  await expect(moreChess.getByRole('link', { name: /Practicar mates/i })).toHaveAttribute('href', hub)
+  await moreChess.getByRole('link', { name: /test de Elo/i }).click()
   await expect(page).toHaveURL(testElo)
   await expect(page).toHaveTitle('Chess Elo test | Elo Quest · WeLearn')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.idiomaswl.com${testElo}`)

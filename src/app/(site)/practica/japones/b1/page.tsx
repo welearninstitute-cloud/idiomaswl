@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -47,6 +48,7 @@ const HABILIDADES = [
     desc: ESCUCHA.desc,
     count: ESCUCHA.count, href: '/practica/japones/b1/escucha', available: true,
   },
+  chatLabCards.japones,
 ];
 
 export default function JaponesB1Page() {
@@ -66,7 +68,7 @@ export default function JaponesB1Page() {
         levelLabel="B1"
         eyebrow="日本語 B1 — 中級 (Chūkyū)"
         title="Elige una habilidad"
-        lead="Seis habilidades para el japonés intermedio. Practica la voz pasiva, causativa, condicional y permisos/prohibiciones."
+        lead="Seis habilidades y conversaciones en ChatLab para el japonés intermedio. Practica la voz pasiva, causativa, condicional y permisos/prohibiciones."
         accent="#bc002d"
         skills={HABILIDADES}
         tip={

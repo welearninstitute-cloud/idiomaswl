@@ -5,6 +5,29 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Integración local de Ajedrez y ChatLab · 19 de diciembre de 2026
+
+- La rama `codex/elo-poliglota-20261218` combina `a5221fac` y `publish/main@6bf02f82`.
+  Mantiene el catálogo de Práctica y las ocho versiones de ChatLab de main.
+- El menú de Herramientas tiene una entrada de Ajedrez con siete opciones.
+  Kids conserva los accesos al entrenador y a Misión Elo. Las pruebas de navegación
+  cubren esas rutas y la ausencia de ajedrez en la portada de Práctica.
+- Integración pendiente de publicación. La salida de ChatLab en otra sesión
+  corresponde únicamente a su propio commit.
+
+## ChatLab en ocho idiomas y portada de Práctica · 19 de diciembre de 2026
+
+- Base `publish/main@50fa044f`. Una sola publicación por Git para el lote autorizado.
+  El propietario solicita conservar solo producción una vez verificado el dominio.
+  La versión anterior se puede recuperar desde el historial de `main`.
+- Alemán, italiano, japonés, coreano y ruso se suman a inglés, portugués y francés
+  en Historias, B1 y B2. Cada idioma tiene su propia partida e informe docente.
+  Se mantienen los audios originales de Dan. Los MP3 se piden al reproducirlos
+  y las fotos y tipografías de las guías reutilizan los materiales aprobados.
+- Las tarjetas de Misión Elo y Práctica de ajedrez se mantienen fuera de `/practica`
+  por indicación del propietario. El entrenador, el test y los accesos de Herramientas
+  y Kids conservan sus rutas. El equipo de ajedrez confirmó la ubicación.
+
 ## Tableros de Ajedrez · 19 de diciembre de 2026 · Solo local
 
 - `codex/elo-poliglota-20261218` integra la base `50fa044f` y unifica el menú

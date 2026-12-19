@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -12,7 +13,7 @@ const ESCUCHA = listeningCard(
 
 export const metadata: Metadata = {
   title: 'Coreano B1 — Elige una habilidad',
-  description: 'Coreano B1: -(으)면 (condicional), -아/어야 하다 (obligación), -(으)ㄹ 수 있다 (capacidad), -기 때문에 (razón), -는데 (contexto/contraste). 6 habilidades interactivas.',
+  description: 'Practica coreano B1 con seis habilidades y conversaciones en ChatLab. Aprende a expresar condiciones, obligación, capacidad y razones.',
   alternates: { canonical: 'https://www.idiomaswl.com/practica/coreano/b1' },
 };
 
@@ -47,6 +48,7 @@ const HABILIDADES = [
     desc: ESCUCHA.desc,
     count: ESCUCHA.count, href: '/practica/coreano/b1/escucha', available: true,
   },
+  chatLabCards.coreano,
 ];
 
 export default function CoreanoB1Page() {
@@ -66,7 +68,7 @@ export default function CoreanoB1Page() {
         levelLabel="B1"
         eyebrow="한국어 B1 — Intermedio (Junggup)"
         title="Elige una habilidad"
-        lead="Seis habilidades para el coreano intermedio. Practica condicionales, obligación, capacidad y expresiones de razón."
+        lead="Seis habilidades y conversaciones en ChatLab para el coreano intermedio. Practica condicionales, obligación, capacidad y expresiones de razón."
         accent="#534AB7"
         skills={HABILIDADES}
         tip={

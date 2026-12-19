@@ -113,7 +113,7 @@ export default function PracticaClient() {
           )}
 
           <p style={{ color: 'var(--muted)', fontSize: '1.05rem', maxWidth: 560, margin: `${globalStats ? '0' : '0'} 0 2rem` }}>
-            Elige un idioma o practica para tu examen.
+            Elige un idioma, prepárate para un examen o explora los ciclos de inglés avanzado.
           </p>
 
           <AdvancedIdeasEntry />
