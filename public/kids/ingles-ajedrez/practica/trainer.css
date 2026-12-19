@@ -384,7 +384,7 @@ button.active, .coach-actions button[aria-pressed=true] {
   [data-practice-mode="opening"] .lesson .eyebrow { grid-area: eyebrow; margin-top: var(--gap); }
   [data-practice-mode="opening"] .lesson h3 { grid-area: question; }
   [data-practice-mode="opening"] .prompt { grid-area: turn; }
-  [data-practice-mode="opening"] .feedback { grid-area: feedback; }
+  [data-practice-mode="opening"] .feedback-row { grid-area: feedback; }
   [data-practice-mode="opening"] .opening-coach { grid-area: coach; margin-bottom: 0; }
   [data-practice-mode="opening"] .hint { grid-area: hint; margin-top: 14px; }
   [data-practice-mode="opening"] .board-frame { grid-area: board; }
@@ -441,7 +441,7 @@ button.active, .coach-actions button[aria-pressed=true] {
   .board-frame { grid-area: 2 / 1; max-width: 460px; padding: 2px; border-radius: 13px; }
   .lesson { padding-top: 0; }
   .prompt { margin-top: 0; order: -2; }
-  .feedback { order: -1; }
+  .feedback-row { order: -1; }
   .lesson h3:last-of-type { margin-bottom: 7px; }
   .hint, .move-line { margin-top: 10px; }
 }
@@ -467,3 +467,18 @@ button.active, .coach-actions button[aria-pressed=true] {
 
 /* Keep the last rank visible during the mate's rise. */
 #board .cm-chessboard:has([data-chess-flight="mate"]) { overflow: visible; }
+
+/* Result characters stay in the feedback column, away from the playable squares. */
+.feedback-row { display:flex; gap:8px; align-items:center; min-width:0; }
+.feedback-row:has(#victoryPiece > svg) { padding:5px 10px 5px 14px; background:var(--mint); border-radius:14px; margin-bottom:12px; }
+.feedback-row:has(#victoryPiece > svg) .feedback { margin:0; }
+#victoryPiece { flex:0 0 clamp(94px,30%,126px); aspect-ratio:1; margin-left:auto; }
+#victoryPiece:not(:has(svg)), #openings-play-16 .op-dancer:not(:has(svg)) { display:none; }
+#openings-play-16 .op-note:has(.op-dancer > svg) { display:block; }
+#openings-play-16 .op-dancer { float:right; width:clamp(88px,29%,116px); aspect-ratio:1; margin:0 0 3px 6px; }
+#motifBoard { z-index:6; }
+.lesson:has(.hint[hidden]) .move-line { grid-column:1/-1; }
+#keyMove, #showSolution { color:var(--sea); background:var(--water); box-shadow:none; border-color:transparent; margin-top:9px; }
+.review-controls { display:grid; grid-template-columns:46px minmax(0,1fr) 46px; gap:8px; margin:6px 0; }
+.review-controls button { padding-inline:5px; }
+#repeatPly { color:var(--jade); }

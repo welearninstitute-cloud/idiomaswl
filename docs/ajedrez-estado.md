@@ -1,6 +1,63 @@
 # Estado del entrenador de ajedrez
 
-## Integración con ChatLab en ocho idiomas · 19 de diciembre de 2026 · Solo local
+## Animaciones de táctica y celebración · 19 de diciembre de 2026 · Integración con ChatLab
+
+La rama `codex/elo-ritmo-20261219` incorpora la corrección de caché de
+Misión Elo. Esta versión del entrenador usa `matecraft-shell-v18`.
+El conjunto de archivos nuevos y modificados se identifica con `20261219d`.
+
+- En Tácticas, un acierto muestra el motivo sobre las casillas pertinentes.
+  La respuesta automática deja tiempo para observarlo. Una jugada preparatoria
+  se indica solo con su trayecto. Si hay mate, la onda precede al dibujo.
+- En los ejercicios, **Show solution** inicia un repaso que no registra
+  aciertos ni puntos. Las flechas recorren la línea, **Replay move** repite la
+  jugada y **See the tactic** salta al motivo cuando ocurre en otro momento.
+  **Restart** permite volver a intentarlo. Las piezas no aceptan jugadas durante
+  el repaso. Se espera al giro del tablero antes de aceptar entradas.
+- En Misión Elo se anotan las posiciones tácticas identificadas al confirmar
+  un acierto o repasar su solución. En las variantes de juego libre se puede
+  pulsar el nombre del motivo para ver el momento clave. La previsualización y
+  las preguntas a ciegas no revelan las respuestas. La puntuación se conserva.
+- El caballo, el alfil y la reina celebran con movimientos originales en el
+  panel de respuesta. El entrenador celebra al resolver el ejercicio o la
+  variante. Conceptos y Misión Elo celebran respuestas correctas. Consultar
+  una solución no activa el baile. Con movimiento reducido se usa una pose
+  fija y el diagrama permanece legible.
+- `node scripts/test-tactic-geometry.mjs` recorre 1.241 ejercicios con
+  chess.js y comprueba 1.595 diagramas. `tests/e2e/chess-tactical-feedback.spec.ts`
+  cubre las nueve categorías, el bloqueo de puntos, la orientación, el
+  movimiento reducido y el repaso sin celebraciones en Skills. Las pruebas
+  locales usan los archivos públicos en sus marcos de práctica. El build del
+  sitio completo queda para la preparación del lote.
+
+## Producción del 19 de diciembre de 2026
+
+[Versión publicada](https://vercel.com/idiomaswl/idiomaswl/4eyjxQooKHpoGnh7EuELjsQa1CXB)
+en `www.idiomaswl.com`, `main@0a43cef4`. En una sesión nueva se probó la
+selección de la torre, la vista previa, el impacto de Rc8#, el cambio entre
+inglés y español y el tablero a ciegas. Al recargar en el reto 14 se recuperó
+la posición. La ronda con seis pistas terminó sin ofrecer una cifra por falta
+de evidencia y permitió repasar el Gambito de Rey.
+
+### Regreso desde el entrenador anterior
+
+En local se reprodujo un fallo si el navegador usó el entrenador con
+`matecraft-shell-v15`, después abrió el test anterior y regresó directamente al
+test nuevo. El script guardado de inicio entrega una función en lugar de las
+posiciones de control. Al confirmar el reto 13 falla la preparación del 14.
+
+Para recuperar una ronda en esa situación, abrir [Mates](https://www.idiomaswl.com/kids/ingles-ajedrez/practica/actividad/mate),
+esperar a que cargue el tablero y volver a abrir [Misión Elo](https://www.idiomaswl.com/herramientas/ajedrez/test-elo)
+en otra pestaña. Se comprobó en local que se conservan las primeras 12
+respuestas y se puede repetir el reto 13 y llegar al 40 sin borrar datos.
+
+La rama local `codex/elo-cache-20261219` incluye identificadores de versión
+en las URL de los scripts y los dos bancos de datos para evitar la mezcla.
+Se probaron la transición desde v15 y la ronda de 40 retos. La prueba de
+navegador bloquea las URL sin versión de los recursos antiguos. La corrección
+queda para el próximo despliegue autorizado.
+
+## Integración con ChatLab en ocho idiomas · 19 de diciembre de 2026
 
 Se integró `publish/main@6bf02f82` con `a5221fac`. La portada de Práctica,
 el código de ChatLab y sus archivos públicos coinciden con la base de main.

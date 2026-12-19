@@ -312,3 +312,16 @@
 #wl-elo .tile:nth-child(8) { border-top-right-radius:10px }
 #wl-elo .tile:nth-child(57) { border-bottom-left-radius:10px }
 #wl-elo .tile:nth-child(64) { border-bottom-right-radius:10px }
+
+/* Keep the celebration separate from the board and its controls. */
+#wl-elo .question:has(.elo-dancer) {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(96px,12cqw,128px);
+  align-items:center; gap:8px; padding-block:4px;
+}
+#wl-elo .question:has(.elo-dancer) h3 {min-width:0;color:var(--main)}
+#wl-elo .elo-dancer {width:100%;aspect-ratio:1;pointer-events:none}
+@container (max-width:680px) {
+  #wl-elo .question:has(.elo-dancer) {grid-template-columns:minmax(0,1fr) clamp(86px,25cqw,106px)}
+}
+#wl-elo button.coach {min-height:44px;border:1px solid currentColor}
+#wl-elo button.coach:hover {text-decoration:underline}
