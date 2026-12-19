@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -23,6 +24,7 @@ const HABILIDADES = [
   { id: 'habla', emoji: '🗣️', name: 'Habla', eng: 'Expression orale', desc: '20 phrases B1 pour débats, opinions et conversations formelles.', count: '20 phrases essentielles', href: '/practica/frances/b1/habla' },
   { id: 'vocabulario', emoji: '📚', name: 'Vocabulario', eng: 'Vocabulaire', desc: '8 sets thématiques × 10 mots. Flashcard, QCM et écriture.', count: '8 sets · 80+ mots', href: '/practica/frances/b1/vocabulario' },
   { id: 'escucha', emoji: '🎧', name: 'Escucha', eng: 'Compréhension orale', ...ESCUCHA, href: '/practica/frances/b1/escucha' },
+  chatLabCards.frances,
 ];
 
 export default function FrancesB1Page() {

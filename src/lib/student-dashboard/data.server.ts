@@ -5,6 +5,7 @@ import { objectiveLabel } from '@/lib/course-pricing/catalog';
 import { getWompiServerConfig } from '@/lib/wompi/server';
 import { authenticatedResultHref, getStudentExamWorkspace, productKindForOffer } from './catalog';
 import { buildStudentProgress, parseSkillScores } from './progress';
+import { CHATLAB_COURSE } from './chatlab-progress.server';
 import type { StudentAssignment, StudentAttempt, StudentCourse, StudentDashboardData, StudentHumanReview, StudentSubscription } from './types';
 import { examCan } from '@/lib/xpress-commerce/access';
 import { parseXpressExamSlug, resolveExamAccessForUser } from '@/lib/xpress-commerce/access.server';
@@ -217,6 +218,7 @@ export async function loadStudentDashboard(user: AuthUser, profile: Profile): Pr
       db.from('student_assignments').select('id,title,instructions,resource_url,due_at,status,assigned_at,completed_at,submission_text,submission_url,submitted_at,teacher_feedback,feedback_at')
         .eq('student_id', user.id).neq('status', 'canceled').order('assigned_at', { ascending: false }).limit(100),
       db.from('user_progress').select('course_slug,completed_at').eq('user_id', user.id)
+        .neq('course_slug', CHATLAB_COURSE)
         .order('completed_at', { ascending: false }).limit(1000),
     ]);
     const failed = [memberships, grants, credits, subscriptions, submissions, submissionAccess, feedbackRequests, ownedCourseOrders, emailedCourseOrders, activity, assignmentRows, courseProgressRows].some((result) => result.error);

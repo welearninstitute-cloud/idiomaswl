@@ -134,6 +134,27 @@
 
 .cardHeader h2 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
 
+.chatLabLanguage { padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 86px; }
+.chatLabLanguage:last-child { padding-bottom: 0; }
+.chatLabHeading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.chatLabHeading h3 { margin: 0; font-size: 15px; }
+.chatLabHeading + .chatLabSummary { margin-top: 12px; }
+.savedTime { color: var(--muted); font-size: 12px; text-align: right; }
+.chatLabSummary { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.chatLabSummary div { flex: 1 0 145px; }
+.chatLabSummary strong { display: block; font-size: 20px; letter-spacing: -.02em; }
+.chatLabSummary span { font-size: 12px; color: var(--muted); }
+.chatLabSummary a {
+  padding: 12px 16px;
+  color: white;
+  background: var(--blue);
+  border-radius: 12px;
+  font-weight: 750;
+  font-size: 13px;
+  text-decoration: none;
+}
+.chatLabSummary a:hover { background: var(--ink); }
+
 .cardHeader > span {
   padding: 7px 11px;
   border-radius: 999px;
@@ -214,6 +235,7 @@
 .assignmentForm label { display: grid; gap: 6px; }
 .assignmentForm label > span { font-size: 10px; font-weight: 800; }
 
+.assignmentForm select,
 .assignmentForm input,
 .assignmentForm textarea {
   width: 100%;
@@ -227,9 +249,26 @@
   font-size: 12px;
 }
 
+.assignmentForm select:focus,
 .assignmentForm input:focus,
 .assignmentForm textarea:focus { border-color: rgba(49, 87, 213, .48); outline: 3px solid rgba(49, 87, 213, .1); }
 .formWide { grid-column: 1 / -1; }
+
+.chatLabPreset { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.chatLabPreset select { min-width: 130px; }
+.chatLabPreset button {
+  padding: 10px 14px;
+  color: var(--blue);
+  background: white;
+  font-size: 12px;
+  font-weight: 750;
+  border: 1px solid rgba(49, 87, 213, .25);
+  border-radius: 11px;
+  cursor: pointer;
+}
+.chatLabPreset button:hover { background: rgba(224, 231, 255, .6); }
+.chatLabPreset small { width: 100%; font-size: 12px; color: var(--muted); }
+.chatLabPreset small:empty { display: none; }
 
 .assignmentForm > button {
   grid-column: 1 / -1;
@@ -342,6 +381,9 @@
 
 @media (max-width: 760px) {
   .metrics { grid-template-columns: 1fr 1fr; }
+  .chatLabSummary { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .chatLabSummary a { align-self: center; text-align: center; }
+  .savedTime { font-size: 11px; }
   .progressGrid { grid-template-columns: 1fr; }
   .assignmentForm { grid-template-columns: 1fr; }
   .formWide { grid-column: auto; }
