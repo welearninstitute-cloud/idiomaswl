@@ -9,6 +9,7 @@ Fecha de corte: 25 de agosto de 2026.
 
 - `codex/chatlab-aula` parte de `publish/main@0a43cef4` y mantiene la integración de Ajedrez.
 - [Progreso de grupo y guías](chatlab-aula.md) desde Administración y Estudiantes, con filtros por idioma y actividad, errores, vocabulario y modo clase.
+- Se añadieron dos PDF de muestra para Inglés · Trabajo · Misión 1. Las descargas del estudiante y del docente requieren acceso de administrador y se ocultan al proyectar la clase.
 - El propietario solicita revisar primero la demo local con estudiantes ficticios. No hay migración, despliegue ni acceso a partidas reales en esta revisión.
 
 ## Integración local de Ajedrez y ChatLab · 19 de diciembre de 2026

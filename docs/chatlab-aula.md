@@ -14,6 +14,12 @@ En Administración, entra en **ChatLab** o en **Estudiantes → ChatLab · Progr
 
 En inglés, abre **Trabajo · Misión 1 → Turno 1**. Pide que identifiquen el archivo por color y después ordenen los destinatarios. Reproduce la nota de Dan y pregunta qué significa *run it by me*. La carpeta dorada contiene el *mockup* del carrito y la azul, el *deck* para presentar la propuesta o *pitch*. Dan debe ver el diseño antes de enviarlo al hotel. Reutiliza la estructura con *Can I run an idea by you?* y pide a la clase otro ejemplo de su trabajo.
 
+### Descargas de muestra
+
+En **Guías de clase → Inglés → Trabajo · Misión 1** encontrarás **PDF del estudiante** y **PDF del docente** junto a la imagen de *A sun in a bathrobe*. Descárgalos antes de activar **Modo clase**. Solo el administrador puede descargarlos desde el panel. Comparte con el grupo el archivo que termina en `Estudiante.pdf`.
+
+Los ejercicios de las páginas 1 a 4 y el repaso de las páginas 5 y 6 coinciden en ambas guías. La página 7 de tu copia explica qué pista pudo pasar por alto cada estudiante. Usa el texto de la respuesta si comparas la guía con una partida, porque el juego puede cambiar el orden de las opciones. Los ocho enlaces de audio y el QR necesitan conexión a internet.
+
 ## Qué se mide
 
 - Se utiliza la última partida válida por estudiante e idioma. Al pulsar **Actualizar** se consultan los nuevos guardados. Una persona que juega en varios idiomas suma una sola vez en estudiantes con actividad. Su avance se muestra por separado para cada idioma.

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { BookOpen, ChevronLeft, ChevronRight, Languages, MessagesSquare, Projector, Search, X } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Download, Languages, MessagesSquare, Projector, Search, X } from 'lucide-react';
 import { summarizeClass, type ClassExercise, type ClassRun } from '@/lib/student-dashboard/chatlab-class';
 import type { Guide, GuideTurn } from './material.server';
 import { languageName, normalize, type GuideSelection } from './shared';
@@ -219,6 +219,14 @@ export default function LessonDialog({ initial, runs, close }: {
               {!present && guide.context && <details><summary>Contexto y pregunta inicial</summary>
                 <p>{guide.context}</p><p><strong>{guide.lesson?.warmup}</strong></p>
               </details>}
+              {!present && language === 'en-US' && section === 'office-1' && <div className={s.handouts}>
+                <a className={s.secondary} href="/dashboard/admin/chatlab/handout?edition=estudiante" download>
+                  <Download size={16} aria-hidden="true"/> PDF del estudiante
+                </a>
+                <a className={s.secondary} href="/dashboard/admin/chatlab/handout?edition=docente" download>
+                  <Download size={16} aria-hidden="true"/> PDF del docente
+                </a>
+              </div>}
             </div>
             <a href={guide.image} target="_blank" rel="noreferrer" aria-label="Ampliar imagen de la conversación">
               <Image src={guide.image} alt={guide.thread} width={guide.lesson ? 170 : 100} height={100} unoptimized/>

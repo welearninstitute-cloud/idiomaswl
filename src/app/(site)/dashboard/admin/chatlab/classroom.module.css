@@ -124,6 +124,8 @@
 .intro img { height:auto; aspect-ratio:1.7; object-fit:cover; border-radius:11px }
 .intro img[width="100"] { aspect-ratio:1 }
 .intro a:hover img { outline:3px solid #85b0f4 }
+.handouts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+.handouts a { gap:6px; padding:8px 12px; min-height:38px; color:var(--blue); font-size:13px }
 .tabs { gap:4px; flex-wrap:wrap; margin:0 0 12px }
 .tabs button { justify-content:center; gap:7px; color:var(--soft); background:transparent; border-radius:10px; padding:10px 14px; font-size:14px; font-weight:670 }
 .tabs button[aria-pressed=true],.tabs button:hover { color:var(--blue); background:#e5edff }
@@ -231,6 +233,8 @@
   .intro h2 { flex:1; align-self:center }
   .intro p,.intro details { width:100%; order:2 }
   .intro img { max-width:85px }
+  .handouts { order:3; width:100%; margin-top:4px }
+  .handouts a { flex:1 1 140px; min-height:44px; font-size:12px; padding:8px 6px }
   .tabs { gap:1px }
   .tabs button { padding:10px 9px; font-size:13px; flex:auto }
   .tabs button svg { display:none }

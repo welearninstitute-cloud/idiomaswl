@@ -2,7 +2,7 @@
 import { registerHooks } from 'node:module';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { ALL_ADMIN_EMAILS } from '../src/lib/config/admins.ts';
 
 const adminPath = '../src/app/(site)/dashboard/admin/chatlab/';
@@ -97,5 +97,35 @@ test('guide is restricted to verified admins, valid languages and known sections
   assert.match(result.headers.get('cache-control'), /no-store/);
   for (const query of ['lang=unknown&section=mia', 'lang=fr-FR&lang=ja-JP&section=office-1', 'section=__proto__', 'section=office-4', 'section=dan&section=ben']) {
     assert.equal((await load(query)).status, 404);
+  }
+});
+
+test('both Studio handouts are private downloads selected from a fixed list', async t => {
+  t.after(() => signIn(null));
+  const { GET: handout } = await import(adminPath + 'handout/route.ts');
+  const load = query => handout(new Request('http://localhost/dashboard/admin/chatlab/handout?' + query));
+  for (const identity of [null, { email: 'student@example.test', email_confirmed_at: '2026-12-01' }, { email: ALL_ADMIN_EMAILS[0] }]) {
+    signIn(identity);
+    for (const edition of ['estudiante', 'docente']) {
+      const response = await load('edition=' + edition);
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('cache-control'), 'private, no-store');
+    }
+  }
+  signIn({ email: ALL_ADMIN_EMAILS[0], email_confirmed_at: '2026-12-01' });
+  for (const query of ['', 'edition=__proto__', 'edition=../docente', 'edition=docente&edition=estudiante', 'edition=docente&file=otro']) {
+    assert.equal((await load(query)).status, 404);
+  }
+  for (const edition of ['Estudiante', 'Docente']) {
+    const response = await load('edition=' + edition.toLowerCase());
+    const filename = 'ChatLab-EN-Studio-01-' + edition + '.pdf';
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('cache-control'), 'private, no-store');
+    assert.equal(response.headers.get('content-type'), 'application/pdf');
+    assert.equal(response.headers.get('content-disposition'), 'attachment; filename="' + filename + '"');
+    const pdf = Buffer.from(await response.arrayBuffer());
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    assert.equal(response.headers.get('content-length'), String(pdf.length));
+    assert.ok(pdf.equals(readFileSync('private/chatlab-preview/' + filename)));
   }
 });

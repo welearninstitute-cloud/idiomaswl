@@ -168,6 +168,10 @@ const nextConfig: NextConfig = {
     '/dashboard/admin/chatlab{,/guia}': [
       'public/chatlab/v4/{index,pt,fr,de,it,ja,ko,ru}.html',
     ],
+    '/dashboard/admin/chatlab/handout': [
+      'private/chatlab-preview/ChatLab-EN-Studio-01-Estudiante.pdf',
+      'private/chatlab-preview/ChatLab-EN-Studio-01-Docente.pdf',
+    ],
     '/api/conjugador': ['public/conjugador-datos/*.json', 'src/data/conjugador/*-formas.tsv.gz'],
     '/conjugador/**': ['public/conjugador-datos/*.json'],
     // El diccionario de pronunciación inglesa (3,45 MB) lo lee la ruta con `fs`, así que
