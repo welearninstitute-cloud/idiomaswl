@@ -165,6 +165,9 @@ const nextConfig: NextConfig = {
 
   // Route handlers read these standalone class assets at runtime on Vercel.
   outputFileTracingIncludes: {
+    '/dashboard/admin/chatlab{,/guia}': [
+      'public/chatlab/v4/{index,pt,fr,de,it,ja,ko,ru}.html',
+    ],
     '/api/conjugador': ['public/conjugador-datos/*.json', 'src/data/conjugador/*-formas.tsv.gz'],
     '/conjugador/**': ['public/conjugador-datos/*.json'],
     // El diccionario de pronunciación inglesa (3,45 MB) lo lee la ruta con `fs`, así que
@@ -201,7 +204,7 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
-      ...['agenda', 'pagos'].map(section => ({
+      ...['agenda', 'pagos', 'chatlab'].map(section => ({
         source: `/dashboard/admin/${section}/:path*`,
         headers: privateOperationsHeaders,
       })),

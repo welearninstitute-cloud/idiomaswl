@@ -5,6 +5,12 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## ChatLab · Panel docente · 19 de diciembre de 2026 · Solo local
+
+- `codex/chatlab-aula` parte de `publish/main@0a43cef4` y mantiene la integración de Ajedrez.
+- [Progreso de grupo y guías](chatlab-aula.md) desde Administración y Estudiantes, con filtros por idioma y actividad, errores, vocabulario y modo clase.
+- El propietario solicita revisar primero la demo local con estudiantes ficticios. No hay migración, despliegue ni acceso a partidas reales en esta revisión.
+
 ## Integración local de Ajedrez y ChatLab · 19 de diciembre de 2026
 
 - La rama `codex/elo-poliglota-20261218` combina `a5221fac` y `publish/main@6bf02f82`.

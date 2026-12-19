@@ -165,6 +165,12 @@ function ThemeToggle({ english = false }: { english?: boolean }) {
 
 export default function SiteNav() {
   const pathname = usePathname();
+  // ChatLab has its own private navigation and verifies its session on the server.
+  if (pathname === '/dashboard/admin/chatlab') return null;
+  return <SiteNavigation pathname={pathname} />;
+}
+
+function SiteNavigation({ pathname }: { pathname: string }) {
   const writingLocale = getAdvancedWritingLocale(pathname);
   const english = pathname.startsWith('/en/practice/')
     || pathname.startsWith('/practica/ielts')

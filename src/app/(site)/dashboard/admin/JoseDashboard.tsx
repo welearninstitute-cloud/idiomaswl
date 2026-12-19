@@ -8,7 +8,7 @@ import {
   MessageCircle, Globe, BookOpen, GraduationCap,
   Calendar, Download, Store,
   KeyRound,
-  ClipboardCheck, LibraryBig,
+  ClipboardCheck, LibraryBig, MessagesSquare,
 } from 'lucide-react'
 import type React from 'react'
 import { signOut } from '@/lib/actions/signOut'
@@ -124,6 +124,7 @@ type Tab = 'overview' | 'students' | 'leads' | 'reviews' | 'books'
 const SIDEBAR_ITEMS: { Icon: React.ElementType; tab: Tab | null; href?: string; label: string; highlight?: boolean; documentNavigation?: boolean }[] = [
   { Icon: LayoutDashboard, tab: 'overview', label: 'Centro operativo' },
   { Icon: Users,           tab: 'students', label: 'Estudiantes' },
+  { Icon: MessagesSquare,  tab: null, href: '/dashboard/admin/chatlab', label: 'ChatLab', documentNavigation: true },
   { Icon: LibraryBig,      tab: 'books', label: 'Libros' },
   { Icon: ClipboardCheck,  tab: 'reviews', label: 'Corrección de exámenes' },
   { Icon: FileText,        tab: null, href: '/dashboard/admin/revisiones-xpress', label: 'Revisiones Xpress' },

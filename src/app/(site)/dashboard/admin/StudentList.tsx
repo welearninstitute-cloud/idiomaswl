@@ -496,7 +496,11 @@ export default function StudentList({
       </div>
 
       <nav aria-label="Paneles de ChatLab" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 16, fontSize: 12 }}>
-        <strong style={{ color: TEXT, marginRight: 4 }}>Panel de ChatLab</strong>
+        <a href="/dashboard/admin/chatlab"
+          style={{ fontWeight: 750, color: '#fff', background: '#14215c', padding: '8px 14px', borderRadius: 8 }}>
+          ChatLab · Progreso y guías →
+        </a>
+        <strong style={{ color: TEXT, marginLeft: 4 }}>Abrir códigos por idioma</strong>
         {CHATLAB_LANGUAGES.map(language => (
           <a key={language.id} href={language.viewer} target="_blank" rel="noopener noreferrer"
             aria-label={`Panel de ChatLab · ${language.label} (nueva pestaña)`}
