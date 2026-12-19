@@ -1,0 +1,258 @@
+{
+  "en-US": {
+    "office-1": [
+      ["On it.", "I’m on it.", "Ya me encargo. Ben acepta la tarea de revisar el envío."],
+      ["in a sec", "in a second", "Enseguida. Leo acorta second al pedirte que mires el chat."],
+      ["The hotel’s going with", "The hotel is going with", "El hotel ya eligió una opción. Aquí ’s significa is."]
+    ],
+    "office-2": [
+      ["We’ve got a snag.", "We have a problem.", "Hay un contratiempo. ¿Qué falta justo antes de abrir?"],
+      ["Found the boxes!", "I found the boxes!", "¡Encontré las cajas! Se omite el sujeto en el chat."],
+      ["Everyone ready?", "Is everyone ready?", "¿Todos listos? Al hablar se puede omitir el verbo is."]
+    ],
+    "office-3": [
+      ["Who’s gonna", "Who is going to", "¿Quién va a…? Gonna suena como una sola palabra."],
+      ["Ben’s used", "Ben has used", "Ben ha usado. Ante used, ’s representa has."],
+      ["Are we still on?", "Is the plan still on?", "¿Sigue en pie el plan? Se pregunta por el horario."]
+    ],
+    "girls-1": [
+      ["Wanna go?", "Do you want to go?", "¿Vamos? Se omite do you y want to se reduce a wanna."],
+      ["your share", "your part of the cost", "Tu parte. ¿Cuánto vale una sola entrada?"],
+      ["Heads up", "Just so you know", "Ojo. La amiga avisa que la entrada principal está cerrada."]
+    ],
+    "girls-2": [
+      ["Hold on", "Wait a second", "Un momento. Hay que leer el nombre antes de saludar."],
+      ["June’s her twin.", "June is her twin.", "June es su gemela. ¿A quién se refiere her?"],
+      ["I’m obsessed.", "I absolutely love it.", "¡Me fascina! Es una exageración entusiasta entre amigas."]
+    ],
+    "girls-3": [
+      ["They wanna put", "They want to put", "Quieren poner. Escucha cómo want to se vuelve wanna."],
+      ["Jane’s got", "Jane has got", "Jane tiene. Aquí ’s abrevia has. ¿Qué tiene listo?"],
+      ["at nine sharp", "at exactly nine", "A las nueve en punto. ¿Qué sucede quince minutos antes?"]
+    ]
+  },
+  "pt-BR": {
+    "office-1": [
+      ["pro carrinho", "para o carrinho", "Para el carrito. Pro une para y o al hablar."],
+      ["Peraí.", "Espera aí.", "Un momento. Leo interrumpe al notar algo en el diseño."],
+      ["sem entregar o jogo", "sem revelar a surpresa", "Sin revelar la sorpresa. ¿Qué conviene dejar oculto?"]
+    ],
+    "office-2": [
+      ["pros dez primeiros", "para os dez primeiros", "Para los diez primeros. Pros combina para y os."],
+      ["Deu um probleminha.", "Surgiu um problema.", "Surgió un problema. El diminutivo suaviza la noticia."],
+      ["topa posar", "aceita posar", "Se anima a posar. Topar expresa aceptar un plan."]
+    ],
+    "office-3": [
+      ["A gente ganhou", "Nós ganhamos", "Ganamos. A gente lleva el verbo en singular."],
+      ["Tá de pé?", "Está confirmado?", "¿Sigue en pie? Tá es la forma hablada de está."],
+      ["Ainda tô a mil.", "Ainda estou a mil.", "Todavía estoy a mil. Tô abrevia estou."]
+    ],
+    "girls-1": [
+      ["Bora?", "Vamos?", "¿Vamos? Invitación muy informal entre amigas."],
+      ["já lotou", "já está cheio", "Ya se llenó. ¿Para qué turno buscan cupo?"],
+      ["Quando der", "Quando você puder", "Cuando puedas. Hace más amable el pedido de pago."]
+    ],
+    "girls-2": [
+      ["dá uma olhada", "olha um instante", "Echa un vistazo. ¿Qué nombre aparece en el delantal?"],
+      ["tava encarando", "estava encarando", "Miraba fijamente. Se pierde la sílaba inicial de estava."],
+      ["Fica de olho", "Presta atenção", "Mantén la vista ahí. ¿A quién hay que mirar?"]
+    ],
+    "girls-3": [
+      ["legendinha", "legenda curta", "Pie de foto breve. El diminutivo suena cercano."],
+      ["Pega leve", "Vai com calma", "No te pases. La modelo bromea sobre su nariz."],
+      ["Pelo visto", "Ao que parece", "Por lo visto. Introduce una conclusión por las pistas."]
+    ]
+  },
+  "fr-FR": {
+    "office-1": [
+      ["y jeter un œil", "regarder ça rapidement", "Echarle un vistazo. El pronombre y retoma la maqueta."],
+      ["passent pas", "ne passent pas", "No caben. En el habla se omite a menudo ne."],
+      ["Faut pas", "Il ne faut pas", "No hay que hacerlo. Aquí desaparecen il y ne."]
+    ],
+    "office-2": [
+      ["Y a déjà du monde", "Il y a déjà du monde", "Ya hay gente. Al hablar se suele omitir il."],
+      ["à neuf heures pile", "à neuf heures précises", "A las nueve en punto. ¿Qué empieza a esa hora?"],
+      ["hors champ", "en dehors du cadre", "Fuera del encuadre. ¿A quién hay que sacar de la foto?"]
+    ],
+    "office-3": [
+      ["on sait pas encore", "on ne sait pas encore", "Aún no sabemos. Se omite ne y se conserva pas."],
+      ["T’as vu", "Tu as vu", "¿Viste? Tu pierde la vocal delante de as."],
+      ["le feu vert", "l’autorisation", "Luz verde. ¿Quién da permiso para hablar con la prensa?"]
+    ],
+    "girls-1": [
+      ["nous caler", "nous trouver une place", "Hacernos un espacio. Se pide el siguiente horario."],
+      ["par tête", "par personne", "Por persona. Multiplica el anticipo por las tres amigas."],
+      ["nous file", "nous donne", "Nos da. Filer suena informal entre amigas."]
+    ],
+    "girls-2": [
+      ["est avancé", "a lieu plus tôt", "Se adelanta. Hay que restar tiempo a la hora original."],
+      ["Planque sa tasse", "Cache sa tasse", "Esconde su taza. Planquer es muy coloquial."],
+      ["ça vous dit", "ça vous tente", "¿Les apetece? Invitación dirigida a varias personas."]
+    ],
+    "girls-3": [
+      ["J’ai raté mon bus.", "J’ai manqué mon bus.", "Perdí el bus. ¿Cuánto se atrasa el pícnic?"],
+      ["à la bourre", "en retard", "Voy tarde. Se usa entre personas de confianza."],
+      ["côte à côte", "les unes près des autres", "Una al lado de otra. Pide que ordenen las tres tazas."]
+    ]
+  },
+  "de-DE": {
+    "office-1": [
+      ["Ich würd gern", "Ich würde gern", "Me gustaría. Al hablar desaparece la e final de würde."],
+      ["raus ist", "verschickt ist", "Ya se envió. ¿Salió del estudio esa versión?"],
+      ["hintenrum", "von hinten", "Por detrás. ¿Por dónde entran los letreros?"]
+    ],
+    "office-2": [
+      ["halb neun", "acht Uhr dreißig", "Ocho y media. Se cuenta media hora antes de las nueve."],
+      ["wir machen gleich auf", "wir öffnen gleich", "Ya casi abrimos. En aufmachen se separa el prefijo."],
+      ["kriegen", "bekommen", "Recibir. Kriegen es la opción coloquial."]
+    ],
+    "office-3": [
+      ["Was hab ich verpasst?", "Was habe ich verpasst?", "¿Qué me perdí? Se omite la e final de habe."],
+      ["Behaltet das für euch", "Verratet das nicht", "Guarden el secreto. Se lo pide a todo el equipo."],
+      ["Bleibt’s dabei?", "Bleibt es dabei?", "¿Sigue en pie? El pronombre es se reduce a ’s."]
+    ],
+    "girls-1": [
+      ["Wollen wir hin?", "Wollen wir hingehen?", "¿Vamos? El destino ya se mencionó. Se sobreentiende gehen."],
+      ["Bin gerade da.", "Ich bin gerade da.", "Acabo de llegar. En el chat se omite ich."],
+      ["vorm Studio", "vor dem Studio", "Frente al estudio. Vorm une vor y dem."]
+    ],
+    "girls-2": [
+      ["Sie kommt rüber.", "Sie kommt zu uns.", "Viene hacia nosotras. Rüber indica acercamiento aquí."],
+      ["rechts von euch", "auf eurer rechten Seite", "A su derecha. La instrucción va dirigida al grupo."],
+      ["Ich feier das.", "Das gefällt mir sehr.", "Me encanta. Feiern expresa entusiasmo en tono informal."]
+    ],
+    "girls-3": [
+      ["hinterm Ohr", "hinter dem Ohr", "Detrás de la oreja. Hinterm combina hinter y dem."],
+      ["schneid mich raus", "schneide mich heraus", "Recórtame de la foto. Raus es la forma breve de heraus."],
+      ["um Punkt neun", "genau um neun Uhr", "A las nueve en punto. Punkt enfatiza la hora exacta."]
+    ]
+  },
+  "it-IT": {
+    "office-1": [
+      ["Mi giri", "Mi inoltri", "¿Me reenvías…? Girare se usa al pasar un archivo."],
+      ["dargli un’occhiata", "guardarlo un attimo", "Echarle un vistazo. ¿Qué quiere revisar Dan?"],
+      ["ci penso io", "me ne occupo io", "Yo me encargo. El énfasis recae en io."]
+    ],
+    "office-2": [
+      ["mica per tutta la fila", "non per tutta la fila", "No para toda la fila. Mica refuerza la negación."],
+      ["neanche l’ombra", "nessuna traccia", "Ni rastro. ¿Qué pedido sigue sin aparecer?"],
+      ["Ci sta a posare", "Accetta di posare", "Se anima a posar. Ci sta expresa acuerdo informal."]
+    ],
+    "office-3": [
+      ["Mi è giunta voce", "Ho sentito dire", "Me llegó el rumor. Aún falta la confirmación oficial."],
+      ["Acqua in bocca", "Non ditelo a nessuno", "¡Ni una palabra! Les pide que guarden el secreto."],
+      ["abbiamo un buco", "abbiamo del tempo libero", "Nos queda un hueco. ¿Qué evento se adelantó?"]
+    ],
+    "girls-1": [
+      ["al completo", "senza posti liberi", "Sin cupos. ¿Cuál es el primer turno disponible?"],
+      ["quando hai un secondo", "quando hai tempo", "Cuando tengas un momento. Suaviza la petición de pago."],
+      ["Occhio", "Attenzione", "¡Ojo! Es una advertencia sobre el acceso."]
+    ],
+    "girls-2": [
+      ["prof di arte", "professoressa di arte", "Profe de arte. Prof abrevia el título de la docente."],
+      ["un minuto buono", "almeno un minuto", "Un minuto entero. Buono recalca la duración."],
+      ["Vado matta per", "Adoro", "Me fascina. Un hombre diría vado matto per."]
+    ],
+    "girls-3": [
+      ["Ci vuole", "Serve", "Hace falta. En plural sería ci vogliono."],
+      ["Vacci piano", "Non esagerare", "No te pases. La modelo pide delicadeza con su nariz."],
+      ["A quanto pare", "A quel che sembra", "Al parecer. Introduce una deducción sobre el premio."]
+    ]
+  },
+  "ja-JP": {
+    "office-1": [
+      ["僕にも見せて", "僕にも見せてください", "Muéstramelo a mí también. ください da un tono más cortés."],
+      ["送ってないよね", "送っていないよね", "No lo has enviado, ¿cierto? Al hablar se pierde la い."],
+      ["バスローブ派", "バスローブのほうが好き", "Prefiero la bata. El sufijo 派 expresa una preferencia."]
+    ],
+    "office-2": [
+      ["先着十名", "最初に来た十人", "Las diez primeras personas en llegar. Importa el orden."],
+      ["まだ届いてない", "まだ届いていない", "Aún no ha llegado. La forma hablada omite la い."],
+      ["予定どおり", "予定を変えずに", "Según lo previsto. ¿Qué actividad conserva su horario?"]
+    ],
+    "office-3": [
+      ["内緒にしてね", "秘密にしてね", "Guarda el secreto. ね busca la complicidad de quien oye."],
+      ["間が空く", "空き時間ができる", "Queda un rato libre. ¿Entre qué dos eventos?"],
+      ["お疲れさま", "お疲れさまでした", "Gracias por el esfuerzo. La segunda forma es más cortés."]
+    ],
+    "girls-1": [
+      ["行かない？", "一緒に行きませんか？", "¿Vamos? La forma negativa funciona como invitación."],
+      ["ここだけの話", "二人だけの秘密だけど", "Entre nosotras. Presenta una confidencia en privado."],
+      ["手が空いたら", "時間ができたら", "Cuando tengas un momento. Suaviza la petición de pago."]
+    ],
+    "girls-2": [
+      ["うちら", "私たち", "Nosotras. La primera forma es habitual entre amigas."],
+      ["筆は持ったまま", "筆は持ち続けて", "Sin soltar el pincel. まま conserva el estado anterior."],
+      ["めっちゃ好き", "とても好き", "Me encanta. めっちゃ intensifica en registro coloquial."]
+    ],
+    "girls-3": [
+      ["耳のやつ", "耳が描いてある絵", "El de la oreja. やつ retoma el cuadro de modo informal."],
+      ["言っとく", "言っておく", "Avisar de antemano. En 言っておく se oye 言っとく."],
+      ["丸ごと写ってる", "丸ごと写っている", "Sale completo en la foto. ¿Qué parte quiere ocultar Mia?"]
+    ]
+  },
+  "ko-KR": {
+    "office-1": [
+      ["나한테 먼저", "나에게 먼저", "A mí primero. 한테 señala al destinatario en el habla."],
+      ["나간 건 아니죠?", "나간 것은 아니죠?", "No habrá salido, ¿cierto? 건 es la contracción de 것은."],
+      ["정했대요", "정했다고 해요", "Dicen que decidieron. Se transmite una decisión ajena."]
+    ],
+    "office-2": [
+      ["선착순 열 분", "먼저 오신 열 분", "Los diez primeros en llegar. 분 aquí cuenta personas."],
+      ["상자엔", "상자에는", "En la caja. 엔 abrevia 에는 y permite comparar dos cajas."],
+      ["예정대로", "원래 계획대로", "Según lo previsto. ¿Qué parte del plan sigue igual?"]
+    ],
+    "office-3": [
+      ["올랐대요", "올랐다고 해요", "Dicen que pasamos a la final. Se transmite una noticia."],
+      ["시간이 비네요", "빈 시간이 생기네요", "Nos queda tiempo libre. ¿Por qué cambió el horario?"],
+      ["다들 수고했어요.", "모두 수고하셨어요.", "Buen trabajo, equipo. La segunda forma añade respeto."]
+    ],
+    "girls-1": [
+      ["다 찼어", "빈자리가 없어", "Ya se llenó. Entre amigas se usa el registro informal."],
+      ["선수 치기 전에", "먼저 차지하기 전에", "Antes de que se adelanten. ¿Qué quieren reservar?"],
+      ["네 몫만", "네가 낼 돈만", "Solo tu parte. 만 limita el importe solicitado."]
+    ],
+    "girls-2": [
+      ["어떡해.", "어떻게 해.", "¿Qué hacemos? Forma breve para expresar preocupación."],
+      ["눈을 떼면 안 돼", "계속 보고 있어야 해", "No apartes la mirada. ¿A quién deben mirar?"],
+      ["완전 마음에 들어", "정말 마음에 들어", "Me encanta. 완전 intensifica el elogio entre amigas."]
+    ],
+    "girls-3": [
+      ["필요하대", "필요하다고 해", "Dicen que hace falta. Se transmite un pedido ajeno."],
+      ["마감된대", "마감된다고 해", "Dicen que cierra el plazo. ¿A qué hora acaba la votación?"],
+      ["우릴 보지?", "우리를 보지?", "¿Nos mira a nosotras? 우릴 combina 우리 y 를."]
+    ]
+  },
+  "ru-RU": {
+    "office-1": [
+      ["что ушло клиенту", "что отправили клиенту", "Qué se envió al cliente. Ушло se usa para archivos."],
+      ["перегибаю палку", "захожу слишком далеко", "Me estoy pasando. ¿Qué detalle quiere conservar?"],
+      ["К слову", "Кстати", "Por cierto. Introduce una opinión sobre el diseño."]
+    ],
+    "office-2": [
+      ["в половине девятого", "в восемь тридцать", "A las ocho y media. Se nombra la hora siguiente."],
+      ["вот-вот откроемся", "скоро откроемся", "Estamos a punto de abrir. Вот-вот expresa inminencia."],
+      ["на полчаса позже", "на тридцать минут позже", "Media hora más tarde. ¿Qué se aplaza?"]
+    ],
+    "office-3": [
+      ["прошли в финал", "стали финалистами", "Pasamos a la final. Falta conocer el resultado."],
+      ["Всё в силе?", "Планы не изменились?", "¿Sigue todo en pie? Pregunta si el plan cambió."],
+      ["на час раньше", "на один час раньше", "Una hora antes. Раньше pide restar tiempo."]
+    ],
+    "girls-1": [
+      ["Девчонки", "Девушки", "Chicas. La primera forma suena más familiar."],
+      ["мест уже нет", "все места заняты", "Ya no hay cupos. Нет exige genitivo plural en мест."],
+      ["когда будет минутка", "когда будет время", "Cuando puedas. El diminutivo suaviza la petición de pago."]
+    ],
+    "girls-2": [
+      ["Погоди", "Подожди", "Un momento. La amiga pide comprobar el nombre."],
+      ["глазеем", "пристально смотрим", "Miramos fijamente. Hay un matiz de curiosidad indiscreta."],
+      ["Я в восторге.", "Мне очень нравится.", "¡Me encanta! El retrato provoca entusiasmo."]
+    ],
+    "girls-3": [
+      ["Перебор?", "Это слишком?", "¿Me pasé? La amiga pregunta si exageró con el chiste."],
+      ["вверх ногами", "в перевёрнутом виде", "Al revés. ¿Cómo sostenía el pincel?"],
+      ["за четверть часа", "за пятнадцать минут", "Con quince minutos de antelación. ¿Qué hora resulta?"]
+    ]
+  }
+}

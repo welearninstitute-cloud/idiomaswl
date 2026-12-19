@@ -1,0 +1,18 @@
+{
+  "en-US": {
+    "office-1": ["Which file does Dan need?", "Which design goes where?", "Where does each item go?", "Write a teaser without revealing the surprise. End with a question."],
+    "office-2": ["Who gets a mug, and when?", "Which mugs go to the guests?", "What’s the new schedule?", "Give the photographer one more idea for a shot with the guest and the sign."],
+    "office-3": ["What can you tell the press?", "Which prize did the studio win?", "Which event is starting earlier?", "Suggest a spot for the trophy. Give the team a funny reason to put it there."],
+    "girls-1": ["Which slot can you book?", "How much do you owe Mia?", "Where will you meet the girls?", "Tell the girls what you’ll wear to the workshop and why."],
+    "girls-2": ["How can you tell who she is?", "Who are you drawing?", "What happens when the music stops?", "Give the portrait a playful title. Tell your friends what inspired it."],
+    "girls-3": ["Which portrait do you mean?", "What can you post?", "When does voting end?", "Send the judges a friendly message about the mix-up. Keep it light."]
+  },
+  "pt-BR": {
+    "office-1": ["Qual arquivo o Dan quer ver?", "Onde vai cada placa?", "Por onde entra cada coisa?", "Escreva uma legenda que desperte curiosidade sem revelar a surpresa."],
+    "office-2": ["Quem ganha uma caneca e a que horas?", "Quais canecas vão para os hóspedes?", "O que muda no horário?", "Dê mais uma ideia para a foto da hóspede com a placa."],
+    "office-3": ["O que dá pra contar à imprensa?", "Qual prêmio a equipe ganhou?", "Qual evento vai começar mais cedo?", "Sugira um lugar para o troféu. Dê uma razão engraçada para colocá-lo lá."],
+    "girls-1": ["Qual horário dá pra reservar?", "Quanto você deve à Mia?", "Onde vocês vão se encontrar?", "Conte às amigas que roupa vai usar na oficina e por quê."],
+    "girls-2": ["Como saber quem é ela?", "Quem você vai desenhar?", "O que muda quando a música para?", "Dê um título divertido ao retrato e explique de onde veio a ideia."],
+    "girls-3": ["De qual retrato vocês estão falando?", "O que você pode postar?", "A que horas acaba a votação?", "Escreva para o júri e desfaça a confusão com bom humor."]
+  }
+}

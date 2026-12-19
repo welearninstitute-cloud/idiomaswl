@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { BookOpen, ChevronLeft, ChevronRight, Download, Languages, MessagesSquare, Projector, Search, X } from 'lucide-react';
 import { summarizeClass, type ClassExercise, type ClassRun } from '@/lib/student-dashboard/chatlab-class';
 import type { Guide, GuideTurn } from './material.server';
-import { languageName, normalize, type GuideSelection } from './shared';
+import { guideHandouts, languageName, normalize, type GuideSelection } from './shared';
 import { Selectors } from './Selectors';
 import s from './classroom.module.css';
 
@@ -160,6 +160,7 @@ export default function LessonDialog({ initial, runs, close }: {
   const [seed, setSeed] = useState('');
   const [present, setPresent] = useState(false);
   const guide = material?.locale === language && material.section === section ? material : null;
+  const handouts = guideHandouts(guide, present);
   const summaries = useMemo(() => summarizeClass(runs.filter(r => r.language === language), section), [runs, language, section]);
   useEffect(() => {
     const node = dialog.current!;
@@ -219,13 +220,10 @@ export default function LessonDialog({ initial, runs, close }: {
               {!present && guide.context && <details><summary>Contexto y pregunta inicial</summary>
                 <p>{guide.context}</p><p><strong>{guide.lesson?.warmup}</strong></p>
               </details>}
-              {!present && language === 'en-US' && section === 'office-1' && <div className={s.handouts}>
-                <a className={s.secondary} href="/dashboard/admin/chatlab/handout?edition=estudiante" download>
-                  <Download size={16} aria-hidden="true"/> PDF del estudiante
-                </a>
-                <a className={s.secondary} href="/dashboard/admin/chatlab/handout?edition=docente" download>
-                  <Download size={16} aria-hidden="true"/> PDF del docente
-                </a>
+              {handouts.length > 0 && <div className={s.handouts}>
+                {handouts.map(({ edition, href }) => <a key={edition} className={s.secondary} href={href} download>
+                  <Download size={16} aria-hidden="true"/> PDF del {edition}
+                </a>)}
               </div>}
             </div>
             <a href={guide.image} target="_blank" rel="noreferrer" aria-label="Ampliar imagen de la conversación">

@@ -1,11 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { requireAdmin } from '@/lib/auth/require-admin.server';
+import { findSection, languages } from '../shared';
 
-const files = {
-  estudiante: 'ChatLab-EN-Studio-01-Estudiante.pdf',
-  docente: 'ChatLab-EN-Studio-01-Docente.pdf',
-};
 const headers = {
   'Cache-Control': 'private, no-store',
   'X-Content-Type-Options': 'nosniff',
@@ -20,11 +17,20 @@ function unavailable() {
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const edition = params.get('edition');
-  if (params.size !== 1 || (edition !== 'estudiante' && edition !== 'docente')) return unavailable();
+  if (edition !== 'estudiante' && edition !== 'docente') return unavailable();
+  // The original Studio Crew pilot linked only the edition.
+  const pilot = params.size === 1;
+  const lang = pilot ? 'en-US' : params.get('lang');
+  const language = languages.find(item => item.id === lang);
+  const section = findSection(pilot ? 'office-1' : params.get('section') ?? '');
+  if ((!pilot && params.size !== 3) || !language || !section?.group) return unavailable();
   if (!await requireAdmin().catch(() => null)) return unavailable();
 
-  const filename = files[edition];
-  const pdf = await readFile(join(process.cwd(), 'private/chatlab-preview', filename)).catch(() => null);
+  // Every path component comes from the fixed catalog, never the raw URL.
+  const code = language.id.slice(0, 2).toUpperCase();
+  const audience = edition === 'estudiante' ? 'Estudiante' : 'Docente';
+  const filename = `ChatLab-${code}-${section.id}-${audience}.pdf`;
+  const pdf = await readFile(join(process.cwd(), 'private/chatlab-missions', filename)).catch(() => null);
   if (!pdf) return unavailable();
   return new Response(new Uint8Array(pdf), {
     headers: {

@@ -101,7 +101,7 @@ interface Lexeme {
 }
 export interface Guide {
   locale: Locale; section: string; title: string; thread: string; context: string;
-  image: string; turns: GuideTurn[]; translations: Record<string, string>;
+  image: string; goal?: string; turns: GuideTurn[]; translations: Record<string, string>;
   review: Pair[]; vocab: Lexeme[];
   lesson?: Omit<ReturnType<typeof lessonsFor>[string], 'turns'>;
 }
@@ -129,7 +129,9 @@ function words(guide: Guide, glossary: Word[]) {
       ...x.choices.flatMap(c => [c.say, c.reply])]).join('\n'));
   });
   for (const [key, word] of dictionary) {
-    const i = messages.findIndex(line => line.includes(key));
+    // French contracts «de + les» into «des», as in «des trois finalistes».
+    const contracted = guide.locale === 'fr-FR' && key.startsWith('les ') ? 'des ' + key.slice(4) : '';
+    const i = messages.findIndex(line => line.includes(key) || (contracted && line.includes(contracted)));
     if (i >= 0 && !word.turn) word.turn = i + 1;
   }
   return [...dictionary.values()];
@@ -172,7 +174,13 @@ export async function teachingGuide(locale: Locale, section: string): Promise<Gu
   guide.title = episode.title;
   guide.thread = group.name + ' · Misión ' + number;
   guide.context = study.context;
-  guide.image = asset(pack.study.photos[room]);
+  guide.goal = episode.goal;
+  // Later episodes move to a new setting. The French friends follow a separate storyline.
+  const nativeIllustration = room === 'office'
+    ? number === '1' && (locale === 'en-US' || locale === 'pt-BR')
+    : number === (locale === 'fr-FR' ? '1' : '3');
+  const artwork = locale === 'fr-FR' && room === 'girls' ? 'fr-' + section : section;
+  guide.image = asset(nativeIllustration ? pack.study.photos[room] : 'assets/scene-' + artwork + '.jpg');
   guide.review = study.review;
   function translate(text: string) {
     if (lines[text]) guide.translations[text] = lines[text];

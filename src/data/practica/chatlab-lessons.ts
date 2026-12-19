@@ -253,7 +253,7 @@ export const lessons: Record<string, Lesson> = {
         answer: 'Dibujo a Mia, que está a mi derecha. Mantengo la mirada en su cara sin mirar el papel.',
         traps: [
           'Respeta la regla de la mirada, pero Zoe está a la izquierda. La modelo debe estar a la derecha.',
-          'Elige a Mia, pero seguir la punta del lápiz obliga a apartar los ojos de su cara.',
+          'Elige a Mia, pero mirar el papel mientras dibujas obliga a apartar los ojos de su cara.',
         ],
       },
       grl_o: {
@@ -303,7 +303,7 @@ export const lessons: Record<string, Lesson> = {
         ask: '¿Qué autoriza Mia a publicar y qué debe quedar fuera del encuadre?',
         answer: 'Autoriza mostrar la pintura. Debe quedar fuera toda la figura de Mia, incluido su nuevo tatuaje.',
         traps: [
-          'Deja la cara de Mia y elimina la obra. Eso invierte el permiso que dio.',
+          'Deja visible a Mia y elimina la obra. Eso invierte el permiso que dio.',
           'Mantener a Mia en la foto incumple su petición de quedar fuera y podría revelar el tatuaje.',
         ],
       },

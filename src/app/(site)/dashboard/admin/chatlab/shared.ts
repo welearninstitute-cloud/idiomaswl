@@ -12,5 +12,14 @@ export const sections = [
 ];
 export const findSection = (id: string) => sections.find(s => s.id === id);
 export type GuideSelection = { language: Locale; section: string; turn: number };
+
+export function guideHandouts(guide: { locale: Locale; section: string } | null, present: boolean) {
+  if (present || !guide || !findSection(guide.section)?.group) return [];
+  return ['estudiante', 'docente'].map(edition => ({
+    edition,
+    href: '/dashboard/admin/chatlab/handout?' + new URLSearchParams({ lang: guide.locale, section: guide.section, edition }),
+  }));
+}
+
 export const reportLink = (id: string, lang: Locale) => '/dashboard/admin/estudiantes/' + id + '/chatlab?lang=' + lang;
 export const normalize = (s: string) => s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘]/g, "'");

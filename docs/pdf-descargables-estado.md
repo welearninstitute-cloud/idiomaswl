@@ -57,6 +57,10 @@ los grupos texto/preguntas de Goethe, las láminas públicas, la numeración 1�
 de IELTS Listening y Reading, las 34 preguntas de TOEFL Listening, el orden de
 opciones y los canarios de privacidad. Corre en `prebuild`.
 
+### ChatLab en el panel docente
+
+En la rama de preparación se incluyen [96 guías privadas](../scripts/chatlab_handouts/README.md) de las seis misiones de grupo por idioma. Los archivos originales se generan con la plantilla horizontal a partir de los guiones. Los conserva `private/chatlab-missions` y los sirve `/dashboard/admin/chatlab/handout` después de comprobar el acceso de administrador.
+
 ## Cómo está montado
 
 - **`brandedDoc.ts`** es la plantilla: píldoras del logo en las esquinas, logo

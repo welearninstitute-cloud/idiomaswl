@@ -1,0 +1,116 @@
+{
+  "de-DE": {
+    "office-1": [
+      "Wer bekommt welche Datei zuerst?",
+      "Welches Schild gehört wohin?",
+      "Wohin mit Schildern und Speisekarten?",
+      "Schreib einen Post fürs Hotel. Mach neugierig, ohne zu viel zu verraten."
+    ],
+    "office-2": [
+      "Wann geht’s los und wer bekommt Becher?",
+      "Welche Farbe bekommt welche Gruppe?",
+      "Wann sind Gruppenfoto und Verkostung?",
+      "Schreib Leo, wie die Frau für das Foto mit dem Schild posieren könnte."
+    ],
+    "office-3": [
+      "Wann dürfen wir über den Preis reden?",
+      "Welchen Preis hat das Team gewonnen?",
+      "Wann beginnen Verleihung und Party?",
+      "Schlag im Chat einen Platz für den Pokal vor und begründe deine Wahl."
+    ],
+    "girls-1": [
+      "Für welche Uhrzeit buchst du den Kurs?",
+      "Wie viel musst du Mia überweisen?",
+      "Welchen Eingang sollst du nehmen?",
+      "Schreib den beiden, was ihr zum Malen anziehen könnt und warum."
+    ],
+    "girls-2": [
+      "Passt der Name auf der Schürze zur Lehrerin?",
+      "Wen zeichnest du und wohin schaust du?",
+      "Was wechselt ihr beim Malen und wann?",
+      "Schick Mia einen lustigen Titel für ihr Porträt und erklär ihr den Witz."
+    ],
+    "girls-3": [
+      "Welche Nummer hat das Bild mit dem Ohr?",
+      "Was darf auf dem Foto zu sehen sein?",
+      "Bis wann kannst du abstimmen?",
+      "Schreib Jane eine nette Nachricht, um das Missverständnis beim Preis zu klären."
+    ]
+  },
+  "fr-FR": {
+    "office-1": [
+      "Que faut-il envoyer et à qui d’abord ?",
+      "Quel soleil va sur la terrasse ?",
+      "Par où entrer et où laisser les menus ?",
+      "Écris une story pour ce soir. Donne un indice et termine par une question."
+    ],
+    "office-2": [
+      "À quelle heure le café est-il offert ?",
+      "À quelle heure aura lieu la photo ?",
+      "Comment respecter le souhait du client ?",
+      "Écris à Dan. Dis-lui où et quand tu publieras la photo et qui tu identifieras."
+    ],
+    "office-3": [
+      "Où en est le studio dans le concours ?",
+      "Quel prix faut-il annoncer ?",
+      "Qui signe le dessin et qui signe la photo ?",
+      "Écris à la journaliste pour lui dire où et quand lire l’annonce du studio."
+    ],
+    "girls-1": [
+      "Pour quelle heure réserver l’atelier ?",
+      "Où peut-on peindre sur la tasse ?",
+      "Quand peux-tu récupérer les tasses ?",
+      "Écris aux filles. Combien de billets faut-il encore acheter et qui s’en charge ?"
+    ],
+    "girls-2": [
+      "À quelle heure faut-il se retrouver ?",
+      "Où s’abriter de la pluie ?",
+      "Quand offrir la tasse à Zoé ?",
+      "Réponds à Zoé. Confirme le lieu du pique-nique et propose d’apporter quelque chose."
+    ],
+    "girls-3": [
+      "À quelle heure fixer le pique-nique ?",
+      "Quel chemin prendre pour rejoindre Mia ?",
+      "Comment disposer les tasses pour la photo ?",
+      "Écris à l’atelier pour envoyer la photo et précise à quelles conditions la publier."
+    ]
+  },
+  "it-IT": {
+    "office-1": [
+      "Quale file mandi e a chi lo mandi prima?",
+      "Quale cartello va in terrazza?",
+      "Dove porti i cartelli e i menù?",
+      "Scrivi un post per l’hotel. Dai un indizio e chiudi con una domanda."
+    ],
+    "office-2": [
+      "Quando si parte e a chi vanno le tazze?",
+      "Chi riceve quali tazze?",
+      "A che ora sono la foto e la degustazione?",
+      "Scrivi a Leo. Proponi una posa divertente per la signora accanto al cartello."
+    ],
+    "office-3": [
+      "Quando potete parlare del concorso?",
+      "Quale premio ha vinto lo studio?",
+      "A che ora iniziano la premiazione e la festa?",
+      "Proponi in chat un posto per la coppa e spiega perché l’hai scelto."
+    ],
+    "girls-1": [
+      "Per che ora prenoti il laboratorio?",
+      "Quanto devi restituire a Mia?",
+      "Quale porta usi per entrare?",
+      "Scrivi alle ragazze. Proponi cosa indossare per dipingere e spiega perché."
+    ],
+    "girls-2": [
+      "Il nome sul grembiule è quello della prof?",
+      "Chi disegni e dove guardi?",
+      "Cosa cambi mentre dipingi e quando?",
+      "Manda a Mia un titolo spiritoso per il ritratto e spiegale la battuta."
+    ],
+    "girls-3": [
+      "Che numero ha il ritratto con l’orecchio?",
+      "Cosa puoi mostrare nella foto?",
+      "Entro che ora si può votare?",
+      "Scrivi a Jane per chiarire l’equivoco sul premio senza mettere in imbarazzo Mia."
+    ]
+  }
+}
