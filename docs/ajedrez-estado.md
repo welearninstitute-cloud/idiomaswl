@@ -1,5 +1,35 @@
 # Estado del entrenador de ajedrez
 
+## Animaciones de táctica y celebración · 19 de diciembre de 2026 · Solo local
+
+La rama `codex/elo-ritmo-20261219` incorpora la corrección de caché de
+Misión Elo. La versión local del entrenador usa `matecraft-shell-v18`.
+El conjunto de archivos nuevos y modificados se identifica con `20261219d`.
+
+- En Tácticas, un acierto muestra el motivo sobre las casillas pertinentes.
+  La respuesta automática deja tiempo para observarlo. Una jugada preparatoria
+  se indica solo con su trayecto. Si hay mate, la onda precede al dibujo.
+- En los ejercicios, **Show solution** inicia un repaso que no registra
+  aciertos ni puntos. Las flechas recorren la línea, **Replay move** repite la
+  jugada y **See the tactic** salta al motivo cuando ocurre en otro momento.
+  **Restart** permite volver a intentarlo. Las piezas no aceptan jugadas durante
+  el repaso. Se espera al giro del tablero antes de aceptar entradas.
+- En Misión Elo se anotan las posiciones tácticas identificadas al confirmar
+  un acierto o repasar su solución. En las variantes de juego libre se puede
+  pulsar el nombre del motivo para ver el momento clave. La previsualización y
+  las preguntas a ciegas no revelan las respuestas. La puntuación se conserva.
+- El caballo, el alfil y la reina celebran con movimientos originales en el
+  panel de respuesta. El entrenador celebra al resolver el ejercicio o la
+  variante. Conceptos y Misión Elo celebran respuestas correctas. Consultar
+  una solución no activa el baile. Con movimiento reducido se usa una pose
+  fija y el diagrama permanece legible.
+- `node scripts/test-tactic-geometry.mjs` recorre 1.241 ejercicios con
+  chess.js y comprueba 1.595 diagramas. `tests/e2e/chess-tactical-feedback.spec.ts`
+  cubre las nueve categorías, el bloqueo de puntos, la orientación, el
+  movimiento reducido y el repaso sin celebraciones en Skills. Las pruebas
+  locales usan los archivos públicos en sus marcos de práctica. El build del
+  sitio completo queda para la preparación del lote.
+
 ## Producción del 19 de diciembre de 2026
 
 [Versión publicada](https://vercel.com/idiomaswl/idiomaswl/4eyjxQooKHpoGnh7EuELjsQa1CXB)

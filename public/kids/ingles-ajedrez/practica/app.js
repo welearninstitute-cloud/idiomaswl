@@ -4,7 +4,7 @@ import { OPENING_FAMILIES, OPENING_LINES } from './openings.js?v=20261203';
 import { followsOpeningPrefix, normalizeOpeningSample, openingGuide, openingReplySteps, replyCount } from './opening-replies.js';
 import { PUBLIC_OPENING_SAMPLE } from './opening-stats.js';
 import { GAMBIT_FAMILIES, GAMBIT_LEVELS, GAMBIT_LINES } from './gambits.js';
-import { initPrinciples } from './principles.js?v=20261219a';
+import { initPrinciples } from './principles.js?v=20261219d';
 import { acceptsPuzzleMove, choosePuzzle, puzzleMotif, RECENT_MOTIF_LIMIT, RECENT_PUZZLE_LIMIT } from './puzzle-logic.js';
 
 const configs = {
@@ -140,7 +140,7 @@ function normalize(row, key) {
   if (!rawFen || rawMoves.length < 2) return null;
   try {
     const before = new Chess(rawFen);
-    before.move(parseUci(rawMoves[0]));
+    const setup = before.move(parseUci(rawMoves[0]));
     const displayFen = before.fen();
     const verify = new Chess(displayFen);
     let firstMove;
@@ -154,7 +154,7 @@ function normalize(row, key) {
     if (key.startsWith('mateIn') && (rawMoves.length !== 2 * Number(key.slice(6)) || !verify.isCheckmate())) return null;
     const themes = row.Themes || row.themes || '';
     const matedKing = verify.board().flat().find(piece => piece?.type === 'k' && piece.color === verify.turn());
-    return { id: row.PuzzleId || row.id, fen: displayFen, solution: rawMoves.slice(1), rating: Number(row.Rating || row.rating || 1200), themes, category: key, motif: puzzleMotif(key, themes, firstMove?.piece, finalMove?.piece, matedKing?.square), hint: hintFor(key, rawMoves[1]), completed: false };
+    return { setup, id: row.PuzzleId || row.id, fen: displayFen, solution: rawMoves.slice(1), rating: Number(row.Rating || row.rating || 1200), themes, category: key, motif: puzzleMotif(key, themes, firstMove?.piece, finalMove?.piece, matedKing?.square), hint: hintFor(key, rawMoves[1]), completed: false };
   } catch { return null; }
 }
 function hintFor(key, first) {
@@ -201,7 +201,26 @@ function rememberPuzzle(item) {
     }
   }
 }
+let reviewIndex = -1;
+let line = [];
+let lastDancer = 0;
+function dropEffects() {
+  window.WeLearnTactics?.clear($('motifBoard'));
+  window.WeLearnDance?.clear($('victoryPiece'));
+}
+function celebrateMove(piece) {
+  const character = ['n','b','q'].includes(piece) ? piece : 'nbq'[lastDancer++ % 3];
+  window.WeLearnDance?.play($('victoryPiece'), character);
+}
 function clearTimer() {
+  dropEffects();
+  reviewIndex = -1;
+  line = [];
+  $('showSolution').hidden = true;
+  $('reviewControls').hidden = true;
+  $('keyMove').hidden = true;
+  $('hintBtn').hidden = false;
+  $('moveInput').hidden = false;
   hidePromotion();
   boardSetupVersion++;
   motion?.clear($('board'));
@@ -385,6 +404,12 @@ function flashBoard(kind, square = '') {
 }
 function setInput() {
   board.disableMoveInput();
+  if (!isRepertoireMode() && current) {
+    $('showSolution').hidden = reviewIndex >= 0;
+    $('showSolution').disabled = busy && !current.completed;
+    $('showSolution').textContent = current.completed ? 'Review solution' : 'Show solution';
+  }
+  $('hintBtn').disabled = busy;
   const canMove = game && !busy && (isRepertoireMode() ? currentOpening : current);
   if (canMove) board.enableMoveInput(onMove, game.turn() === 'w' ? COLOR.white : COLOR.black);
   const select = $('moveSelect');
@@ -443,14 +468,28 @@ function renderPuzzle() {
   $('turnText').textContent = 'Your turn · ' + player;
   $('turnHint').textContent = 'The opponent replies automatically after your correct move.';
   $('nextBtn').textContent = 'Next puzzle';
-  board.setOrientation(player === 'White' ? COLOR.white : COLOR.black);
-  board.setPosition(current.fen, false);
-  reconcilePieceLayer(current.fen);
-  setFeedback('Move a piece on the board or choose a legal move.');
-  renderPuzzleLine();
+  // The board queues turns separately and rejects concurrent turns. Drain any
+  // previous turn first, then allow input only for the latest requested puzzle.
+  const version = boardSetupVersion;
+  const orientation = game.turn() === 'w' ? COLOR.white : COLOR.black;
+  const fen = current.fen;
+  busy = true;
   setInput();
+  setFeedback('Setting up the board…');
+  renderPuzzleLine();
   updateStats();
   renderRouteList();
+  board.setPosition(fen, false).then(() => {
+    if (version === boardSetupVersion && board.getOrientation() !== orientation) {
+      return board.setOrientation(orientation);
+    }
+  }).then(() => {
+    if (version !== boardSetupVersion) return;
+    reconcilePieceLayer(fen);
+    busy = false;
+    setFeedback('Move a piece on the board or choose a legal move.');
+    setInput();
+  });
 }
 function loadPuzzle(key, index = 0, adaptive = false) {
   clearTimer();
@@ -473,11 +512,80 @@ function loadPuzzle(key, index = 0, adaptive = false) {
   saveProgress();
   activeIndex = pool.indexOf(selected);
   current = { ...selected, completed: false, alternateMate: false };
+  // Generate verified moves on a separate board. Reviews never call
+  // playPuzzleMove or recordPuzzleCompletion and cannot award XP.
+  const replay = new Chess(current.fen);
+  line = current.solution.map(code => replay.move(parseUci(code)));
   game = new Chess(current.fen);
   step = 0;
-  busy = false;
   $('poolSummary').textContent = pool.length + ' puzzles ready · ' + configs[key].label + ' · difficulty ' + Math.round(adaptiveTarget(key));
   renderPuzzle();
+}
+function tacticContext(index, move) {
+  return {
+    kind: index % 2 === 0 && mode === 'tactic' ? current.category : 'move',
+    from: move.from, to: move.to, before: move.before, after: move.after,
+    antecedent: line[index - 2], previous: index ? line[index - 1] : current.setup,
+    following: line[index + 1], continuation: line[index + 2],
+  };
+}
+function keyPly() {
+  if (mode !== 'tactic') return -1;
+  return line.findIndex((move,i) => i % 2 === 0 && window.WeLearnTactics?.geometry(tacticContext(i,move)));
+}
+function motifNote(info) {
+  if (!info) return '';
+  const square = role => info.marks.find(mark => mark.role === role)?.square;
+  const [a,b] = info.lines;
+  switch (info.kind) {
+    case 'fork': return a.from + ' attacks both ' + a.to + ' and ' + b.to + '.';
+    case 'pin': return a.to + ' is pinned to ' + b.to + ' by the piece on ' + a.from + '.';
+    case 'interference': return 'The piece on ' + square('cut') + ' breaks the line from ' + a.from + ' to ' + a.to + '.';
+    case 'discoveredAttack': return a.style === 'ray' ? a.from + ' now attacks ' + a.to + ' through ' + square('vacated') + '.' : 'Two pieces moved out of the way.';
+    case 'attraction': return 'The offer on ' + square('offer') + ' draws a piece in.';
+    case 'sacrifice': return 'You offer material on ' + square('offer') + '.';
+    case 'clearance': return 'Moving away opens up ' + square('vacated') + '.';
+    case 'deflection': return 'Watch the defender on ' + square('anchor') + '.';
+    case 'intermezzo': return 'The recapture on ' + square('anchor') + ' can wait.';
+    default: return '';
+  }
+}
+function illustrate(index, move, review = false) {
+  const mate = move.san.endsWith('#');
+  if (mode !== 'tactic' && (!review || mate)) return null;
+  return window.WeLearnTactics?.show($('motifBoard'), {
+    ...tacticContext(index, move), flipped: board.getOrientation() === COLOR.black,
+    delay: mate ? 1420 : 260, trace: !mate,
+  });
+}
+function reviewMove(index) {
+  if (!current || !line[index] || isRepertoireMode() || (busy && reviewIndex<0 && !current.completed)) return;
+  boardSetupVersion++;
+  reviewIndex = index;
+  busy = true;
+  clearMoveGuides();
+  hidePromotion();
+  clearVisualFeedback();
+  dropEffects();
+  motion?.clear($('board'));
+  const move = line[index];
+  game = new Chess(move.after);
+  setInput();
+  $('hintBtn').hidden = true;
+  $('moveInput').hidden = true;
+  $('reviewControls').hidden = false;
+  $('prevPly').disabled = index === 0;
+  $('nextPly').disabled = index === line.length - 1;
+  $('turnText').textContent = 'Solution · ' + (index+1) + ' / ' + line.length;
+  $('turnHint').textContent = current.completed ? 'Review the line or try a new puzzle.' : 'Practice only. Restart to solve it yourself.';
+  $('moveLine').replaceChildren();
+  const info = illustrate(index, move, true);
+  const key = keyPly();
+  $('keyMove').hidden = key < 0 || !!info;
+  if (key >= 0) $('keyMove').textContent = 'See the tactic · ' + line[key].san;
+  const notation = (move.color==='w' ? 'White' : 'Black') + ' · ' + move.san + ' · ' + move.from + ' → ' + move.to;
+  setFeedback(notation + (info ? ' · ' + motifNote(info) : ''));
+  showPlayedMove(move);
 }
 function recordPuzzleCompletion() {
   const key = current.category + ':' + current.id;
@@ -499,6 +607,9 @@ function finishPuzzle(alternateMate = false) {
   current.alternateMate = alternateMate;
   busy = true;
   recordPuzzleCompletion();
+  $('hintBtn').hidden = true;
+  $('moveInput').hidden = true;
+  celebrateMove(line[step % 2 ? step-1 : step-2]?.piece);
   const checkmate = game.isCheckmate();
   if (!checkmate) flashBoard('correct');
   $('turnText').textContent = 'Puzzle complete';
@@ -508,13 +619,14 @@ function finishPuzzle(alternateMate = false) {
   setInput();
   toast(configs[current.category].label + ' solved');
 }
-function autoPuzzleReply() {
+function autoPuzzleReply(annotated) {
   if (step >= current.solution.length) { finishPuzzle(); return; }
   busy = true;
   setInput();
   pendingTimer = setTimeout(() => {
     pendingTimer = null;
     try {
+      window.WeLearnTactics?.clear($('motifBoard'));
       const reply = game.move(parseUci(current.solution[step]));
       step++;
       showPlayedMove(reply);
@@ -530,7 +642,7 @@ function autoPuzzleReply() {
       setFeedback('This line could not be completed. Try the next puzzle.', 'bad');
       setInput();
     }
-  }, 520);
+  }, annotated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1750 : 520);
 }
 function playPuzzleMove(from, to, promotion = 'q') {
   let move;
@@ -553,15 +665,17 @@ function playPuzzleMove(from, to, promotion = 'q') {
     return false;
   }
   const alternateMate = checkmate && played !== current.solution[step];
+  if (alternateMate) line.splice(step,line.length-step,move);
+  const annotated = illustrate(step,move);
   step++;
   showPlayedMove(move);
   playTone();
   if (checkmate || step >= current.solution.length) finishPuzzle(alternateMate);
   else {
     flashBoard('correct');
-    setFeedback('Good. Now anticipate the opponent’s reply…', 'ok');
+    setFeedback(annotated ? 'Good! ' + motifNote(annotated) : 'Good. Now anticipate the opponent’s reply…', 'ok');
     renderPuzzleLine();
-    autoPuzzleReply();
+    autoPuzzleReply(annotated);
   }
   return true;
 }
@@ -893,6 +1007,9 @@ function finishOpening() {
   renderOpeningList();
   flashBoard('correct');
   setFeedback('Well done! You completed ' + currentOpening.name + '. ' + currentOpening.plan, 'ok');
+  const player = repertoireFamilies()[family].side;
+  const last = game.history({verbose:true}).reverse().find(move => move.color === player);
+  if (last) celebrateMove(last.piece);
   toast(firstTime ? 'Variation saved' : 'Variation reviewed');
 }
 function advanceOpening() {
@@ -1188,6 +1305,11 @@ async function loadPuzzlePools() {
     $('poolSummary').textContent = 'The puzzles could not load. Check your connection and reload the page.';
   }
 }
+$('showSolution').addEventListener('click', () => reviewMove(current?.completed ? 0 : step));
+$('keyMove').addEventListener('click', () => reviewMove(keyPly()));
+$('prevPly').addEventListener('click', () => reviewMove(reviewIndex - 1));
+$('repeatPly').addEventListener('click', () => reviewMove(reviewIndex));
+$('nextPly').addEventListener('click', () => reviewMove(reviewIndex + 1));
 $('hintBtn').addEventListener('click', () => {
   if (isRepertoireMode() && currentOpening && !busy) {
     const expected = currentOpening.moves[openingPly];

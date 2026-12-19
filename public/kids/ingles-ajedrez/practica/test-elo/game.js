@@ -435,6 +435,68 @@ function startElo(originalBank, controls) {
     }
   }
 
+  // These annotations describe the specific ply in the four-option bank.
+  // They never affect the answer key, move preview or rating calculation.
+  const tacticSteps = {
+    '00itj':['fork'], '01GXf':['fork'], '01GQI':['fork'], '002IE':['fork'],
+    '04PCA':['deflection'], '01Qwv':['deflection'], '012QY':['discoveredAttack'],
+    '03by5':['attraction'], '00ZeT':['pin'], '01e5j':['sacrifice'],
+    '00pER':['sacrifice'], '03Pon':['pin','fork'], '01dGR':['clearance'],
+    '006wz':['attraction','fork'], '04Z1o':['attraction'], '02vPz':['deflection','sacrifice'],
+    '02I6H':['sacrifice'], '00v6q':['fork','fork'], '04QBi':['sacrifice'], '01dcK':['interference']
+  }
+  const exampleTactics = ['fork','discoveredAttack','pin',null,'sacrifice']
+  // control.json starts just after the opponent's capture. Retain the
+  // preceding board from data/intermezzo.json to verify the delayed recapture.
+  const priorCaptures = {
+    '06Qtv':{from:'d1',to:'d5',before:'r1bqk1nr/ppp2p1p/6p1/3pb3/8/2N1PP2/PPP3PP/R2QKBNR'},
+    '04H0e':{from:'c5',to:'d4',before:'4r1k1/pp2qppp/2p5/2bN3P/3Q2n1/1P2P3/1P1K2P1/R3R3'},
+    '052st':{from:'g5',to:'h7',before:'5rk1/2r1q2p/b5pQ/3pPpN1/2p2n2/P6R/P4KP1/1B5R'},
+    '009XT':{from:'h4',to:'g6',before:'rn1qk2r/pp3ppp/3bp1b1/3p4/3Pn2N/3BB3/PPP2PPP/RN1Q1RK1'},
+    '04hRG':{from:'c4',to:'b2',before:'2r3k1/2r2p2/p3pp1p/1p1p4/2n5/P1R4P/1P3KP1/1B1NR3'},
+    '00Pgk':{from:'d3',to:'f5',before:'r2q1rk1/pbp1bp2/1p2pn1Q/5nN1/8/P1NB4/1PP3PP/R4RK1'}
+  }
+  function tacticContext(p,i,kind) {
+    const ply=j=>p.line[j] && {...p.line[j],before:p.line[j-1]?.after||p.fen}
+    return {kind,...ply(i),previous:ply(i-1) || priorCaptures[p.id],
+      following:ply(i+1),continuation:ply(i+2)}
+  }
+  // In a long variation the last capture can be several moves after the
+  // tactic. Let the player jump straight to the annotated ply from its name.
+  function motifControl(p) {
+    const label=motifName(p.theme)
+    const at=p.line.findIndex((m,i)=>i%2===0 && !m.san.endsWith('#') &&
+      window.WeLearnTactics?.geometry?.(tacticContext(p,i,p.theme)))
+    return at<0?'<p class="coach">'+label+'</p>':
+      btn('motif-'+(at+1),icon('again')+label+' · '+p.line[at].san,'coach')
+  }
+  function explainTactic(row,delay) {
+    const board=root.querySelector('.squares')
+    const i=state.step-1
+    // Only show a relation on the player's solution ply, never on the
+    // opponent's reply, the user's wrong move, or a hidden memory board.
+    if(!board || !window.WeLearnTactics || i<0 || i%2 || opening()) return
+    const lab=state.mode==='lab'
+    const p=lab?lesson():row?.p
+    if(!p || p.cells || !p.line?.[i]?.after || p.line[i].san.endsWith('#')) return
+    const kind=lab?exampleTactics[labIndex()]:
+      row.kind==='tactic'?tacticSteps[p.id]?.[i/2]:
+      row.kind==='free'?p.theme:exampleTactics[row.index]
+    if(!kind || kind.startsWith('mate') || kind==='endgame') return
+    window.WeLearnTactics.show(board,{...tacticContext(p,i,kind),flipped:board.classList.contains('flipped'),delay})
+  }
+  function victoryDance() {
+    const question=root.querySelector('.arena .question')
+    if(!question || !window.WeLearnDance) return
+    const host=document.createElement('div')
+    host.className='elo-dancer'
+    host.setAttribute('aria-hidden','true')
+    question.append(host)
+    const count=state.mode==='lab'?labCount():state.history.length
+    const piece=boardMove?.piece
+    window.WeLearnDance.play(host,['n','b','q'].includes(piece)?piece:'nbq'[(count+2)%3])
+  }
+
   function position(fen) {
     const pieces={}
     fen.split(' ')[0].split('/').forEach((row,r)=>{
@@ -606,7 +668,7 @@ function startElo(originalBank, controls) {
       const best=view.p.line[2*j]
       body+=btn('solution',icon('check')+best.san+' · '+describe(best),'example correct','aria-pressed="'+(state.step>=0)+'"')+variation(view.p)
       if(r.group) body+='<p class="small">'+p.moves+'</p>'
-      else if(p.theme) body+='<p class="coach">'+motifName(p.theme)+'</p>'
+      else if(p.theme) body+=motifControl(p)
     }else if(r.skill===undefined){
       const labels=tagLabels(r)
       if(!hit&&answer.pick>=0) body+='<p>'+t('yourAnswer')+' · '+labels[answer.pick]+'</p>'
@@ -678,8 +740,10 @@ function startElo(originalBank, controls) {
     const body=r.answer?feedback(r,goal,view):standard?task(r,preparing):r.options?tagTask(r):lineTask(r,view)
     return '<div class="arena" data-kind="'+r.kind+'">'+badges+body+board(view,preparing)+'</div>'
   }
-  function render() {
-    motion?.clear(root.querySelector('.squares'))
+  function render(won=false) {
+    const board=root.querySelector('.squares')
+    motion?.clear(board)
+    if(board) window.WeLearnTactics?.clear(board)
     boardMove=null
     const {rows,goal}=route()
     el('modes').setAttribute('aria-label',t('mode'))
@@ -695,6 +759,7 @@ function startElo(originalBank, controls) {
       el('content').innerHTML=r?renderTask(r,goal):summary(rows)
     }
     if(info) el('content').innerHTML=guide()
+    if(won) victoryDance()
     if(originSquare) {
       const squares=root.querySelector('.squares')
       const piece=squares?.querySelector('[data-square="'+originSquare+'"] .piece')
@@ -758,7 +823,7 @@ function startElo(originalBank, controls) {
       else if(act==='solution') state.step=r.options?1:2*(r.answer.moves.length+Number(!!r.answer.skip))-1
       else if(act==='previous') state.step--
       else if(act==='forward') state.step++
-      else if(act.startsWith('play-')) state.step=index
+      else if(act.startsWith('play-') || act.startsWith('motif-')) state.step=index
       else return
       state.step=Math.min(state.step,r.answer?p.line.length:1)
       move=state.step<0?(r.options?p.moves?.[r.answer.pick]:trialView(r).options.find(m=>m.uci===r.answer.moves.at(-1))):p.line[state.step-1]
@@ -808,21 +873,25 @@ function startElo(originalBank, controls) {
       }else record({moves:state.partial})
     } else return
     if(!act.startsWith('origin-')) originSquare=''
-    render()
+    const won=fireworks && ['check','mark','confirmLine'].includes(act)
+    render(won)
     if(move && !scroll&&!info){
       const rim=root.querySelector('.rim')
       if(webFrame) message('welearn-elo-preview',{offset:rim.getBoundingClientRect().top})
       else if(!window.openai && rim.getBoundingClientRect().top<0) rim.scrollIntoView({block:'start'})
     }
     // A preview, an incorrect answer or skipping must not give away a mate.
-    const replay=(act==='forward'||act.startsWith('play-')||act==='solution') &&
+    const replay=(act==='forward'||act.startsWith('play-')||act.startsWith('motif-')||act==='solution') &&
       (state.mode==='test'?!!r?.answer:!!(currentTrial()?.answer||currentTrial()?.judged))
     const mate=(fireworks||replay) && boardMove?.san?.endsWith('#')
     const reverse=act==='undo'||act==='previous'||(act.startsWith('play-')&&state.step===previousStep-1)
     const landed=boardMove?.from && boardMove.from===previousMove?.from && boardMove.to===previousMove.to
     if(reverse) animatePiece(previousMove,false,true,false,false)
     else if(mate || (move && !landed)) animatePiece(boardMove,mate,false,landed,raised)
-    if(fireworks && !mate) celebrate()
+    const review=act.startsWith('review-') || act.endsWith('Review')
+    const back=act==='previous' && (state.mode==='test'?r?.answer:currentTrial()?.judged)
+    if(!mate && (won || replay || review || back)) explainTactic(current(rows),reverse || (move&&!landed)?270:0)
+    if(fireworks && !won) celebrate()
     if (mate) {
       const rim=root.querySelector('.rim')
       if (webFrame) message('welearn-elo-preview',{offset:rim.getBoundingClientRect().top,size:rim.offsetHeight})

@@ -5,6 +5,16 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Ajedrez · Animación táctica y celebración · 19 de diciembre de 2026 · Solo local
+
+- La rama `codex/elo-ritmo-20261219` incluye la corrección de caché local
+  `b1e99b2a` sobre `0a43cef4`. Mantener ambas al preparar el siguiente lote.
+- Nueve motivos, revisión paso a paso sin crédito y tres personajes para
+  los aciertos. El motor comprueba la geometría en la posición que se muestra.
+  [Alcance y validación](ajedrez-estado.md).
+- La vista de prueba y el video quedan fuera del sitio. Sin cambios en
+  `main`, en producción ni en los datos de usuarios.
+
 ## Ajedrez y ChatLab · 19 de diciembre de 2026 · DESPLEGADO
 
 - `main@0a43cef47ab5a5a369ec03df895c2c1a3b700fcd`. [Producción en Vercel](https://vercel.com/idiomaswl/idiomaswl/4eyjxQooKHpoGnh7EuELjsQa1CXB)

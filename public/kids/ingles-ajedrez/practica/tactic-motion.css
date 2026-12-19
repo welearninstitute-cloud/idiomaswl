@@ -1,0 +1,42 @@
+/* 100 SVG units per square. All layers are non-interactive and decorative. */
+svg.tac-map {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  z-index:9;display:block;overflow:hidden;isolation:isolate;
+  --beam:#ffdd53;--line:#733613;--cue:0ms;
+  stroke-linecap:round;stroke-linejoin:round;fill:none
+}
+.tac-map [data-link=path],.tac-map [data-mark=source],.tac-map [data-mark=vacated] {--beam:#7bffeb;--line:#073e47}
+.tac-map [data-link=link],.tac-map [data-mark=anchor] {--beam:#bfe9ff;--line:#24387c}
+.tac-map [data-link=cut],.tac-map [data-mark=cut],.tac-map [data-mark=offer] {--beam:#ff9b88;--line:#672336}
+.tac-map .tac-stroke,.tac-map .tac-light {stroke-dasharray:1;stroke:var(--line);stroke-width:12;animation:tac-draw .33s ease-out calc(var(--wait) + var(--cue)) backwards}
+.tac-map .tac-light {stroke-width:7;stroke:var(--beam)}
+.tac-map .tac-dashes {stroke:var(--line);stroke-width:8;stroke-dasharray:3 17;stroke-linecap:butt}
+.tac-map .tac-point {fill:var(--beam);stroke:var(--line);stroke-width:3}
+.tac-map .tac-point,.tac-map .tac-dashes {animation:tac-on .16s ease-out calc(var(--wait) + var(--cue) + .22s) backwards}
+.tac-map .tac-spark {opacity:0;animation:tac-beam .54s ease-out calc(var(--wait) + var(--cue)) 2}
+.tac-map [data-link=cut] .tac-spark {display:none}
+.tac-map .tac-edge {stroke:var(--line);stroke-width:9}
+.tac-map .tac-ink {stroke:var(--beam);stroke-width:4.8}
+.tac-map .tac-echo {stroke:var(--beam);stroke-width:5;opacity:0;animation:tac-ring .7s ease-out calc(var(--wait) + var(--cue)) 2}
+.tac-map .tac-frame,.tac-map .tac-badge {animation:tac-land .38s cubic-bezier(.2,.8,.25,1) calc(var(--wait) + var(--cue)) backwards}
+.tac-map .tac-badge circle {fill:var(--line);stroke:var(--beam);stroke-width:3.5}
+.tac-map .tac-badge path {stroke:#fff;stroke-width:2.4;fill:none}
+.tac-map [data-motif] {pointer-events:none}
+.tac-map[data-motif=attraction] .tac-echo {animation-direction:reverse}
+.tac-map[data-motif=pin] .tac-badge {animation-name:tac-lock}
+.tac-map[data-motif=intermezzo] .tac-badge,.tac-map[data-motif=sacrifice] .tac-badge {animation-name:tac-spin}
+.tac-map[data-motif=discoveredAttack] .tac-badge {animation-name:tac-open}
+.tac-map[data-motif=clearance] .tac-badge {animation-name:tac-slide}
+.tac-map[data-motif=deflection] .tac-dashes {animation:tac-shift .85s ease-out var(--wait) backwards}
+.tac-map[data-motif=interference] .tac-badge {animation-name:tac-lock}
+@keyframes tac-shift {0%{opacity:0;stroke-dashoffset:30}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes tac-draw {from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes tac-beam {0%{opacity:0}18%,65%{opacity:1}100%{transform:translateX(var(--distance));opacity:0}}
+@keyframes tac-ring {from{opacity:1;transform:scale(.77)}to{opacity:0;transform:scale(1.32)}}
+@keyframes tac-land {0%{opacity:0;transform:scale(1.2)}65%{opacity:1;transform:scale(.93)}}
+@keyframes tac-lock {0%{opacity:0;transform:translateY(-24px)}65%{transform:translateY(4px)}}
+@keyframes tac-spin {from{opacity:0;transform:rotate(-130deg) scale(.45)}}
+@keyframes tac-open {from{opacity:0;transform:scaleY(.1)}}
+@keyframes tac-slide {from{opacity:0;transform:translateX(-22px)}}
+@keyframes tac-on {from{opacity:0}}
+@media(prefers-reduced-motion:reduce) {svg.tac-map * {animation:none!important}}

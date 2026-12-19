@@ -518,7 +518,7 @@ export function initPrinciples(requestedLesson) {
         <p class="op-demo" hidden></p>
         <div class="op-options" role="group" aria-label="Choices"></div>
         <div class="op-note" aria-live="polite" aria-atomic="true">
-          <strong class="op-tag"></strong><p class="op-detail"></p>
+          <div class="op-dancer" aria-hidden="true"></div><strong class="op-tag"></strong><p class="op-detail"></p>
         </div>
         <p class="op-trans" lang="es" hidden></p>
         <div class="op-replies" role="group" aria-label="Try Black’s replies" hidden></div>
@@ -943,6 +943,7 @@ export function initPrinciples(requestedLesson) {
     pick('help').setAttribute('aria-pressed', String(spanish));
   }
   function renderState(replay = false) {
+    if (!correct()) window.WeLearnDance?.clear(pick('dancer'));
     for (const button of options.children) {
       const selected = button.dataset.key === chosen;
       button.setAttribute('aria-pressed', String(selected));
@@ -1089,6 +1090,10 @@ export function initPrinciples(requestedLesson) {
     if (!checked) {
       checked = true;
       renderState(Boolean(confirmedMate()));
+      if (correct()) {
+        const piece = shown()?.[0]?.toLowerCase();
+        window.WeLearnDance?.play(pick('dancer'), ['n','b','q'].includes(piece) ? piece : 'nbq'[(step-1)%3]);
+      }
       save();
       return;
     }

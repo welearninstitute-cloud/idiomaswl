@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=20261201-gambits">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
-  <link rel="stylesheet" href="trainer.css?v=20261219a">
+  <link rel="stylesheet" href="trainer.css?v=20261219d">
   <link rel="stylesheet" href="principles.css?v=20261219a">
   <style>
     .board-frame.correct { box-shadow:0 0 0 1px #53ca9c; animation:board-yes .38s ease-out; }
@@ -39,6 +39,8 @@
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .toast { transition:none; } .board-frame.correct, .board-frame.wrong, .board-frame.mate, #board use.piece-refuse, #board .unicode-piece.piece-refuse, #board use.king-fall, #board .unicode-piece.king-fall { animation:none; } }
     .cm-chessboard-draggable-piece { filter:drop-shadow(0 6px 4px #0d273366); }
   </style>
+<link rel="stylesheet" href="tactic-motion.css?v=20261219d">
+<link rel="stylesheet" href="piece-dance.css?v=20261219d">
 </head>
 <body>
   <main class="app">
@@ -99,7 +101,7 @@
       <section class="card workbench" id="practiceBoard" aria-label="Practice board">
         <div class="work-head"><div><span class="eyebrow" id="puzzleEyebrow">Setting up the board</span><h2 id="puzzleTitle" tabindex="-1">Loading your first position</h2><p id="puzzleDescription">Checking the moves now.</p></div><span class="tag" id="difficultyTag">Practice</span></div>
         <div class="board-zone">
-          <div class="board-frame" id="boardFrame"><div id="board" role="group" aria-label="Interactive chessboard"><div id="boardPiecesFallback" class="board-pieces-fallback" aria-hidden="true"></div><div id="boardOverlay" class="board-overlay" aria-hidden="true"></div><svg class="coaching-arrows" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><defs><marker id="guideGreenArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth=".44" markerHeight=".44" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 1 L 10 5 L 0 9 Z" fill="#176c42"/></marker><marker id="guideRedArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth=".44" markerHeight=".44" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 1 L 10 5 L 0 9 Z" fill="#a32925"/></marker></defs><g id="openingArrows"></g></svg></div>
+          <div class="board-frame" id="boardFrame"><div id="board" role="group" aria-label="Interactive chessboard"><div id="boardPiecesFallback" class="board-pieces-fallback" aria-hidden="true"></div><div id="motifBoard" class="board-overlay" aria-hidden="true"></div><div id="boardOverlay" class="board-overlay" aria-hidden="true"></div><svg class="coaching-arrows" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><defs><marker id="guideGreenArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth=".44" markerHeight=".44" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 1 L 10 5 L 0 9 Z" fill="#176c42"/></marker><marker id="guideRedArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth=".44" markerHeight=".44" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 1 L 10 5 L 0 9 Z" fill="#a32925"/></marker></defs><g id="openingArrows"></g></svg></div>
             <div class="promotion-panel" id="promotionPanel" role="group" aria-labelledby="promotionLabel" hidden>
               <strong id="promotionLabel">Promote your pawn</strong>
               <button type="button" value="q"><span aria-hidden="true"></span>Queen</button>
@@ -112,7 +114,7 @@
           <div class="lesson">
             <span class="eyebrow">Your decision</span><h3 id="lessonTitle">What is the best move?</h3><p id="lessonDescription">Choose a piece and move it to its destination.</p>
             <div class="prompt"><strong id="turnText">Your turn</strong><span id="turnHint">You can also choose a move below the board.</span></div>
-            <p class="feedback" id="feedback" role="status" aria-live="polite">Loading…</p>
+            <div class="feedback-row"><p class="feedback" id="feedback" role="status" aria-live="polite">Loading…</p><div id="victoryPiece" aria-hidden="true"></div></div>
             <section class="opening-coach" id="openingCoach" aria-label="Guided opening lesson" hidden>
               <div class="coach-actions"><button type="button" id="openingGuideToggle" aria-pressed="true">Arrows and hints</button><button type="button" id="openingStart">Replay from move 1</button></div>
               <p id="openingDecision"></p>
@@ -123,7 +125,14 @@
             </section>
             <button type="button" class="hint" id="hintBtn">Show hint</button>
             <div class="move-line" id="moveLine" aria-label="Move sequence"></div>
-            <div class="move-input"><label for="moveSelect">Choose a legal move</label><select id="moveSelect" aria-label="Legal move"></select><button type="button" class="play-move" id="playMoveBtn">Play move</button></div>
+            <button type="button" id="showSolution" hidden>Show solution</button>
+            <button type="button" id="keyMove" hidden>See the tactic</button>
+            <div class="review-controls" id="reviewControls" role="group" aria-label="Solution playback" hidden>
+              <button type="button" id="prevPly" aria-label="Previous move">←</button>
+              <button type="button" id="repeatPly">Replay move</button>
+              <button type="button" id="nextPly" aria-label="Next move">→</button>
+            </div>
+            <div class="move-input" id="moveInput"><label for="moveSelect">Choose a legal move</label><select id="moveSelect" aria-label="Legal move"></select><button type="button" class="play-move" id="playMoveBtn">Play move</button></div>
             <div class="exercise-actions"><button type="button" id="resetBtn">Restart</button><button type="button" id="nextBtn">Next</button></div>
           </div>
         </div>
@@ -178,7 +187,10 @@
     }
   </script>
   <script src="board-motion.js?v=20261219b"></script>
-  <script type="module" src="app.js?v=20261219b"></script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20261219b').catch(function(){})})}</script>
+<script src="tactic-geometry.js?v=20261219d"></script>
+<script src="tactic-motion.js?v=20261219d"></script>
+<script src="piece-dance.js?v=20261219d"></script>
+  <script type="module" src="app.js?v=20261219d"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=20261219d').catch(function(){})})}</script>
 </body>
 </html>
