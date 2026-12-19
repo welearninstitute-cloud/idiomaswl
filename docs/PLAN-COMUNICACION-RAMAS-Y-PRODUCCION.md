@@ -5,15 +5,27 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
-## Integración local de Ajedrez y ChatLab · 19 de diciembre de 2026
+## Ajedrez y ChatLab · 19 de diciembre de 2026 · DESPLEGADO
+
+- `main@0a43cef47ab5a5a369ec03df895c2c1a3b700fcd`. [Producción en Vercel](https://vercel.com/idiomaswl/idiomaswl/4eyjxQooKHpoGnh7EuELjsQa1CXB)
+  en www.idiomaswl.com, confirmada a las 08:56 COT. Se conserva el
+  [despliegue anterior de ChatLab](https://vercel.com/idiomaswl/idiomaswl/72cCcLbpMfUVVMMsTM3cS8dStBiU).
 
 - La rama `codex/elo-poliglota-20261218` combina `a5221fac` y `publish/main@6bf02f82`.
   Mantiene el catálogo de Práctica y las ocho versiones de ChatLab de main.
 - El menú de Herramientas tiene una entrada de Ajedrez con siete opciones.
   Kids conserva los accesos al entrenador y a Misión Elo. Las pruebas de navegación
   cubren esas rutas y la ausencia de ajedrez en la portada de Práctica.
-- Integración pendiente de publicación. La salida de ChatLab en otra sesión
-  corresponde únicamente a su propio commit.
+- Tras publicar se comprobaron `/herramientas`, `/herramientas/ajedrez`,
+  `/herramientas/ajedrez/test-elo`, `/kids`, `/kids/ingles-ajedrez`,
+  `/kids/ingles-ajedrez/practica/actividad/mate`, `/practica` y
+  `/practica/italiano/historias/chatlab`, además de once recursos del juego.
+  Se completó y repasó una ronda de 14 retos en producción.
+
+## Actualización de caché de Misión Elo · 19 de diciembre de 2026 · Solo local
+
+- `codex/elo-cache-20261219` parte de `0a43cef4`. Queda pendiente para el
+  próximo lote autorizado. [Diagnóstico y recuperación](ajedrez-estado.md).
 
 ## ChatLab en ocho idiomas y portada de Práctica · 19 de diciembre de 2026
 

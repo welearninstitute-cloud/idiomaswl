@@ -1,6 +1,33 @@
 # Estado del entrenador de ajedrez
 
-## Integración con ChatLab en ocho idiomas · 19 de diciembre de 2026 · Solo local
+## Producción del 19 de diciembre de 2026
+
+[Versión publicada](https://vercel.com/idiomaswl/idiomaswl/4eyjxQooKHpoGnh7EuELjsQa1CXB)
+en `www.idiomaswl.com`, `main@0a43cef4`. En una sesión nueva se probó la
+selección de la torre, la vista previa, el impacto de Rc8#, el cambio entre
+inglés y español y el tablero a ciegas. Al recargar en el reto 14 se recuperó
+la posición. La ronda con seis pistas terminó sin ofrecer una cifra por falta
+de evidencia y permitió repasar el Gambito de Rey.
+
+### Regreso desde el entrenador anterior
+
+En local se reprodujo un fallo si el navegador usó el entrenador con
+`matecraft-shell-v15`, después abrió el test anterior y regresó directamente al
+test nuevo. El script guardado de inicio entrega una función en lugar de las
+posiciones de control. Al confirmar el reto 13 falla la preparación del 14.
+
+Para recuperar una ronda en esa situación, abrir [Mates](https://www.idiomaswl.com/kids/ingles-ajedrez/practica/actividad/mate),
+esperar a que cargue el tablero y volver a abrir [Misión Elo](https://www.idiomaswl.com/herramientas/ajedrez/test-elo)
+en otra pestaña. Se comprobó en local que se conservan las primeras 12
+respuestas y se puede repetir el reto 13 y llegar al 40 sin borrar datos.
+
+La rama local `codex/elo-cache-20261219` incluye identificadores de versión
+en las URL de los scripts y los dos bancos de datos para evitar la mezcla.
+Se probaron la transición desde v15 y la ronda de 40 retos. La prueba de
+navegador bloquea las URL sin versión de los recursos antiguos. La corrección
+queda para el próximo despliegue autorizado.
+
+## Integración con ChatLab en ocho idiomas · 19 de diciembre de 2026
 
 Se integró `publish/main@6bf02f82` con `a5221fac`. La portada de Práctica,
 el código de ChatLab y sus archivos públicos coinciden con la base de main.

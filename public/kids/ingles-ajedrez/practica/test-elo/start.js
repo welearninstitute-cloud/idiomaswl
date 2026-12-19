@@ -1,5 +1,5 @@
 Promise.all(['bank','control'].map(async file=>{
-  const response=await fetch('./'+file+'.json')
+  const response=await fetch('./'+file+'.json?v=20261219c')
   if (!response.ok) throw new Error('Bank unavailable')
   return response.json()
 })).then(([bank,controls])=>startElo(bank,controls))

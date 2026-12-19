@@ -108,6 +108,9 @@ async function playRound(page: Page, perfect: boolean) {
 
 test('Misión Elo · amplía la misma prueba de 14 a 20, 30 y 40 con partidas y variantes', async ({ page }) => {
   test.setTimeout(90000)
+  // El entrenador anterior sirve estas URL desde su caché, incluso tras publicar.
+  // La versión antigua de start.js se bloquea al pasar del reto 13 al 14.
+  await page.route(/\/test-elo\/(?:(?:assessment|start)\.js|(?:bank|control)\.json)$/, route => route.abort())
   const game=await playRound(page,true)
   await expect(game.locator('.score')).toContainText('Jugaste sin pistas')
   await game.getByRole('button',{name:'Otra ronda'}).click()
