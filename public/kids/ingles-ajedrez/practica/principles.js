@@ -63,6 +63,7 @@ function advance(before, san) {
     board,
     paths,
     captured,
+    mate: chess.isCheckmate(),
     san,
     branches: new Map(),
   };
@@ -510,10 +511,9 @@ export function initPrinciples(requestedLesson) {
       <button type="button" class="op-help" lang="es" aria-pressed="false" aria-label="Ayuda en español"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13M8.5 2v3M12 5C11 11 7 15 3 17M5 9c1.5 3 4 5 6 6M13 22l4.5-12L22 22M15 18h5"/></svg>Ayuda</button>
     </div>
     <nav class="op-units" aria-label="Chess lessons"></nav>
-    <h2 class="op-title"></h2>
-    <p class="op-lede"></p>
     <div class="op-work">
       <div class="op-main">
+        <div class="op-intro"><h2 class="op-title"></h2><p class="op-lede"></p></div>
         <h3 class="op-prompt" aria-live="polite"></h3>
         <p class="op-demo" hidden></p>
         <div class="op-options" role="group" aria-label="Choices"></div>
@@ -524,9 +524,12 @@ export function initPrinciples(requestedLesson) {
         <div class="op-replies" role="group" aria-label="Try Black’s replies" hidden></div>
       </div>
       <figure class="op-boardarea">
-        <div class="op-board" role="img" aria-label="Starting position, White at the bottom">
-          <div class="op-center"></div>
-          <div class="op-markers"></div>
+        <div class="op-frame">
+          <div class="op-board" role="img" aria-label="Starting position, White at the bottom">
+            <div class="op-grid" aria-hidden="true"></div>
+            <div class="op-center"></div>
+            <div class="op-markers"></div>
+          </div>
         </div>
         <figcaption class="op-meta">
           <div class="op-legend">
@@ -576,8 +579,13 @@ export function initPrinciples(requestedLesson) {
     const [x, y] = xy(square);
     return 'translate(' + x * 100 + '%,' + y * 100 + '%)';
   };
+  const grid = pick('grid');
   const pieces = {};
   for (let i = 0; i < 8; i++) {
+    // Grid tracks keep alternating tiles flush at fractional viewport sizes.
+    for (let j = 0; j < 8; j++) {
+      if ((i + j) % 2) make('i', 'dark', grid).style.gridArea = (i + 1) + ' / ' + (j + 1);
+    }
     const f = make('span', 'axis op-file', board),
       r = make('span', 'axis op-rank', board);
     f.style.left = i * 12.5 + '%';
@@ -663,7 +671,15 @@ export function initPrinciples(requestedLesson) {
   };
   let current = null,
     running = false,
-    forceReplay = false;
+    forceReplay = false,
+    mateLanding = null,
+    lifted = null;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function confirmedMate() {
+    if (!correct()) return null;
+    const result = advance(starting(), shown());
+    return result.mate ? result : null;
+  }
   function paint() {
     markers.replaceChildren();
     pick('center').hidden = unit !== 0;
@@ -735,38 +751,87 @@ export function initPrinciples(requestedLesson) {
     }
     current = base;
   }
+  // Each keyframe is relative to one square, so resizing mid-flight keeps
+  // both pieces of a castle aligned with the board.
+  function pathFrames(from, to, rook, mate, reverse, raised) {
+    const start = xy(from),
+      end = xy(to);
+    const at = (t, rise, scale, offset) => {
+      const x = start[0] + t * (end[0] - start[0]);
+      const y = start[1] + t * (end[1] - start[1]) - rise;
+      return {
+        transform: `translate(${x * 100}%,${y * 100}%) scale(${scale})`,
+        filter: `drop-shadow(0 ${Math.abs(rise) * 16}px ${Math.min(6, Math.abs(rise) * 20)}px rgb(8 26 51 / ${rise ? 0.26 : 0}))`,
+        offset,
+      };
+    };
+    // The rook crosses the king on the inside of the board, even when
+    // rewinding a queenside castle from Black's side.
+    const crest = rook ? (start[1] === 0 ? -1 : 1) : mate ? 0.62 : 0.22;
+    const frames = [
+      at(0, raised ? 0.1 : 0, 1, 0),
+      at(0.02, rook ? crest * 0.21 : 0.13, 1.08, 0.17),
+      at(0.47, crest, mate ? 1.17 : 1.09, 0.48),
+      at(rook ? 0.81 : 0.94, rook ? crest : mate ? 0.49 : 0.12, mate ? 1.15 : 1.06, 0.74),
+      at(1, 0, 1, 1),
+    ];
+    return reverse ? frames.reverse().map((f) => ({ ...f, offset: 1 - f.offset })) : frames;
+  }
   async function glide(after, reverse) {
     const before = after.previous;
-    if (after.captured && reverse) pieces[after.captured].hidden = false;
-    const motions = after.paths.map(async ([from, to], i) => {
-      const el = pieces[before.board[from]],
-        a = position(reverse ? to : from),
-        b = position(reverse ? from : to);
-      if (el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        el.style.zIndex = String(7 - i);
-        const frames = [{ transform: a }, { transform: b }];
-        if (i === 1) {
-          const x = to[0] === 'f' ? 600 : 200;
-          frames.splice(1, 0, {
-            transform: 'translate(' + x + '%,' + (before.turn === 'b' ? '26%' : '674%') + ')',
-          });
-        }
-        const handle = el.animate(frames, {
-          duration: reverse ? 260 : 420,
-          easing: 'cubic-bezier(.32,.04,.21,1)',
-          fill: 'forwards',
-        });
-        try {
-          await handle.finished;
-        } catch (e) {}
-        el.style.transform = b;
-        handle.cancel();
-        el.style.zIndex = '';
-      } else el.style.transform = b;
-    });
-    await Promise.all(motions);
-    if (after.captured && !reverse) pieces[after.captured].hidden = true;
+    const captured = pieces[after.captured];
+    const mate = !reverse && mateLanding === after;
+    const animate = !motionPreference.matches && !!board.animate && !root.hidden;
+    const duration = reverse ? 235 : mate ? 530 : 370;
+    const effects = [];
+    if (captured && reverse) captured.hidden = false;
+    if (animate && captured) {
+      const fade = [{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }];
+      effects.push(captured.animate(fade, { duration, direction: reverse ? 'reverse' : 'normal', fill: 'both' }));
+    }
+    for (const [i, [from, to]] of after.paths.entries()) {
+      const piece = pieces[before.board[from]];
+      piece.style.transform = position(reverse ? from : to);
+      if (animate) {
+        piece.style.zIndex = String(7 - i);
+        piece.dataset.chessFlight = mate ? 'mate' : 'move';
+        const frames = pathFrames(from, to, i === 1, mate, reverse, piece === lifted);
+        effects.push(
+          piece.animate(frames, {
+            duration,
+            fill: 'both',
+            easing: mate ? 'linear' : 'cubic-bezier(.26,.08,.23,1)',
+          }),
+        );
+      }
+    }
+    lifted = null;
+    if (effects.length) {
+      const finish = () => effects.forEach((effect) => effect.finish());
+      motionPreference.addEventListener?.('change', finish);
+      await Promise.allSettled(effects.map((effect) => effect.finished));
+      motionPreference.removeEventListener?.('change', finish);
+      for (const effect of effects) effect.cancel();
+      for (const [from] of after.paths) {
+        const piece = pieces[before.board[from]];
+        piece.style.zIndex = '';
+        delete piece.dataset.chessFlight;
+      }
+    }
+    if (captured && !reverse) captured.hidden = true;
     current = reverse ? before : after;
+    if (mate && mateLanding === current) {
+      mateLanding = null;
+      if (animate && !root.hidden && !motionPreference.matches) {
+        const svg = (id) => pieces[id].firstElementChild;
+        window.WeLearnMotion?.impact({
+          board,
+          frame: pick('frame'),
+          target: svg(current.board[current.paths[0][1]]),
+          pieces: Object.values(current.board).map(svg),
+        });
+      }
+    }
   }
   // Re-read the requested branch after every animation so rapid taps cannot
   // leave an extra piece or undo a capture in a different position.
@@ -778,6 +843,9 @@ export function initPrinciples(requestedLesson) {
         const base = starting();
         const first = shown() ? advance(base, shown()) : base;
         const desired = reply ? advance(first, reply) : first;
+        // The preview may have finished before “Check answer”. Replay
+        // the move with its full landing only after the learner commits.
+        if (current === desired && mateLanding === current) forceReplay = true;
         if (current === desired && !forceReplay) break;
         markers.replaceChildren();
         pick('key').hidden = true;
@@ -805,14 +873,29 @@ export function initPrinciples(requestedLesson) {
     }
   }
 
+  function liftChoice(key) {
+    if (running || current !== starting() || quiz().fixed) return;
+    const from = advance(current, key).paths[0][0];
+    const piece = pieces[current.board[from]];
+    if (!piece.hasAttribute('data-lifted')) window.WeLearnMotion?.lift(board, piece);
+  }
+  function lowerChoice() {
+    if (board.querySelector('[data-lifted]')) window.WeLearnMotion?.clear(board);
+  }
   function preview(replay = false) {
     const key = shown();
-    if (replay && key && !running && current !== starting()) forceReplay = true;
+    lifted = board.querySelector('[data-lifted]');
+    window.WeLearnMotion?.clear(board);
+    mateLanding = replay ? confirmedMate() : null;
+    forceReplay = !!(replay && key && !running && current !== starting());
     pick('replay').hidden = !key;
     pick('white').hidden = !!key;
     pick('white').textContent = side(starting()) + ' to move';
+    pick('white').dataset.turn = starting().turn;
     pick('replay').querySelector('span').textContent = key ? 'Replay ' + displayMove(key) : 'Replay';
     pick('replay').setAttribute('aria-label', key ? 'Replay ' + readMove(key) : 'Replay');
+    // The footer can sit a full screen below d8 on a small phone.
+    if (replay) pick('frame').scrollIntoView({ block: 'nearest', behavior: motionPreference.matches ? 'instant' : 'smooth' });
     runBoard();
   }
 
@@ -976,6 +1059,13 @@ export function initPrinciples(requestedLesson) {
           '</span><span class="op-icon"></span>';
         if (!step) b.setAttribute('aria-label', g.demos[i][1] + ', ' + key + ', ' + readMove(key));
       }
+      b.addEventListener('pointerdown', () => liftChoice(key));
+      b.addEventListener('focus', () => {
+        if (b.matches(':focus-visible')) liftChoice(key);
+      });
+      b.addEventListener('pointercancel', lowerChoice);
+      b.addEventListener('pointerleave', lowerChoice);
+      b.addEventListener('blur', lowerChoice);
       b.addEventListener('click', () => select(key));
     });
     renderState();
@@ -998,7 +1088,7 @@ export function initPrinciples(requestedLesson) {
     if (!chosen) return;
     if (!checked) {
       checked = true;
-      renderState();
+      renderState(Boolean(confirmedMate()));
       save();
       return;
     }

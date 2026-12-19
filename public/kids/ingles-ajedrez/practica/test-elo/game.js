@@ -2,6 +2,8 @@
 function startElo(originalBank, controls) {
   'use strict'
   const root = document.getElementById('wl-elo')
+  const motion = window.WeLearnMotion
+  let boardMove = null
   const el = id => root.querySelector('#elo-' + id)
   const storageKey = 'wl.misionElo.v5'
   const {languages,terms,content} = eloLanguages
@@ -144,6 +146,16 @@ function startElo(originalBank, controls) {
     return key.startsWith('mateIn')?t('mate',key.slice(-1)):list('motifs')[first.indexOf(key)]||list('more')[more.indexOf(key)]
   }
   const sideName=p=>t(p.side==='b'?'black':'white')
+  // A verified alternative mate can have a different landing square or piece.
+  // Keep the player's actual finish when rendering the board and move list.
+  function playedLine(p, moves) {
+    const uci=moves?.at(-1), expected=p.line.at(-1)
+    if (!uci || !p.mates?.includes(uci) || !eloLineHit(p,moves) || uci===expected.from+expected.to) return p
+    const before=p.line.at(-2)?.after || p.fen, pieces=position(before)
+    const from=uci.slice(0,2), to=uci.slice(2), id=pieces[from]
+    const last={from,to,before,color:id[0],piece:id[1],captured:pieces[to]?.[1],san:from+'–'+to+'#'}
+    return {...p,line:[...p.line.slice(0,-1),last]}
+  }
   function skillLine(p, trial) {
     const solved = !!trial.answer
     const j = solved ? 0 : trial.partial.length
@@ -349,7 +361,7 @@ function startElo(originalBank, controls) {
         ;[order[j],order[k]]=[order[k],order[j]]
       }
       title=trial.judged?(hit?t('success'):t('explain')):t(i<3?'what':'verdict',move)
-      view={free:true,choice:null,p:{...p,line:trial.judged?p.line:p.line.slice(0,1)},options:[],answer:{pick:0}}
+      view={free:true,masked:!trial.judged,choice:null,p:{...p,line:trial.judged?p.line:p.line.slice(0,1)},options:[],answer:{pick:0}}
       body=trial.judged?
         (hit?'':'<p>'+t('yourAnswer')+' · '+labels[trial.choice]+'</p>')+'<b class="right-answer">✓ '+labels[p.key]+'</b><p>'+t('why'+i)+'</p>'+variation(p)+btn('nextLab',t('nextTask')+icon('arrow'),'primary'):
         '<div class="diagram-actions">'+[0,1].map(j=>btn('play-'+j,t(j?'after':'before')+(j?' '+move:''),'notation','aria-pressed="'+(state.step===j)+'"')).join('')+'</div>'+
@@ -358,15 +370,15 @@ function startElo(originalBank, controls) {
     }else{
       const answer=isOpen?trial.answer:trial.lines[i-5]
       const hit=correctLine(p,answer)
-      view=skillLine(p,{...trial,answer})
+      view=skillLine(playedLine(p,answer),{...trial,answer})
       const pick=view.options[view.choice], last=p.line[2*trial.partial.length-1]
       title=answer?(hit?t('lineDone'):isOpen?t('target'):t('explain')):isOpen?t('myMoves')+' · '+(trial.partial.length+1)+'/'+p.legal.length:t('mate',p.depth-trial.partial.length)
       body=answer?
-        '<p>'+t('myMoves')+' · '+answer.map(x=>x.slice(0,2)+'–'+x.slice(2)).join(' · ')+'</p><b>'+t('target')+'</b>'+variation(p)+
+        '<p>'+t('myMoves')+' · '+answer.map(x=>x.slice(0,2)+'–'+x.slice(2)).join(' · ')+'</p><b>'+t('target')+'</b>'+variation(view.p)+
         (state.mode==='openings'&&trial.id<4?'<p class="coach">'+t('book'+trial.id)+'</p>':'')+
         (isOpen?btn('opening-'+trial.id,t('retry'),'primary'):btn('nextLab',(i===7?t('result'):t('nextTask'))+icon('arrow'),'primary')):
         (isOpen&&p.prefix?'<p class="short">'+p.prefix+'</p>':'')+'<p>'+(last?t('reply',last.san):isOpen?t('bookLine'):t('proof'))+'</p>'+
-        '<div class="play-pick">'+(pick?pick.san+' · '+describe(pick):originSquare?t('dest')+' · '+originSquare:t('pick'))+'</div><p class="small">'+t('pickHelp')+'</p>'+
+        '<div class="play-pick">'+(pick?choiceLabel(pick,true)+' · '+describe(pick):originSquare?t('dest')+' · '+originSquare:t('pick'))+'</div><p class="small">'+t('pickHelp')+'</p>'+
         btn('confirmLine',t('play')+icon('arrow'),'primary',pick?'':'disabled')
       if(isOpen)body+=btn('listOpen',t(state.mode),'link')
     }
@@ -441,8 +453,11 @@ function startElo(originalBank, controls) {
     const flipped=r.free&&p.side==='b'
     const selected=answer?(step<0?answer.pick:0):choice
     const move=blind&&!answer?null:answer&&step>=0?p.line[step-1]:p.moves?.[selected]
-    const pieces=hidden?{}:position(move?.after||(answer&&step===0?p.fen:r.pre)||p.fen)
+    boardMove=hidden?null:move
+    const pieces=hidden?{}:position(move?.after||move?.before||(answer&&step===0?p.fen:r.pre)||p.fen)
     if(r.free&&move&&!move.after){
+      // Empty diagonal pawn destinations in the legal bank are en passant.
+      if(move.piece==='p'&&move.from[0]!==move.to[0]&&!pieces[move.to]) delete pieces[move.to[0]+move.from[1]]
       pieces[move.to]=pieces[move.from]
       delete pieces[move.from]
       if(move.piece==='k'&&Math.abs(files.indexOf(move.to[0])-files.indexOf(move.from[0]))===2){
@@ -463,15 +478,15 @@ function startElo(originalBank, controls) {
       const figure=id?`<svg class="piece" aria-hidden="true" viewBox="0 0 40 40"><use href="#wle-${id}"/></svg>`:''
       const marker=!answer&&candidate>=0&&!hidden?'<i class="go"></i>':hidden&&candidate>=0?`<span class="blind-square">${s}</span>`:''
       const coords=`${!x?'<small class="rank">'+s[1]+'</small>':''}${y===7?'<small class="file">'+s[0]+'</small>':''}`
-      if(selectable) return btn(candidate>=0?'choose-'+candidate:'origin-'+s,figure+marker+coords,cls,`aria-label="${candidate>=0?t('dest')+' '+s:label}"`)
-      return `<div class="${cls}" ${id?'role="img" aria-label="'+label+'"':'aria-hidden="true"'}>${figure+coords}</div>`
+      if(selectable) return btn(candidate>=0?'choose-'+candidate:'origin-'+s,figure+marker+coords,cls,`data-square="${s}" aria-label="${candidate>=0?t('dest')+' '+s:label}"`)
+      return `<div class="${cls}" data-square="${s}" ${id?'role="img" aria-label="'+label+'"':'aria-hidden="true"'}>${figure+coords}</div>`
     }).join('')
     let controls
     if(r.diagram) controls='<strong>'+sideName(p)+'</strong>'
     else if(answer) {
       if(p.line.length&&step>=0){
         controls=btn('previous',icon('left'),'step',`aria-label="${t('back')}" ${!step?'disabled':''}`)
-          +`<span class="move-caption">${move?t(move.color==='w'?'white':'black')+' · '+move.san:t('start')} <small>${step}/${p.line.length}</small></span>`
+          +`<span class="move-caption">${move?t(move.color==='w'?'white':'black')+' · '+choiceLabel(move,r.masked):t('start')} <small>${step}/${p.line.length}</small></span>`
           +btn('forward',icon('right'),'step',`aria-label="${t('next')}" ${step===p.line.length?'disabled':''}`)
       } else controls=`<strong>${t(step<0?'yourAnswer':'square')} · ${choiceLabel(options[selected])}</strong>`
     } else if(blind) {
@@ -483,14 +498,19 @@ function startElo(originalBank, controls) {
     }
     return `<div class="play"><div class="rim"><div class="squares${flipped?' flipped':''}" role="group" aria-label="${hidden?t('hidden'):t('board')+' · '+t(flipped?'black':'white')}">${cells}</div></div><div class="board-tools">${controls}</div></div>`
   }
-  function animatePiece(move) {
-    if(!move||reduced()||!move.to||!Element.prototype.animate) return
+  function animatePiece(move, mate, reverse, landed, raised) {
+    const board=root.querySelector('.squares')
+    if (!board || !move?.to || !motion) return
+    const at=s=>board.querySelector('[data-square="'+s+'"] .piece')
+    const target=at(reverse?move.from:move.to)
+    if (!target) return
+    const side=board.clientWidth/8*(board.classList.contains('flipped')?-1:1)*(reverse?-1:1)
     const dx=files.indexOf(move.from[0])-files.indexOf(move.to[0])
     const dy=Number(move.to[1])-Number(move.from[1])
-    const piece=root.querySelector('.target .piece')
-    if(!piece) return
-    const side=piece.parentElement.getBoundingClientRect().width*(piece.closest('.flipped')?-1:1)
-    piece.animate([{transform:`translate(${dx*side}px,${dy*side}px)`},{transform:'translate(0,0)'}],{duration:285,easing:'cubic-bezier(.17,.72,.28,1)'})
+    const short=move.to[0]==='g'
+    const rook=move.piece==='k'&&Math.abs(dx)===2&&at((reverse?(short?'h':'a'):(short?'f':'d'))+move.to[1])
+    motion.move({board,frame:board.parentElement,target,pieces:board.querySelectorAll('.piece'),
+      dx:landed?0:dx*side,dy:landed?0:dy*side,mate,raised,rook:!landed&&rook,rookDx:(short?2:-3)*side})
   }
   function badge(skill,level) {
     return `<div class="badges"><span class="tag tag${skill}">${icon(['bolt','plan','eye'][skill])}${skills[skill]}</span>
@@ -528,7 +548,7 @@ function startElo(originalBank, controls) {
     const view=skillLine(p,{partial:Array(j),choice:state.choice})
     if(answer) {
       view.pre=pre
-      view.p.fen=p.fen
+      view.p=playedLine({...view.p,fen:p.fen},answer.moves)
       view.answer={pick:view.options.findIndex(m=>m.uci===answer.moves.at(-1))}
     }
     return view
@@ -551,7 +571,7 @@ function startElo(originalBank, controls) {
     const {p,answer}=r
     const fixed=!!r.group
     const line=fixed?[]:answer?p.line:p.line.slice(0,1)
-    return {free:true,diagram:fixed,choice:null,p:{...p,moves:undefined,fen:r.fen,line},options:[],answer:{pick:0}}
+    return {free:true,diagram:fixed,masked:!answer,choice:null,p:{...p,moves:undefined,fen:r.fen,line},options:[],answer:{pick:0}}
   }
   function tagTask(r,choice=state.choice,study=false){
     const labels=tagLabels(r)
@@ -569,7 +589,7 @@ function startElo(originalBank, controls) {
       (group&&p.prefix?'<p class="san-line">'+p.prefix+'</p>':'')+
       '<p>'+(last?t('reply',last.san):kind==='gambitLine'?t('offerPawn'):group?t('bookLine'):t('calculate'))+'</p>'+
       (p.legal.length>1?'<b>'+t('myMoves')+' · '+(j+1)+' / '+p.legal.length+'</b>':'')+
-      '<div class="play-pick">'+(pick?pick.san+' · '+describe(pick):originSquare?t('dest')+' · '+originSquare:t('pick'))+'</div>'+
+      '<div class="play-pick">'+(pick?choiceLabel(pick,true)+' · '+describe(pick):originSquare?t('dest')+' · '+originSquare:t('pick'))+'</div>'+
       '<p class="small">'+t('pickHelp')+'</p>'+btn('confirmLine',t('play')+icon('arrow'),'primary',pick?'':'disabled')+btn('skip',t('skip'),'link')+'</div>'
   }
   function feedback(r,goal,view,study=false) {
@@ -583,8 +603,8 @@ function startElo(originalBank, controls) {
         if(!hit && !answer.skip) body+=btn('mine',t('yourAnswer')+' · '+view.options[view.answer.pick].san,'example','aria-pressed="'+(state.step===-1)+'"')
       }
       const j=answer.skip?answer.moves.length:answer.moves.length-1
-      const best=p.line[2*j]
-      body+=btn('solution',icon('check')+best.san+' · '+describe(best),'example correct','aria-pressed="'+(state.step>=0)+'"')+variation(p)
+      const best=view.p.line[2*j]
+      body+=btn('solution',icon('check')+best.san+' · '+describe(best),'example correct','aria-pressed="'+(state.step>=0)+'"')+variation(view.p)
       if(r.group) body+='<p class="small">'+p.moves+'</p>'
       else if(p.theme) body+='<p class="coach">'+motifName(p.theme)+'</p>'
     }else if(r.skill===undefined){
@@ -659,6 +679,8 @@ function startElo(originalBank, controls) {
     return '<div class="arena" data-kind="'+r.kind+'">'+badges+body+board(view,preparing)+'</div>'
   }
   function render() {
+    motion?.clear(root.querySelector('.squares'))
+    boardMove=null
     const {rows,goal}=route()
     el('modes').setAttribute('aria-label',t('mode'))
     el('modes').innerHTML=['test','lab','openings','gambits'].map((key,i)=>btn('mode-'+key,
@@ -673,6 +695,11 @@ function startElo(originalBank, controls) {
       el('content').innerHTML=r?renderTask(r,goal):summary(rows)
     }
     if(info) el('content').innerHTML=guide()
+    if(originSquare) {
+      const squares=root.querySelector('.squares')
+      const piece=squares?.querySelector('[data-square="'+originSquare+'"] .piece')
+      if(piece) motion?.lift(squares,piece)
+    }
     el('foot').innerHTML=btn('info',icon('info')+t(info?'back':'how'),'link')+
       btn('sound',icon(state.sound?'sound':'mute'),'link',`aria-label="${t(state.sound?'mute':'sound')}" aria-pressed="${state.sound}"`)
     sendHeight()
@@ -682,6 +709,7 @@ function startElo(originalBank, controls) {
     const control=e.target.closest('button[data-do]')
     if(!control||control.disabled) return
     const act=control.dataset.do
+    const previousMove=boardMove, previousStep=state.step, raised=!!originSquare
     const {rows,goal}=route(), r=current(rows), p=r?.p
     const index=Number(act.split('-')[1])
     let text='', move=null, scroll=false, fireworks=false, nextFocus=act
@@ -734,7 +762,7 @@ function startElo(originalBank, controls) {
       else return
       state.step=Math.min(state.step,r.answer?p.line.length:1)
       move=state.step<0?(r.options?p.moves?.[r.answer.pick]:trialView(r).options.find(m=>m.uci===r.answer.moves.at(-1))):p.line[state.step-1]
-      text=move?.san||(p.cells&&state.step<0?p.cells[r.answer.pick]:t('start'))
+      text=move?choiceLabel(move,!r.answer):(p.cells&&state.step<0?p.cells[r.answer.pick]:t('start'))
     } else if(act==='hide') {
       state.seen=true
       state.peek=false
@@ -786,11 +814,23 @@ function startElo(originalBank, controls) {
       if(webFrame) message('welearn-elo-preview',{offset:rim.getBoundingClientRect().top})
       else if(!window.openai && rim.getBoundingClientRect().top<0) rim.scrollIntoView({block:'start'})
     }
-    if(move) animatePiece(move)
-    if(fireworks) celebrate()
+    // A preview, an incorrect answer or skipping must not give away a mate.
+    const replay=(act==='forward'||act.startsWith('play-')||act==='solution') &&
+      (state.mode==='test'?!!r?.answer:!!(currentTrial()?.answer||currentTrial()?.judged))
+    const mate=(fireworks||replay) && boardMove?.san?.endsWith('#')
+    const reverse=act==='undo'||act==='previous'||(act.startsWith('play-')&&state.step===previousStep-1)
+    const landed=boardMove?.from && boardMove.from===previousMove?.from && boardMove.to===previousMove.to
+    if(reverse) animatePiece(previousMove,false,true,false,false)
+    else if(mate || (move && !landed)) animatePiece(boardMove,mate,false,landed,raised)
+    if(fireworks && !mate) celebrate()
+    if (mate) {
+      const rim=root.querySelector('.rim')
+      if (webFrame) message('welearn-elo-preview',{offset:rim.getBoundingClientRect().top,size:rim.offsetHeight})
+      else if (!window.openai) rim.scrollIntoView({block:'nearest',behavior:'instant'})
+    }
     if(scroll){
-      message('welearn-elo-step')
-      if(!webFrame&&!window.openai&&root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'})
+      if (!mate) message('welearn-elo-step')
+      if(!mate&&!webFrame&&!window.openai&&root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'})
       text ||= el('content').querySelector('h3')?.textContent||''
     }
     if(text) el('live').textContent=text

@@ -1,0 +1,469 @@
+/* Shared visual language for the trainer and the individual practice pages. */
+:root {
+  color-scheme: light dark;
+  --paper: #f4f8fc;
+  --card: #fff;
+  --ink: #162f51;
+  --muted: #4a627e;
+  --line: #d7e4ee;
+  --soft: #eff6fc;
+  --jade: #006e5b;
+  --mint: #e1f8ef;
+  --sea: #145d9e;
+  --water: #e2f1ff;
+  --gold: #8d4b00;
+  --warm: #fff2ce;
+  --red: #aa342f;
+  --banner: linear-gradient(120deg, #e2eeff, #def8ef);
+  --gap: clamp(12px, 1.6vw, 18px);
+  --pad: clamp(16px, 2.6vw, 30px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1e34;
+    --card: #142540;
+    --ink: #f2f8ff;
+    --muted: #b8cbde;
+    --line: #365373;
+    --soft: #203652;
+    --jade: #63e1c1;
+    --mint: #133e40;
+    --sea: #9bd6ff;
+    --water: #1c4164;
+    --gold: #ffda86;
+    --warm: #473820;
+    --red: #ffaba4;
+    --banner: linear-gradient(120deg, #1d395d, #153b42);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font: 500 16px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.app {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: var(--gap) clamp(10px, 3vw, 36px) 30px;
+  overflow-wrap: anywhere;
+}
+:where(h1, h2, h3, p):where(:not(#openings-play-16 *)) { margin: 0; }
+:where(h1, h2, h3):where(:not(#openings-play-16 *)) { letter-spacing: -.035em; line-height: 1.16; font-weight: 790; }
+:where(p, small):where(:not(#openings-play-16 *)) { color: var(--muted); }
+:where(a, summary):where(:not(#openings-play-16 *)) { color: var(--jade); }
+:where(a, button, summary, input, select):where(:not(#openings-play-16 *)):focus-visible {
+  outline: 3px solid var(--sea);
+  outline-offset: 3px;
+}
+:where(button, select, input):where(:not(#openings-play-16 *)) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+}
+:where(button, select):where(:not(#openings-play-16 *)) {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-weight: 720;
+  font-size: .94rem;
+  line-height: 1.25;
+  box-shadow: 0 2px 0 var(--line);
+}
+:where(button, summary, select):where(:not(#openings-play-16 *)) { cursor: pointer; }
+:where(button:not(:disabled), select:not(:disabled)):where(:not(#openings-play-16 *)):hover {
+  border-color: var(--jade);
+  color: var(--jade);
+}
+:where(button, select):where(:not(#openings-play-16 *)):disabled {
+  background: var(--soft);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: default;
+}
+button.active, .coach-actions button[aria-pressed=true] {
+  background: var(--mint);
+  color: var(--jade);
+  border-color: var(--jade);
+  box-shadow: 0 2px 0 var(--jade);
+}
+:is(.primary, .play-move, .opening-board-link) {
+  background: #007c66;
+  border-color: #007c66;
+  color: white;
+  box-shadow: 0 3px 0 #055847;
+}
+:is(.primary, .play-move, .opening-board-link):enabled:hover {
+  background: #056350;
+  color: white;
+}
+.play-move:disabled { background: var(--soft); border-color: var(--line); color: var(--muted); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  :where(button):where(:not(#openings-play-16 *)) { transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s, transform .13s; }
+  :where(button:enabled):where(:not(#openings-play-16 *)):active { transform: translateY(2px); }
+  .toast { transition: transform .2s; }
+}
+
+/* Navigation and session overview. */
+[data-activity] .app > :is(.topbar, .hero, .modes, .stats, .progress-card, .opening-intro),
+[data-activity="principles"] .layout { display: none; }
+.topbar, .hero, .progress-card, .opening-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+.topbar, .hero, .modes, .stats, .progress-card, .opening-intro, .activity-options { margin-bottom: var(--gap); }
+.topbar, .progress-card { flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 850; }
+.brand-mark, .mode-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font: 26px/1 Georgia, serif;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--card);
+}
+.top-actions, .coach-actions, .elo-picker, .sample-actions, .gambit-levels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.hero, .card, .progress-card, .opening-intro, .activity-options {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: var(--pad);
+}
+.hero { background: var(--banner); border: none; }
+.eyebrow {
+  font-size: .77rem;
+  font-weight: 790;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  color: var(--jade);
+}
+.hero h1 { margin: 6px 0 8px; font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -.045em; }
+.hero em { color: var(--jade); font-style: normal; }
+.hero p { max-width: 74ch; }
+.hero .primary { flex: none; padding-inline: 20px; }
+.modes, .stats, .family-picker, .reply-steps, .route-list, .opening-list {
+  display: grid;
+  gap: 10px;
+}
+.modes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mode, .route-button, .opening-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+}
+.mode { gap: 10px; }
+.mode-icon { color: var(--sea); background: var(--water); width: 36px; height: 36px; }
+.mode:is([data-mode="mate"], [data-mode="gambit"]) .mode-icon { color: var(--gold); background: var(--warm); }
+.mode.active .mode-icon { color: white; background: #007c66; }
+:is(.mode, .route-button, .opening-button) strong { display: block; font-size: 1rem; }
+:is(.mode, .route-button, .opening-button) small {
+  display: block;
+  margin-top: 4px;
+  font-size: .84rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.stat :is(small,span) { display: block; font-size: .85rem; color: var(--muted); }
+.stat b { display: block; color: var(--jade); font-size: 1.55rem; letter-spacing: -.03em; }
+.progress-card { padding-block: 17px; }
+:is(.progress-card, .opening-intro) h2 { font-size: 1.35rem; margin: 4px 0; }
+:is(.progress-card, .opening-intro) p { font-size: .93rem; }
+.progress-track { height: 8px; max-width: 440px; margin-top: 10px; background: var(--line); border-radius: 8px; }
+.progress-track i { display: block; height: 100%; border-radius: inherit; background: var(--jade); }
+.elo-picker { font-size: .88rem; font-weight: 700; }
+.elo-choice { padding-inline: 12px; }
+.activity-options { padding: 0; border-radius: 16px; }
+.activity-options > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  list-style: none;
+  font-weight: 750;
+  border-radius: 15px;
+}
+.activity-options > summary::-webkit-details-marker { display: none; }
+.activity-options > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px 14px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.activity-options[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+.activity-options > summary:hover { background: var(--mint); }
+.activity-options > .top-actions { margin: 6px var(--gap) var(--gap); }
+.activity-options > :is(.stats, .progress-card, .opening-intro) { margin: var(--gap); }
+.activity-options :is(.stat, .progress-card, .opening-intro) { padding: 16px; border: none; border-radius: 14px; background: var(--soft); }
+
+/* Repertoire selection and imported reply samples. */
+.opening-intro .level-description, .gambit-levels, .opening-explorer details { margin-top: 12px; }
+.family-picker { grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); margin-block: 16px; }
+.repertoire-category, .tag {
+  display: inline-block;
+  background: var(--warm);
+  color: var(--gold);
+  padding: 6px 11px;
+  font-size: .86rem;
+  font-weight: 790;
+  border-radius: 11px;
+}
+.repertoire-category { margin-top: 10px; }
+.opening-explorer { border-block: 1px solid var(--line); padding-block: 16px; }
+.opening-explorer h3 { font-size: 1.15rem; margin-bottom: 12px; }
+.reply-steps { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.reply-step { min-width: 0; display: grid; align-content: start; gap: 6px; }
+.reply-step label, .opening-picker label { font-weight: 750; font-size: .92rem; }
+.reply-step p, .opening-explorer details { font-size: .87rem; }
+.opening-explorer details[open] > :not(summary) { margin-top: 6px; }
+.opening-explorer summary { width: fit-content; font-weight: 670; }
+.sample-actions input { width: min(100%,430px); }
+.sample-actions input::file-selector-button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  padding: 9px;
+  color: var(--jade);
+  cursor: pointer;
+}
+.opening-picker { margin-top: 16px; justify-content: flex-start; }
+.opening-picker select { flex: 1; }
+.opening-picker :is(label,button) { flex: none; }
+
+/* One question and its board, then the choice of levels or variations. */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.07fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 46px);
+  scroll-margin-top: 16px;
+}
+.board-zone, .work-head > div { display: contents; }
+.work-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: var(--gap);
+  border-bottom: 1px solid var(--line);
+}
+.work-head h2, .work-head p { grid-column: 1 / -1; }
+.work-head h2 { font-size: clamp(1.55rem, 2.6vw, 2rem); }
+.tag { grid-area: 1 / 2; }
+.board-frame {
+  grid-area: 1 / 2 / 3;
+  scroll-margin-block: 24px;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 550px;
+  justify-self: center;
+  background: #1a4051;
+  padding: 4px;
+  border-radius: 17px;
+  box-shadow: 0 4px 0 rgba(10,50,80,.13);
+}
+.promotion-panel {
+  position: absolute;
+  z-index: 10;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(96%, 340px);
+  gap: 5px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 6px 28px #0b293e66;
+  text-align: center;
+}
+.promotion-panel strong, .promotion-panel button:last-child { grid-column: 1 / -1; }
+.promotion-panel button[value] { padding: 6px 0; font-size: .76rem; }
+.promotion-panel button span { display: block; font: 2rem/1.15 serif; }
+.promotion-panel button:last-child { color: var(--jade); }
+@media (max-width: 350px) {
+  .promotion-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promotion-panel button span { display: inline; font-size: 1.2rem; vertical-align: middle; margin-right: 4px; }
+}
+/* Keep the sprite measurable while the Unicode fallback is in use. */
+#board:has(.board-pieces-fallback.visible) .pieces { opacity: 0; }
+#board .cm-chessboard .board .square.white { fill: #fff1ce; }
+#board .cm-chessboard .board .square.black { fill: #56a38f; }
+#board .cm-chessboard .board :is(.border,.border-inner) { fill: transparent; stroke: none; }
+#board .cm-chessboard .coordinates .coordinate { fill: #edf9ff; font-weight: 700; }
+.lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  min-width: 0;
+  padding-top: var(--gap);
+  column-gap: 14px;
+}
+.lesson > * { grid-column: 1 / -1; }
+.lesson h3 { font-size: clamp(1.12rem,2vw,1.3rem); margin-block: 4px; }
+.lesson p { font-size: .94rem; }
+[data-practice-mode="gambit"] #lessonDescription { display: none; }
+.prompt { margin: 14px 0 10px; border-radius: 13px; background: var(--soft); padding: 12px 16px; }
+.prompt strong, .prompt span { display: block; }
+.prompt strong { color: var(--sea); }
+.prompt span { font-size: .91rem; margin-top: 3px; color: var(--muted); }
+.feedback { margin-bottom: 13px; }
+.feedback.ok, .feedback.bad { font-weight: 740; color: var(--jade); }
+.feedback.bad { color: var(--red); }
+.opening-coach {
+  display: grid;
+  gap: 9px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 13px;
+}
+.opening-coach p, .coach-actions button { font-size: .88rem; }
+.opening-coach strong { color: var(--jade); }
+.coach-risk strong { color: var(--red); }
+.coach-actions:empty { display: none; }
+.hint { grid-column: 1; align-self: center; background: var(--warm); color: var(--gold); border-color: transparent; box-shadow: none; }
+.hint:enabled:hover { border-color: var(--gold); color: var(--gold); }
+.move-line { grid-column: 2; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.move-chip { background: var(--soft); color: var(--muted); padding: 4px 8px; border-radius: 8px; font-size: .87rem; font-weight: 680; }
+.move-chip.current { background: var(--mint); color: var(--jade); font-weight: 800; }
+.move-input, .exercise-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+.move-input { margin-top: 14px; }
+.move-input label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.exercise-actions { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 11px; }
+.exercise-actions button { color: var(--jade); }
+
+/* The opening guide is longer than a puzzle prompt. Keep the line and
+   move controls beside it so they stay close to the board. */
+@media (min-width: 741px) {
+  [data-practice-mode="opening"] .workbench {
+    grid-template-rows: repeat(5,auto) 1fr;
+    grid-template-areas:
+      "heading  board"
+      "eyebrow  board"
+      "question board"
+      "turn     board"
+      "feedback board"
+      "coach    board"
+      "hint     line"
+      "input    actions";
+  }
+  [data-practice-mode="opening"] .work-head { grid-area: heading; }
+  [data-practice-mode="opening"] .lesson { display: contents; }
+  [data-practice-mode="opening"] .lesson .eyebrow { grid-area: eyebrow; margin-top: var(--gap); }
+  [data-practice-mode="opening"] .lesson h3 { grid-area: question; }
+  [data-practice-mode="opening"] .prompt { grid-area: turn; }
+  [data-practice-mode="opening"] .feedback { grid-area: feedback; }
+  [data-practice-mode="opening"] .opening-coach { grid-area: coach; margin-bottom: 0; }
+  [data-practice-mode="opening"] .hint { grid-area: hint; margin-top: 14px; }
+  [data-practice-mode="opening"] .board-frame { grid-area: board; }
+  [data-practice-mode="opening"] .move-line { grid-area: line; margin-top: 14px; align-self: center; }
+  [data-practice-mode="opening"] .move-input { grid-area: input; }
+  [data-practice-mode="opening"] .exercise-actions { grid-area: actions; margin-top: 14px; }
+}
+
+/* Continue with another exercise. */
+.sidebar { display: grid; gap: var(--gap); margin-top: var(--gap); }
+.sidebar h3 { font-size: 1.3rem; margin-bottom: 4px; }
+.sidebar p { font-size: .94rem; }
+.pool-summary, .opening-status { margin-block: 12px; color: var(--jade); font-size: .9rem; font-weight: 730; }
+.route-list, .opening-list { grid-template-columns: repeat(auto-fit,minmax(min(100%,175px),1fr)); }
+.opening-list { grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+@media (min-width: 720px) {
+  [data-practice-mode="tactic"] .route-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.opening-note { margin-top: 14px; }
+.tip { background: var(--banner); border: 0; padding-block: 18px; }
+.tip h3 { color: var(--jade); font-size: 1.05rem; }
+.footer { color: var(--muted); text-align: center; margin-top: 20px; font-size: .8rem; }
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translate(-50%,calc(100% + 20px));
+  z-index: 40;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--card);
+  padding: 10px 15px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  text-align: center;
+}
+.toast:empty { display: none; }
+.toast.show { transform: translate(-50%,0); }
+
+@media (max-width: 1000px) {
+  .modes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .mode { flex-direction: row; align-items: center; }
+}
+@media (max-width: 740px) {
+  .hero { display: grid; justify-items: start; }
+  .modes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .workbench { grid-template-columns: minmax(0,1fr); gap: 14px; border-radius: 17px; }
+  .work-head { padding: 0; border: none; }
+  .work-head .eyebrow { font-size: .71rem; }
+  .work-head h2 { font-size: 1.45rem; }
+  .work-head p { font-size: .93rem; }
+  .tag { font-size: .78rem; padding: 5px 8px; }
+  .board-frame { grid-area: 2 / 1; max-width: 460px; padding: 2px; border-radius: 13px; }
+  .lesson { padding-top: 0; }
+  .prompt { margin-top: 0; order: -2; }
+  .feedback { order: -1; }
+  .lesson h3:last-of-type { margin-bottom: 7px; }
+  .hint, .move-line { margin-top: 10px; }
+}
+@media (max-width: 540px) {
+  .top-actions button, .elo-choice { padding-inline: 10px; font-size: .88rem; }
+  .mode { flex-direction: column; align-items: start; gap: 7px; padding: 12px; }
+  .opening-picker { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .opening-picker select { width: 100%; }
+  .stat, .activity-options .stat { padding: 11px; }
+  .activity-options summary { padding: 11px 14px; }
+  .workbench { padding-inline: 12px; }
+  .lesson { column-gap: 9px; }
+  .move-chip { padding: 4px 6px; }
+}
+@media (min-width: 741px) and (max-width: 880px) {
+  .move-input select { padding-inline: 7px; font-size: .84rem; }
+  .play-move { padding-inline: 10px; }
+}
+@media (max-width: 380px) {
+  .move-input { grid-template-columns: minmax(0,1fr); }
+  .move-input select { width: 100%; }
+}
+
+/* Keep the last rank visible during the mate's rise. */
+#board .cm-chessboard:has([data-chess-flight="mate"]) { overflow: visible; }

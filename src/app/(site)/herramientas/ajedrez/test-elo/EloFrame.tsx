@@ -26,7 +26,9 @@ export default function EloFrame({ title, onLanguage }: FrameProps) {
         if (!Number.isFinite(offset) || offset < 0 || offset >= game.clientHeight) return
         const top = game.getBoundingClientRect().top + offset
         const navBottom = document.querySelector('.wl-site-nav')?.getBoundingClientRect().bottom ?? 0
-        if (top < navBottom) window.scrollBy({ top: top - navBottom - 8, behavior: 'instant' })
+        const size = event.data.size
+        const clipped = Number.isFinite(size) && size > 0 && size <= game.clientHeight && top + size > window.innerHeight
+        if (top < navBottom || clipped) window.scrollBy({ top: top - navBottom - 8, behavior: 'instant' })
         return
       }
       if (event.data?.type === 'welearn-elo-step') {

@@ -4,7 +4,7 @@ import { OPENING_FAMILIES, OPENING_LINES } from './openings.js?v=20261203';
 import { followsOpeningPrefix, normalizeOpeningSample, openingGuide, openingReplySteps, replyCount } from './opening-replies.js';
 import { PUBLIC_OPENING_SAMPLE } from './opening-stats.js';
 import { GAMBIT_FAMILIES, GAMBIT_LEVELS, GAMBIT_LINES } from './gambits.js';
-import { initPrinciples } from './principles.js?v=20261216b';
+import { initPrinciples } from './principles.js?v=20261219a';
 import { acceptsPuzzleMove, choosePuzzle, puzzleMotif, RECENT_MOTIF_LIMIT, RECENT_PUZZLE_LIMIT } from './puzzle-logic.js';
 
 const configs = {
@@ -34,6 +34,7 @@ const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const defaults = { elo: 1200, solved: 0, streak: 0, xp: 0, mistakes: 0, perRoute: {}, completedIds: [], recentPuzzleIds: [], recentMateMotifs: [], openingCompleted: [], openingMistakes: 0, openingGuided: true, gambitCompleted: [], gambitMistakes: 0, lastDate: '', lastRoute: 'mateIn1', lastMode: 'mate', lastFamily: 'italian', lastOpening: 'italian-quiet', lastOpeningByFamily: {}, lastGambitLevel: 'starter', lastGambitFamily: 'queen', lastGambitLine: 'gambit-queen-accepted' };
 const $ = id => document.getElementById(id);
 const feedback = $('feedback');
+const motion = window.WeLearnMotion;
 const board = new Chessboard($('board'), {
   position: START_FEN, orientation: COLOR.white, responsive: true,
   assetsUrl: './vendor/cm-chessboard/assets/',
@@ -149,6 +150,8 @@ function normalize(row, key) {
       if (!firstMove) firstMove = played;
       finalMove = played;
     }
+    // The first ply sets up the puzzle. A mate in N requires N player moves.
+    if (key.startsWith('mateIn') && (rawMoves.length !== 2 * Number(key.slice(6)) || !verify.isCheckmate())) return null;
     const themes = row.Themes || row.themes || '';
     const matedKing = verify.board().flat().find(piece => piece?.type === 'k' && piece.color === verify.turn());
     return { id: row.PuzzleId || row.id, fen: displayFen, solution: rawMoves.slice(1), rating: Number(row.Rating || row.rating || 1200), themes, category: key, motif: puzzleMotif(key, themes, firstMove?.piece, finalMove?.piece, matedKing?.square), hint: hintFor(key, rawMoves[1]), completed: false };
@@ -199,12 +202,15 @@ function rememberPuzzle(item) {
   }
 }
 function clearTimer() {
+  hidePromotion();
   boardSetupVersion++;
+  motion?.clear($('board'));
   if (pendingTimer !== null) clearTimeout(pendingTimer);
   pendingTimer = null;
   clearVisualFeedback();
 }
 function clearMoveGuides() {
+  if ($('board').querySelector('[data-lifted]')) motion?.clear($('board'));
   $('boardOverlay').replaceChildren();
   $('boardFrame').classList.remove('hinting');
 }
@@ -234,6 +240,7 @@ function showMoveGuides(square) {
     $('boardOverlay').appendChild(marker);
   }
   $('boardFrame').classList.add('hinting');
+  motion?.lift($('board'), displayedPiece(square));
 }
 const fallbackGlyphs = { K:'♔', Q:'♕', R:'♖', B:'♗', N:'♘', P:'♙', k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
 function spriteReady() {
@@ -265,20 +272,67 @@ function renderPieceFallback(fen) {
   });
   host.classList.add('visible');
 }
+const pieceNames = { k:'king', q:'queen', r:'rook', b:'bishop', n:'knight', p:'pawn' };
 function reconcilePieceLayer(fen) {
+  const position = game.board().flat().filter(Boolean);
+  const label = ['w', 'b'].map(color => {
+    const list = position.filter(p => p.color === color).map(p => pieceNames[p.type] + ' ' + p.square);
+    return (color === 'w' ? 'White: ' : 'Black: ') + list.join(', ');
+  }).join('. ');
+  $('board').querySelector('svg.cm-chessboard')?.setAttribute('aria-label', label);
   clearTimeout(pieceFallbackTimer);
-  if (spriteReady()) {
+  const hideFallback = () => {
+    if (!spriteReady()) return false;
     $('boardPiecesFallback').classList.remove('visible');
     $('boardPiecesFallback').replaceChildren();
-    return;
-  }
+    return true;
+  };
+  if (hideFallback()) return;
   renderPieceFallback(fen);
   pieceFallbackTimer = setTimeout(() => {
-    if (spriteReady()) {
-      $('boardPiecesFallback').classList.remove('visible');
-      $('boardPiecesFallback').replaceChildren();
-    }
+    if (!hideFallback()) pieceFallbackTimer = setTimeout(hideFallback, 1300);
   }, 700);
+}
+function displayedPieces() {
+  const fallback = $('boardPiecesFallback');
+  return fallback.classList.contains('visible') ? fallback.querySelectorAll('.unicode-piece')
+    : $('board').querySelectorAll('.pieces g[data-square]');
+}
+function displayedPiece(square) {
+  return Array.from(displayedPieces()).find(node => node.dataset.square === square);
+}
+
+// Let cm-chessboard commit the pointer input first. Apply the full legal FEN
+// (including castling, promotion or en passant) before animating the final SVG.
+function showPlayedMove(move) {
+  const fen = game.fen(), version = boardSetupVersion;
+  const dragged = !!document.querySelector('.cm-chessboard-draggable-piece');
+  const mate = game.isCheckmate();
+  const king = mate && game.board().flat().find(p => p?.type === 'k' && p.color === game.turn());
+  const currentMove = () => version === boardSetupVersion && game?.fen() === fen;
+  motion?.clear($('board'));
+  queueMicrotask(async () => {
+    if (!currentMove()) return;
+    await board.setPosition(fen, false);
+    if (!currentMove()) return;
+    reconcilePieceLayer(fen);
+    const target = displayedPiece(move.to);
+    if (mate) $('boardFrame').scrollIntoView({ block:'nearest', behavior:'instant' });
+    const stop = () => { if (mate && currentMove()) flashBoard('mate', king?.square); };
+    if (!motion || !target || (dragged && !mate)) { stop(); return; }
+    // The 4% coordinates on each side are not part of the playable squares.
+    const step = $('boardOverlay').getBoundingClientRect().width / 8 * (board.getOrientation() === COLOR.white ? 1 : -1);
+    const fileDelta = move.from.charCodeAt(0) - move.to.charCodeAt(0);
+    const short = move.to[0] === 'g';
+    const castle = move.piece === 'k' && Math.abs(fileDelta) === 2;
+    target.parentNode.appendChild(target);
+    motion.move({
+      board: $('board'), frame: $('boardFrame'), target, pieces: displayedPieces(),
+      dx: dragged ? 0 : fileDelta * step, dy: dragged ? 0 : (move.to[1] - move.from[1]) * step,
+      rook: castle && displayedPiece((short ? 'f' : 'd') + move.to[1]),
+      rookDx: (short ? 2 : -3) * step, mate, onLand: stop
+    });
+  });
 }
 function clearVisualFeedback() {
   visualToken++;
@@ -306,9 +360,7 @@ function animatePiece(square, effect) {
 function flashBoard(kind, square = '') {
   clearVisualFeedback();
   const frame = $('boardFrame');
-  // cm-chessboard replaces SVG pieces during its 300 ms move animation.
-  // Apply the impact and king effect after that redraw, when the piece lands.
-  const delay = kind === 'mate' ? 380 : kind === 'correct' ? 340 : 0;
+  const delay = kind === 'correct' ? 260 : 0;
   queueVisual(() => {
     frame.classList.add(kind);
     if (kind === 'mate') animatePiece(square, 'king-fall');
@@ -337,7 +389,8 @@ function setInput() {
     for (const move of game.moves({ verbose: true })) {
       const option = document.createElement('option');
       option.value = uci(move);
-      option.textContent = move.san + ' · ' + move.from + ' to ' + move.to;
+      // Keep legal choices neutral until the player commits to a move.
+      option.textContent = move.san.replace(/[+#]$/, '') + ' · ' + move.from + ' to ' + move.to;
       select.appendChild(option);
     }
   }
@@ -371,7 +424,10 @@ function renderPuzzle() {
   $('puzzleDescription').textContent = cfg.description;
   $('difficultyTag').textContent = 'ELO ' + current.rating;
   $('lessonTitle').textContent = cfg.kind === 'mate' ? 'How do you complete the checkmate net?' : cfg.kind === 'tactic' ? 'Which tactic changes the position?' : 'What is the endgame plan?';
-  $('lessonDescription').textContent = current.themes ? 'Position themes: ' + current.themes.replace(/ /g, ' · ') + '.' : 'Solve the position using the full rules of chess.';
+  $('lessonDescription').textContent = cfg.kind === 'mate'
+    ? 'Check the escape squares. Can the king take your piece or block the check?'
+    : cfg.kind === 'tactic' ? 'Look for checks, captures and threats. What would your opponent play next?'
+    : 'Compare both kings and the passed pawns before you move.';
   $('turnText').textContent = 'Your turn · ' + player;
   $('turnHint').textContent = 'The opponent replies automatically after your correct move.';
   $('nextBtn').textContent = 'Next puzzle';
@@ -432,8 +488,7 @@ function finishPuzzle(alternateMate = false) {
   busy = true;
   recordPuzzleCompletion();
   const checkmate = game.isCheckmate();
-  const matedKing = checkmate ? game.board().flat().find(piece => piece?.type === 'k' && piece.color === game.turn()) : null;
-  flashBoard(checkmate ? 'mate' : 'correct', matedKing?.square);
+  if (!checkmate) flashBoard('correct');
   $('turnText').textContent = 'Puzzle complete';
   $('turnHint').textContent = 'Choose Next puzzle to keep practicing.';
   setFeedback(alternateMate ? 'Checkmate! Your different mating move counts too.' : checkmate ? 'Checkmate! You closed every escape square.' : 'Correct! You found the main line.', 'ok');
@@ -448,10 +503,9 @@ function autoPuzzleReply() {
   pendingTimer = setTimeout(() => {
     pendingTimer = null;
     try {
-      game.move(parseUci(current.solution[step]));
+      const reply = game.move(parseUci(current.solution[step]));
       step++;
-      board.setPosition(game.fen(), true);
-      reconcilePieceLayer(game.fen());
+      showPlayedMove(reply);
       if (step >= current.solution.length) finishPuzzle();
       else {
         busy = false;
@@ -488,8 +542,7 @@ function playPuzzleMove(from, to, promotion = 'q') {
   }
   const alternateMate = checkmate && played !== current.solution[step];
   step++;
-  board.setPosition(game.fen(), true);
-  reconcilePieceLayer(game.fen());
+  showPlayedMove(move);
   playTone();
   if (checkmate || step >= current.solution.length) finishPuzzle(alternateMate);
   else {
@@ -795,7 +848,7 @@ function renderOpeningCoach(showOnce = false) {
     alternatives.appendChild(button);
   }
 }
-function renderOpening(syncBoard = true) {
+function renderOpening() {
   if (!currentOpening) return;
   const details = repertoireFamilies()[family];
   const expected = currentOpening.moves[openingPly];
@@ -813,10 +866,6 @@ function renderOpening(syncBoard = true) {
     ? (busy ? 'Follow the position as it changes.' : 'Move a piece on the board or use the legal move menu.')
     : currentOpening.trigger + ': ' + currentOpening.reply + '.';
   $('nextBtn').textContent = 'Next variation';
-  if (syncBoard) {
-    board.setPosition(game.fen(), true);
-    reconcilePieceLayer(game.fen());
-  }
   renderOpeningLine();
   setInput();
   renderOpeningCoach();
@@ -851,7 +900,7 @@ function advanceOpening() {
     try {
       const move = game.move(currentOpening.moves[openingPly]);
       openingPly++;
-      renderOpening();
+      showPlayedMove(move);
       setFeedback('The opponent played ' + move.san + '. Think about your response.');
       advanceOpening();
     } catch {
@@ -892,7 +941,7 @@ function startOpening(id, {fromStart = false, ply} = {}) {
   const fen = game.fen();
   renderOpeningReplies();
   renderOpeningList();
-  renderOpening(false);
+  renderOpening();
   setFeedback('Setting up this variation…');
   board.setPosition(fen, false).then(() => {
     if (version === boardSetupVersion && board.getOrientation() !== orientation) {
@@ -900,6 +949,7 @@ function startOpening(id, {fromStart = false, ply} = {}) {
     }
   }).then(() => {
     if (version !== boardSetupVersion) return;
+    reconcilePieceLayer(fen);
     setFeedback(openingPly > 0 ? 'Position ready.' : 'Start the line. Your opponent will reply automatically.');
     advanceOpening();
   });
@@ -925,8 +975,7 @@ function playOpeningMove(from, to, promotion = 'q') {
   }
   const idea = currentOpening.ideas[openingPly] || currentOpening.plan;
   openingPly++;
-  board.setPosition(game.fen(), true);
-  reconcilePieceLayer(game.fen());
+  showPlayedMove(move);
   playTone();
   flashBoard('correct');
   setFeedback('Good: ' + move.san + '. ' + idea, 'ok');
@@ -934,6 +983,40 @@ function playOpeningMove(from, to, promotion = 'q') {
   else advanceOpening();
   return true;
 }
+// The board has no way to encode an underpromotion in a pair of squares.
+const promotionPanel = $('promotionPanel');
+function hidePromotion() {
+  promotionPanel.hidden = true;
+  $('board').inert = false;
+}
+function askPromotion(from, to) {
+  const side = game.turn();
+  const choices = promotionPanel.querySelectorAll('button[value]');
+  promotionPanel.dataset.from = from;
+  promotionPanel.dataset.to = to;
+  for (const choice of choices) {
+    const piece = side === 'w' ? choice.value.toUpperCase() : choice.value;
+    choice.querySelector('span').textContent = fallbackGlyphs[piece];
+  }
+  $('board').inert = true;
+  promotionPanel.hidden = false;
+  // Pointer down on the destination would otherwise take focus back from the panel.
+  requestAnimationFrame(() => {
+    if (!promotionPanel.hidden) choices[0].focus({ preventScroll: true });
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !promotionPanel.hidden) hidePromotion();
+});
+promotionPanel.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || promotionPanel.hidden) return;
+  hidePromotion();
+  if (busy || !button.value) return;
+  const { from, to } = promotionPanel.dataset;
+  if (isRepertoireMode()) playOpeningMove(from, to, button.value);
+  else playPuzzleMove(from, to, button.value);
+});
 function onMove(event) {
   if (event.type === INPUT_EVENT_TYPE.moveInputStarted) {
     rejectedByValidator = false;
@@ -951,7 +1034,16 @@ function onMove(event) {
     return true;
   }
   if (event.type !== INPUT_EVENT_TYPE.validateMoveInput || busy) return false;
+  if (game.get(event.squareTo)?.color === game.turn()) return false;
+  event.animate = false;
   clearMoveGuides();
+  const { squareFrom, squareTo } = event;
+  if (!event.promotion && game.get(squareFrom)?.type === 'p' && /[18]$/.test(squareTo) &&
+      game.moves({ square: squareFrom, verbose: true }).some(move => move.to === squareTo && move.promotion)) {
+    rejectedByValidator = true;
+    askPromotion(squareFrom, squareTo);
+    return false;
+  }
   const accepted = isRepertoireMode()
     ? playOpeningMove(event.squareFrom, event.squareTo, event.promotion || 'q')
     : playPuzzleMove(event.squareFrom, event.squareTo, event.promotion || 'q');
@@ -1100,9 +1192,15 @@ $('sessionBtn').addEventListener('click', () => {
 $('playMoveBtn').addEventListener('click', () => {
   if (busy || !$('moveSelect').value) return;
   clearMoveGuides();
+  hidePromotion();
   const move = parseUci($('moveSelect').value);
   if (isRepertoireMode()) playOpeningMove(move.from, move.to, move.promotion || 'q');
   else playPuzzleMove(move.from, move.to, move.promotion || 'q');
+});
+$('moveSelect').addEventListener('change', event => {
+  hidePromotion();
+  clearMoveGuides();
+  if (!busy && event.target.value) showMoveGuides(parseUci(event.target.value).from);
 });
 $('moveSelect').addEventListener('keydown', event => {
   if (event.key === 'Enter') { event.preventDefault(); $('playMoveBtn').click(); }

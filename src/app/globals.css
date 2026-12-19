@@ -858,6 +858,7 @@ button {
   background: var(--ink-bg);
   border-radius: 2px;
 }
+body:has([data-chess-page]) .wl-site-nav__toggle span { background: var(--ink); }
 .wl-site-nav__mobile {
   display: flex;
   flex-direction: column;
@@ -882,9 +883,9 @@ button {
   body:has([data-reading-passage], #listening-player) .wl-site-nav__links,
   body:has([data-reading-passage], #listening-player) .wl-site-nav__cta { display: none; }
   body:has([data-reading-passage], #listening-player) .wl-site-nav__toggle { display: flex; }
-  body:has([data-clock-page]) .wl-site-nav__links,
-  body:has([data-clock-page]) .wl-site-nav__cta { display: none; }
-  body:has([data-clock-page]) .wl-site-nav__toggle { display: flex; }
+  body:has([data-clock-page], [data-chess-page]) .wl-site-nav__links,
+  body:has([data-clock-page], [data-chess-page]) .wl-site-nav__cta { display: none; }
+  body:has([data-clock-page], [data-chess-page]) .wl-site-nav__toggle { display: flex; }
 }
 
 /* 

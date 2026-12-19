@@ -27,7 +27,7 @@ export default function EloPage() {
   }, [language])
 
   return (
-    <div className={`wlp-page ${styles.page}`} data-active-practice="true" lang={language === 'pt' ? 'pt-BR' : language}>
+    <div className={`wlp-page ${styles.page}`} data-active-practice="true" data-chess-page="" lang={language === 'pt' ? 'pt-BR' : language}>
       <div className="wlp-shell">
         <nav className="wlp-breadcrumb" aria-label={copy.trail}>
           {paths.map((href, index) => href === chessEloPath ? (

@@ -47,7 +47,7 @@ export default async function ChessActivityPage({ params }: Props) {
       <iframe
         className={styles.frame}
         suppressHydrationWarning
-        src={`/kids/ingles-ajedrez/practica/index.html?v=20261216c&mode=${mode}`}
+        src={`/kids/ingles-ajedrez/practica/index.html?v=20261219a&mode=${mode}`}
         title={`Matecraft · ${label}`}
         allow="fullscreen"
       />

@@ -5,6 +5,15 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Tableros de Ajedrez · 19 de diciembre de 2026 · Solo local
+
+- `codex/elo-poliglota-20261218` integra la base `50fa044f` y unifica el menú
+  de Herramientas, Misión Elo, los entrenadores y la introducción de Kids.
+- Se adaptaron 13 ejercicios de mate en cinco, se añadió la coronación desde
+  el tablero y se probaron las animaciones de selección, jugada y mate.
+  [Validaciones y alcance](ajedrez-estado.md).
+- Se conserva el progreso. La rama queda local, sin despliegue ni cambios en main.
+
 ## Ajedrez en Herramientas y Misión Elo v5 · 18 de diciembre de 2026 · Solo local
 
 - En `codex/elo-poliglota-20261218` se retiran las tarjetas de Práctica.

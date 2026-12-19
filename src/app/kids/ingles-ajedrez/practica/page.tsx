@@ -36,7 +36,7 @@ export default function ChessPracticePage() {
         id="principles"
         className={styles.frame}
         suppressHydrationWarning
-        src="/kids/ingles-ajedrez/practica/index.html?v=20261216c"
+        src="/kids/ingles-ajedrez/practica/index.html?v=20261219a"
         title="Matecraft opening principles, checkmates, tactics, openings, gambits, and endgames"
         allow="fullscreen"
       />

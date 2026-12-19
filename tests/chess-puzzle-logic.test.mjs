@@ -7,6 +7,25 @@ import { acceptsPuzzleMove, choosePuzzle, puzzleMotif, RECENT_MOTIF_LIMIT, RECEN
 const parseUci = code => ({ from: code.slice(0, 2), to: code.slice(2, 4), promotion: code[4] || undefined });
 const toUci = move => move.from + move.to + (move.promotion || '');
 
+test('each mate puzzle ends in checkmate at its stated depth', () => {
+  const positions = new Set();
+  for (let level = 1; level <= 5; level++) {
+    const rows = JSON.parse(readFileSync(new URL(`../public/kids/ingles-ajedrez/practica/data/mateIn${level}.json`, import.meta.url)));
+    for (const { PuzzleId, FEN, Moves } of rows) {
+      const game = new Chess(FEN);
+      const [setup, ...moves] = Moves.split(' ');
+      game.move(parseUci(setup));
+      const key = game.fen().split(' ').slice(0, 4).join(' ');
+      assert.equal(positions.has(key), false, PuzzleId);
+      positions.add(key);
+      assert.equal(moves.length, 2 * level - 1, PuzzleId);
+      for (const move of moves) game.move(parseUci(move));
+      assert.equal(game.isCheckmate(), true, PuzzleId);
+    }
+  }
+  assert.ok(positions.size >= 800);
+});
+
 test('every legal alternate checkmate in the mate catalog counts', () => {
   let alternatePositions = 0;
   for (let level = 1; level <= 5; level++) {

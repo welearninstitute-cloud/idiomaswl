@@ -1,5 +1,36 @@
 # Estado del entrenador de ajedrez
 
+## Selección y mate · 19 de diciembre de 2026 · Solo local
+
+En Herramientas → Ajedrez, Misión Elo y las seis actividades comparten colores,
+piezas y disposición del tablero. Los tres retos para niños usan las mismas
+piezas y conservan las instrucciones y el teclado. Las rutas y las claves de
+progreso siguen iguales.
+
+- `board-motion.js` eleva la pieza elegida. Anima el trayecto y, en un mate
+  confirmado, la caída y una onda que levanta las piezas según su distancia.
+  El entrenador comprueba el mate con chess.js. Conceptos y Misión Elo muestran
+  el efecto al resolver o reproducir la solución. Las vistas previas ocultan
+  los signos de jaque y mate. Al reiniciar o cambiar de ejercicio se cancela
+  la animación. Se respeta el movimiento reducido del sistema.
+- El entrenador permite coronar dama, torre, alfil o caballo desde el tablero.
+  La prueba de FeurL cubre la coronación a caballo con negras, la cancelación
+  por teclado y la finalización de la combinación.
+- En 13 partidas de Lichess del bloque de cinco se avanzó el inicio una o dos
+  jugadas por bando. Se completaron nueve líneas truncadas. Los identificadores
+  y las puntuaciones de referencia originales se conservan. Se verificaron con
+  chess.js los 800 mates únicos y su longitud. Se contrastaron con Stockfish 11
+  las distancias de dos a cinco, incluida la revisión de las 13 líneas adaptadas.
+  Estas posiciones son del entrenador. El cálculo del test de Elo sigue igual.
+- Recursos del entrenador con versión `20261219a` y caché `matecraft-shell-v16`.
+  Se comprobó la reapertura sin conexión después de la instalación local.
+
+Validación en local con `npm run build`, catálogo, TypeScript, ESLint, 39 pruebas
+de lógica y 36 de navegador en Chromium. Se revisaron ratón, tacto emulado,
+teclado, temas claro y oscuro, cambio de orientación, carga lenta y ausencia
+del gráfico de piezas. Se recorrieron las 32 demostraciones y las 144 opciones
+de los 40 ejercicios de Conceptos a seis anchos. Sin cambios en servicios externos.
+
 ## Misión Elo adaptativa · 18 de diciembre de 2026 · Local sobre 900af083
 
 Herramientas tiene una sola entrada de Ajedrez. En `/herramientas/ajedrez`

@@ -1,6 +1,12 @@
 .page:global(.wlp-page) {
   --wlp-shell: 1024px;
-  --wlp-accent: var(--wlp-accent-lectura);
+  --wlp-ink: light-dark(#172d50, #f2f8ff);
+  --wlp-muted: light-dark(#4c6380, #bed0e4);
+  --wlp-accent: light-dark(#006d5b, #60e1c1);
+  --wlp-raised: light-dark(#fff, #142540);
+  --wlp-line: light-dark(#d9e4ed, #34506c);
+  background: light-dark(#f4f8fc, #0e1c32);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   padding-top: 1.1rem;
 }
 
@@ -11,6 +17,13 @@
 .page .header {
   border: 0;
   padding: 0 0 1.2rem;
+}
+
+.page .header h1 {
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  font-weight: 800;
 }
 
 .header p,

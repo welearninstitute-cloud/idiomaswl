@@ -1,6 +1,8 @@
 .page {
+  color-scheme: light dark;
   min-height: 100dvh;
-  background: #f5f2eb;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: light-dark(#f4f8fc, #0e1e34);
 }
 
 .topbar {
@@ -9,14 +11,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.55rem clamp(0.8rem, 3vw, 1.8rem);
-  border-bottom: 1px solid #dedbd1;
-  background: #fffdf9;
-  color: #164d3b;
+  padding: 0.55rem max(clamp(0.8rem, 3vw, 2.25rem), calc((100% - 1108px) / 2));
+  border-bottom: 1px solid light-dark(#d7e4ee, #365373);
+  background: light-dark(#fff, #142540);
+  color: light-dark(#006d5b, #63e1c1);
 }
 
 .backLink {
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.875rem;
   font-weight: 800;
   text-decoration: none;
 }
@@ -28,7 +33,7 @@
 }
 
 .title {
-  color: #728078;
+  color: light-dark(#4a627e, #b8cbde);
   font-size: 0.74rem;
   font-weight: 750;
 }
@@ -39,12 +44,14 @@
   height: calc(100vh - 48px);
   height: calc(100dvh - 48px);
   border: 0;
-  background: #f5f2eb;
+  background: light-dark(#f4f8fc, #0e1e34);
 }
 
 @media (max-width: 600px) {
   .topbar {
     min-height: 44px;
+    gap: 8px;
+    padding-block: 0.35rem;
   }
 
   .title {
@@ -59,7 +66,8 @@
 
 .activityTitle {
   margin: 0;
-  font-size: .95rem;
+  color: light-dark(#172d50, #f2f8ff);
+  font-size: 1rem;
   font-weight: 750;
   text-align: right;
 }

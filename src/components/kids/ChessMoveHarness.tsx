@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { chessEloPath } from '@/data/herramientas/ajedrez';
@@ -9,19 +9,27 @@ import styles from './ChessMoveHarness.module.css';
 const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 const ranks = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 type Square = `${(typeof files)[number]}${(typeof ranks)[number]}`;
-type Piece = { glyph: string; label: string; color: 'white' | 'black' };
+type Piece = { sprite: string; label: string; color: 'white' | 'black' };
 type Challenge = { from: Square; to: Square; instruction: string; hint: string; explanation: string };
 type Attempt = { square: Square; result: 'retry' | 'correct'; sequence: number };
 
 const startingPosition: Partial<Record<Square, Piece>> = {
-  a1: { glyph: '♖', label: 'torre blanca', color: 'white' },
-  e1: { glyph: '♔', label: 'rey blanco', color: 'white' },
-  e2: { glyph: '♙', label: 'peón blanco', color: 'white' },
-  g1: { glyph: '♘', label: 'caballo blanco', color: 'white' },
-  a7: { glyph: '♟', label: 'peón negro', color: 'black' },
-  e8: { glyph: '♚', label: 'rey negro', color: 'black' },
-  h8: { glyph: '♜', label: 'torre negra', color: 'black' },
+  a1: { sprite: 'wr', label: 'torre blanca', color: 'white' },
+  e1: { sprite: 'wk', label: 'rey blanco', color: 'white' },
+  e2: { sprite: 'wp', label: 'peón blanco', color: 'white' },
+  g1: { sprite: 'wn', label: 'caballo blanco', color: 'white' },
+  a7: { sprite: 'bp', label: 'peón negro', color: 'black' },
+  e8: { sprite: 'bk', label: 'rey negro', color: 'black' },
+  h8: { sprite: 'br', label: 'torre negra', color: 'black' },
 };
+
+// A travelling piece spans its entire square. Offsets stay correct on resize.
+function travelOffset({ from, to }: Challenge): CSSProperties {
+  return {
+    '--from-x': `${(from.charCodeAt(0) - to.charCodeAt(0)) * 100}%`,
+    '--from-y': `${(Number(to[1]) - Number(from[1])) * 100}%`,
+  } as CSSProperties;
+}
 
 const challenges: readonly Challenge[] = [
   {
@@ -114,13 +122,18 @@ export default function ChessMoveHarness() {
   }
 
   return (
-    <section id="practica" className={styles.harness} aria-labelledby="chess-harness-title" data-testid="chess-move-harness">
+    <section id="practica" data-chess-page="" className={styles.harness} aria-labelledby="chess-harness-title" data-testid="chess-move-harness">
       <h2 id="chess-harness-title">Ejercicios de ajedrez para niños en inglés</h2>
-      <p>Sigue la instrucción y mueve la pieza en el tablero. Son tres retos desde cero, sin registro.</p>
+      <p className={styles.lead}>Sigue la instrucción y mueve la pieza en el tablero. Son tres retos desde cero, sin registro.</p>
 
       <div className={styles.layout}>
         <div className={styles.instructions}>
-          <h3 ref={instructionRef} tabIndex={-1} aria-describedby="chess-move-instruction">Reto {challengeIndex + 1} de {challenges.length}</h3>
+          <div className={styles.challenge}>
+            <h3 ref={instructionRef} tabIndex={-1} aria-describedby="chess-move-instruction">Reto {challengeIndex + 1} de {challenges.length}</h3>
+            <div aria-hidden="true" className={styles.progress}>
+              {challenges.map(({ from }, i) => <span key={from} data-active={i <= challengeIndex} />)}
+            </div>
+          </div>
           <p className={styles.prompt} id="chess-move-instruction" lang="en">{challenge.instruction}</p>
           <p id="chess-board-help">Toca primero la pieza y después la casilla de destino. Con teclado, usa las flechas y pulsa Enter.</p>
         </div>
@@ -161,8 +174,13 @@ export default function ChessMoveHarness() {
                   {piece && <span
                     key={attempt?.result === 'retry' && isSelected ? attempt.sequence : 'piece'}
                     aria-hidden="true"
-                    className={[styles.piece, piece.color === 'black' && styles.pieceDark, attempt?.result === 'retry' && isSelected && styles.pieceRefuse].filter(Boolean).join(' ')}
-                  >{piece.glyph}</span>}
+                    style={squareResult === 'correct' ? travelOffset(challenge) : undefined}
+                    className={[styles.piece, attempt?.result === 'retry' && isSelected && styles.pieceRefuse].filter(Boolean).join(' ')}
+                  >
+                    <svg viewBox="0 0 40 40" focusable="false">
+                      <use href={`/kids/ingles-ajedrez/practica/vendor/cm-chessboard/assets/pieces/standard.svg#${piece.sprite}`} />
+                    </svg>
+                  </span>}
                   {squareResult && <span className={styles.targetIcon} aria-hidden="true">{squareResult === 'correct' ? '✓' : '×'}</span>}
                 </button>
               );
@@ -180,7 +198,7 @@ export default function ChessMoveHarness() {
               Reiniciar reto
             </button>
             {solved && (
-              <button type="button" className={styles.actionButton} onClick={() => startChallenge(lastChallenge ? 0 : challengeIndex + 1)}>
+              <button type="button" className={`${styles.actionButton} ${styles.nextButton}`} onClick={() => startChallenge(lastChallenge ? 0 : challengeIndex + 1)}>
                 {lastChallenge ? 'Volver al primer reto' : 'Siguiente reto'}
               </button>
             )}
@@ -200,12 +218,10 @@ export default function ChessMoveHarness() {
           ))}</ol>
         </details>
       </noscript>
-      <p className={styles.afterBoard}>
+      <nav aria-label="Más ajedrez" className={styles.afterBoard}>
         <Link href={chessEloPath} prefetch={false}>Descubrir mi nivel con el test de Elo gratis</Link>
-      </p>
-      <p className={styles.afterBoard}>
         <Link href="/herramientas/ajedrez" prefetch={false}>Practicar mates, tácticas y aperturas en inglés</Link>
-      </p>
+      </nav>
     </section>
   );
 }
