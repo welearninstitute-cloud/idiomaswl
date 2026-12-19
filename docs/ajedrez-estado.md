@@ -1,9 +1,16 @@
 # Estado del entrenador de ajedrez
 
+## Ubicación de los accesos · 19 de diciembre de 2026
+
+Por decisión del propietario, `/practica` se dedica a idiomas y exámenes.
+Mantener Misión Elo y las actividades de ajedrez en Herramientas y Kids.
+Al integrar cambios de ajedrez, comprobar que no se reintroduzcan las tarjetas
+ni la mención al tablero en `practica/PracticaClient.tsx`.
+
 ## Test de Elo · 18 de diciembre de 2026 · Probado en local
 
 La página pública prevista es `/herramientas/ajedrez/test-elo`. Está enlazada
-desde Práctica, el menú de ajedrez y el tablero de Kids. Conserva las seis actividades
+desde el menú de ajedrez y el tablero de Kids. Conserva las seis actividades
 del entrenador con sus rutas actuales. El mapa del sitio incluye la página
 del test una vez. La explicación, las preguntas frecuentes y los enlaces de
 práctica se entregan en HTML fuera del tablero.

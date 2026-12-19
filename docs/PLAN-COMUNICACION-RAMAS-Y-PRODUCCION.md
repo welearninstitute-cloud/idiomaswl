@@ -5,6 +5,19 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## ChatLab en ocho idiomas y portada de Práctica · 19 de diciembre de 2026
+
+- Base `publish/main@50fa044f`. Una sola publicación por Git para el lote autorizado.
+  El propietario solicita conservar solo producción una vez verificado el dominio.
+  La versión anterior se puede recuperar desde el historial de `main`.
+- Alemán, italiano, japonés, coreano y ruso se suman a inglés, portugués y francés
+  en Historias, B1 y B2. Cada idioma tiene su propia partida e informe docente.
+  Se mantienen los audios originales de Dan. Los MP3 se piden al reproducirlos
+  y las fotos y tipografías de las guías reutilizan los materiales aprobados.
+- Las tarjetas de Misión Elo y Práctica de ajedrez se mantienen fuera de `/practica`
+  por indicación del propietario. El entrenador, el test y los accesos de Herramientas
+  y Kids conservan sus rutas. El equipo de ajedrez confirmó la ubicación.
+
 ## ChatLab en tres idiomas · 18 de diciembre de 2026
 
 - Rama local `codex/chatlab-pausa` sobre `publish/main@900af083`. Una publicación autorizada por Git

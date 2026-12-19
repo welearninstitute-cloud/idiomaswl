@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ const HABILIDADES = [
     href: '/practica/italiano/b2/escritura',
     available: true,
   },
+  chatLabCards.italiano,
 ];
 
 export default function ItalianoB2Page() {

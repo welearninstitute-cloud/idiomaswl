@@ -18,6 +18,14 @@ async function expectNoOverflow(root: Locator) {
 
 test.use({ viewport: { width: 320, height: 640 }, contextOptions: { reducedMotion: 'reduce' } })
 
+test('Práctica de idiomas conserva su catálogo sin tarjetas de ajedrez', async ({ page }) => {
+  await page.goto('/practica')
+  const catalog = page.locator('section.wl-section').filter({ has: page.locator('.wl-exams-catalog') })
+  await expect(catalog.getByRole('heading', { name: 'IELTS Academic' })).toBeVisible()
+  await expect(catalog.locator(`a[href^="${hub}"]`)).toHaveCount(0)
+  await expect(catalog).not.toContainText(/ajedrez|Misión Elo/i)
+})
+
 test('Herramientas lleva a las seis tarjetas bilingües de ajedrez', async ({ page }) => {
   await page.goto('/herramientas')
   const card = page.getByRole('link', { name: /Práctica de ajedrez/i })

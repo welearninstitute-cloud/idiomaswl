@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -52,6 +53,7 @@ const HABILIDADES = [
     desc: 'Guida + quest con XP: domina ci, ne, gli, le, vi in 6 livelli progressivi dentro grammatica B1.',
     count: '6 livelli · 48 esercizi', href: '/practica/italiano/b1/particelle', available: true,
   },
+  chatLabCards.italiano,
 ];
 
 export default function ItalianoB1Page() {
@@ -71,7 +73,7 @@ export default function ItalianoB1Page() {
         levelLabel="B1"
         eyebrow="Italiano B1 — Intermedio"
         title="Elige una habilidad"
-        lead="Sette percorsi per l&apos;italiano intermedio. Practica il congiuntivo, il condizionale, le particelle pronominali y i pronomi relativi."
+        lead="Otto percorsi per l&apos;italiano intermedio. Esercitati con il congiuntivo, il condizionale, le particelle pronominali e i pronomi relativi."
         accent="#009246"
         skills={HABILIDADES}
         tip={

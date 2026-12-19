@@ -1,5 +1,6 @@
 import SkillHub from '@/components/practica/SkillHub'
 import type { Metadata } from 'next';
+import { chatLabCards } from '@/data/practica/chatlab';
 import { CourseSchema } from '@/components/practica/EducationSchema';
 import { PracticaWABanner } from '@/components/PracticaWABanner';
 import { listeningCard } from '@/data/practica/series/page-copy';
@@ -12,7 +13,7 @@ const ESCUCHA = listeningCard(
 
 export const metadata: Metadata = {
   title: 'Ruso B1 — Elige una habilidad',
-  description: 'Ruso B1: aspectos verbales (совершенный/несовершенный), caso instrumental, genitivo plural, condicionales con бы y participios. 6 habilidades interactivas.',
+  description: 'Practica ruso B1 con ChatLab y seis habilidades. Repasa los aspectos verbales, el instrumental, el genitivo plural y los condicionales con бы.',
   alternates: { canonical: 'https://www.idiomaswl.com/practica/ruso/b1' },
 };
 
@@ -47,6 +48,7 @@ const HABILIDADES = [
     desc: ESCUCHA.desc,
     count: ESCUCHA.count, href: '/practica/ruso/b1/escucha', available: true,
   },
+  chatLabCards.ruso,
 ];
 
 export default function RusoB1Page() {
@@ -66,7 +68,7 @@ export default function RusoB1Page() {
         levelLabel="B1"
         eyebrow="Русский B1 — Промежуточный (Promezhutochny)"
         title="Elige una habilidad"
-        lead="Seis habilidades para el ruso intermedio. Practica los aspectos verbales, el caso instrumental y las oraciones condicionales."
+        lead="Seis habilidades y conversaciones en ChatLab para el ruso intermedio. Practica los aspectos verbales, el caso instrumental y las oraciones condicionales."
         accent="#cc0000"
         skills={HABILIDADES}
         tip={
