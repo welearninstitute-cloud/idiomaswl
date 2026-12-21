@@ -16,6 +16,10 @@ import { theTipScreen } from './ingles/the-tip-screen';
 import { theCashBar } from './ingles/the-cash-bar';
 import { theRentReceipt } from './ingles/the-rent-receipt';
 import { theInterpreter } from './ingles/the-interpreter';
+import { thePriceOfASecondDate } from './ingles/the-price-of-a-second-date';
+import { justSixWeeks } from './ingles/just-six-weeks';
+import { twoResignationLetters } from './ingles/two-resignation-letters';
+import { thatsMyDivorce } from './ingles/thats-my-divorce';
 import { dasGesperrteHandy } from './aleman/das-gesperrte-handy';
 import { dasKassenbuchDesGrossvaters } from './aleman/das-kassenbuch-des-grossvaters';
 import { leTelephoneVerrouille } from './frances/le-telephone-verrouille';
@@ -58,7 +62,10 @@ export const HISTORIA_LANGS: Record<HistoriaLang, HistoriaLangMeta> = {
 // la opción correcta donde caiga —es más fácil redactarlas así— y el reparto de
 // posiciones se hace aquí, una sola vez. Ver la nota en types.ts sobre por qué.
 const raw: Record<HistoriaLang, Historia[]> = {
-  ingles:    [theLockedPhone, theGrandfathersLedger, theTipScreen, theCashBar, theInterpreter, theRentReceipt],
+  ingles:    [
+    theLockedPhone, theGrandfathersLedger, theTipScreen, theCashBar, theInterpreter,
+    theRentReceipt, thePriceOfASecondDate, justSixWeeks, twoResignationLetters, thatsMyDivorce,
+  ],
   aleman:    [dasGesperrteHandy, dasKassenbuchDesGrossvaters],
   frances:   [leTelephoneVerrouille, leCarnetDuGrandPere],
   italiano:  [ilTelefonoCapovolto, ilQuadernoDelNonno],
