@@ -172,14 +172,13 @@ def check_pdf(path, guide, edition, examples, exercise):
     return keys
 
 
-def verify(catalog, folder):
+def verify(catalog, folder, practice):
     guides = {(g['locale'], g['section']): g for g in catalog}
     require(len(catalog) == 48 and set(guides) == {(l, s) for l in LOCALES for s in SECTIONS},
             'el catálogo debe tener 6 misiones únicas en cada uno de los 8 idiomas')
     examples = {}
     for source in sorted(HERE.glob('examples-*.json')):
         examples.update(read(source))
-    practice = read(HERE / 'practice.json')
     for kind in ('oral', 'prompts', 'speech'):
         for source in sorted(HERE.glob(kind + ('*.json' if kind == 'speech' else '-*.json'))):
             for locale, tasks in read(source).items():
@@ -209,6 +208,6 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     args = parser.parse_args()
     try:
-        verify(read(args.catalog), args.folder)
+        verify(read(args.catalog), args.folder, read(args.catalog.parent / 'practice.json'))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

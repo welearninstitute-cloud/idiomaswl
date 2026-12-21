@@ -12,7 +12,7 @@ En Administración, entra en **ChatLab** o en **Estudiantes → ChatLab · Progr
 
 ### Ejemplo para el estudio de diseño
 
-En inglés, abre **Trabajo · Misión 1 → Turno 1**. Pide que identifiquen el archivo por color y después ordenen los destinatarios. Reproduce la nota de Dan y pregunta qué significa *run it by me*. La carpeta dorada contiene el *mockup* del carrito y la azul, el *deck* para presentar la propuesta o *pitch*. Dan debe ver el diseño antes de enviarlo al hotel. Reutiliza la estructura con *Can I run an idea by you?* y pide a la clase otro ejemplo de su trabajo.
+En inglés, abre **Trabajo · Misión 1 → Turno 1**. Reproduce la nota de voz y pide que identifiquen el archivo y el orden de los destinatarios. Para revisar las opciones y las expresiones usa **Mostrar explicación**. El solucionario se consulta desde la sesión de administración.
 
 ### Descargar el material de clase
 
@@ -32,10 +32,12 @@ Los ejercicios de las páginas 1 a 4 y el repaso de las páginas 5 y 6 coinciden
 
 ## Mantenimiento
 
-Los [materiales de misión](../scripts/chatlab_handouts/README.md) se preparan fuera del servidor y se sirven desde una ruta privada de administración.
+Los [materiales de misión](../scripts/chatlab_handouts/README.md) se preparan fuera del servidor. Para descargar cualquiera de las dos ediciones desde la web, el servidor comprueba la sesión de administrador con `requireAdmin`. Cada PDF se descifra en el servidor después de la comprobación. Ambas ediciones conservan sus nombres de descarga y se abren sin contraseña.
+
+En la versión actual de Git, las 96 guías se guardan como `.pdf.enc`. Usa las dos copias con la marca V2 en el encabezado. El orden de las opciones cambió respecto de la primera edición. Si ya entregaste una copia anterior, corrígela con su pareja original. Las notas, los modelos y el léxico docentes también se cifran. Node.js utiliza AES-256-GCM con una clave exclusiva de ChatLab. En producción, `CHATLAB_GUIDES_KEY` se configura como secreto fuera del repositorio. Este cifrado protege la versión actual y deja intactos el historial de Git y las copias ya descargadas.
 
 La ruta privada `/dashboard/admin/chatlab` valida al administrador, lee perfiles y partidas paginados y comprueba cada partida con el mismo validador del informe individual. No escribe datos ni crea tablas. La ruta de guías también exige administrador. La memoria compartida almacena únicamente contenido didáctico estático.
 
-Los mensajes, el audio, las fotos y el glosario base proceden de las ocho versiones de ChatLab v4. Las notas docentes y los ejemplos adicionales viven en `src/data/practica/chatlab-lessons.ts` y `src/data/practica/chatlab-lexicon.ts`. Al cambiar un guion, conservar la correspondencia de los turnos y revisar los distractores por orden de opción en los datos originales. El orden visual puede cambiar.
+Los mensajes, el audio, las fotos y el glosario base proceden de las ocho versiones de ChatLab v4. Al cambiar un guion, conserva la correspondencia de los turnos y revisa los distractores según el orden de las opciones en los datos originales. El orden visual puede cambiar.
 
-Con Node 24, ejecuta `node --no-warnings --test tests/chatlab-*.test.mjs` desde la raíz del repositorio. La demo de revisión utiliza datos sintéticos en un simulador local externo al repositorio. El enlace de acceso de esa demo no forma parte de la aplicación.
+Con Node 24, sigue las [pruebas del material protegido](../scripts/chatlab_handouts/README.md) desde la raíz del repositorio. La demo de revisión utiliza datos sintéticos en un simulador local externo al repositorio. El enlace de acceso de esa demo no forma parte de la aplicación.

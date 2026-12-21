@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { openGuide } from '@/lib/chatlab/guide-cipher';
 import { requireAdmin } from '@/lib/auth/require-admin.server';
 import { findSection, languages } from '../shared';
 
@@ -30,8 +31,10 @@ export async function GET(request: Request) {
   const code = language.id.slice(0, 2).toUpperCase();
   const audience = edition === 'estudiante' ? 'Estudiante' : 'Docente';
   const filename = `ChatLab-${code}-${section.id}-${audience}.pdf`;
-  const pdf = await readFile(join(process.cwd(), 'private/chatlab-missions', filename)).catch(() => null);
-  if (!pdf) return unavailable();
+  const pdf = await readFile(join(process.cwd(), 'private/chatlab-missions', filename + '.enc'))
+    .then(data => openGuide(filename, data))
+    .catch(() => null);
+  if (!pdf || pdf.subarray(0, 5).toString() !== '%PDF-') return unavailable();
   return new Response(new Uint8Array(pdf), {
     headers: {
       ...headers,

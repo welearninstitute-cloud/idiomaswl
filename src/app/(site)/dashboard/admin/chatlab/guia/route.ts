@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const sections = url.searchParams.getAll('section');
   const headers = { 'Cache-Control': 'private, no-store' };
   if (language && sections.length === 1 && await requireAdmin().catch(() => null)) {
-    const guide = await teachingGuide(language.id, sections[0]);
+    const guide = await teachingGuide(language.id, sections[0]).catch(() => null);
     if (guide) return Response.json(guide, { headers });
   }
   return new Response('Guía no disponible.', { status: 404, headers });

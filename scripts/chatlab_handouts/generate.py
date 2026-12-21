@@ -38,12 +38,6 @@ WHITE = '#ffffff'
 DIRECTIVES = re.compile('[☀☕\ufe0f🍒🎉🎨🐾😂😄😬🏆]')
 CJK = re.compile('[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]')
 NON_LATIN = re.compile('[\u0400-\u04ff\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]')
-# Permutations are fixed for the print pair. The web activity shuffles them again.
-ORDERS = ((1, 0, 2), (2, 1, 0), (0, 2, 1), (2, 0, 1), (1, 2, 0), (0, 1, 2))
-ORDER_BY_MISSION = {'office-1': (0, 1, 2), 'office-2': (4, 2, 3), 'office-3': (5, 3, 1),
-                    'girls-1': (2, 4, 0), 'girls-2': (3, 5, 4), 'girls-3': (1, 0, 5)}
-
-
 def load(filename):
     return json.loads(filename.read_text(encoding='utf-8'))
 
@@ -87,7 +81,9 @@ class Handout:
         self.primary, self.blue, self.light = self.palette['top']
         self.red = self.palette['bottom'][0] if self.code != 'pt' else '#855500'
         self.ink, self.muted, self.band, self.rule = [self.palette[x] for x in ('ink', 'muted', 'band', 'rule')]
-        self.orders = dict(zip((0, 2, 3), [ORDERS[i] for i in ORDER_BY_MISSION[self.section]]))
+        orders = practice['orders']
+        assert len(orders) == 3 and all(sorted(o) == [0, 1, 2] for o in orders)
+        self.orders = dict(zip((0, 2, 3), orders))
         self.speakers = {s['speaker']: ROOT / 'public' / s['portrait'][1:]
                          for s in self.t + [o['branch'] for o in self.t[1]['choices']]}
         self.vocab = sorted(guide['vocab'], key=lambda w: w['turn'])
@@ -198,7 +194,7 @@ class Handout:
             self.c.bookmarkPage(entry)
             self.c.addOutlineEntry(heading, entry)
         trail = 'CHATLAB   /   ' + self.lang.name.upper() + '   /   ' + self.m['thread'].split(' · ')[0].upper()
-        self.text(L, 114.5, trail + '   /   0' + self.section[-1], 352, 8.8, 'Code', self.blue)
+        self.text(L, 114.5, trail + '   /   0' + self.section[-1] + '   /   V2', 352, 8.8, 'Code', self.blue)
         self.text(E, 114.5, 'GUÍA DOCENTE' if self.teacher else self.lang.edition.upper(), 135, 8.8, 'Code', self.red, 'right')
         self.line(131)
         self.text(L, 143, heading, U-101, 26 if self.n == 1 else 23, 'Heading', self.primary, minimum=16)
@@ -512,7 +508,7 @@ def main():
         cache = args.cache or Path(tmp)
         prepare(cache, args.japanese)
         register_fonts(cache)
-        practice, speech = load(HERE/'practice.json'), load(HERE/'speech.json')
+        practice, speech = load(args.catalog.parent / 'practice.json'), load(HERE/'speech.json')
         examples = {}
         for path in HERE.glob('examples-*.json'):
             examples.update(load(path))

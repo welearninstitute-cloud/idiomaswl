@@ -167,9 +167,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/dashboard/admin/chatlab{,/guia}': [
       'public/chatlab/v4/{index,pt,fr,de,it,ja,ko,ru}.html',
+      'private/chatlab-missions/teaching.json.enc',
     ],
     '/dashboard/admin/chatlab/handout': [
-      'private/chatlab-missions/ChatLab-{EN,PT,FR,DE,IT,JA,KO,RU}-{office,girls}-{1,2,3}-{Estudiante,Docente}.pdf',
+      'private/chatlab-missions/ChatLab-{EN,PT,FR,DE,IT,JA,KO,RU}-{office,girls}-{1,2,3}-{Estudiante,Docente}.pdf.enc',
     ],
     '/api/conjugador': ['public/conjugador-datos/*.json', 'src/data/conjugador/*-formas.tsv.gz'],
     '/conjugador/**': ['public/conjugador-datos/*.json'],

@@ -59,7 +59,9 @@ opciones y los canarios de privacidad. Corre en `prebuild`.
 
 ### ChatLab en el panel docente
 
-En la rama de preparación se incluyen [96 guías privadas](../scripts/chatlab_handouts/README.md) de las seis misiones de grupo por idioma. Los archivos originales se generan con la plantilla horizontal a partir de los guiones. Los conserva `private/chatlab-missions` y los sirve `/dashboard/admin/chatlab/handout` después de comprobar el acceso de administrador.
+Las seis misiones de grupo en cada uno de los ocho idiomas tienen [dos ediciones por misión](../scripts/chatlab_handouts/README.md). Las 96 guías se generan a partir de los guiones con el membrete horizontal y la paleta de cada idioma.
+
+En la versión actual de Git las 48 parejas de la edición V2 se conservan cifradas con extensión `.pdf.enc`. Las notas, los modelos y el léxico docentes también se cifran. El [panel docente](chatlab-aula.md) entrega ambas ediciones con sus nombres PDF habituales. La ruta `/dashboard/admin/chatlab/handout` verifica al administrador con `requireAdmin` antes de descifrar cada documento. La clave de producción se mantiene fuera de Git. El cifrado no modifica el historial.
 
 ## Cómo está montado
 

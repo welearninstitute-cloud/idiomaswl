@@ -134,3 +134,12 @@ tmp-catas-historias/
 
 # Supabase CLI local cache
 supabase/.temp/
+
+# ChatLab print files and unpublished editorial material are local only.
+private/chatlab-missions/*.pdf
+private/chatlab-missions/*.json
+private/chatlab-preview/
+scripts/chatlab_handouts/practice.json
+scripts/chatlab_handouts/teaching.json
+scripts/chatlab_handouts/catalog.json
+scripts/chatlab_handouts/handouts/

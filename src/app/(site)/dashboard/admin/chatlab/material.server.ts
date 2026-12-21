@@ -1,8 +1,7 @@
 import 'server-only';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { lessonsFor } from '@/data/practica/chatlab-lessons';
-import { teacherLexicon, type Category } from '@/data/practica/chatlab-lexicon';
+import { lessonsFor, wordsFor, type Category } from '@/data/practica/chatlab-lessons';
 import type { ChatLabClass } from '@/lib/student-dashboard/chatlab-class';
 import { findSection, languages, normalize, type Locale } from './shared';
 
@@ -108,7 +107,7 @@ export interface Guide {
 
 function words(guide: Guide, glossary: Word[]) {
   const dictionary = new Map<string, Lexeme>();
-  for (const [term, category, meaning, example] of teacherLexicon[guide.locale]?.[guide.section] ?? []) {
+  for (const [term, category, meaning, example] of wordsFor(guide.locale, guide.section)) {
     dictionary.set(normalize(term), { term, category, meaning, example, detail: '' });
   }
   for (const [term, meaning, detail] of glossary) {

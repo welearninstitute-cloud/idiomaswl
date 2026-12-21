@@ -5,6 +5,12 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Protección de las guías de ChatLab · 21 de diciembre de 2026
+
+- Se conserva el historial. La edición V2 cifra ambas copias de las 48 misiones, las notas, el léxico, los modelos y el orden de las alternativas. Las copias de ediciones previas siguen en el historial.
+- Los PDF se abren desde [Administración](chatlab-aula.md) tras comprobar la sesión. Cada documento mantiene su nombre. Para comparar respuestas de una pareja de guías se requiere la misma edición.
+- El proceso de [preparación y validación](../scripts/chatlab_handouts/README.md) mantiene los originales fuera de Git. Producción comprueba la clave y el inventario antes de compilar. Sin migraciones ni nuevas dependencias de almacenamiento.
+
 ## Publicación conjunta de ChatLab y Ajedrez · 19 de diciembre de 2026
 
 Se integran `9e59faa5` y `b0b47c5f` sobre `0a43cef4`. Ambos comparten una sola publicación por Git desde `main`. Verificar las dos ediciones de las guías de los ocho idiomas desde la sesión de administración y las animaciones del entrenador en el dominio de producción antes de limpiar despliegues.
