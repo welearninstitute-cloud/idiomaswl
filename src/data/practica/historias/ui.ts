@@ -8,6 +8,14 @@
 
 export interface StoryUI {
   back: string;
+  saved: string;
+  saveHint: string;
+  noStorage: string;
+  saveExit: string;
+  resume: string;
+  restart: string;
+  confirmReset: string;
+  questions: (n: number) => string;
   begin: string;
   structure: string;
   partOf: (n: number, total: number, kind: string) => string;
@@ -67,7 +75,15 @@ export interface StoryUI {
 }
 
 const EN: StoryUI = {
-  back: '← Back',
+  back: 'Back',
+  saved: 'Saved in this browser',
+  saveHint: 'Your progress is saved automatically in this browser.',
+  noStorage: 'This browser cannot save your progress. Keep this tab open.',
+  saveExit: 'Save & exit',
+  resume: 'Resume',
+  restart: 'Start over',
+  confirmReset: 'Clear your answers, notes and progress for this story and start over?',
+  questions: n => n + ' questions',
   begin: 'Begin →',
   structure: 'Structure',
   partOf: (n, total, kind) => `Part ${n} of ${total} · ${kind}`,
@@ -104,13 +120,13 @@ const EN: StoryUI = {
   continueQuestions: 'Continue to questions →',
   voiceNote: name => `${name}'s Voice Note`,
   comprehensionOf: name => `${name} — Comprehension`,
-  bigPicture: 'Big Picture — Both Perspectives',
+  bigPicture: 'Big picture — Comparing the accounts',
   correct: '✅ Correct',
   notQuite: '❌ Not quite',
   nextQuestion: 'Next question →',
   continueLabel: 'Continue →',
   results: 'Results',
-  completedAll: "You've completed all four sections.",
+  completedAll: "You've completed all sections.",
   correctAnswers: 'Correct answers',
   vocabList: n => `Vocabulary list — words you marked across all sections (${n})`,
   discussionPrompt: 'Discussion Prompt',
@@ -118,7 +134,7 @@ const EN: StoryUI = {
   tryAgain: 'Try again →',
   backToSection: '← Back to the stories',
   writePlaceholder: 'Write here… (English or Spanish, both are fine)',
-  clickAnyWord: '👆 Click any word to see its translation · Click again to mark as unknown',
+  clickAnyWord: '👆 Click a word to translate and save it. Click again to remove it.',
   noTranslation: '(no translation — add to your vocabulary list)',
   audioPendingTitle: 'Recording in production',
   audioPendingBody:
@@ -133,7 +149,15 @@ const EN: StoryUI = {
 };
 
 const ES: StoryUI = {
-  back: '← Volver',
+  back: 'Atrás',
+  saved: 'Guardado en este navegador',
+  saveHint: 'Tu avance se guarda automáticamente en este navegador.',
+  noStorage: 'Este navegador no puede guardar tu avance. Mantén abierta esta pestaña.',
+  saveExit: 'Guardar y salir',
+  resume: 'Continuar',
+  restart: 'Empezar de nuevo',
+  confirmReset: '¿Quieres borrar las respuestas, notas y el avance de esta historia para volver a empezar?',
+  questions: n => n + ' preguntas',
   begin: 'Empezar →',
   structure: 'Cómo está montado',
   partOf: (n, total, kind) => `Parte ${n} de ${total} · ${kind}`,
@@ -170,13 +194,13 @@ const ES: StoryUI = {
   continueQuestions: 'Continuar a las preguntas →',
   voiceNote: name => `Nota de voz de ${name}`,
   comprehensionOf: name => `${name} — Comprensión`,
-  bigPicture: 'Las dos versiones a la vez',
+  bigPicture: 'Compara las versiones',
   correct: '✅ Correcto',
   notQuite: '❌ No exactamente',
   nextQuestion: 'Siguiente pregunta →',
   continueLabel: 'Continuar →',
   results: 'Resultados',
-  completedAll: 'Completaste las cuatro partes.',
+  completedAll: 'Completaste todas las partes.',
   correctAnswers: 'Respuestas correctas',
   vocabList: n => `Tu lista de vocabulario — palabras que marcaste en todo el ejercicio (${n})`,
   discussionPrompt: 'Para discutir',
@@ -184,7 +208,7 @@ const ES: StoryUI = {
   tryAgain: 'Intentar de nuevo →',
   backToSection: '← Volver a las historias',
   writePlaceholder: 'Escribe aquí… (en español o en el idioma, como te salga)',
-  clickAnyWord: '👆 Haz clic en cualquier palabra para verla traducida · Otro clic la marca como desconocida',
+  clickAnyWord: '👆 Toca una palabra para traducirla y guardarla. Tócala de nuevo para quitarla.',
   noTranslation: '(sin traducción — añádela a tu lista)',
   audioPendingTitle: 'Grabación en producción',
   audioPendingBody:

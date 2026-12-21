@@ -1,8 +1,7 @@
 // ─── Historias — modelo de datos ──────────────────────────────────────────────
 //
-// Una «historia» es un ejercicio de comprensión integrada B1–B2: un narrador
-// escrito, dos notas de voz que se contradicen y 19 preguntas que obligan a
-// sostener las dos versiones a la vez.
+// Una historia combina la lectura del narrador, las notas de voz de los
+// personajes y preguntas que invitan a comparar sus versiones.
 //
 // Todo el contenido vive aquí como datos puros. El motor
 // (`src/components/practica/StoryEngine.tsx`) no sabe de qué idioma se trata:
@@ -178,4 +177,22 @@ export function totalParts(h: Historia): number {
 /** Una historia está completa cuando todas sus notas de voz tienen grabación. */
 export function hasAudio(h: Historia): boolean {
   return h.voices.every(v => v.audioSrc !== null);
+}
+
+/** Las tarjetas y el buscador solo cuentan notas que ya se pueden escuchar. */
+export function storyAudioLabel(historias: Historia[]): string {
+  const count = historias.reduce((n, h) => n + h.voices.filter(v => v.audioSrc).length, 0);
+  return count ? `${count} ${count === 1 ? 'audio' : 'audios'}` : '';
+}
+
+/** El verificador de SEO evalúa el mismo texto que usa la página. */
+export function historiasHubSnippet(historias: Historia[], idioma: string) {
+  const preguntas = historias.reduce((n, h) => n + totalQuestions(h), 0);
+  const audios = storyAudioLabel(historias);
+  const recursos = audios ? ` y ${audios} con transcripción` : ' con transcripción interactiva';
+  return {
+    title: `Historias en ${idioma} — lectura y comprensión auditiva`,
+    description: `Practica con ${historias.length} historias en ${idioma}${recursos}. ` +
+      `Compara las versiones y responde ${preguntas} preguntas de comprensión.`,
+  };
 }

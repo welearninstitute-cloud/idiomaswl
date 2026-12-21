@@ -10,10 +10,12 @@
 // Falla (exit 1) si:
 //   • una posición concentra más del 40 % de las respuestas correctas
 //   • alguna posición se queda por debajo del 10 %
+//   • se repite la ruta de una historia o falta un audio local anunciado
 //   • una historia no tiene la forma esperada (2–4 voces, ~5 preguntas cada una)
 //   • hay opciones repetidas dentro de una pregunta
 //   • una explicación se refiere a una opción por su letra (el reparto la movería)
 
+import { statSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
 // Node lee TypeScript, pero no resuelve los imports sin extensión que usa el
@@ -70,8 +72,18 @@ let totalQ = 0;
 const LETTER_REF = /\bopci[óo]n(es)?\s+[A-D]\b|\bla\s+[A-D]\)|ninguna de las anteriores|todas las anteriores/i;
 
 for (const lang of HISTORIA_LANG_KEYS) {
+  const slugs = new Set();
   for (const h of HISTORIAS_BY_LANG[lang]) {
     const id = `${lang}/${h.slug}`;
+    // La ruta también identifica el progreso guardado en el navegador.
+    if (h.lang !== lang || slugs.has(h.slug)) problems.push(`${id}: idioma incorrecto o ruta duplicada`);
+    slugs.add(h.slug);
+    for (const { audioSrc, key } of h.voices) {
+      if (!audioSrc?.startsWith('/')) continue; // El modelo permite voces todavía sin grabar.
+      const file = new URL(`../public${audioSrc}`, import.meta.url);
+      const stats = statSync(file, { throwIfNoEntry: false });
+      if (!stats?.isFile() || !stats.size) problems.push(`${id}/${key}: audio ausente o vacío en ${audioSrc}`);
+    }
     const groups = [
       ['narrador', h.narrator.questions],
       ...h.voices.map(v => [v.name, v.questions]),

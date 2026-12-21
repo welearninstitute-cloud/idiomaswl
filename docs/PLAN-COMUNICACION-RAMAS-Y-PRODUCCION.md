@@ -5,6 +5,14 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Historias en ocho idiomas · Integración aprobada el 21 de diciembre de 2026
+
+- Se integran `07ab573d`, `0523a2c1` y `fbaf1aa3` sobre `publish/main@2842018a`. El propietario aprobó la revisión local y solicita una sola publicación desde Git. Tras comprobar el dominio se retirarán los despliegues anteriores y quedará la recuperación por Git desde `2842018a961eafc09194e5d04aa4e6368efab68e`. El panel de comparación de voces es local.
+- Inglés incorpora `the-rent-receipt`, `the-price-of-a-second-date`, `just-six-weeks`, `two-resignation-letters` y `thats-my-divorce`. Alemán, francés, italiano, portugués de Brasil, coreano, japonés y ruso conservan sus dos historias anteriores y reciben ocho adaptaciones cada uno. En la versión italiana de El intérprete, la visita exige francés.
+- Cada catálogo reúne 10 historias, 28 notas de voz y 230 preguntas. El lote contiene 183 audios estáticos nuevos. Se sirven desde el sitio y se piden al entrar en la escucha. El reproductor retrocede o avanza diez segundos. El navegador guarda los borradores, las palabras, la primera respuesta, el paso y la posición de cada escucha por idioma e historia.
+- Validación local con las pruebas de progreso, catálogo, comprobación de Historias, revisión de guiones, SEO, tipografías, TypeScript y compilación. Se probaron los recorridos en Chrome, la reanudación y las solicitudes parciales de audio. El control de Historias detecta rutas duplicadas y audios locales ausentes o vacíos.
+- La verificación de producción se registra aparte para no crear otro despliegue. Debe confirmar el SHA de `main`, el destino de `www.idiomaswl.com`, los ocho catálogos, el acceso a ChatLab y una muestra de ejercicios y audios.
+
 ## Protección de las guías de ChatLab · 21 de diciembre de 2026
 
 - Se conserva el historial. La edición V2 cifra ambas copias de las 48 misiones, las notas, el léxico, los modelos y el orden de las alternativas. Las copias de ediciones previas siguen en el historial.

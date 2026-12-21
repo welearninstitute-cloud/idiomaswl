@@ -1,0 +1,101 @@
+.player {
+  --tint: color-mix(in srgb, var(--voice) 45%, var(--ink));
+  color: var(--ink);
+  background: color-mix(in srgb, var(--voice) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--voice) 19%, var(--line-soft));
+  padding: clamp(0.8rem, 3vw, 1.2rem);
+  border-radius: 16px;
+  container-type: inline-size;
+}
+
+.header, .label, .controls, .transport, .error, .player button {
+  display: flex;
+  align-items: center;
+}
+
+.header, .controls, .error {
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.header, .error { flex-wrap: wrap; }
+.header { margin-bottom: 0.55rem; }
+
+.label {
+  min-width: 0;
+  gap: 0.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: var(--tint);
+}
+
+.label svg { flex-shrink: 0; }
+.time { font: 600 0.8rem var(--mono); color: var(--ink-2); }
+
+.transport { gap: 2px; }
+.player button {
+  position: relative;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--tint);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.player button span {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.player button:not(.play):enabled:hover {
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+}
+
+.player .play {
+  width: 48px;
+  height: 48px;
+  background: var(--voice);
+  color: white;
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--voice) 24%, transparent);
+}
+
+.play:hover { filter: brightness(1.12); }
+
+.timeline {
+  accent-color: var(--tint);
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  margin: 0;
+  touch-action: pan-y;
+}
+
+.player select {
+  min-height: 44px;
+  padding: 0.35rem 0.45rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background-color: var(--surface);
+  color: var(--tint);
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  cursor: pointer;
+}
+
+.player :disabled { opacity: 0.55; cursor: default; }
+.player :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.error { font-size: 0.9rem; }
+.error button { gap: 0.45rem; width: auto; border-radius: 10px; padding-inline: 0.75rem; font-weight: 700; }
+
+@container (max-width: 410px) {
+  .header { gap: 0.25rem 0.75rem; margin-bottom: 0; }
+  .controls { flex-wrap: wrap; gap: 0.25rem; }
+  .timeline { order: -1; flex-basis: 100%; }
+}

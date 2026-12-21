@@ -15,9 +15,13 @@
 // 2. `audioSrc: null` no es un fallo: es «grabación pendiente». El alumno hace
 //    el ejercicio completo por escrito y el audio se enchufa después.
 
-import { useState, useRef, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, CircleCheck, Headphones, ListChecks, LogOut, RotateCcw } from 'lucide-react';
+import { createStorySession } from './story-progress';
+import StoryAudioPlayer from './StoryAudioPlayer';
+import styles from './StoryEngine.module.css';
 import Link from 'next/link';
-import type { Historia, StoryQuestion, StoryVoice, VoiceKey } from '@/data/practica/historias/types';
+import type { Historia, StoryQuestion, StoryVoice } from '@/data/practica/historias/types';
 import type { HistoriaLang } from '@/data/practica/historias/types';
 import { totalParts, totalQuestions } from '@/data/practica/historias/types';
 import { STORY_UI } from '@/data/practica/historias/ui';
@@ -25,26 +29,6 @@ import PdfDownloadButton from '@/components/practica/PdfDownloadButton';
 import { canRenderPdf } from '@/lib/pdf/languages';
 import { WritingFeedbackReview } from '@/components/writing/WritingFeedbackReview';
 import type { WritingAssignmentContext } from '@/lib/writing-feedback';
-
-/**
- * Cada voz recorre los mismos cinco pasos, en este orden. La fase se compone
- * como `<clave de la voz>-<paso>`: `a-listen`, `c-compare`…
- *
- * Antes estaban escritas una a una para las voces `a` y `b`. Con tres voces esa
- * lista se volvía inmanejable, así que se genera.
- */
-const VOICE_STEPS = ['listen', 'write1', 'transcript', 'compare', 'quiz'] as const;
-type VoiceStep = (typeof VOICE_STEPS)[number];
-
-type Phase =
-  | 'intro'
-  | 'narrator' | 'narrator-quiz'
-  | `${VoiceKey}-${VoiceStep}`
-  | 'final-quiz' | 'results';
-
-/** Estado de escritura y palabras marcadas, una entrada por voz. */
-interface VoiceState { write1: string; write2: string; unknown: Set<string> }
-const emptyVoiceState = (): VoiceState => ({ write1: '', write2: '', unknown: new Set() });
 
 const NARRATOR_COLOR = '#6b7280';
 const FINAL_COLOR = '#059669';
@@ -56,57 +40,6 @@ const LANGUAGE_LABELS: Record<HistoriaLang, string> = {
 /** Normaliza una palabra a la forma que usan las claves del diccionario. */
 export function dictKey(token: string): string {
   return token.replace(/[^\p{L}\p{M}]/gu, '').toLowerCase();
-}
-
-// ─── AudioPlayer ──────────────────────────────────────────────────────────────
-
-function AudioPlayer({ src, label, color }: { src: string; label: string; color: string }) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
-
-  function toggle() {
-    if (!ref.current) return;
-    if (playing) { ref.current.pause(); setPlaying(false); }
-    else { ref.current.play(); setPlaying(true); }
-  }
-
-  function fmt(s: number) {
-    if (!Number.isFinite(s)) return '0:00';
-    return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
-  }
-
-  return (
-    <div style={{ background: `${color}0d`, border: `1.5px solid ${color}33`, borderRadius: 16, padding: '1.25rem 1.5rem' }}>
-      <audio ref={ref} src={src} preload="metadata"
-        onTimeUpdate={() => setProgress(ref.current?.currentTime ?? 0)}
-        onLoadedMetadata={() => setDuration(ref.current?.duration ?? 0)}
-        onEnded={() => { setPlaying(false); setProgress(0); }}
-      />
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <button onClick={toggle} aria-label={playing ? 'Pausa' : 'Reproducir'}
-          style={{ width: 48, height: 48, borderRadius: '50%', background: color, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', color: '#fff', flexShrink: 0, boxShadow: `0 4px 16px ${color}44` }}>
-          {playing ? '⏸' : '▶'}
-        </button>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 700, color, marginBottom: '0.4rem', fontFamily: 'var(--mono)', letterSpacing: '0.04em' }}>🎙 {label}</div>
-          <div style={{ position: 'relative', height: 6, background: 'var(--line-soft)', borderRadius: 4, overflow: 'hidden', cursor: 'pointer' }}
-            onClick={e => {
-              if (!ref.current || !duration) return;
-              const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-              ref.current.currentTime = ((e.clientX - rect.left) / rect.width) * duration;
-            }}
-          >
-            <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: duration ? `${(progress / duration) * 100}%` : '0%', background: color, borderRadius: 4, transition: 'width 0.1s linear' }} />
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--muted)', marginTop: '0.3rem', fontFamily: 'var(--mono)' }}>
-            <span>{fmt(progress)}</span><span>{fmt(duration)}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ─── AudioPending ─────────────────────────────────────────────────────────────
@@ -164,7 +97,7 @@ function ClickableText({ paragraphs, dict, unknown, onToggle, hintLabel, noTrans
                       title={hasDict ? dict[clean] : undefined}
                       style={{
                         cursor: 'pointer',
-                        textDecoration: isUnknown ? 'underline' : 'none',
+                        textDecorationLine: isUnknown ? 'underline' : 'none',
                         textDecorationColor: '#f59e0b',
                         textDecorationThickness: '2px',
                         color: isUnknown ? '#d97706' : 'inherit',
@@ -211,6 +144,7 @@ function WriteBox({ prompt, value, onChange, onSubmit, submitLabel, color, hint,
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
+        aria-label={prompt}
         rows={5}
         style={{ width: '100%', padding: '0.85rem 1rem', fontSize: '0.95rem', borderRadius: 12, border: `1.5px solid ${color}33`, background: 'var(--bg)', color: 'var(--ink)', fontFamily: 'inherit', lineHeight: 1.6, resize: 'vertical', outline: 'none', boxSizing: 'border-box' }}
         onFocus={e => { (e.target as HTMLTextAreaElement).style.borderColor = `${color}88`; }}
@@ -235,7 +169,7 @@ function CompareView({ write1, write2, unknown, dict, color, onContinue, labels 
   const list = Array.from(unknown);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ background: 'var(--bg-1)', border: `1.5px solid ${color}22`, borderRadius: 16, padding: '1.25rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1rem' }}>
+      <div style={{ background: 'var(--bg-1)', border: `1.5px solid ${color}22`, borderRadius: 16, padding: '1.25rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: '1rem' }}>
         <div>
           <p style={{ margin: '0 0 0.5rem', fontSize: '0.66rem', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--mono)' }}>
             🎧 {labels.without}
@@ -274,27 +208,13 @@ function CompareView({ write1, write2, unknown, dict, color, onContinue, labels 
 
 // ─── QuizBlock ────────────────────────────────────────────────────────────────
 
-function QuizBlock({ questions, color, onComplete, labels }: {
-  questions: StoryQuestion[]; color: string; onComplete: (s: boolean[]) => void;
+function QuizBlock({ questions, color, idx, chosen, pick, next, labels }: {
+  questions: StoryQuestion[]; color: string; idx: number; chosen: number | undefined;
+  pick: (option: number) => void; next: () => void;
   labels: { correct: string; notQuite: string; next: string; done: string };
 }) {
-  const [idx, setIdx] = useState(0);
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [results, setResults] = useState<boolean[]>([]);
-
   const q = questions[idx];
-  const answered = chosen !== null;
-
-  function pick(i: number) {
-    if (answered) return;
-    setChosen(i);
-    setResults(prev => [...prev, i === q.correct]);
-  }
-
-  function next() {
-    if (idx + 1 < questions.length) { setIdx(idx + 1); setChosen(null); }
-    else onComplete([...results]);
-  }
+  const answered = chosen !== undefined;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -320,7 +240,7 @@ function QuizBlock({ questions, color, onComplete, labels }: {
               else if (isChosen) { bg = 'rgba(220,38,38,0.07)'; border = '1.5px solid #dc2626'; clr = '#dc2626'; }
             }
             return (
-              <button key={i} onClick={() => pick(i)}
+              <button key={i} disabled={answered} aria-pressed={isChosen} onClick={() => pick(i)}
                 style={{ textAlign: 'left', padding: '0.85rem 1rem', borderRadius: 12, border, background: bg, color: clr, cursor: answered ? 'default' : 'pointer', fontFamily: 'inherit', fontSize: '0.9rem', lineHeight: 1.45, fontWeight: 500, transition: 'all 0.15s', display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
                 <span style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', border: `1.5px solid ${answered ? (isCorrect ? '#059669' : isChosen ? '#dc2626' : 'var(--line-soft)') : 'currentColor'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, background: answered && isCorrect ? '#059669' : answered && isChosen ? '#dc2626' : 'transparent', color: answered && (isCorrect || isChosen) ? '#fff' : 'currentColor' }}>
                   {answered && isCorrect ? '✓' : answered && isChosen ? '✗' : String.fromCharCode(65 + i)}
@@ -366,49 +286,98 @@ function SectionHeader({ n, part, title, color }: { n: string; part: string; tit
 
 // ─── Motor ────────────────────────────────────────────────────────────────────
 
-export default function StoryEngine({ historia, hubHref, hubLabel }: {
-  historia: Historia; hubHref: string; hubLabel: string;
+type Props = { historia: Historia; hubHref: string; hubLabel: string };
+
+export default function StoryEngine(props: Props) {
+  return <StorySession key={props.historia.lang + '/' + props.historia.slug} {...props} />;
+}
+
+function StorySession({ historia, hubHref, hubLabel }: Props) {
+  const [session] = useState(() => createStorySession(historia));
+  const { progress, status } = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getServerSnapshot);
+  useEffect(() => session.mount(), [session]);
+  const t = STORY_UI[historia.ui];
+  const { position, furthest, last } = progress;
+  const { steps } = session;
+  const focus = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!position && !furthest) return;
+    focus.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [position, furthest]);
+
+  const sections = [t.narrator, ...historia.voices.map(v => v.name), t.overall];
+  const currentPart = steps[position].part;
+  const active = position > 0;
+  const reviewing = active && position < furthest;
+  function restart() {
+    if (window.confirm(t.confirmReset)) {
+      session.restart();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+
+  return (
+    <div className={styles.story} lang={historia.ui} style={{ '--story-accent': historia.color } as CSSProperties}>
+      <div className={styles.bar}>
+        {active ? (
+          <button type="button" onClick={session.back}><ArrowLeft size={16} aria-hidden />{t.back}</button>
+        ) : (
+          <Link href={hubHref}><ArrowLeft size={16} aria-hidden />{hubLabel}</Link>
+        )}
+        {status === 'saved' && <span role="status" className={styles.saved}><CircleCheck size={15} aria-hidden />{t.saved}</span>}
+        {active && (
+          <div className={styles.actions}>
+            <button type="button" title={t.restart} aria-label={t.restart} onClick={restart}><RotateCcw size={16} aria-hidden /></button>
+            <Link href={hubHref}><LogOut size={16} aria-hidden />{status === 'saved' ? t.saveExit : hubLabel}</Link>
+          </div>
+        )}
+      </div>
+      {status === 'unavailable' && <p role="alert" className={styles.notice}>{t.noStorage}</p>}
+      {active && (
+        <nav className={styles.chapters} aria-label={historia.title}>
+          {sections.map((label, i) => {
+            const start = steps.findIndex(step => step.part === i + 1);
+            const done = steps[furthest].part > i + 1;
+            return (
+              <button key={start} type="button" disabled={start > furthest}
+                aria-current={i + 1 === currentPart ? 'step' : undefined}
+                onClick={() => session.review(start)} title={label}>
+                {done && <Check size={14} aria-hidden />}<span>{label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+      {reviewing && (
+        <button type="button" className={styles.resume} onClick={() => session.review(furthest)}>
+          {furthest === last ? t.results : t.resume} <ArrowRight size={15} aria-hidden />
+        </button>
+      )}
+      <div ref={focus} tabIndex={-1} className={styles.screen}>
+        <StoryScreen key={position} historia={historia} hubHref={hubHref} hubLabel={hubLabel}
+          session={session} progress={progress} restart={restart} status={status} />
+      </div>
+    </div>
+  );
+}
+
+type Session = ReturnType<typeof createStorySession>;
+function StoryScreen({ historia, hubHref, hubLabel, session, progress, restart, status }: Props & {
+  session: Session; progress: ReturnType<Session['getSnapshot']>['progress']; restart: () => void; status: ReturnType<Session['getSnapshot']>['status'];
 }) {
   const t = STORY_UI[historia.ui];
   const voices = historia.voices;
   const parts = totalParts(historia);
-
-  const [phase, setPhase] = useState<Phase>('intro');
-  const [scores, setScores] = useState<Record<string, boolean[]>>({});
-
-  const [narratorUnknown, setNarratorUnknown] = useState<Set<string>>(new Set());
-  const [voiceState, setVoiceState] = useState<Record<string, VoiceState>>(
-    () => Object.fromEntries(voices.map(v => [v.key, emptyVoiceState()])),
-  );
-
-  function saveScore(key: string, s: boolean[]) { setScores(prev => ({ ...prev, [key]: s })); }
-
-  const vs = (key: string) => voiceState[key] ?? emptyVoiceState();
-
-  function patchVoice(key: string, patch: Partial<VoiceState>) {
-    setVoiceState(prev => ({ ...prev, [key]: { ...(prev[key] ?? emptyVoiceState()), ...patch } }));
-  }
-
-  function toggleUnknown(setter: Dispatch<SetStateAction<Set<string>>>, word: string) {
-    setter(prev => {
-      const next = new Set(prev);
-      if (next.has(word)) next.delete(word); else next.add(word);
-      return next;
-    });
-  }
-
-  function toggleVoiceUnknown(key: string, word: string) {
-    setVoiceState(prev => {
-      const cur = prev[key] ?? emptyVoiceState();
-      const next = new Set(cur.unknown);
-      if (next.has(word)) next.delete(word); else next.add(word);
-      return { ...prev, [key]: { ...cur, unknown: next } };
-    });
-  }
-
-  /** La fase que sigue al terminar la voz `i`: la siguiente voz, o la final. */
-  const afterVoice = (i: number): Phase =>
-    i + 1 < voices.length ? `${voices[i + 1].key}-listen` : 'final-quiz';
+  const { position, answers, drafts, words, furthest, last } = progress;
+  const { phase, index } = session.steps[position];
+  const narratorUnknown = new Set(words.narrator ?? []);
+  const scores: Record<string, boolean[]> = {};
+  session.steps.forEach(({ phase, question }, i) => {
+    if (!question || answers[i] === undefined) return;
+    const group = phase.split('-')[0];
+    (scores[group] ??= []).push(answers[i] === question.correct);
+  });
 
   const totalQs = totalQuestions(historia);
   const totalRight = Object.values(scores).flat().filter(Boolean).length;
@@ -417,32 +386,37 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
   const bandColor = pct >= 90 ? '#059669' : pct >= 75 ? '#0f3d8c' : pct >= 55 ? '#d97706' : '#dc2626';
 
   const compareLabels = { without: t.withoutTranscript, with: t.withTranscript, marked: t.markedWords, cta: t.continueQuestions };
-  const quizLabels = { correct: t.correct, notQuite: t.notQuite, next: t.nextQuestion, done: t.continueLabel };
+  const quiz = {
+    idx: index, chosen: answers[position], next: session.next, pick: session.choose,
+    labels: { correct: t.correct, notQuite: t.notQuite, next: t.nextQuestion, done: t.continueLabel },
+  };
   const textLabels = { hintLabel: t.clickAnyWord, noTranslationLabel: t.noTranslation };
 
-  // Un bloque de escucha (listen / write1 / transcript / compare / quiz) es
-  // idéntico para todas las voces; solo cambian el estado y la fase siguiente.
-  // `i` es el índice de la voz: de él salen el número de sección y el «parte N
-  // de M», que antes iban escritos a mano.
-  function renderListen(v: StoryVoice, n: string, partIdx: number, nextPhase: Phase) {
+  function player(v: StoryVoice) {
+    return v.audioSrc
+      ? <StoryAudioPlayer src={v.audioSrc} label={`${v.name} — ${v.role}`} color={v.color} language={historia.ui}
+          initialTime={progress.audio[phase] ?? 0}
+          onTimeChange={time => session.rememberAudio(progress.run, phase, time)} />
+      : <AudioPending label={`${v.name} — ${v.role}`} color={v.color} title={t.audioPendingTitle} body={t.audioPendingBody} />;
+  }
+
+  function renderListen(v: StoryVoice, n: string, partIdx: number) {
     return (
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
         <SectionHeader n={n} part={t.partOf(partIdx, parts, t.listening)} title={t.voiceNote(v.name)} color={v.color} />
         <div style={{ background: `${v.color}07`, border: `1px solid ${v.color}22`, borderRadius: 12, padding: '0.85rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.83rem', color: 'var(--muted)', lineHeight: 1.6 }}>
           🎧 <strong style={{ color: 'var(--ink)' }}>{t.step1}</strong> {v.listenHint}
         </div>
-        {v.audioSrc
-          ? <AudioPlayer src={v.audioSrc} label={`${v.name} — ${v.role}`} color={v.color} />
-          : <AudioPending label={`${v.name} — ${v.role}`} color={v.color} title={t.audioPendingTitle} body={t.audioPendingBody} />}
+        {player(v)}
         <div style={{ height: '1.25rem' }} />
-        <button onClick={() => setPhase(nextPhase)} className="btn" style={{ fontSize: '0.95rem', padding: '0.9rem 1.75rem' }}>
+        <button onClick={session.next} className="btn" style={{ fontSize: '0.95rem', padding: '0.9rem 1.75rem' }}>
           {v.audioSrc ? t.listenedNext : t.audioPendingCta}
         </button>
       </div>
     );
   }
 
-  function renderWrite1(v: StoryVoice, n: string, partIdx: number, value: string, setValue: (s: string) => void, nextPhase: Phase) {
+  function renderWrite1(v: StoryVoice, n: string, partIdx: number, value: string, setValue: (s: string) => void) {
     return (
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
         <SectionHeader n={n} part={`${t.partOf(partIdx, parts, t.listening)} · ${t.step2}`} title={t.whatDidYouUnderstand} color={v.color} />
@@ -452,7 +426,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
             hint={v.write1Hint}
             value={value}
             onChange={setValue}
-            onSubmit={() => setPhase(nextPhase)}
+            onSubmit={session.next}
             submitLabel={t.submitWithTranscript}
             color={v.color}
             placeholder={t.writePlaceholder}
@@ -472,7 +446,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
   function renderTranscript(
     v: StoryVoice, n: string, partIdx: number,
     unknown: Set<string>, onToggleWord: (w: string) => void,
-    value: string, setValue: (s: string) => void, nextPhase: Phase,
+    value: string, setValue: (s: string) => void,
   ) {
     return (
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
@@ -480,9 +454,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
         <div style={{ background: `${v.color}07`, border: `1px solid ${v.color}22`, borderRadius: 12, padding: '0.85rem 1.1rem', marginBottom: '1.25rem', fontSize: '0.83rem', color: 'var(--muted)', lineHeight: 1.6 }}>
           📄 <strong style={{ color: 'var(--ink)' }}>{t.clickUnknown}</strong> — {v.transcriptHint}
         </div>
-        {v.audioSrc
-          ? <AudioPlayer src={v.audioSrc} label={`${v.name} — ${v.role}`} color={v.color} />
-          : <AudioPending label={`${v.name} — ${v.role}`} color={v.color} title={t.audioPendingTitle} body={t.audioPendingBody} />}
+        {player(v)}
         <div style={{ background: 'var(--bg-1)', border: `1.5px solid ${v.color}22`, borderRadius: 20, padding: '1.75rem', margin: '1.25rem 0' }}>
           <p style={{ margin: '0 0 1rem', fontSize: '0.72rem', fontWeight: 800, color: v.color, fontFamily: 'var(--mono)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{t.transcript}</p>
           <ClickableText
@@ -498,7 +470,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
             prompt={v.write2Prompt}
             value={value}
             onChange={setValue}
-            onSubmit={() => setPhase(nextPhase)}
+            onSubmit={session.next}
             submitLabel={t.compareVersions}
             color={v.color}
             placeholder={t.writePlaceholder}
@@ -517,57 +489,61 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
   }
 
   // ── INTRO ─────────────────────────────────────────────────────────────────
-  if (phase === 'intro') return (
-    <div style={{ maxWidth: 720, margin: '0 auto' }}>
-      <Link href={hubHref} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', color: 'var(--muted)', textDecoration: 'none', marginBottom: '1.75rem' }}>← {hubLabel}</Link>
-      <p className="eyebrow" style={{ marginBottom: '0.4rem' }}><span className="ink-line" />{historia.icon} {hubLabel} · {historia.level}</p>
-      <h1 style={{ fontSize: '2.2rem', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 0.5rem', lineHeight: 1.1 }}>{historia.title}</h1>
-      <p style={{ color: 'var(--muted)', fontSize: '1rem', maxWidth: 560, margin: '0 0 2rem', lineHeight: 1.65 }}>{historia.intro}</p>
-
-      {canRenderPdf(historia.lang) && (
-        <div className="topic-download no-print" style={{ margin: '0 0 2rem' }}>
-          <PdfDownloadButton
-            color={historia.color}
-            label="Descargar la historia en PDF"
-            generate={async () => {
-              const { generateStoryPdf } = await import('@/lib/pdf/generateStoryPdf');
-              await generateStoryPdf(historia);
-            }}
-          />
-          <span>El relato, las dos versiones transcritas, las preguntas y el solucionario.</span>
+  if (phase === 'intro') {
+    const outline = [
+      { title: t.readNarrator, name: t.readNarratorSub, count: historia.narrator.questions.length, Icon: BookOpen },
+      ...voices.map(v => ({ title: t.listenTo(v.name), name: v.role, count: v.questions.length, Icon: Headphones })),
+      { title: t.overallTitle, name: t.bigPicture, count: historia.finalQuestions.length, Icon: ListChecks },
+    ];
+    return (
+      <div className={styles.intro}>
+        <p className="eyebrow"><span className="ink-line" />{historia.icon} {hubLabel} · {historia.level}</p>
+        <h1>{historia.title}</h1>
+        <p className={styles.lead}>{historia.intro}</p>
+        <div className={styles.start}>
+          <button type="button" className="btn" disabled={status === 'loading'}
+            onClick={furthest ? () => session.review(furthest) : session.next}>
+            {furthest === last ? t.results : furthest ? t.resume : t.begin}
+          </button>
+          {furthest ? (
+            <button type="button" className={styles.reset} onClick={restart}><RotateCcw size={15} aria-hidden />{t.restart}</button>
+          ) : status !== 'unavailable' && <span>{t.saveHint}</span>}
         </div>
-      )}
-
-      <div style={{ background: 'var(--bg-1)', border: '1px solid var(--line-soft)', borderRadius: 16, padding: '1.25rem 1.5rem', marginBottom: '2rem' }}>
-        <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--mono)' }}>{t.structure}</p>
-        {[
-          { n: '01', label: t.readNarrator, sub: `${historia.narrator.questions.length} · ${t.readNarratorSub}`, color: NARRATOR_COLOR },
-          ...voices.map((v, i) => ({
-            n: String(i + 2).padStart(2, '0'),
-            label: t.listenTo(v.name),
-            sub: `${v.questions.length} · ${t.listenToSub}`,
-            color: v.color,
-          })),
-          { n: String(parts).padStart(2, '0'), label: t.overallTitle, sub: t.overallSub(historia.finalQuestions.length), color: FINAL_COLOR },
-        ].map(step => (
-          <div key={step.n} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.6rem 0', borderBottom: '1px solid var(--line-soft)' }}>
-            <span style={{ width: 28, height: 28, borderRadius: '50%', background: `${step.color}18`, border: `1.5px solid ${step.color}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.72rem', fontWeight: 800, color: step.color, fontFamily: 'var(--mono)', flexShrink: 0 }}>{step.n}</span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink)' }}>{step.label}</span>
-              <span style={{ fontSize: '0.72rem', color: 'var(--muted)', marginLeft: '0.5rem' }}>{step.sub}</span>
-            </div>
+        <div className={styles.outline}>
+          <div className={styles.outlineTitle}><span>{t.structure}</span><span>{t.questions(totalQs)}</span></div>
+          {outline.map(({ title, name, count, Icon }, i) => {
+            const start = session.steps.findIndex(s => s.part === i + 1);
+            const visited = start <= furthest;
+            return (
+              <button type="button" className={styles.row} key={title} disabled={!visited}
+                onClick={() => session.review(start)}>
+                <span className={styles.glyph}>{visited ? <Check size={18} aria-hidden /> : <Icon size={18} aria-hidden />}</span>
+                <span className={styles.detail}><strong>{title}</strong><span>{name}</span></span>
+                <span className={styles.count}>{t.questions(count)}</span>
+              </button>
+            );
+          })}
+        </div>
+        {canRenderPdf(historia.lang) && (
+          <div className="topic-download no-print" lang="es">
+            <PdfDownloadButton
+              color={historia.color}
+              label="Descargar la historia en PDF"
+              generate={async () => {
+                const { generateStoryPdf } = await import('@/lib/pdf/generateStoryPdf');
+                await generateStoryPdf(historia);
+              }}
+            />
+            <span>El relato, las transcripciones, las preguntas y el solucionario.</span>
           </div>
-        ))}
+        )}
       </div>
-
-      <button onClick={() => setPhase('narrator')} className="btn" style={{ fontSize: '1rem', padding: '1rem 2rem' }}>{t.begin}</button>
-    </div>
-  );
+    );
+  }
 
   // ── NARRADOR ──────────────────────────────────────────────────────────────
   if (phase === 'narrator') return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
-      <button onClick={() => setPhase('intro')} style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: '0.82rem', cursor: 'pointer', marginBottom: '1.5rem', padding: 0 }}>{t.back}</button>
       <SectionHeader n="01" part={t.partOf(1, parts, t.reading)} title={t.narrator} color={NARRATOR_COLOR} />
 
       <div style={{ background: 'var(--bg-1)', border: `1.5px solid ${NARRATOR_COLOR}33`, borderRadius: 20, padding: '2rem', marginBottom: '1rem' }}>
@@ -576,7 +552,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
           paragraphs={historia.narrator.paragraphs}
           dict={historia.dict}
           unknown={narratorUnknown}
-          onToggle={w => toggleUnknown(setNarratorUnknown, w)}
+          onToggle={w => session.toggle('narrator', w)}
           {...textLabels}
         />
       </div>
@@ -585,50 +561,44 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
         💡 <strong style={{ color: 'var(--ink)' }}>{t.tip}</strong> {historia.narrator.tip}
       </div>
 
-      <button onClick={() => setPhase('narrator-quiz')} className="btn" style={{ fontSize: '0.95rem', padding: '0.9rem 1.75rem' }}>{t.readDone}</button>
+      <button onClick={session.next} className="btn" style={{ fontSize: '0.95rem', padding: '0.9rem 1.75rem' }}>{t.readDone}</button>
     </div>
   );
 
   if (phase === 'narrator-quiz') return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
       <SectionHeader n="01" part={`${t.partOf(1, parts, t.reading)} · ${t.questionsLabel}`} title={t.narratorComprehension} color={NARRATOR_COLOR} />
-      <QuizBlock questions={historia.narrator.questions} color={NARRATOR_COLOR} labels={quizLabels}
-        onComplete={s => { saveScore('narrator', s); setPhase(`${voices[0].key}-listen`); }} />
+      <QuizBlock questions={historia.narrator.questions} color={NARRATOR_COLOR} {...quiz} />
     </div>
   );
 
   // ── VOCES ─────────────────────────────────────────────────────────────────
-  // Un solo despachador para todas. La voz `i` es la parte `i + 2` (después del
-  // narrador) y su sección se numera `02`, `03`, `04`…
-  for (let i = 0; i < voices.length; i++) {
-    const v = voices[i];
-    if (!phase.startsWith(`${v.key}-`)) continue;
-
+  const i = session.steps[position].part - 2;
+  const v = voices[i];
+  if (v) {
     const n = String(i + 2).padStart(2, '0');
     const partIdx = i + 2;
-    const st = vs(v.key);
-    const step = phase.slice(v.key.length + 1) as VoiceStep;
-
-    if (step === 'listen') return renderListen(v, n, partIdx, `${v.key}-write1`);
-    if (step === 'write1') {
-      return renderWrite1(v, n, partIdx, st.write1, s => patchVoice(v.key, { write1: s }), `${v.key}-transcript`);
-    }
+    const step = phase.split('-')[1];
+    const first = drafts[`${v.key}-write1`] ?? '';
+    const second = drafts[`${v.key}-transcript`] ?? '';
+    const unknown = new Set(words[v.key] ?? []);
+    const write = (text: string) => session.write(phase, text);
+    if (step === 'listen') return renderListen(v, n, partIdx);
+    if (step === 'write1') return renderWrite1(v, n, partIdx, first, write);
     if (step === 'transcript') {
-      return renderTranscript(v, n, partIdx, st.unknown, w => toggleVoiceUnknown(v.key, w),
-        st.write2, s => patchVoice(v.key, { write2: s }), `${v.key}-compare`);
+      return renderTranscript(v, n, partIdx, unknown, w => session.toggle(v.key, w), second, write);
     }
     if (step === 'compare') return (
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
         <SectionHeader n={n} part={`${t.partOf(partIdx, parts, t.listening)} · ${t.comparison}`} title={t.comparisonTitle} color={v.color} />
-        <CompareView write1={st.write1} write2={st.write2} unknown={st.unknown} dict={historia.dict}
-          color={v.color} labels={compareLabels} onContinue={() => setPhase(`${v.key}-quiz`)} />
+        <CompareView write1={first} write2={second} unknown={unknown} dict={historia.dict}
+          color={v.color} labels={compareLabels} onContinue={session.next} />
       </div>
     );
     if (step === 'quiz') return (
       <div style={{ maxWidth: 720, margin: '0 auto' }}>
         <SectionHeader n={n} part={`${t.partOf(partIdx, parts, t.listening)} · ${t.questionsLabel}`} title={t.comprehensionOf(v.name)} color={v.color} />
-        <QuizBlock questions={v.questions} color={v.color} labels={quizLabels}
-          onComplete={s => { saveScore(v.key, s); setPhase(afterVoice(i)); }} />
+        <QuizBlock questions={v.questions} color={v.color} {...quiz} />
       </div>
     );
   }
@@ -640,8 +610,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
       {historia.finalIntro.map((p, i) => (
         <p key={i} style={{ color: 'var(--muted)', fontSize: '0.9rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>{p}</p>
       ))}
-      <QuizBlock questions={historia.finalQuestions} color={FINAL_COLOR} labels={quizLabels}
-        onComplete={s => { saveScore('final', s); setPhase('results'); }} />
+      <QuizBlock questions={historia.finalQuestions} color={FINAL_COLOR} {...quiz} />
     </div>
   );
 
@@ -653,7 +622,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
   ];
   const allUnknown = Array.from(new Set([
     ...narratorUnknown,
-    ...voices.flatMap(v => Array.from(vs(v.key).unknown)),
+    ...voices.flatMap(v => words[v.key] ?? []),
   ]));
 
   return (
@@ -672,7 +641,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
         <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.35rem', fontFamily: 'var(--mono)' }}>{pct}%</div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
         {sections.map(sec => {
           const s = scores[sec.key] ?? [];
           const right = s.filter(Boolean).length;
@@ -714,7 +683,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
         <p style={{ margin: '0 0 0.85rem', fontSize: '0.72rem', fontWeight: 800, color: '#0f3d8c', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--mono)' }}>{t.keyLanguage}</p>
         {historia.keyLanguage.map(item => (
           <div key={item.phrase} style={{ display: 'flex', gap: '0.75rem', padding: '0.5rem 0', borderBottom: '1px solid rgba(15,61,140,0.1)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f3d8c', fontFamily: 'var(--mono)', flexShrink: 0, minWidth: 160 }}>{item.phrase}</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f3d8c', fontFamily: 'var(--mono)', minWidth: 0 }}>{item.phrase}</span>
             <span style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>{item.meaning}</span>
           </div>
         ))}
@@ -722,11 +691,7 @@ export default function StoryEngine({ historia, hubHref, hubLabel }: {
 
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <button
-          onClick={() => {
-            setPhase('intro'); setScores({});
-            setNarratorUnknown(new Set());
-            setVoiceState(Object.fromEntries(voices.map(v => [v.key, emptyVoiceState()])));
-          }}
+          onClick={restart}
           className="btn" style={{ fontSize: '0.9rem' }}>
           {t.tryAgain}
         </button>
