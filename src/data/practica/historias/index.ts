@@ -14,6 +14,7 @@ import { theLockedPhone } from './ingles/the-locked-phone';
 import { theGrandfathersLedger } from './ingles/the-grandfathers-ledger';
 import { theTipScreen } from './ingles/the-tip-screen';
 import { theCashBar } from './ingles/the-cash-bar';
+import { theRentReceipt } from './ingles/the-rent-receipt';
 import { theInterpreter } from './ingles/the-interpreter';
 import { dasGesperrteHandy } from './aleman/das-gesperrte-handy';
 import { dasKassenbuchDesGrossvaters } from './aleman/das-kassenbuch-des-grossvaters';
@@ -57,7 +58,7 @@ export const HISTORIA_LANGS: Record<HistoriaLang, HistoriaLangMeta> = {
 // la opción correcta donde caiga —es más fácil redactarlas así— y el reparto de
 // posiciones se hace aquí, una sola vez. Ver la nota en types.ts sobre por qué.
 const raw: Record<HistoriaLang, Historia[]> = {
-  ingles:    [theLockedPhone, theGrandfathersLedger, theTipScreen, theCashBar, theInterpreter],
+  ingles:    [theLockedPhone, theGrandfathersLedger, theTipScreen, theCashBar, theInterpreter, theRentReceipt],
   aleman:    [dasGesperrteHandy, dasKassenbuchDesGrossvaters],
   frances:   [leTelephoneVerrouille, leCarnetDuGrandPere],
   italiano:  [ilTelefonoCapovolto, ilQuadernoDelNonno],
@@ -86,7 +87,7 @@ export function allHistorias(): Historia[] {
   return HISTORIA_LANG_KEYS.flatMap(l => HISTORIAS_BY_LANG[l]);
 }
 
-/** Cuántas historias del idioma ya tienen sus dos grabaciones. */
+/** Cuántas historias del idioma ya tienen todas sus grabaciones. */
 export function audioReadyCount(lang: HistoriaLang): number {
   return getHistorias(lang).filter(hasAudio).length;
 }

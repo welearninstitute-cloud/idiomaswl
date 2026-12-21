@@ -9,7 +9,7 @@
 
 import Link from 'next/link';
 import type { HistoriaLang } from '@/data/practica/historias/types';
-import { hasAudio } from '@/data/practica/historias/types';
+import { hasAudio, storyAudioLabel } from '@/data/practica/historias/types';
 import { getHistorias } from '@/data/practica/historias';
 import s from './LanguageHub.module.css';
 
@@ -20,14 +20,11 @@ export default function HistoriasCard({ lang }: { lang: HistoriaLang }) {
   const historias = getHistorias(lang);
   if (historias.length === 0) return null;
 
-  const conAudio = historias.filter(hasAudio).length;
+  const audios = storyAudioLabel(historias);
   const nivel = historias[0].level;
-  const meta =
-    conAudio === historias.length
-      ? `${historias.length} historias · ${historias.length * 2} audios · transcripción interactiva`
-      : conAudio > 0
-        ? `${historias.length} historias · ${conAudio} con audio, el resto en grabación`
-        : `${historias.length} historias · texto completo · audios en grabación`;
+  const meta = audios
+    ? `${historias.length} historias · ${audios} · ${historias.every(hasAudio) ? 'transcripción interactiva' : 'más audios en grabación'}`
+    : `${historias.length} historias · texto completo · audios en grabación`;
 
   return (
     <Link
@@ -43,8 +40,8 @@ export default function HistoriasCard({ lang }: { lang: HistoriaLang }) {
             <span className={s.tag}>FORMATO</span>
           </div>
           <p className={s.desc}>
-            Un conflicto real contado por las dos personas que lo vivieron. Lees, escuchas las dos
-            notas de voz y decides tú quién tiene razón.
+            Lee el relato, escucha las notas de voz y compara lo que cuenta cada personaje.
+            ¿A quién le das la razón?
           </p>
           <p className={s.count}>{meta}</p>
         </div>

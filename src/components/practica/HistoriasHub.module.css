@@ -51,3 +51,13 @@
 .back {
   margin-top: 2rem;
 }
+
+.progress {
+  display: inline-block;
+  color: var(--wlp-ink);
+  background: color-mix(in srgb, var(--wlp-accent) 10%, var(--wlp-raised));
+  border-radius: var(--wlp-r-sm);
+  padding: .22rem .56rem;
+  font-size: .76rem;
+  font-weight: 650;
+}

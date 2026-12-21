@@ -9,9 +9,10 @@
 // que hacía que esta página pareciera de otro sitio.
 
 import Link from 'next/link';
+import StoryProgressLabel from './StoryProgressLabel';
 import { getChatLabCard } from '@/data/practica/chatlab';
 import type { HistoriaLang } from '@/data/practica/historias/types';
-import { hasAudio, totalQuestions } from '@/data/practica/historias/types';
+import { hasAudio, storyAudioLabel, totalQuestions } from '@/data/practica/historias/types';
 import { HISTORIA_LANGS, getHistorias } from '@/data/practica/historias';
 import lh from './LanguageHub.module.css';
 import s from './HistoriasHub.module.css';
@@ -45,9 +46,8 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
           <p className="wlp-eyebrow">{meta.flag} {meta.hubTitle}</p>
           <h1>Historias</h1>
           <p className="wlp-hero-lead">
-            Un conflicto real contado por las dos personas que lo vivieron. Lees al narrador,
-            escuchas las dos notas de voz y decides tú quién tiene razón. Lectura, escucha,
-            vocabulario en contexto e inferencia en un mismo ejercicio.
+            Cada personaje cuenta lo que pasó a su manera. Lee el relato y escucha las notas
+            de voz. ¿En qué coinciden? ¿Qué se guarda cada uno? Decide a quién le das la razón.
           </p>
         </header>
 
@@ -79,6 +79,7 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
           )}
           {historias.map((h) => {
             const ready = hasAudio(h);
+            const audios = storyAudioLabel([h]);
             return (
               <li key={h.slug}>
                 <Link
@@ -94,11 +95,13 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
                           ahora sí, y sobra. */}
                       <div className={lh.titleRow}>
                         <span className={lh.name}>{h.title}</span>
+                        <StoryProgressLabel lang={lang} slug={h.slug} />
                         {ready ? null : <span className={s.pending}>AUDIO EN GRABACIÓN</span>}
                       </div>
                       <p className={lh.desc}>{h.tagline}</p>
                       <p className={lh.count}>
-                        {ready ? '2 audios' : '2 audios en producción'} · {totalQuestions(h)} preguntas · transcripción interactiva
+                        {audios && `${audios} · `}
+                        {totalQuestions(h)} preguntas · transcripción interactiva
                       </p>
                     </div>
                     <span className={lh.arrow} aria-hidden="true">→</span>
@@ -109,11 +112,13 @@ export default function HistoriasHub({ lang }: { lang: HistoriaLang }) {
           })}
         </ul>
 
-        <p className={s.note}>
-          Las historias marcadas como <strong>audio en grabación</strong> se pueden hacer
-          completas por escrito: narrador, transcripción con clic para traducir y las preguntas.
-          Cuando la grabación esté lista aparece en esta misma página, sin cambiar de enlace.
-        </p>
+        {!historias.every(hasAudio) && (
+          <p className={s.note}>
+            Puedes completar las historias marcadas como <strong>audio en grabación</strong> con
+            la transcripción interactiva y las preguntas. Los audios aparecerán en esta misma
+            página cuando estén listos.
+          </p>
+        )}
 
         <div className={s.back}>
           <Link href={base} className="wlp-btn wlp-btn--secondary">← {meta.flag} {meta.label}</Link>

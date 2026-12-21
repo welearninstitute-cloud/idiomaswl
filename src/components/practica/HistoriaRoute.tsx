@@ -1,12 +1,12 @@
 // ─── Ruta de una historia ─────────────────────────────────────────────────────
-// Las 16 páginas /practica/<idioma>/historias/<slug> son idénticas salvo el
+// Las páginas /practica/<idioma>/historias/<slug> son idénticas salvo el
 // idioma. Todo lo común vive aquí para que cada page.tsx sean seis líneas.
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import StoryEngine from './StoryEngine';
 import type { HistoriaLang } from '@/data/practica/historias/types';
-import { totalQuestions } from '@/data/practica/historias/types';
+import { historiasHubSnippet } from '@/data/practica/historias/types';
 import { HISTORIA_LANGS, getHistoria, getHistorias } from '@/data/practica/historias';
 import { fitDescription, fitTitle } from '@/lib/seo-snippet';
 
@@ -90,13 +90,9 @@ export function historiasHubMetadata(lang: HistoriaLang): Metadata {
   const meta = HISTORIA_LANGS[lang];
   const historias = getHistorias(lang);
   const url = `${BASE}/practica/${lang}/historias`;
-  const preguntas = historias.reduce((n, h) => n + totalQuestions(h), 0);
-  const idioma = meta.label.toLowerCase();
-  const title = fitTitle(`Historias en ${idioma} — comprensión con dos versiones`);
-  const description = fitDescription(
-    `${historias.length} conflictos reales en ${idioma}, contados por las dos partes. ` +
-    `Narrador, dos audios con transcripción y ${preguntas} preguntas de comprensión.`,
-  );
+  const snippet = historiasHubSnippet(historias, meta.label.toLowerCase());
+  const title = fitTitle(snippet.title);
+  const description = fitDescription(snippet.description);
   return {
     title,
     description,

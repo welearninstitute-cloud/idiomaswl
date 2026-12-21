@@ -5,6 +5,12 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Historias de inglés · Revisión local del 21 de diciembre de 2026
+
+- La rama local `codex/historias-rent-receipt-20261221` parte de `publish/main@2842018a`. La nueva historia B2 se abre en `/practica/ingles/historias/the-rent-receipt` con los audios aprobados de Rachel, Daniel y Chloe. El catálogo de inglés reúne seis historias y 16 notas de voz.
+- El motor de Historias permite volver a cada pregunta y a las secciones ya visitadas. Conserva la primera respuesta calificada. Guarda la posición, las respuestas, las palabras, los borradores y el segundo de cada escucha en el navegador, por idioma e historia. El reinicio requiere confirmación y afecta únicamente a la historia abierta.
+- Verificación local con `node --test tests/story-progress.test.mjs`, controles de catálogo, historias, SEO, TypeScript, ESLint y pruebas en Chrome. Pendiente de revisión del propietario antes de cualquier integración o publicación.
+
 ## Protección de las guías de ChatLab · 21 de diciembre de 2026
 
 - Se conserva el historial. La edición V2 cifra ambas copias de las 48 misiones, las notas, el léxico, los modelos y el orden de las alternativas. Las copias de ediciones previas siguen en el historial.

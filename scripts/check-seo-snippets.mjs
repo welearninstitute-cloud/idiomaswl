@@ -223,18 +223,13 @@ try {
   historias_ = null
 }
 const { HISTORIA_LANG_KEYS = [], HISTORIAS_BY_LANG = {}, HISTORIA_LANGS = {} } = historias_ ?? {}
+const { historiasHubSnippet } = historias_ ? await import('../src/data/practica/historias/types.ts') : {}
 let historiasChecked = 0
 for (const lang of HISTORIA_LANG_KEYS) {
   const historias = HISTORIAS_BY_LANG[lang]
   const idioma = HISTORIA_LANGS[lang].label.toLowerCase()
-  audit(
-    `practica/${lang}/historias`,
-    fitTitle(`Historias en ${idioma} — comprensión con dos versiones`),
-    fitDescription(
-      `${historias.length} conflictos reales en ${idioma}, contados por las dos partes. ` +
-      `Narrador, dos audios con transcripción y ${historias.reduce((n, h) => n + h.narrator.questions.length + h.voices[0].questions.length + h.voices[1].questions.length + h.finalQuestions.length, 0)} preguntas de comprensión.`
-    )
-  )
+  const snippet = historiasHubSnippet(historias, idioma)
+  audit(`practica/${lang}/historias`, fitTitle(snippet.title), fitDescription(snippet.description))
   historiasChecked += 1
   for (const h of historias) {
     // Sin `fit*`: aquí se quiere que salte si el texto escrito a mano se pasa,
