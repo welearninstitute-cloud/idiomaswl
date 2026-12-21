@@ -5,6 +5,11 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Historias en ocho idiomas · Revisión local del 21 de diciembre de 2026
+
+- En la misma rama local se conservan las dos primeras historias de cada idioma y se añaden ocho adaptaciones en alemán, francés, italiano, portugués de Brasil, coreano, japonés y ruso. Cada catálogo reúne 10 historias, 28 audios y 230 preguntas. Las 56 adaptaciones incorporan 168 notas de voz sintéticas generadas en local, diccionarios, expresiones y explicaciones en español. En la versión italiana del intérprete, la visita exige francés.
+- Se comprobaron los 56 recorridos en Chrome, el retroceso y la reanudación por idioma, las 224 rutas de audio con peticiones parciales y los PDF de las adaptaciones. El control de Historias detecta rutas duplicadas y audios locales ausentes o vacíos. Las versiones nuevas siguen en revisión local, sin publicar.
+
 ## Historias de inglés · Revisión local del 21 de diciembre de 2026
 
 - La rama local `codex/historias-rent-receipt-20261221` parte de `publish/main@2842018a`. La nueva historia B2 se abre en `/practica/ingles/historias/the-rent-receipt` con los audios aprobados de Rachel, Daniel y Chloe. La primera revisión reunió seis historias y 16 notas de voz.
