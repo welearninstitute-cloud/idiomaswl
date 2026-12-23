@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import PreciosClient from './PreciosClient';
 import CoursePricingClient from './CoursePricingClient';
-import { parseSelection, type Query } from '@/lib/course-pricing/catalog';
+import { catalogVersionAt, formatCOP, parseSelection, plansFor, type Query } from '@/lib/course-pricing/catalog';
+import { catalogTime } from '@/lib/course-pricing/catalog-time.server';
 import { courseSalesEnabled } from '@/lib/course-pricing/release';
 import { bankTransferDetails } from '@/lib/course-pricing/bank-transfer.server';
 
@@ -31,13 +32,18 @@ const legacyMetadata: Metadata = {
   alternates: { canonical: 'https://www.idiomaswl.com/precios' },
 };
 
-export const metadata: Metadata = candidate ? {
-  title: 'Clases de idiomas: elige tu plan | WeLearn',
-  description: 'Elige tu idioma, objetivo y ritmo. Clases de 100 minutos en ciclos de cuatro semanas, desde $320.000 COP.',
-  robots: { index: !preview, follow: !preview },
-  alternates: { canonical: 'https://www.idiomaswl.com/precios' },
-  openGraph: { title: 'Tu idioma. Tu propio ritmo.', description: 'Clases de idiomas desde $320.000 COP por cuatro semanas.' },
-} : legacyMetadata;
+export async function generateMetadata(): Promise<Metadata> {
+  if (!candidate) return legacyMetadata;
+  const version = catalogVersionAt(new Date(await catalogTime()));
+  const startingPrice = formatCOP(plansFor(version)[0].price);
+  return {
+    title: 'Clases de idiomas: elige tu plan | WeLearn',
+    description: `Elige tu idioma, objetivo y ritmo. Clases de 100 minutos en ciclos de cuatro semanas, desde ${startingPrice} COP.`,
+    robots: { index: !preview, follow: !preview },
+    alternates: { canonical: 'https://www.idiomaswl.com/precios' },
+    openGraph: { title: 'Tu idioma. Tu propio ritmo.', description: `Clases de idiomas desde ${startingPrice} COP por cuatro semanas.` },
+  };
+}
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<Query> }) {
   const query = await searchParams;
@@ -45,7 +51,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
     const { selection, corrected } = parseSelection(query);
     const salesEnabled = courseSalesEnabled();
     const bankTransferAvailable = salesEnabled && !!await bankTransferDetails().catch(() => null);
-    return <CoursePricingClient key={JSON.stringify(selection)} initialSelection={selection} initialReviewing={query.paso === 'reglamento'} corrected={corrected} salesEnabled={salesEnabled} bankTransferAvailable={bankTransferAvailable} />;
+    return <CoursePricingClient key={JSON.stringify(selection)} catalogTime={await catalogTime()} initialSelection={selection} initialReviewing={query.paso === 'reglamento'} corrected={corrected} salesEnabled={salesEnabled} bankTransferAvailable={bankTransferAvailable} />;
   }
   return (
     <>

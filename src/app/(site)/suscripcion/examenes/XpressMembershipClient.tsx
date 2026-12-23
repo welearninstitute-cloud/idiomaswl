@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatCOP } from '@/lib/course-pricing/catalog';
+import { useCourseCatalog } from '@/lib/course-pricing/use-course-catalog';
 import { getXpressOffer, XPRESS_OFFERS, type XpressMembershipOfferId, type XpressOfferId } from '@/lib/xpress-commerce/catalog';
 import {
   XPRESS_PRIVACY_NOTICE,
@@ -40,9 +41,10 @@ function dateLabel(value: string) {
 }
 
 export default function XpressMembershipClient({
-  salesPaused, examSlug, examLabel, initialOfferId, activeMembership, initialSubscription, classPurchasePath,
+  catalogTime, salesPaused, examSlug, examLabel, initialOfferId, activeMembership, initialSubscription, classPurchasePath,
   orderId, transactionId, wompiPublicKey, wompiDocuments, subscriptionIdempotencyKey, setupMessage,
 }: {
+  catalogTime: number;
   salesPaused: boolean;
   examSlug: XpressExamSlug;
   examLabel: string;
@@ -57,6 +59,7 @@ export default function XpressMembershipClient({
   subscriptionIdempotencyKey: string;
   setupMessage: string;
 }) {
+  const { plans } = useCourseCatalog(catalogTime);
   const [offerId, setOfferId] = useState<XpressMembershipOfferId>(initialSubscription?.offerId ?? initialOfferId);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
@@ -207,7 +210,7 @@ export default function XpressMembershipClient({
     <section className={styles.classes}><div>
       <p className={styles.eyebrow}>2 · CLASES OPCIONALES</p><h2>¿Quieres trabajar tus errores con un docente?</h2>
       <p>Las clases se compran por separado y muestran su propio reglamento antes del pago. Las condiciones de abajo pertenecen solo a Xpress.</p>
-    </div><Link href={classPurchasePath}>Ver clases desde $320.000 →</Link></section>
+    </div><Link href={classPurchasePath}>Ver clases desde {formatCOP(plans[0].price)} →</Link></section>
 
     {!salesPaused && (!subscription || completingSource) && <section className={styles.terms}>
       <p className={styles.eyebrow}>3 · ANTES DEL PAGO</p><h2>Condiciones claras</h2>

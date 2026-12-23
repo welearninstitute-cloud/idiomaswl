@@ -20,11 +20,29 @@ test('enrollment and one-time exam platform fees are frozen and verified', async
     await db.exec("create table public.profiles(id uuid primary key,email text); create table public.exam_access_grants(user_id uuid,source text,status text); grant select on public.profiles,public.exam_access_grants to service_role");
     await db.exec('set role service_role');
     let counter = 0;
-    const create = async ({key=`12345678-1234-4234-8234-${String(++counter).padStart(12,'0')}`,amount=32000000,objective='general',email='student@example.com',terms='course-20261031-v4',method='wompi'}={}) =>
+    const create = async ({key=`12345678-1234-4234-8234-${String(++counter).padStart(12,'0')}`,amount=32000000,objective='general',email='student@example.com',terms='course-20261031-v4',method='wompi',offer='classes-4w-20260906'}={}) =>
       (await db.query('select * from public.prepare_course_order_with_fee($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',
-        [null,email,'a'.repeat(64),key,'sandbox','classes-4w-20260906',{language:'ingles',plan:'esencial',objective},{studentEmail:email,...(method === 'bre_b' ? { acceptance: { paymentMethod: method, attemptId: key } } : {})},amount,4,terms])).rows[0];
+        [null,email,'a'.repeat(64),key,'sandbox',offer,{language:'ingles',plan:'esencial',objective},{studentEmail:email,...(method === 'bre_b' ? { acceptance: { paymentMethod: method, attemptId: key } } : {})},amount,4,terms])).rows[0];
     const approve = (order,id,amount=Number(order.amount_in_cents)) => db.query('select public.record_course_payment($1,$2,$3,$4,$5,$6,$7,$8)',
       [order.reference,'sandbox',id,amount,'COP','APPROVED',new Date().toISOString(),`approved-${id}`]);
+
+    // Exercise both catalogs in one ledger. Reissuing the same key cannot reprice an open order.
+    const december = { email: 'december@example.test', terms: 'course-20261201-v6' };
+    const january = { ...december, offer: 'classes-4w-20270101', amount: 35000000 };
+    const issued = await create(december);
+    const current = await create({ ...january, email: 'january@example.test', objective: 'IELTS Academic', method: 'bre_b' });
+    assert.equal(current.offer_version, january.offer);
+    assert.equal(Number(current.amount_in_cents), 49320000);
+    await assert.rejects(create({ ...january, key: issued.idempotency_key }), /idempotency_conflict/);
+    const retry = await create({ ...december, key: issued.idempotency_key });
+    assert.equal(retry.id, issued.id);
+    assert.equal(Number(retry.amount_in_cents), 36420000);
+    assert.equal(retry.expires_at.getTime(), issued.expires_at.getTime());
+    await assert.rejects(approve(issued, 'wrong-new-price', 39420000), /payment_mismatch/);
+    await approve(issued, 'approved-old-price');
+    const later = await create(january);
+    assert.equal(Number(later.amount_in_cents), 35000000);
+    assert.equal(Number(later.enrollment_fee_in_cents), 0);
 
     const first = await create();
     const updatedTerms = await create({email:'v5@example.com',terms:'course-20261109-v5'});

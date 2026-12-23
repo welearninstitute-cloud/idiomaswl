@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { safeCourseReturnPath } from '@/lib/course-pricing/payment';
-import { formatCOP, PLANS, type CoursePlanId } from '@/lib/course-pricing/catalog';
+import { formatCOP, type CoursePlanId } from '@/lib/course-pricing/catalog';
+import { useCourseCatalog } from '@/lib/course-pricing/use-course-catalog';
 import {
   STUDENT_PATHS,
   WELEARN_LANGUAGE_OPTIONS,
@@ -23,7 +24,9 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { AUTODIDACTA_PLANS, type AutodidactaPlanId } from '@/lib/xpress-commerce/catalog';
 
-type Mode = 'login' | 'register';
+type AuthFormProps =
+  | { mode: 'login'; catalogTime?: never; initialIntent?: never }
+  | { mode: 'register'; catalogTime: number; initialIntent?: RegistrationIntent | null };
 type OAuthProvider = 'google' | 'apple';
 type ExamPreparationMode = 'self' | 'teacher';
 
@@ -47,11 +50,10 @@ const LANGS = [
 
 export default function AuthForm({
   mode,
+  catalogTime,
   initialIntent = null,
-}: {
-  mode: Mode;
-  initialIntent?: RegistrationIntent | null;
-}) {
+}: AuthFormProps) {
+  const plans = useCourseCatalog(catalogTime)?.plans ?? [];
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [name, setName]         = useState('');
@@ -77,6 +79,7 @@ export default function AuthForm({
 
   const returnPath = () => safeCourseReturnPath(new URLSearchParams(window.location.search).get('next'));
   const registrationReady = mode === 'login' || registrationIntent() !== null;
+  const selectedPlan = plans.find((option) => option.id === coursePlan);
 
   // ── Auth error normalisation ──────────────────────────────────────────────
   // We deliberately avoid echoing the raw Supabase error string to the UI.
@@ -425,7 +428,7 @@ export default function AuthForm({
 
               {studentPath === 'welearn' && <Field label="Elige tu plan de clases">
                 <div style={{ display: 'grid', gap: '0.55rem' }}>
-                  {PLANS.map((plan) => <PlanChoice
+                  {plans.map((plan) => <PlanChoice
                     key={plan.id}
                     selected={coursePlan === plan.id}
                     label={`${plan.name} · ${formatCOP(plan.price)} COP`}
@@ -479,7 +482,7 @@ export default function AuthForm({
 
                 {examPreparationMode === 'teacher' && exam && <Field label="Elige tu plan de clases">
                   <div style={{ display: 'grid', gap: '0.55rem' }}>
-                    {PLANS.map((plan) => <PlanChoice
+                    {plans.map((plan) => <PlanChoice
                       key={plan.id}
                       selected={coursePlan === plan.id}
                       label={`${plan.name} · ${formatCOP(plan.price)} COP`}
@@ -608,7 +611,7 @@ export default function AuthForm({
                 }}>
                   <span style={{ color: 'var(--ink)', fontSize: 13, fontWeight: 650 }}>
                     {studentPath === 'welearn'
-                      ? `${WELEARN_LANGUAGE_OPTIONS.find((option) => option.id === language)?.label ?? ''} · ${PLANS.find((option) => option.id === coursePlan)?.name ?? ''} · ${formatCOP(PLANS.find((option) => option.id === coursePlan)?.price ?? 0)}`
+                      ? `${WELEARN_LANGUAGE_OPTIONS.find((option) => option.id === language)?.label ?? ''} · ${selectedPlan?.name ?? ''} · ${formatCOP(selectedPlan?.price ?? 0)}`
                       : `${XPRESS_EXAM_OPTIONS.find((option) => option.id === exam)?.label ?? 'Examen'} · ${examPlan === 'exam-free' ? '$0 COP' : formatCOP((AUTODIDACTA_PLANS.find((option) => option.id === examPlan)?.amountInCents ?? 0) / 100)}`}
                   </span>
                   <button

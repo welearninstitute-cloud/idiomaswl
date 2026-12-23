@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { randomUUID } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { catalogTime } from '@/lib/course-pricing/catalog-time.server';
 import { XPRESS_EXAM_OPTIONS, xpressClassPurchasePath, type XpressExamSlug } from '@/lib/student-onboarding/catalog';
 import { activeXpressMembership } from '@/lib/xpress-commerce/payments.server';
 import { currentXpressSubscription, wompiAcceptanceLinks } from '@/lib/xpress-commerce/subscriptions.server';
@@ -44,6 +45,7 @@ export default async function XpressMembershipPage({ searchParams }: { searchPar
     : 'exam-basic';
 
   return <XpressMembershipClient
+    catalogTime={await catalogTime()}
     salesPaused={openExamPracticeEnabled()}
     examSlug={exam.id as XpressExamSlug}
     examLabel={exam.label}

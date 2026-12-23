@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { formatCOP, PLANS } from '@/lib/course-pricing/catalog';
+import { formatCOP, plansFor, type CatalogVersion } from '@/lib/course-pricing/catalog';
 import { RENEWAL_TERMS, RENEWAL_TERMS_VERSION, RENEWAL_PRIVACY_VERSION, RENEWAL_PRIVACY_NOTICE, type RenewalOffer } from '@/lib/course-pricing/renewal';
 import receipt from '../inscripcion/course-order.module.css';
 import styles from './renewal.module.css';
 
-type Match = { id: string; offer: RenewalOffer; transferAvailable: boolean };
+type Match = { id: string; offer: RenewalOffer; catalogVersion: CatalogVersion; transferAvailable: boolean };
 const supportUrl = 'https://wa.me/573005004253?text=' + encodeURIComponent('Hola, necesito ayuda con la renovación de mi plan en WeLearn.');
 
 async function post<T>(body: Record<string, unknown>): Promise<T> {
@@ -54,7 +54,7 @@ export default function RenewalForm() {
         const submitter = (event.nativeEvent as SubmitEvent).submitter;
         const choice = submitter instanceof HTMLButtonElement ? submitter.value : 'same';
         const change = choice.startsWith('change');
-        const newPlan = change ? PLANS.find(plan => plan.id === planId) : undefined;
+        const newPlan = change ? otherPlans.find(plan => plan.id === planId) : undefined;
         if (change && !newPlan) throw new Error('Elige un plan para continuar.');
         const accepted = form.has('consent');
         const { orderId, checkoutUrl } = await post<{ orderId: string; checkoutUrl?: string }>({
@@ -77,7 +77,7 @@ export default function RenewalForm() {
     setBusy(false);
   }
 
-  const otherPlans = offer ? PLANS.filter(plan => plan.id !== offer.offer.planId) : [];
+  const otherPlans = offer ? plansFor(offer.catalogVersion).filter(plan => plan.id !== offer.offer.planId) : [];
 
   return <div className={receipt.page}>
     <div className={receipt.shell}>

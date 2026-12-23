@@ -5,6 +5,14 @@ Estado: activo. La línea base, la plantilla de PR y las puertas de CI se implem
 
 Fecha de corte: 25 de agosto de 2026.
 
+## Tarifas de clases de 2027 · 23 de diciembre de 2026 · Integración
+
+- La rama `codex/tarifas-2027-20261223` parte de `publish/main@67bc4a63`. La publicación conserva la versión de becas y sus restricciones. El respaldo verificado es [C9gSFtqay6tLW3msPnVuYLtezRBA](https://vercel.com/idiomaswl/idiomaswl/C9gSFtqay6tLW3msPnVuYLtezRBA).
+- El servidor cambia la tarifa el 1 de enero de 2027 a las 00:00 de Bogotá. Los ciclos de 4, 8, 12, 16 y 20 clases pasan a $350.000, $590.000, $830.000, $1.060.000 y $1.290.000 COP. No hay comparación pública, tarea periódica, migración ni publicación de material de WhatsApp.
+- Se respeta cada orden emitida hasta su vencimiento y el precio anterior al renovar el mismo plan. Un cambio de plan usa la lista vigente. Este lote no modifica las condiciones de renovación, inscripción o plataforma.
+- Pasaron catálogo de práctica, TypeScript, 84 pruebas relacionadas, compilación de 6.520 páginas y 22 solicitudes HTTP locales con un reloj simulado a ambos lados del cambio de año. El control adicional de SEO conserva un fallo anterior en el recuento de plantillas de gramática, 48 existentes frente a 24 esperadas.
+- Verificar en el dominio público el identificador de la versión, los cinco precios, la inscripción, los planes de exámenes, el registro y la renovación sin crear pedidos. Registrar la comprobación fuera de la rama para evitar un segundo despliegue.
+
 ## Becas escolares · 23 de diciembre de 2026 · Publicación informativa
 
 - El propietario autorizó publicar únicamente la información, con aviso previo y comprobación de costos. El formulario queda cerrado y la vigencia y las fechas siguen pendientes. Se conserva la pausa en Vercel. El enlace está en Quiénes somos después de las acciones comerciales.

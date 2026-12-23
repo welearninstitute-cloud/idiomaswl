@@ -2,45 +2,43 @@
 
 import { useRef, useState } from 'react';
 import {
-  ENROLLMENT_FEE_COP, EXAM_PLATFORM_FEE_COP, LANGUAGES, LEVELS, PLANS, formatCOP, hasExamObjective, objectiveLabel, objectivesFor,
+  ENROLLMENT_FEE_COP, EXAM_PLATFORM_FEE_COP, LANGUAGES, LEVELS, formatCOP, hasExamObjective, objectiveLabel, objectivesFor,
   selectionDetails, selectionPath, selectionSummary, whatsappLink,
-  type Selection,
+  type CatalogVersion, type Selection,
 } from '@/lib/course-pricing/catalog';
+import { useCourseCatalog } from '@/lib/course-pricing/use-course-catalog';
 import CourseEnrollmentForm from './CourseEnrollmentForm';
 import styles from './course-pricing.module.css';
 
-export default function CoursePricingClient({ initialSelection, initialReviewing = false, corrected, salesEnabled, bankTransferAvailable }: { initialSelection: Selection; initialReviewing?: boolean; corrected: boolean; salesEnabled: boolean; bankTransferAvailable: boolean }) {
+export default function CoursePricingClient({ catalogTime, initialSelection, initialReviewing = false, corrected, salesEnabled, bankTransferAvailable }: { catalogTime: number; initialSelection: Selection; initialReviewing?: boolean; corrected: boolean; salesEnabled: boolean; bankTransferAvailable: boolean }) {
+  const { version, plans } = useCourseCatalog(catalogTime);
   const [selection, setSelection] = useState(initialSelection);
   const [reviewing, setReviewing] = useState(initialReviewing);
   const [openedReview, setOpenedReview] = useState(initialReviewing);
-  const [copyStatus, setCopyStatus] = useState('');
-  const [fallback, setFallback] = useState('');
+  const [copyResult, setCopyResult] = useState<{ version: CatalogVersion; status: string; fallback?: string } | null>(null);
+  const currentCopy = copyResult?.version === version ? copyResult : null;
   const reviewRef = useRef<HTMLHeadingElement>(null);
   const editorRef = useRef<HTMLHeadingElement>(null);
-  const { language, plan, classes, sessions } = selectionDetails(selection);
+  const { language, plan, classes, sessions } = selectionDetails(selection, version);
   const platformFee = hasExamObjective(selection) ? EXAM_PLATFORM_FEE_COP : 0;
 
   function update(patch: Partial<Selection>) {
     setSelection(current => ({ ...current, ...patch }));
-    setCopyStatus('');
-    setFallback('');
+    setCopyResult(null);
   }
   function switchReview(value: boolean) {
     if (value) setOpenedReview(true);
     setReviewing(value);
-    setCopyStatus('');
-    setFallback('');
+    setCopyResult(null);
     requestAnimationFrame(() => (value ? reviewRef : editorRef).current?.focus());
   }
   async function copy(kind: 'summary' | 'link') {
-    const text = kind === 'summary' ? selectionSummary(selection) : new URL(selectionPath(selection), window.location.origin).href;
+    const text = kind === 'summary' ? selectionSummary(selection, version) : new URL(selectionPath(selection), window.location.origin).href;
     try {
       await navigator.clipboard.writeText(text);
-      setCopyStatus(kind === 'summary' ? 'Resumen copiado.' : 'Enlace copiado. Abre la misma selección.');
-      setFallback('');
+      setCopyResult({ version, status: kind === 'summary' ? 'Resumen copiado.' : 'Enlace copiado. Abre la misma selección.' });
     } catch {
-      setCopyStatus('Puedes seleccionar y copiar el texto de abajo.');
-      setFallback(text);
+      setCopyResult({ version, status: 'Puedes seleccionar y copiar el texto de abajo.', fallback: text });
     }
   }
 
@@ -50,7 +48,7 @@ export default function CoursePricingClient({ initialSelection, initialReviewing
         <p className={styles.eyebrow}>WELEARN · CLASES DE IDIOMAS</p>
         <h1>Tu idioma.<br /><span>Tu propio ritmo.</span></h1>
         <p>Elige qué quieres aprender y cuántas veces por semana.<br className={styles.desktopBreak} /> Un plan claro, en ciclos de cuatro semanas.</p>
-        <div className={styles.facts}><span>8 idiomas</span><span>Clases de 100 minutos</span><span>Ciclos desde $320.000 COP + inscripción cuando corresponda</span></div>
+        <div className={styles.facts}><span>8 idiomas</span><span>Clases de 100 minutos</span><span>Ciclos desde {formatCOP(plans[0].price)} COP + inscripción cuando corresponda</span></div>
       </header>
       <ol className={styles.steps} aria-label="Pasos para elegir tu curso">
         <li aria-current={!reviewing ? 'step' : undefined}><span>01</span> Idioma e intensidad</li>
@@ -88,7 +86,7 @@ export default function CoursePricingClient({ initialSelection, initialReviewing
             <p className={styles.small}>Cada clase reúne dos sesiones de 50 minutos. Todos los precios son por cuatro semanas.</p>
             <fieldset className={styles.plans}>
               <legend className={styles.srOnly}>Elige tu plan</legend>
-              {PLANS.map(p => <label key={p.id} className={styles.plan}>
+              {plans.map(p => <label key={p.id} className={styles.plan}>
                 <input type="radio" name="plan" value={p.id} checked={selection.plan === p.id} onChange={() => update({ plan: p.id })} />
                 <span className={styles.planContent}>
                   <span className={styles.planHeading}><strong>{p.name}</strong><span>{formatCOP(p.price)} <small>COP</small></span></span>
@@ -126,15 +124,15 @@ export default function CoursePricingClient({ initialSelection, initialReviewing
         </dl>
         <p className={styles.small}>El total estimado incluye la tarifa de inscripción de $44.200 COP cuando corresponde. Si ya tienes compras previas, el valor definitivo se calcula con tu correo y se muestra en la orden antes de pagar. La plataforma para exámenes se paga una sola vez por estudiante.</p>
         <p className={styles.small}>El horario se coordina después del pago. La preparación de exámenes no incluye la inscripción al examen oficial.</p>
-        <CourseEnrollmentForm key={selectionPath(selection)} selection={selection} salesEnabled={salesEnabled} bankTransferAvailable={bankTransferAvailable} />
-        <a className={styles.secondary} href={whatsappLink(selection)} target="_blank" rel="noopener noreferrer">Necesito orientación por WhatsApp <span aria-hidden="true">↗</span></a>
+        <CourseEnrollmentForm key={selectionPath(selection)} selection={selection} offerVersion={version} salesEnabled={salesEnabled} bankTransferAvailable={bankTransferAvailable} />
+        <a className={styles.secondary} href={whatsappLink(selection, version)} target="_blank" rel="noopener noreferrer">Necesito orientación por WhatsApp <span aria-hidden="true">↗</span></a>
         <p className={styles.small}>Se abre el mensaje para que lo revises y lo envíes tú.</p>
         <div className={styles.actions}>
           <button type="button" onClick={() => copy('summary')}>Copiar resumen</button>
           <button type="button" onClick={() => copy('link')}>Copiar enlace</button>
         </div>
-        <p role="status" className={styles.small}>{copyStatus}</p>
-        {fallback && <label className={styles.fallback}>Texto para copiar<textarea readOnly value={fallback} onFocus={e => e.target.select()} rows={7} /></label>}
+        <p role="status" className={styles.small}>{currentCopy?.status}</p>
+        {currentCopy?.fallback && <label className={styles.fallback}>Texto para copiar<textarea readOnly value={currentCopy.fallback} onFocus={e => e.target.select()} rows={7} /></label>}
       </section>}
       <footer className={styles.footer}>Aprender un idioma, en serio.<span>WeLearn</span></footer>
     </div>

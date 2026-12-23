@@ -4,7 +4,37 @@ import { parseOrderInput, parseManualContact, parseProviderPayment, safeCourseRe
 import { TERMS_VERSION,PRIVACY_VERSION,COURSE_LEGAL_READY } from '../src/lib/course-pricing/terms.ts';
 import { COURSE_SALES_RELEASED, courseSalesEnabled } from '../src/lib/course-pricing/release.ts';
 import { normalizeWhatsAppPhone } from '../src/lib/course-pricing/phone.ts';
-const input={idempotencyKey:'12345678-1234-4234-8234-123456789012',selection:{language:'ingles',objective:'general',plan:'constancia',level:'No sé mi nivel'},contact:{studentName:'Estudiante Prueba',studentEmail:'Estudiante@Example.com',payerName:'Pagador Prueba',phone:'+573001234567',address:'Calle 10 # 20-30',city:'Bucaramanga, Colombia',purpose:'Mejorar mi inglés para estudiar en el exterior.',signerName:'Pagador Prueba'},acceptedTerms:TERMS_VERSION,reviewedTerms:TERMS_VERSION,acceptedPrivacy:PRIVACY_VERSION,acceptedAdult:true};
+import { catalogVersionAt, CATALOG_VERSION_2026, CATALOG_VERSION_2027, plansFor } from '../src/lib/course-pricing/catalog.ts';
+const input={offerVersion:catalogVersionAt(),idempotencyKey:'12345678-1234-4234-8234-123456789012',selection:{language:'ingles',objective:'general',plan:'constancia',level:'No sé mi nivel'},contact:{studentName:'Estudiante Prueba',studentEmail:'Estudiante@Example.com',payerName:'Pagador Prueba',phone:'+573001234567',address:'Calle 10 # 20-30',city:'Bucaramanga, Colombia',purpose:'Mejorar mi inglés para estudiar en el exterior.',signerName:'Pagador Prueba'},acceptedTerms:TERMS_VERSION,reviewedTerms:TERMS_VERSION,acceptedPrivacy:PRIVACY_VERSION,acceptedAdult:true};
+
+test('only a reviewed server price is eligible for a new order across the Bogotá cutover', () => {
+  const before = new Date('2027-01-01T04:59:59.999Z');
+  const after = new Date('2027-01-01T05:00:00.000Z');
+  const legacy = { ...input, offerVersion: undefined };
+  assert.equal(parseOrderInput(legacy, before)?.amountInCents, 54000000);
+  assert.equal(parseOrderInput(legacy, after), null);
+  assert.equal(parseOrderInput({ ...input, offerVersion: CATALOG_VERSION_2026 }, after), null);
+  assert.equal(parseOrderInput({ ...input, offerVersion: CATALOG_VERSION_2027 }, before), null);
+  assert.equal(parseOrderInput({ ...input, offerVersion: 'forged' }, after), null);
+  for (const paymentMethod of ['bre_b', 'wompi']) {
+    for (const instant of [before, after]) {
+      const offerVersion = catalogVersionAt(instant);
+      for (const plan of plansFor(offerVersion)) {
+        const selection = { ...input.selection, plan: plan.id, price: 1 };
+        const order = parseOrderInput({
+          ...input, paymentMethod, selection, offerVersion,
+          amountInCents: 1, classes: 1, instant: before.toISOString(),
+        }, instant);
+        assert.ok(order);
+        assert.equal(order.offerVersion, offerVersion);
+        assert.equal(order.amountInCents, plan.price * 100);
+        assert.equal(order.classes, plan.weekly * 4);
+        assert.equal(order.paymentMethod, paymentMethod);
+        assert.ok(!('price' in order.selection));
+      }
+    }
+  }
+});
 test('server calculates price and requires current explicit legal acceptance',()=>{
  const order=parseOrderInput({...input,amountInCents:1});assert.ok(order);assert.ok(order.amountInCents>1);assert.equal(order.acceptance.privacyVersion,PRIVACY_VERSION);
  assert.equal(order.contact.studentEmail,'estudiante@example.com');

@@ -1,4 +1,4 @@
-import { CATALOG_VERSION, selectionDetails, type Selection } from './catalog.ts';
+import { CATALOG_VERSION_2026, catalogVersionAt, selectionDetails, type CatalogVersion, type Selection } from './catalog.ts';
 import { TERMS_VERSION, PRIVACY_VERSION } from './terms.ts';
 import { normalizeWhatsAppPhone } from './phone.ts';
 export { TERMS_VERSION } from './terms.ts';
@@ -8,8 +8,16 @@ function cleanText(value: unknown, min: number, max: number) {
   const clean = value.normalize('NFKC').trim().replace(/\s+/g, ' ');
   return clean.length >= min && clean.length <= max && !/[\x00-\x1f<>]/.test(clean) ? clean : null;
 }
-export function parseOrderInput(value: unknown) {
+// Older forms did not send a catalog version. They only ever showed the 2026 prices.
+export function matchesReviewedCatalog(value: unknown, version: CatalogVersion): boolean {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const offer = (value as Record<string, unknown>).offerVersion;
+  return offer === version || (offer === undefined && version === CATALOG_VERSION_2026);
+}
+export function parseOrderInput(value: unknown, instant: Date = new Date()) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const offerVersion = catalogVersionAt(instant);
+  if (!matchesReviewedCatalog(value, offerVersion)) return null;
   const x = value as Record<string, unknown>;
   if (typeof x.idempotencyKey !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(x.idempotencyKey) || x.acceptedTerms !== TERMS_VERSION || x.acceptedPrivacy !== PRIVACY_VERSION || x.acceptedAdult !== true || x.reviewedTerms !== TERMS_VERSION) return null;
   if (!x.selection || typeof x.selection !== 'object' || !x.contact || typeof x.contact !== 'object') return null;
@@ -18,13 +26,13 @@ export function parseOrderInput(value: unknown) {
   const s = x.selection as Selection;
   const c = x.contact as Contact;
   try {
-    const details = selectionDetails(s);
+    const details = selectionDetails(s, offerVersion);
     const studentName=cleanText(c.studentName,2,100),payerName=cleanText(c.payerName,2,100),address=cleanText(c.address,5,180),city=cleanText(c.city,2,100),purpose=cleanText(c.purpose,0,500),signerName=cleanText(c.signerName,2,100);
     if (!studentName || !payerName || !address || !city || purpose===null || !signerName) return null;
     if (typeof c.studentEmail !== 'string' || c.studentEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.studentEmail.trim())) return null;
     const phone = normalizeWhatsAppPhone(c.phone);
     if (!phone) return null;
-    return { idempotencyKey:x.idempotencyKey, paymentMethod, selection:{language:s.language,objective:s.objective,plan:s.plan,level:s.level}, contact:{studentName,studentEmail:c.studentEmail.trim().toLowerCase(),payerName,phone,address,city,purpose,signerName}, offerVersion:CATALOG_VERSION, amountInCents:details.plan.price*100, classes:details.classes, termsVersion:TERMS_VERSION, acceptance:{termsVersion:TERMS_VERSION,privacyVersion:PRIVACY_VERSION,adultConfirmed:true,termsReviewed:true,signedBy:signerName,signatureMethod:'typed-full-name' as const} };
+    return { idempotencyKey:x.idempotencyKey, paymentMethod, selection:{language:s.language,objective:s.objective,plan:s.plan,level:s.level}, contact:{studentName,studentEmail:c.studentEmail.trim().toLowerCase(),payerName,phone,address,city,purpose,signerName}, offerVersion, amountInCents:details.plan.price*100, classes:details.classes, termsVersion:TERMS_VERSION, acceptance:{termsVersion:TERMS_VERSION,privacyVersion:PRIVACY_VERSION,adultConfirmed:true,termsReviewed:true,signedBy:signerName,signatureMethod:'typed-full-name' as const} };
   } catch { return null; }
 }
 export function parseManualContact(value: unknown, email: string): Contact | null {

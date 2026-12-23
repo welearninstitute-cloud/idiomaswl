@@ -9,7 +9,7 @@ import { TERMS_VERSION, LEGACY_COURSE_TERMS_VERSION, COURSE_LEGAL_SNAPSHOT } fro
 import { courseSalesEnabled } from './release';
 import { LEGACY_RENEWAL_TERMS_VERSION, RENEWAL_TERMS_VERSION } from './renewal';
 import { fulfillPaidCourseOrder } from './fulfillment.server';
-import { ENROLLMENT_FEE_COP, ENROLLMENT_FEE_VERSION, EXAM_PLATFORM_FEE_COP, EXAM_PLATFORM_FEE_VERSION, hasExamObjective } from './catalog';
+import { catalogVersionAt, ENROLLMENT_FEE_COP, ENROLLMENT_FEE_VERSION, EXAM_PLATFORM_FEE_COP, EXAM_PLATFORM_FEE_VERSION, hasExamObjective } from './catalog';
 
 export { courseSalesEnabled } from './release';
 export async function courseUser() {
@@ -70,6 +70,8 @@ export function hasCourseOrderProof(order: { id: string; access_token_hash: stri
   return !!token && hashesMatch(token, order.access_token_hash);
 }
 export async function prepareCourseOrder(input:NonNullable<ReturnType<typeof parseOrderInput>>) {
+  // A transfer availability check can straddle midnight after validating the form.
+  if (input.offerVersion !== catalogVersionAt()) throw new Error('catalog_changed');
   const config=getWompiServerConfig();
   if (process.env.VERCEL_ENV!=='production' && config.environment==='production') throw new Error('production_disabled_outside_production');
   const acceptance = {
@@ -89,7 +91,8 @@ export async function prepareCourseOrder(input:NonNullable<ReturnType<typeof par
   if(!data || data.renewal_payment_method !== input.paymentMethod)throw new Error('order_storage_unavailable');
   const fee=Number(data.enrollment_fee_in_cents);
   const platformFee=Number(data.platform_fee_in_cents);
-  if(data.enrollment_fee_version!==ENROLLMENT_FEE_VERSION || ![0,ENROLLMENT_FEE_COP*100].includes(fee)
+  if(data.offer_version!==input.offerVersion || data.classes!==input.classes
+    || data.enrollment_fee_version!==ENROLLMENT_FEE_VERSION || ![0,ENROLLMENT_FEE_COP*100].includes(fee)
     || data.platform_fee_version!==EXAM_PLATFORM_FEE_VERSION || ![0,EXAM_PLATFORM_FEE_COP*100].includes(platformFee)
     || (!hasExamObjective(input.selection) && platformFee!==0)
     || Number(data.amount_in_cents)!==input.amountInCents+fee+platformFee) throw new Error('course_fee_mismatch');
@@ -128,6 +131,7 @@ export async function checkoutForOrder(order:Record<string,unknown>,origin:strin
   if(state.status==='paid'||state.status==='review'||state.status==='pending') return {status:state.status};
   const expirationTime=new Date(String(order.expires_at)).toISOString();
   if(new Date(expirationTime).getTime()<=Date.now()) return {status:'expired'};
+  // Issued orders keep their original total and expiry even across a catalog change.
   const reference=String(order.reference),amountInCents=Number(order.amount_in_cents);
   const integrity=createWompiIntegritySignature({reference,amountInCents,currency:'COP',expirationTime,integritySecret:config.integritySecret});
   const url=new URL('https://checkout.wompi.co/p/');

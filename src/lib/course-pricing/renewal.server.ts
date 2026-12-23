@@ -3,10 +3,10 @@ import 'server-only';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getWompiServerConfig } from '@/lib/wompi/server';
-import { CATALOG_VERSION, PLANS, type Selection } from './catalog';
+import { catalogVersionAt, type CatalogVersion, type Selection } from './catalog';
 import { bankCancellationCookie, checkoutForOrder, courseOrderAccessHash, courseOrderCookie, hasCourseOrderProof } from './payments.server';
 import { bankTransferDetails } from './bank-transfer.server';
-import { type RenewalPaymentMethod, type parseRenewalLookup, type RenewalOffer, renewalQuote, RENEWAL_LEGAL_SNAPSHOT, RENEWAL_TERMS_VERSION, RENEWAL_PRIVACY_VERSION } from './renewal';
+import { type RenewalPaymentMethod, type parseRenewalLookup, type RenewalOffer, renewalCheckoutQuote, renewalQuote, RENEWAL_LEGAL_SNAPSHOT, RENEWAL_TERMS_VERSION, RENEWAL_PRIVACY_VERSION } from './renewal';
 
 function renewalEnvironment() {
   const { environment } = getWompiServerConfig();
@@ -22,13 +22,13 @@ function digest(scope: string, value: string) {
   return createHmac('sha256', secret).update(`renewal:${scope}:${value}`).digest('hex');
 }
 
-function storedQuote(value: unknown) {
+function storedQuote(value: unknown, version: CatalogVersion) {
   if (!value || typeof value !== 'object' || !('selection' in value) || !('amountInCents' in value)) return null;
   const amountInCents = Number(value.amountInCents);
   if (!Number.isSafeInteger(amountInCents) || amountInCents <= 0) return null;
   try {
     const selection = value.selection as Selection;
-    const { planId, plan, classes } = renewalQuote(selection);
+    const { planId, plan, classes } = renewalQuote(selection, amountInCents, version);
     const offer: RenewalOffer = { planId, plan, classes, amountInCents };
     return { selection, offer };
   } catch { return null; }
@@ -42,8 +42,9 @@ export async function lookupRenewal(input: NonNullable<ReturnType<typeof parseRe
     p_email: input.email, p_phone: input.phone, p_name: input.name,
   }).abortSignal(AbortSignal.timeout(8000));
   if (error) throw new Error(error.message.includes('renewal_rate_limit') ? 'renewal_rate_limit' : 'renewal_lookup_failed');
-  const quote = storedQuote(data);
-  return quote ? { id, offer: quote.offer, transferAvailable: !!await bankTransferDetails() } : null;
+  const catalogVersion = catalogVersionAt();
+  const quote = storedQuote(data, catalogVersion);
+  return quote ? { id, offer: quote.offer, catalogVersion, transferAvailable: !!await bankTransferDetails() } : null;
 }
 
 export function renewalProofCookie(id: string) {
@@ -64,20 +65,19 @@ export async function prepareRenewal(input: { id: string; planId?: string; amoun
     p_id: input.id, p_environment: environment,
   }).abortSignal(AbortSignal.timeout(8000));
   if (quoteError) throw new Error('renewal_lookup_failed');
-  const previous = storedQuote(quoteData);
+  // Recheck at checkout in case the price changed after the lookup.
+  const catalogVersion = catalogVersionAt();
+  const previous = storedQuote(quoteData, catalogVersion);
   if (!previous) throw new Error('renewal_verification_required');
 
-  const newPlan = input.planId ? PLANS.find(plan => plan.id === input.planId && plan.id !== previous.offer.planId) : undefined;
-  if (input.planId && !newPlan) throw new Error('renewal_quote_changed');
-  const selection = newPlan ? { ...previous.selection, plan: newPlan.id } : previous.selection;
-  const quote = renewalQuote(selection, newPlan ? undefined : previous.offer.amountInCents);
+  const { selection, quote } = renewalCheckoutQuote(previous, input.planId, catalogVersion);
   if (quote.amountInCents !== input.amountInCents) throw new Error('renewal_quote_changed');
 
   const snapshot = RENEWAL_LEGAL_SNAPSHOT;
   const attemptId = randomUUID();
   const { data, error } = await db.rpc('prepare_course_renewal', {
     p_id: input.id, p_environment: environment, p_access_hash: courseOrderAccessHash(attemptId),
-    p_offer: CATALOG_VERSION, p_selection: selection, p_amount: quote.amountInCents, p_classes: quote.classes,
+    p_offer: catalogVersion, p_selection: selection, p_amount: quote.amountInCents, p_classes: quote.classes,
     p_terms: RENEWAL_TERMS_VERSION, p_acceptance: {
       termsVersion: RENEWAL_TERMS_VERSION, privacyVersion: RENEWAL_PRIVACY_VERSION,
       adultConfirmed: true, termsReviewed: true, signedBy: input.signer, signatureMethod: 'typed-full-name',

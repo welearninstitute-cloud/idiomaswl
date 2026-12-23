@@ -1,7 +1,8 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { selectionPath, type Selection } from '@/lib/course-pricing/catalog';
+import { useRouter } from 'next/navigation';
+import { CATALOG_VERSION_2026, selectionPath, type CatalogVersion, type Selection } from '@/lib/course-pricing/catalog';
 import { normalizeWhatsAppPhone } from '@/lib/course-pricing/phone';
 import { TERMS_VERSION, PRIVACY_VERSION, PRIVACY_NOTICE, COURSE_TERMS, COURSE_LEGAL_READY } from '@/lib/course-pricing/terms';
 import styles from './course-pricing.module.css';
@@ -20,25 +21,30 @@ function emphasizedText(text: string, highlights: readonly string[]) {
   return result.map((part, index) => <Fragment key={index}>{part}</Fragment>);
 }
 
-export default function CourseEnrollmentForm({ selection, salesEnabled, bankTransferAvailable }: {
+export default function CourseEnrollmentForm({ selection, offerVersion, salesEnabled, bankTransferAvailable }: {
   selection: Selection;
+  offerVersion: CatalogVersion;
   salesEnabled: boolean;
   bankTransferAvailable: boolean;
 }) {
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [acceptedRules, setAcceptedRules] = useState(false);
-  const keys = useRef<Partial<Record<'bre_b' | 'wompi', string>>>({});
+  const [acceptedVersion, setAcceptedVersion] = useState<CatalogVersion | null>(null);
+  const acceptedRules = acceptedVersion === offerVersion;
+  const changed = acceptedVersion !== null && !acceptedRules;
+  const keys = useRef<Record<string, string>>({});
   const unlockedForm = useRef<HTMLFieldSetElement>(null);
   const rulesHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (changed) document.getElementById('review-heading')?.focus();
     if (!acceptedRules) return;
     unlockedForm.current?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start',
     });
-  }, [acceptedRules]);
+  }, [acceptedRules, changed]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,10 +65,12 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
     setBusy(true);
     setMessage('');
     try {
-      const storageKey = `wl-course-order:${selectionPath(selection)}:${paymentMethod}`;
+      const suffix = offerVersion === CATALOG_VERSION_2026 ? '' : `:${offerVersion}`;
+      const storageKey = `wl-course-order:${selectionPath(selection)}:${paymentMethod}${suffix}`;
       const order = {
         paymentMethod,
         selection,
+        offerVersion,
         contact: {
           studentName: form.get('studentName'),
           studentEmail: form.get('studentEmail'),
@@ -81,7 +89,7 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
       let savedKey;
       try { savedKey = localStorage.getItem(storageKey); } catch {}
       async function createOrder(idempotencyKey: string) {
-        keys.current[paymentMethod] = idempotencyKey;
+        keys.current[storageKey] = idempotencyKey;
         try { localStorage.setItem(storageKey, idempotencyKey); } catch {}
         const response = await fetch('/api/course-orders', {
           method: 'POST',
@@ -91,10 +99,11 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
         return { ok: response.ok, data: await response.json() };
       }
 
-      let result = await createOrder(keys.current[paymentMethod] ?? savedKey ?? crypto.randomUUID());
+      let result = await createOrder(keys.current[storageKey] ?? savedKey ?? crypto.randomUUID());
       if (result.data.code === 'order_attempt_closed') {
         result = await createOrder(crypto.randomUUID());
       }
+      if (result.data.code === 'catalog_changed') router.refresh();
       if (!result.ok || !result.data.orderId) throw new Error(result.data.message || 'No pudimos guardar la inscripción.');
       try { localStorage.removeItem(storageKey); } catch {}
       window.location.assign(`/inscripcion?orden=${encodeURIComponent(result.data.orderId)}`);
@@ -106,6 +115,7 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
   }
 
   return <form onSubmit={submit} className={styles.enrollment}>
+    {changed && <p className={styles.notice} role="alert">Cambió la tarifa de tu plan. Revisa el nuevo total y confirma de nuevo el reglamento. Tus datos siguen en el formulario.</p>}
     <div className={styles.rulesIntro}>
       <p className={styles.eyebrow}>02 / REGLAMENTO</p>
       <h3 ref={rulesHeading} tabIndex={-1}>Lo importante, antes de inscribirte</h3>
@@ -127,7 +137,10 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
       </div>
     </aside>
     <label className={styles.readConfirmation}>
-      <input type="checkbox" checked={acceptedRules} onChange={event => setAcceptedRules(event.target.checked)} />
+      <input type="checkbox" checked={acceptedRules} onChange={event => {
+        setAcceptedVersion(event.target.checked ? offerVersion : null);
+        setMessage('');
+      }} />
       <span><strong>Leí y acepto el reglamento completo.</strong><small>Revisé la vigencia, la programación, las ausencias y las devoluciones. Recibiré una copia en PDF por correo.</small></span>
     </label>
 
@@ -164,7 +177,7 @@ export default function CourseEnrollmentForm({ selection, salesEnabled, bankTran
           Continuar con transferencia Bre-B
         </button>}
         <button className={styles.back} type="button" disabled={busy} onClick={() => {
-          setAcceptedRules(false);
+          setAcceptedVersion(null);
           setMessage('');
           rulesHeading.current?.focus();
         }}>← Volver al reglamento</button>

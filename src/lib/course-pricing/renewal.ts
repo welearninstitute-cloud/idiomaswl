@@ -1,4 +1,4 @@
-import { objectiveLabel, selectionDetails, type Selection } from './catalog.ts';
+import { objectiveLabel, plansFor, selectionDetails, type CatalogVersion, type Selection } from './catalog.ts';
 import { normalizeWhatsAppPhone } from './phone.ts';
 import { LEGACY_COURSE_TERMS } from './terms.ts';
 
@@ -43,10 +43,27 @@ export type RenewalOffer = {
   amountInCents: number;
 };
 
-export function renewalQuote(selection: Selection, previousAmountInCents?: number) {
-  const { language, plan, classes } = selectionDetails(selection);
+export function renewalQuote(selection: Selection, previousAmountInCents?: number, version?: CatalogVersion) {
+  const { language, plan, classes } = selectionDetails(selection, version);
   return {
     language: language.name, objective: objectiveLabel(selection.objective),
     planId: plan.id, plan: plan.name, classes, amountInCents: previousAmountInCents ?? plan.price * 100,
   };
+}
+
+// The prior amount must come from the verified payment, never from the form.
+export function renewalCheckoutQuote(
+  previous: { selection: Selection; offer: RenewalOffer },
+  planId: string | undefined,
+  version: CatalogVersion,
+) {
+  const { selection, offer } = previous;
+  if (planId === undefined) {
+    return { selection, quote: renewalQuote(selection, offer.amountInCents, version) };
+  }
+  if (planId === selection.plan || !plansFor(version).some(plan => plan.id === planId)) {
+    throw new Error('renewal_quote_changed');
+  }
+  const nextSelection = { ...selection, plan: planId };
+  return { selection: nextSelection, quote: renewalQuote(nextSelection, undefined, version) };
 }
