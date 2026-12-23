@@ -10,6 +10,7 @@ import type { StudentSubject } from '@/lib/actions/studentSubjects'
 import { EXAMS } from '@/data/exams'
 import type { FullAssessment } from '@/lib/labs/types'
 import type { IeltsSpeakingAssessment } from '@/lib/ielts/delegated-review'
+import { isScholarshipReviewer } from '@/lib/becas/config.server'
 import { isZhannaAdminEmail } from '@/lib/config/admins'
 import { loadAdminTrafficData, type AdminTrafficData } from '@/lib/admin-traffic/server'
 
@@ -511,5 +512,5 @@ export default async function JoseDashboardServer() {
     ? { email: admin.email, displayName: 'Zhanna', initials: 'ZD' }
     : { email: admin.email, displayName: 'José David', initials: 'JD' }
 
-  return <JoseDashboard data={dashboardData} viewer={viewer} booksContent={<AdminBookCatalog />} />
+  return <JoseDashboard data={dashboardData} viewer={viewer} booksContent={<AdminBookCatalog />} canReviewScholarships={isScholarshipReviewer(admin)} />
 }

@@ -8,9 +8,10 @@ import {
   MessageCircle, Globe, BookOpen, GraduationCap,
   Calendar, Download, Store,
   KeyRound,
-  ClipboardCheck, LibraryBig, MessagesSquare,
+  ClipboardCheck, LibraryBig, MessagesSquare, Award,
 } from 'lucide-react'
 import type React from 'react'
+import { useNewApplications } from '@/components/becas/useNewApplications'
 import { signOut } from '@/lib/actions/signOut'
 import type { AdminViewer, DashboardData, LeadRow } from './JoseDashboardServer'
 import StudentList from './StudentList'
@@ -124,6 +125,7 @@ type Tab = 'overview' | 'students' | 'leads' | 'reviews' | 'books'
 const SIDEBAR_ITEMS: { Icon: React.ElementType; tab: Tab | null; href?: string; label: string; highlight?: boolean; documentNavigation?: boolean }[] = [
   { Icon: LayoutDashboard, tab: 'overview', label: 'Centro operativo' },
   { Icon: Users,           tab: 'students', label: 'Estudiantes' },
+  { Icon: Award,           tab: null, href: '/becas/revision', label: 'Becas escolares', documentNavigation: true },
   { Icon: MessagesSquare,  tab: null, href: '/dashboard/admin/chatlab', label: 'ChatLab', documentNavigation: true },
   { Icon: LibraryBig,      tab: 'books', label: 'Libros' },
   { Icon: ClipboardCheck,  tab: 'reviews', label: 'Corrección de exámenes' },
@@ -138,10 +140,11 @@ const SIDEBAR_ITEMS: { Icon: React.ElementType; tab: Tab | null; href?: string; 
   { Icon: BookOpen,        tab: null, href: '/dashboard/admin/live/create', label: 'Live Quiz' },
 ]
 
-export default function JoseDashboard({ data, viewer, booksContent }: {
+export default function JoseDashboard({ data, viewer, booksContent, canReviewScholarships }: {
   data: DashboardData
   viewer: AdminViewer
   booksContent: React.ReactNode
+  canReviewScholarships: boolean
 }) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<Tab>('overview')
@@ -189,6 +192,7 @@ export default function JoseDashboard({ data, viewer, booksContent }: {
   }
 
   const now = new Date(data.generatedAt)
+  const newApplications = useNewApplications(canReviewScholarships)
   const dateStr = now.toLocaleDateString('es-CO', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
@@ -206,9 +210,18 @@ export default function JoseDashboard({ data, viewer, booksContent }: {
           <GraduationCap size={18} color="#fff" />
           <span>Administración</span>
         </div>
-        {SIDEBAR_ITEMS.map(({ Icon, tab, href, label, highlight, documentNavigation }, i) => (
+        {SIDEBAR_ITEMS.filter(item => item.href !== '/becas/revision' || canReviewScholarships).map(({ Icon, tab, href, label, highlight, documentNavigation }, i) => (
           // Start a new document so the private route's script policy takes effect.
-          href && documentNavigation ? <a key={i} href={href} className={styles.item} title={label}><Icon size={17} /><span>{label}</span></a>
+          href && documentNavigation ? (
+            <a key={i} href={href} className={styles.item} title={label}>
+              <Icon size={17} /><span>{label}</span>
+              {href === '/becas/revision' && newApplications ? (
+                <strong className={styles.newApplications} aria-live="polite" aria-label={newApplications === 1 ? 'Una solicitud nueva' : `${newApplications} solicitudes nuevas`}>
+                  {newApplications > 99 ? '99+' : newApplications}
+                </strong>
+              ) : null}
+            </a>
+          )
           : href ? <Link key={i} href={href} className={`${styles.item} ${highlight ? styles.highlight : ''}`} title={label}><Icon size={17} /><span>{label}</span></Link>
             : <button key={i} type="button" onClick={() => tab && setActiveTab(tab)} className={`${styles.item} ${tab === activeTab ? styles.active : ''}`} title={label} aria-current={tab === activeTab ? 'page' : undefined}><Icon size={17} /><span>{label}</span></button>
         ))}

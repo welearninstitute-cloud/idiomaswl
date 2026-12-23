@@ -15,3 +15,6 @@ public/assets/korean/step018
 public/assets/korean/step019
 
 tmp-catas-historias/
+
+.becas-local/
+.env.local

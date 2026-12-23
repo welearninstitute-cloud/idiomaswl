@@ -232,6 +232,14 @@ export const LANGUAGES = [
     label: 'Ver clases de ruso',
     type: 'Clases y práctica',
   },
+  {
+    name: 'Español',
+    native: 'Spanish',
+    symbol: 'ES',
+    href: '/spanish-classes-bucaramanga',
+    label: 'Ver clases de español para extranjeros',
+    type: 'Para extranjeros',
+  },
 ] as const;
 
 export const EXAMS = [
@@ -283,7 +291,7 @@ export const ANSWERS = [
   {
     question: '¿Qué idiomas puedo estudiar o practicar?',
     answer:
-      'WeLearn publica rutas de clases para inglés, coreano, francés, alemán, italiano y portugués. La plataforma de práctica también ofrece herramientas para ruso y japonés. La disponibilidad cambia según el nivel y aparece detallada en cada página.',
+      'Puedes tomar clases de inglés, coreano, francés, alemán, italiano, portugués, japonés, ruso y español para extranjeros. Las herramientas de práctica cubren ocho idiomas y varían según el nivel.',
   },
   {
     question: '¿Para qué exámenes hay preparación?',

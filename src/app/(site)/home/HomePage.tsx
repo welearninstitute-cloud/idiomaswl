@@ -153,13 +153,13 @@ export default function HomePage() {
         <div className={styles.discoveryInner}>
           <div className={styles.discoveryIntro}>
             <p className={styles.eyebrow}>Todo WeLearn se conecta</p>
-            <h2>Ocho idiomas. Nueve rutas de certificación.</h2>
+            <h2>Nueve idiomas. Nueve rutas de certificación.</h2>
             <p>Entra por lo que quieres aprender o por el resultado que necesitas demostrar.</p>
           </div>
 
           <section className={styles.discoveryGroup} aria-labelledby="language-directory-title">
             <header>
-              <span>8 idiomas</span>
+              <span>{LANGUAGES.length} idiomas</span>
               <h3 id="language-directory-title">Aprender y practicar</h3>
             </header>
             <div className={styles.discoveryLinks}>

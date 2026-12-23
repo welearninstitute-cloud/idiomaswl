@@ -14,6 +14,7 @@ const BOT_USER_AGENT = new RegExp([
 ].join('|'), 'i')
 
 const INTERNAL_PREFIXES = [
+  '/becas',
   '/api',
   '/_next',
   '/auth',

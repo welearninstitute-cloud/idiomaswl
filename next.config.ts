@@ -111,6 +111,7 @@ const privateOperationsHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  ...(process.env.NODE_ENV === 'development' && process.env.BECA_MODE === 'local' ? { devIndicators: false as const } : {}),
   typescript: {
     // The Vercel build script sets this only after route types and tsc pass.
     ignoreBuildErrors: process.env.WELEARN_VERCEL_TYPECHECK_PASSED === '1',
@@ -164,6 +165,7 @@ const nextConfig: NextConfig = {
   compress: true,
 
   // Route handlers read these standalone class assets at runtime on Vercel.
+  outputFileTracingExcludes: { '/*': ['.becas-local/**/*'] },
   outputFileTracingIncludes: {
     '/dashboard/admin/chatlab{,/guia}': [
       'public/chatlab/v4/{index,pt,fr,de,it,ja,ko,ru}.html',
@@ -208,6 +210,12 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        source: '/becas/escolares',
+        headers: privateOperationsHeaders.filter(h => !['Cache-Control','X-Robots-Tag'].includes(h.key)),
+      },
+      ...['/becas/postulacion/:path*', '/becas/revision/:path*', '/becas/privacidad/:path*', '/becas/condiciones/:path*', '/api/becas/:path*']
+        .map(source => ({ source, headers: privateOperationsHeaders })),
       ...['agenda', 'pagos', 'chatlab'].map(section => ({
         source: `/dashboard/admin/${section}/:path*`,
         headers: privateOperationsHeaders,

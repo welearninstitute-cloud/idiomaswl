@@ -143,3 +143,6 @@ scripts/chatlab_handouts/practice.json
 scripts/chatlab_handouts/teaching.json
 scripts/chatlab_handouts/catalog.json
 scripts/chatlab_handouts/handouts/
+
+# Solicitudes de prueba y adjuntos privados
+/.becas-local/

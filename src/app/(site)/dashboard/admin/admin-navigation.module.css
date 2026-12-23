@@ -14,6 +14,8 @@
 .brand svg { flex-shrink: 0; box-sizing: content-box; padding: 9px; border-radius: 8px; background: #3971c7; }
 .item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: #c3d1e7; text-align: left; text-decoration: none; font: 600 12px/1.3 system-ui, sans-serif; cursor: pointer; }
 .item svg { flex-shrink: 0; }
+.item:has(.newApplications) { position: relative; }
+.newApplications { margin-left: auto; border-radius: 999px; background: #ffd5d9; color: #8f1824; font-size: 11px; font-weight: 800; text-align: center; line-height: 20px; min-width: 20px; padding-inline: 5px; }
 .item:hover, .item:focus-visible { background: #263f65; color: #fff; }
 .item:focus-visible { outline: 2px solid #78a8ed; outline-offset: 2px; }
 .active { background: #315f9f; color: #fff; }
@@ -58,6 +60,7 @@
   .brand { padding: 0; }
   .brand span, .item span { display: none; }
   .item { width: 42px; justify-content: center; padding: 9px; }
+  .newApplications { position: absolute; top: 0; right: 0; min-width: 16px; line-height: 16px; padding-inline: 3px; font-size: 10px; }
   .bookCard { grid-template-columns: 220px minmax(0, 1fr); }
   .bookFiles { grid-template-columns: 1fr; }
   .bookFilesTwoColumn { grid-template-columns: 1fr; }

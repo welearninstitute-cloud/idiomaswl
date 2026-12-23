@@ -24,7 +24,7 @@ export function publicPath(value: unknown): string | null {
   if (!/^\/[a-zA-Z0-9/_%.~-]*$/.test(path)) return null;
   let decoded: string;
   try { decoded = decodeURIComponent(path); } catch { return null; }
-  if (/^\/(dashboard|admin|api|auth|login|reset-password)(\/|$)/i.test(decoded)) return null;
+  if (/^\/(becas|dashboard|admin|api|auth|login|reset-password)(\/|$)/i.test(decoded)) return null;
   if (decoded.includes('..') || decoded.includes('%')) return null;
   // Do not retain email addresses, encoded query strings or authentication paths.
   if (/%(?:40|3f|23|3d|26|2f|5c)/i.test(path)) return null;

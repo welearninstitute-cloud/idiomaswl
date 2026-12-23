@@ -65,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ));
 
   return [
+    { url: `${BASE}/becas/escolares`, changeFrequency: 'monthly', priority: 0.6 },
     // ── Core pages ─────────────────────────────────────────────────────────────
     { url: BASE, changeFrequency: 'monthly', priority: 1    },
     { url: `${BASE}/metodo`, changeFrequency: 'monthly', priority: 0.9  },

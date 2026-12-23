@@ -6,6 +6,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import RouteThemeScope from "@/components/RouteThemeScope";
 import WhatsAppAttribution from "@/components/WhatsAppAttribution";
+import CommercialOnly from "@/components/CommercialOnly";
 import PresenceTracker from "@/components/PresenceTracker";
 
 const GTM_ID = 'GTM-57NXLPZV';
@@ -130,42 +131,48 @@ export default function RootLayout({
       <head>
         {/* Theme: must run synchronously before paint — keep as inline script */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Preconnect to external domains to reduce latency */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://connect.facebook.net" />
-        <link rel="dns-prefetch" href="https://wa.me" />
       </head>
       <body className="min-h-full flex flex-col">
         <Suspense fallback={null}><RouteThemeScope /></Suspense>
         <Suspense fallback={null}><WhatsAppAttribution /></Suspense>
         <Suspense fallback={null}><PresenceTracker enabled={MEDIR_PRESENCIA} /></Suspense>
-        {/* Google Tag Manager (noscript) — immediately after <body> open */}
         {CARGAR_GTM && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: 'none', visibility: 'hidden' }}
-            />
-          </noscript>
+          <Suspense fallback={null}>
+            <CommercialOnly>
+              <link rel="preconnect" href="https://www.googletagmanager.com" />
+              <link rel="preconnect" href="https://www.google-analytics.com" />
+              <link rel="dns-prefetch" href="https://connect.facebook.net" />
+              <link rel="dns-prefetch" href="https://wa.me" />
+              <noscript>
+                <iframe
+                  src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+                  height="0"
+                  width="0"
+                  style={{ display: 'none', visibility: 'hidden' }}
+                />
+              </noscript>
+            </CommercialOnly>
+          </Suspense>
         )}
         <ThemeProvider>{children}</ThemeProvider>
 
         {/* Google Tag Manager — afterInteractive: loads once the page is interactive */}
         {CARGAR_GTM && (
-          <Script
-            id="gtm-script"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          <Suspense fallback={null}>
+            <CommercialOnly>
+              <Script
+                id="gtm-script"
+                strategy="afterInteractive"
+                dangerouslySetInnerHTML={{
+                  __html: `(function(w,d,s,l,i){if(location.pathname.startsWith('/becas/'))return;w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');`,
-            }}
-          />
+                }}
+              />
+            </CommercialOnly>
+          </Suspense>
         )}
       </body>
     </html>

@@ -157,7 +157,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     localBusinessNode(
-      'Clases particulares de idiomas con sede en Bucaramanga y atención online para toda Colombia y el mundo. Tutores para ocho idiomas y preparación de exámenes internacionales.'
+      'Clases particulares de idiomas con sede en Bucaramanga y atención online para toda Colombia y el mundo. Enseñamos nueve idiomas, incluido español para extranjeros, y preparamos para exámenes internacionales.'
     ),
     davidNode(
       'Co-fundador de Idiomas WeLearn e ingeniero industrial de la UDES. Políglota activo en ocho idiomas: español nativo, inglés C2, italiano y portugués C1, francés y alemán B2, ruso y coreano B1. Se formó en inglés en el LTC de Eastbourne, Inglaterra, y diseñó el método con el que WeLearn enseña a hispanohablantes adultos.'
@@ -201,9 +201,9 @@ export default function QuienesSomosPage() {
               <p className={s.heroSub}>
                 Idiomas WeLearn nació en Bucaramanga en 2015 y sigue aquí, en el barrio Sotomayor.
                 La fundaron una lingüista rusa titulada en enseñanza de idiomas extranjeros y un
-                políglota que habla ocho. Enseñamos ocho idiomas y preparamos exámenes
-                internacionales, presencialmente en el área metropolitana y online en el resto del
-                mundo. Más de 1000 estudiantes han pasado por aquí.
+                políglota que habla ocho idiomas. Nuestro equipo enseña nueve idiomas, incluido
+                español para extranjeros, y prepara para exámenes internacionales en Bucaramanga
+                y en línea. Más de 1000 estudiantes han pasado por aquí.
               </p>
               <div className={s.heroCtas}>
                 <a href={`https://wa.me/${WA}?text=${WA_GENERAL}`} target="_blank" rel="noopener noreferrer" className={s.waBtn}>
@@ -234,7 +234,7 @@ export default function QuienesSomosPage() {
               <div className={s.heroCard}>
                 <p className={s.heroCardTitle}>Qué hacemos</p>
                 <p className={s.heroCardSub}>
-                  • Ocho idiomas, de A1 a nivel avanzado<br />
+                  • Nueve idiomas, incluido español para extranjeros<br />
                   • Preparación de exámenes internacionales<br />
                   • Presencial en Bucaramanga y online en el mundo<br />
                   • Diagnóstico inicial de pago
@@ -247,7 +247,7 @@ export default function QuienesSomosPage() {
         <div className={s.proofStrip}>
           <span className={s.proofItem}><strong>+1000 estudiantes</strong> preparados</span>
           <span className={s.proofDivider} />
-          <span className={s.proofItem}><strong>8 idiomas</strong></span>
+          <span className={s.proofItem}><strong>9 idiomas</strong></span>
           <span className={s.proofDivider} />
           <span className={s.proofItem}><strong>Desde 2015</strong> en Bucaramanga</span>
           <span className={s.proofDivider} />
@@ -379,6 +379,12 @@ export default function QuienesSomosPage() {
           </div>
         </section>
 
+        <aside id="comunidad" className={s.community} aria-label="Comunidad">
+          <div className={s.wrap} data-nosnippet="">
+            <span>Comunidad</span>
+            <a href="/becas/escolares">Becas para estudiantes de colegio <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
       </main>
     </>
   );
